@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Biochemistry · quizMeow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<link
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+  rel="stylesheet"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "var(--primary)",
+          "on-primary": "var(--on-primary)",
+          "primary-container": "var(--primary-container)",
+          "on-primary-container": "var(--on-primary-container)",
+          "primary-fixed": "var(--primary-fixed)",
+          "primary-fixed-dim": "var(--primary-fixed-dim)",
+          secondary: "var(--secondary)",
+          "on-secondary": "var(--on-secondary)",
+          "secondary-container": "var(--secondary-container)",
+          "on-secondary-container": "var(--on-secondary-container)",
+          "secondary-fixed": "var(--secondary-fixed)",
+          tertiary: "var(--tertiary)",
+          "on-tertiary": "var(--on-tertiary)",
+          "tertiary-container": "var(--tertiary-container)",
+          "on-tertiary-container": "var(--on-tertiary-container)",
+          "tertiary-fixed": "var(--tertiary-fixed)",
+          surface: "var(--surface)",
+          "surface-dim": "var(--surface-dim)",
+          "surface-bright": "var(--surface-bright)",
+          "surface-variant": "var(--surface-variant)",
+          "surface-container": "var(--surface-container)",
+          "surface-container-lowest": "var(--surface-container-lowest)",
+          "surface-container-low": "var(--surface-container-low)",
+          "surface-container-high": "var(--surface-container-high)",
+          "surface-container-highest": "var(--surface-container-highest)",
+          "on-surface": "var(--on-surface)",
+          "on-surface-variant": "var(--on-surface-variant)",
+          "on-background": "var(--on-background)",
+          outline: "var(--outline)",
+          "outline-variant": "var(--outline-variant)",
+          "inverse-surface": "var(--inverse-surface)",
+          "inverse-on-surface": "var(--inverse-on-surface)",
+          error: "var(--error)",
+          "on-error": "var(--on-error)",
+          "error-container": "var(--error-container)",
+          "on-error-container": "var(--on-error-container)",
+        },
+        fontFamily: {
+          quicksand: ["Quicksand", "sans-serif"],
+          fredoka: ["Fredoka", "sans-serif"],
+        },
+      }
+    }
+  };
+</script>
+<style>
+/* ==== Feline Academic Theme CSS ==== */
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-primary-fixed-dim: var(--primary-fixed-dim);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-secondary-fixed: var(--secondary-fixed);
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-tertiary-fixed: var(--tertiary-fixed);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-variant: var(--surface-variant);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-background: var(--on-background);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+
+  --font-quicksand: var(--font-quicksand);
+  --font-fredoka: var(--font-fredoka);
+}
+
+/* 1. Light (Default — Feline Academic Ginger & Cream) */
+:root,
+[data-theme="light"] {
+  --primary: #944a00;
+  --on-primary: #ffffff;
+  --primary-container: #f48c36;
+  --on-primary-container: #602e00;
+  --primary-fixed: #ffdcc5;
+  --primary-fixed-dim: #ffb784;
+  --secondary: #196b50;
+  --on-secondary: #ffffff;
+  --secondary-container: #a2efcd;
+  --on-secondary-container: #1f6f54;
+  --secondary-fixed: #a5f2d0;
+  --tertiary: #755a2c;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #c3a16d;
+  --on-tertiary-container: #4f380d;
+  --tertiary-fixed: #ffdead;
+  --surface: #fcf9f4;
+  --surface-dim: #dcdad5;
+  --surface-bright: #fcf9f4;
+  --surface-variant: #e5e2dd;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3ee;
+  --surface-container: #f0ede9;
+  --surface-container-high: #ebe8e3;
+  --surface-container-highest: #e5e2dd;
+  --on-surface: #1c1c19;
+  --on-surface-variant: #554337;
+  --on-background: #1c1c19;
+  --outline: #887365;
+  --outline-variant: #dbc1b2;
+  --inverse-surface: #31302d;
+  --inverse-on-surface: #f3f0eb;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+
+  --font-quicksand: 'Quicksand', sans-serif;
+  --font-fredoka: 'Fredoka', sans-serif;
+}
+
+/* 2. Dark */
+.dark,
+[data-theme="dark"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #713700;
+  --on-primary-container: #ffdcc5;
+  --secondary: #a2efcd;
+  --secondary-container: #196b50;
+  --on-secondary-container: #a2efcd;
+  --tertiary: #e5c18a;
+  --tertiary-container: #c3a16d;
+  --on-tertiary-container: #ffdead;
+  --surface: #1a1a1a;
+  --surface-dim: #141413;
+  --surface-bright: #31302d;
+  --surface-variant: #31302d;
+  --surface-container-lowest: #242424;
+  --surface-container-low: #1c1c19;
+  --surface-container: #21201e;
+  --surface-container-high: #2b2a28;
+  --surface-container-highest: #e5e2dd;
+  --on-surface: #f3f0eb;
+  --on-surface-variant: #dcdad5;
+  --on-background: #f3f0eb;
+  --outline: #887365;
+  --outline-variant: #554337;
+  --inverse-surface: #f3f0eb;
+  --inverse-on-surface: #1c1c19;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+/* 3. Matcha */
+[data-theme="matcha"] {
+  --primary: #2d6a4f;
+  --primary-container: #95d5b2;
+  --on-primary-container: #1b4332;
+  --secondary: #52796f;
+  --secondary-container: #cce3d9;
+  --on-secondary-container: #2f4a44;
+  --tertiary: #7d9d76;
+  --tertiary-container: #c1ddb8;
+  --on-tertiary-container: #2c4428;
+  --surface: #f0f4ed;
+  --surface-dim: #d4d8d2;
+  --surface-bright: #f0f4ed;
+  --surface-variant: #d8e0d5;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eaf0e7;
+  --surface-container: #e4ebe1;
+  --surface-container-high: #dee5db;
+  --surface-container-highest: #d8e0d5;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #3d5c45;
+  --on-background: #1a2b1e;
+  --outline: #5a7a62;
+  --outline-variant: #b8d4c0;
+  --inverse-surface: #2f3e34;
+  --inverse-on-surface: #e8f0eb;
+}
+
+/* 4. Strawberry */
+[data-theme="strawberry"] {
+  --primary: #c9184a;
+  --primary-container: #ff8fa3;
+  --on-primary-container: #80002a;
+  --secondary: #b5464f;
+  --secondary-container: #ffdce0;
+  --on-secondary-container: #7c2d35;
+  --tertiary: #d47d8a;
+  --tertiary-container: #ffd8de;
+  --on-tertiary-container: #8f3944;
+  --surface: #fff8f8;
+  --surface-dim: #e8d8da;
+  --surface-bright: #fff8f8;
+  --surface-variant: #fbe0e3;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fef2f3;
+  --surface-container: #fdeced;
+  --surface-container-high: #fce6e8;
+  --surface-container-highest: #fbe0e3;
+  --on-surface: #2b0a12;
+  --on-surface-variant: #7a3a42;
+  --on-background: #2b0a12;
+  --outline: #a06070;
+  --outline-variant: #f0c8d0;
+  --inverse-surface: #4a1a22;
+  --inverse-on-surface: #fce8ec;
+}
+
+/* 5. Pure Black */
+[data-theme="pure-black"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #4a2800;
+  --on-primary-container: #ffdcc5;
+  --secondary: #86d5b2;
+  --secondary-container: #003d28;
+  --on-secondary-container: #86d5b2;
+  --tertiary: #d4b580;
+  --tertiary-container: #3a2a08;
+  --on-tertiary-container: #d4b580;
+  --surface: #000000;
+  --surface-dim: #000000;
+  --surface-bright: #1a1a1a;
+  --surface-variant: #1c1c1c;
+  --surface-container-lowest: #050505;
+  --surface-container-low: #0a0a0a;
+  --surface-container: #0f0f0f;
+  --surface-container-high: #151515;
+  --surface-container-highest: #1c1c1c;
+  --on-surface: #eeeeee;
+  --on-surface-variant: #aaaaaa;
+  --on-background: #eeeeee;
+  --outline: #555555;
+  --outline-variant: #333333;
+  --inverse-surface: #eeeeee;
+  --inverse-on-surface: #111111;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+/* 6. Chocolate */
+[data-theme="chocolate"] {
+  --primary: #e8a87c;
+  --on-primary: #2e1505;
+  --primary-container: #6b3818;
+  --on-primary-container: #ffddc5;
+  --secondary: #d4a882;
+  --secondary-container: #4a2c10;
+  --on-secondary-container: #f0d0b0;
+  --tertiary: #c8b090;
+  --tertiary-container: #3a2808;
+  --on-tertiary-container: #e8d0a8;
+  --surface: #1c1008;
+  --surface-dim: #120a04;
+  --surface-bright: #2e1c10;
+  --surface-variant: #342014;
+  --surface-container-lowest: #150c06;
+  --surface-container-low: #1a1008;
+  --surface-container: #20140a;
+  --surface-container-high: #2a1a0e;
+  --surface-container-highest: #342014;
+  --on-surface: #f0dcc8;
+  --on-surface-variant: #c8a882;
+  --on-background: #f0dcc8;
+  --outline: #8a6848;
+  --outline-variant: #5a3c24;
+  --inverse-surface: #f0dcc8;
+  --inverse-on-surface: #1c1008;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #5a1c14;
+  --on-error-container: #ffdad6;
+}
+
+/* 7. Vanilla Strawberry */
+[data-theme="vanilla-strawberry"] {
+  --primary: #e05478;
+  --primary-container: #ffdce6;
+  --on-primary-container: #8c1c40;
+  --secondary: #d4809c;
+  --secondary-container: #fff0f4;
+  --on-secondary-container: #7a2c48;
+  --tertiary: #e8b4c4;
+  --tertiary-container: #fff8fa;
+  --on-tertiary-container: #6a3048;
+  --surface: #fffaf0;
+  --surface-dim: #e8dcd4;
+  --surface-bright: #fffaf0;
+  --surface-variant: #ffe8d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff8f0;
+  --surface-container: #fff4e8;
+  --surface-container-high: #ffeede;
+  --surface-container-highest: #ffe8d4;
+  --on-surface: #2c1018;
+  --on-surface-variant: #7c3850;
+  --on-background: #2c1018;
+  --outline: #b06080;
+  --outline-variant: #f0ccd8;
+  --inverse-surface: #4a2030;
+  --inverse-on-surface: #ffe8f0;
+}
+
+/* 8. Butterscotch Cream */
+[data-theme="butterscotch-cream"] {
+  --primary: #c07800;
+  --primary-container: #ffd080;
+  --on-primary-container: #5a3800;
+  --secondary: #8c6820;
+  --secondary-container: #ffe8a0;
+  --on-secondary-container: #4a3800;
+  --tertiary: #a0885c;
+  --tertiary-container: #f8e0b8;
+  --on-tertiary-container: #483008;
+  --surface: #fffdf0;
+  --surface-dim: #e8e4d0;
+  --surface-bright: #fffdf0;
+  --surface-variant: #f4ecc8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fefaec;
+  --surface-container: #fcf6e0;
+  --surface-container-high: #f8f0d4;
+  --surface-container-highest: #f4ecc8;
+  --on-surface: #281c00;
+  --on-surface-variant: #6a4c18;
+  --on-background: #281c00;
+  --outline: #9a7a38;
+  --outline-variant: #e8d0a0;
+  --inverse-surface: #3c2c08;
+  --inverse-on-surface: #fcf4d8;
+}
+
+/* 9. Matcha Strawberry */
+[data-theme="matcha-strawberry"] {
+  --primary: #2d6a4f;
+  --primary-container: #a8d5b5;
+  --on-primary-container: #1b4332;
+  --secondary: #c9184a;
+  --secondary-container: #ffd6e0;
+  --on-secondary-container: #80002a;
+  --tertiary: #9b6e50;
+  --tertiary-container: #f0d0b8;
+  --on-tertiary-container: #4a2c10;
+  --surface: #f6fbf0;
+  --surface-dim: #d4dcd0;
+  --surface-bright: #f6fbf0;
+  --surface-variant: #d6e0d0;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eef7e8;
+  --surface-container: #e6f0e0;
+  --surface-container-high: #dee8d8;
+  --surface-container-highest: #d6e0d0;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #4a6050;
+  --on-background: #1a2b1e;
+  --outline: #6a9070;
+  --outline-variant: #b8d8c0;
+  --inverse-surface: #2c3e30;
+  --inverse-on-surface: #e8f4ec;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+/* 10. Toffee */
+[data-theme="toffee"] {
+  --primary: #8b5e3c;
+  --primary-container: #e8c4a0;
+  --on-primary-container: #4a2c10;
+  --secondary: #a07848;
+  --secondary-container: #f0dcc0;
+  --on-secondary-container: #5a3c18;
+  --tertiary: #b89060;
+  --tertiary-container: #f8e8d0;
+  --on-tertiary-container: #5c3c18;
+  --surface: #fdf6ee;
+  --surface-dim: #e0d4c8;
+  --surface-bright: #fdf6ee;
+  --surface-variant: #e4d4bc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8f0e4;
+  --surface-container: #f2e8d8;
+  --surface-container-high: #ece0cc;
+  --surface-container-highest: #e4d4bc;
+  --on-surface: #2a1808;
+  --on-surface-variant: #7a5030;
+  --on-background: #2a1808;
+  --outline: #a07850;
+  --outline-variant: #e8d0b0;
+  --inverse-surface: #3c2410;
+  --inverse-on-surface: #fdf0e0;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+/* 11. Orange Cream */
+[data-theme="orange-cream"] {
+  --primary: #d45a00;
+  --primary-container: #ffb87a;
+  --on-primary-container: #6a2c00;
+  --secondary: #c87040;
+  --secondary-container: #ffeacc;
+  --on-secondary-container: #5c3018;
+  --tertiary: #d49060;
+  --tertiary-container: #ffe8d8;
+  --on-tertiary-container: #5a2c10;
+  --surface: #fff8f4;
+  --surface-dim: #e8dcd5;
+  --surface-bright: #fff8f4;
+  --surface-variant: #ffe4d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff4ec;
+  --surface-container: #fff0e4;
+  --surface-container-high: #ffeadc;
+  --surface-container-highest: #ffe4d4;
+  --on-surface: #2a1400;
+  --on-surface-variant: #6e3820;
+  --on-background: #2a1400;
+  --outline: #a06040;
+  --outline-variant: #f0d0b8;
+  --inverse-surface: #402008;
+  --inverse-on-surface: #fff0e8;
+}
+
+/* ==== Component styles (motifs, squish buttons, patterns) ==== */
+<div id="qm-theme-bar" class="flex flex-wrap gap-1.5 p-2 bg-surface-container-lowest border border-surface-variant rounded-2xl shadow-sm"></div>
+<script>
+  const QM_THEMES = [
+    { id: "light", label: "Light", emoji: "☀️" },
+    { id: "dark", label: "Dark", emoji: "🌙", isDark: true },
+    { id: "matcha", label: "Matcha", emoji: "🍵" },
+    { id: "strawberry", label: "Strawberry", emoji: "🍓" },
+    { id: "pure-black", label: "Pure Black", emoji: "⬛", isDark: true },
+    { id: "chocolate", label: "Chocolate", emoji: "🍫", isDark: true },
+    { id: "vanilla-strawberry", label: "Vanilla Strawberry", emoji: "🌸" },
+    { id: "butterscotch-cream", label: "Butterscotch", emoji: "🧈" },
+    { id: "toffee", label: "Toffee", emoji: "🍬" },
+    { id: "matcha-strawberry", label: "Matcha Strawberry", emoji: "🍓🍵" },
+    { id: "orange-cream", label: "Orange Cream", emoji: "🍊" },
+  ];
+
+  function setQuizMeowTheme(id) {
+    const html = document.documentElement;
+    html.setAttribute("data-theme", id);
+    const meta = QM_THEMES.find(t => t.id === id);
+    html.classList.toggle("dark", Boolean(meta && meta.isDark));
+    renderThemeBar(id);
+  }
+
+  function renderThemeBar(activeId) {
+    const bar = document.getElementById("qm-theme-bar");
+    if (!bar) return;
+    bar.innerHTML = QM_THEMES.map(t => `
+      <button
+        onclick="setQuizMeowTheme('${t.id}')"
+        class="px-2.5 py-1.5 rounded-xl font-fredoka text-xs font-semibold flex items-center gap-1 transition-colors ${
+          activeId === t.id
+            ? "bg-primary-container text-on-primary-container"
+            : "bg-surface-container text-on-surface-variant hover:bg-surface-variant"
+        }"
+      >
+        <span>${t.emoji}</span><span>${t.label}</span>
+      </button>
+    `).join("");
+  }
+
+  setQuizMeowTheme("light");
+</script>
+
+/* ==== Lesson-specific additions ==== */
+.lesson-card {
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--surface-variant);
+  border-radius: 1.5rem;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem 1.5rem 2rem;
+}
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.sec-num {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--primary);
+  background: var(--primary-container);
+  border-radius: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  min-width: 3.5rem;
+  text-align: center;
+}
+.sec-title {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--on-surface);
+}
+.sub-title {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--on-surface);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.bullets {
+  list-style: disc;
+  padding-left: 1.5rem;
+  color: var(--on-surface-variant);
+  line-height: 1.8;
+}
+.bullets li {
+  margin-bottom: 0.25rem;
+}
+.callout {
+  display: flex;
+  gap: 0.75rem;
+  background-color: var(--surface-container);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-top: 1rem;
+  border: 1px solid var(--outline-variant);
+}
+.callout-key { border-left: 4px solid var(--primary); }
+.callout-pitfall { border-left: 4px solid var(--error); }
+.callout-memo { border-left: 4px solid var(--secondary); }
+.callout .material-symbols-outlined {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+.callout-key .material-symbols-outlined { color: var(--primary); }
+.callout-pitfall .material-symbols-outlined { color: var(--error); }
+.callout-memo .material-symbols-outlined { color: var(--secondary); }
+.callout-title {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+.callout p { color: var(--on-surface-variant); margin: 0; }
+.mini-tile {
+  background: var(--surface-container);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.mini-tile .material-symbols-outlined {
+  color: var(--primary);
+}
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: 9999px;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.75rem;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.meta-chip .material-symbols-outlined { color: var(--primary); }
+.func-tile {
+  background: var(--surface-container);
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
+.func-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.widget {
+  background: var(--surface-container);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--outline-variant);
+}
+.widget-title {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.seg-btn {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  transition: all 0.2s;
+}
+.seg-btn.bg-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.model-card {
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
+.svg-enzyme { fill: var(--primary-container); stroke: var(--primary); stroke-width: 1; }
+.svg-sub { fill: var(--secondary); }
+.svg-tail { stroke: var(--on-surface-variant); stroke-width: 2; }
+.svg-label { font-size: 0.6rem; fill: var(--on-surface-variant); font-family: "Quicksand", sans-serif; }
+.svg-lipid { fill: var(--primary-container); }
+.svg-tail { stroke: var(--primary); }
+.path-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+}
+.path-arrow {
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+.path-arrow small { color: var(--primary); font-weight: 600; }
+.qm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.qm-table th, .qm-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.qm-table th {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  color: var(--on-surface);
+  background: var(--surface-container-lowest);
+}
+.qm-table tbody tr:hover td {
+  background: var(--surface-container);
+}
+.eq {
+  font-family: "Quicksand", sans-serif;
+  font-size: 1rem;
+  background: var(--surface-container);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  color: var(--on-surface);
+}
+.drawer {
+  background: var(--tertiary-container);
+  border: 1px solid var(--tertiary-container);
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+.drawer summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  list-style: none;
+}
+.drawer summary::-webkit-details-marker { display: none; }
+.drawer summary::after {
+  content: "expand_more";
+  font-family: "Material Symbols Outlined";
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+.drawer[open] summary::after { transform: rotate(180deg); }
+.drawer-body {
+  padding: 0 1.25rem 1.25rem;
+  color: var(--on-tertiary-container);
+}
+.prop-tile {
+  background: var(--surface-container);
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
+.prop-tile p:first-child { margin-bottom: 0.25rem; }
+.prop-tile p:last-child { font-size: 0.8125rem; color: var(--on-surface-variant); margin: 0; }
+.chip {
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chip:hover { background: var(--surface-container); }
+.org-highlight {
+  filter: drop-shadow(0 0 6px var(--primary));
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.org plant-only { display: none; }
+.rxn-pill, .fg-chip {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.bm-tab {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.bm-tab:hover { background: var(--surface-container); }
+.tooltip { position: relative; }
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-container-highest);
+  color: var(--on-surface);
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.tooltip:hover::after { opacity: 1; }
+.checkpoint-card .q-item { transition: all 0.2s; }
+.feedback {
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-quicksand antialiased"><body class="bg-surface text-on-surface font-quicksand antialiased">
+<!-- ===== Sticky header ===== -->
+<header class="sticky top-0 z-40 h-16 bg-surface-container-lowest border-b border-surface-variant" style="backdrop-filter:blur(12px)">
+  <div class="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-2 min-w-0">
+      <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
+      <span class="font-fredoka font-bold text-xl text-on-surface hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
+      <span class="hidden md:inline text-on-surface-variant">·</span>
+      <span class="font-fredoka font-semibold text-on-surface-variant truncate text-sm md:text-base">Introduction to Biochemistry</span>
+    </a>
+    <div class="relative">
+      <button id="theme-btn" class="squish-btn flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5 font-fredoka text-sm font-semibold text-on-surface" aria-haspopup="true" aria-expanded="false">
+        <span class="material-symbols-outlined text-lg">palette</span><span id="theme-emoji">☀️</span>
+      </button>
+      <div id="theme-pop" class="hidden absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-variant rounded-2xl shadow-[0px_8px_32px_rgba(0,0,0,0.12)] p-2 grid grid-cols-2 gap-1.5"></div>
+    </div>
+  </div>
+  <div class="absolute left-0 bottom-0 h-1 w-full bg-surface-container-highest"><div id="read-progress" class="h-full bg-primary-container" style="width:0%"></div></div>
+</header>
+
+<!-- Mobile jump strip -->
+<nav class="lg:hidden sticky top-16 z-30 bg-surface border-b border-surface-variant">
+  <div id="mobile-toc" class="flex gap-2 overflow-x-auto px-4 py-2 no-scrollbar"></div>
+</nav>
+
+<div id="top" class="max-w-7xl mx-auto px-4 md:px-8 py-8 grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-8">
+  <!-- ===== Sidebar TOC ===== -->
+  <aside class="hidden lg:block sticky top-24 self-start">
+    <div class="bg-surface-container-lowest rounded-3xl border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-4">
+      <p class="font-fredoka text-xs font-bold uppercase tracking-wider text-on-surface-variant px-2 mb-2">Lesson Map</p>
+      <nav id="side-toc" class="flex flex-col gap-1 text-sm"></nav>
+    </div>
+  </aside>
+
+  <main class="max-w-3xl w-full mx-auto space-y-10">
+    <!-- ===== Hero ===== -->
+    <section class="paw-pattern rounded-[2rem] p-3 md:p-4">
+      <div class="bg-surface-container-lowest rounded-[2rem] border-t-8 border-primary-container shadow-[0px_8px_32px_rgba(0,0,0,0.12)] p-6 md:p-10 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-primary-container blur-2xl opacity-10"></div>
+        <span class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"><span class="material-symbols-outlined text-base">science</span>CHM104A · Lesson 1</span>
+        <h1 class="font-fredoka font-bold text-4xl md:text-5xl leading-tight mt-4 text-on-surface" style="letter-spacing:-0.02em">Introduction to Biochemistry</h1>
+        <p class="font-fredoka text-xl text-primary mt-1">Understanding the Chemistry of Life</p>
+        <p class="text-lg mt-4 text-on-surface-variant leading-relaxed">Every heartbeat, every breath, every lab value on a patient's chart is the readout of chemical reactions happening inside cells. This lesson builds the vocabulary you need for the rest of the course: metabolism, the cell, the reactions cells run, the functional groups that do the reacting, the four classes of biomolecules, and the water they all swim in.</p>
+        <div class="flex flex-wrap gap-2 mt-6">
+          <span class="meta-chip"><span class="material-symbols-outlined text-base">schedule</span>~45 min read</span>
+          <span class="meta-chip"><span class="material-symbols-outlined text-base">menu_book</span>8 sections</span>
+          <span class="meta-chip"><span class="material-symbols-outlined text-base">pets</span>4 checkpoints</span>
+          <span class="meta-chip"><span class="material-symbols-outlined text-base">quiz</span>10-item final review</span>
+        </div>
+        <div class="mt-6 bg-surface-container rounded-2xl p-5">
+          <p class="font-fredoka font-semibold text-on-surface mb-2 flex items-center gap-2"><span class="material-symbols-outlined text-primary">flag</span>By the end, you should be able to:</p>
+          <ul class="list-disc pl-6 space-y-1 text-on-surface-variant">
+            <li>Define biochemistry and metabolism, and tell catabolic from anabolic pathways.</li>
+            <li>Explain how enzymes speed up and organize metabolic pathways.</li>
+            <li>Compare prokaryotic and eukaryotic cells and state the job of each organelle.</li>
+            <li>Recognize the six reaction types and the key functional groups found in biomolecules.</li>
+            <li>Describe the monomers, linkages, and roles of proteins, carbohydrates, nucleic acids, and lipids.</li>
+            <li>Explain why water's properties, K<sub>w</sub>, pH, and buffers matter for living systems.</li>
+          </ul>
+        </div>
+        <p class="mt-5 text-sm text-on-surface-variant italic flex items-center gap-2"><span class="material-symbols-outlined text-base">person</span>Paulo M. Edrozo, RMicro · Purr-fessor's tip: try each checkpoint before peeking back up.</p>
+      </div>
+    </section>
+
+    <!-- ===== 01 ===== -->
+    <section id="s1" data-toc="01 · What is Biochemistry?" class="lesson-card">
+      <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">What is Biochemistry?</h2></div>
+      <p><strong>Biochemistry</strong> is the study of the chemical processes that happen in living cells. Knowing these processes helps us understand <strong>disease states</strong> and the <strong>pharmacological effects</strong> of toxins, drugs, and other medicines in the body.</p>
+      <div class="callout callout-key"><span class="material-symbols-outlined">lightbulb</span><div><p class="callout-title">Key Concept</p><p>Health and illness have a biochemical basis. A disease is often a reaction that runs too fast, too slow, or not at all. A drug usually works by changing one of those reactions.</p></div></div>
+      <h3 class="sub-title">Why it matters in nursing</h3>
+      <p>Nurses interpret the biochemical basis of health and illness and read the biochemical tests ordered for patients. Common ones:</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+        <div class="mini-tile"><span class="material-symbols-outlined">bolt</span>Serum electrolytes</div>
+        <div class="mini-tile"><span class="material-symbols-outlined">water_drop</span>Blood sugar</div>
+        <div class="mini-tile"><span class="material-symbols-outlined">timer</span>Glucose tolerance</div>
+        <div class="mini-tile"><span class="material-symbols-outlined">egg</span>Plasma protein</div>
+        <div class="mini-tile"><span class="material-symbols-outlined">filter_alt</span>Renal function tests</div>
+        <div class="mini-tile"><span class="material-symbols-outlined">monitor_heart</span>Serum cholesterol</div>
+        <div class="mini-tile"><span class="material-symbols-outlined">biotech</span>Serum enzymes</div>
+        <div class="mini-tile"><span class="material-symbols-outlined">hub</span>Hormonal analyses</div>
+      </div>
+      <details class="drawer mt-5">
+        <summary><span class="material-symbols-outlined">medical_services</span>Clinical Correlation: reading a lab value biochemically</summary>
+        <div class="drawer-body">
+          <p>A high <strong>fasting blood glucose</strong> means glucose is entering the blood faster than cells take it up and store it (for example, as glycogen through <em>glycogenesis</em>). A raised <strong>serum enzyme</strong> such as a liver or heart enzyme suggests damaged cells are leaking their contents into the blood. Each test in the list above maps to a pathway or biomolecule you will meet in this course.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== 02 ===== -->
+    <section id="s2" data-toc="02 · Metabolism" class="lesson-card">
+      <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Metabolism</h2></div>
+      <p><strong>Metabolism</strong> is the total sum of the chemical reactions in a living organism: the building up and breaking down of life-sustaining chemicals. It is a highly coordinated, purposeful activity with <strong>three main functions</strong>:</p>
+      <div class="grid md:grid-cols-3 gap-3 mt-4">
+        <div class="func-tile"><span class="func-num">1</span><p class="font-fredoka font-semibold">Energy</p><p class="text-sm text-on-surface-variant">Energy-releasing breakdown of food/fuel to power energy-requiring cell processes.</p></div>
+        <div class="func-tile"><span class="func-num">2</span><p class="font-fredoka font-semibold">Building blocks</p><p class="text-sm text-on-surface-variant">Converting food/fuel into building blocks for proteins, lipids, nucleic acids, and other biomolecules.</p></div>
+        <div class="func-tile"><span class="func-num">3</span><p class="font-fredoka font-semibold">Waste removal</p><p class="text-sm text-on-surface-variant">Eliminating waste products.</p></div>
+      </div>
+
+      <!-- Mini sorter widget -->
+      <div class="widget mt-6">
+        <p class="widget-title"><span class="material-symbols-outlined">touch_app</span>Self-check: which function does each process serve?</p>
+        <div id="func-sorter" class="space-y-2 mt-3"></div>
+      </div>
+
+      <h3 class="sub-title">Two directions: catabolism and anabolism</h3>
+      <div class="overflow-x-auto"><table class="qm-table">
+        <thead><tr><th></th><th>Catabolism</th><th>Anabolism</th></tr></thead>
+        <tbody>
+          <tr><td>What happens</td><td>Breaks down (degrades) fuel molecules</td><td>Builds up (synthesizes) compounds</td></tr>
+          <tr><td>Energy</td><td>Releases energy for cell work</td><td>Requires energy (biosynthetic)</td></tr>
+          <tr><td>Size change</td><td>Large → small</td><td>Small → large</td></tr>
+        </tbody>
+      </table></div>
+
+      <!-- Comparison toggle widget -->
+      <div class="widget mt-6">
+        <p class="widget-title"><span class="material-symbols-outlined">swap_horiz</span>Explore the examples</p>
+        <div class="inline-flex bg-surface-container-high rounded-full p-1 mt-3" role="tablist">
+          <button class="seg-btn" data-meta="cat">Catabolic</button>
+          <button class="seg-btn" data-meta="ana">Anabolic</button>
+        </div>
+        <div id="meta-panel" class="grid sm:grid-cols-2 gap-3 mt-4"></div>
+      </div>
+      <div class="callout callout-pitfall"><span class="material-symbols-outlined">warning</span><div><p class="callout-title">Common Pitfall</p><p>Glyco<strong>genesis</strong> (glucose → glycogen) is anabolic; glyco<strong>genolysis</strong> (glycogen → glucose) is catabolic. The suffix <em>-genesis</em> means "making"; <em>-lysis</em> means "splitting." Glu<strong>coneo</strong>genesis makes <em>new</em> glucose from non-carbohydrate sources.</p></div></div>
+    </section>
+
+    <!-- ===== 03 ===== -->
+    <section id="s3" data-toc="03 · Pathways & Enzymes" class="lesson-card">
+      <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Metabolic Pathways &amp; Enzymes</h2></div>
+      <p>Left alone, most of these chemical reactions would take a very long time. Cells solve this in two ways.</p>
+      <h3 class="sub-title">Organized pathways</h3>
+      <p>Metabolic reactions happen in a series of steps called a <strong>metabolic pathway</strong>. Each step turns one chemical into another, and the product of one step becomes the substrate of the next.</p>
+      <div class="flex flex-wrap items-center gap-2 my-4 font-fredoka text-sm">
+        <span class="path-node">A</span><span class="path-arrow">→<small>enzyme 1</small></span><span class="path-node">B</span><span class="path-arrow">→<small>enzyme 2</small></span><span class="path-node">C</span><span class="path-arrow">→<small>enzyme 3</small></span><span class="path-node">D</span>
+      </div>
+      <h3 class="sub-title">The role of enzymes</h3>
+      <ul class="bullets">
+        <li><strong>Enzymes</strong> are biological catalysts that <strong>speed up</strong> chemical reactions without being used up.</li>
+        <li>They <strong>regulate</strong> the rate of metabolic reactions based on cellular needs and environmental signals.</li>
+        <li>They <strong>couple</strong> energy-requiring reactions with energy-releasing ones.</li>
+      </ul>
+      <h3 class="sub-title">Enzyme specificity: shape is function</h3>
+      <div class="grid md:grid-cols-2 gap-4 mt-3">
+        <div class="model-card">
+          <svg viewBox="0 0 200 110" class="w-full h-28" aria-label="Lock and key model">
+            <path d="M20 95 V40 H80 V60 H120 V40 H180 V95 Z" class="svg-enzyme"/>
+            <rect x="80" y="12" width="40" height="44" rx="4" class="svg-sub"/>
+            <text x="100" y="82" text-anchor="middle" class="svg-label">rigid active site</text>
+          </svg>
+          <p class="font-fredoka font-semibold">Lock-and-key model</p>
+          <p class="text-sm text-on-surface-variant">The substrate fits <strong>precisely</strong> into a rigid active site, like a key in a lock.</p>
+        </div>
+        <div class="model-card">
+          <svg viewBox="0 0 200 110" class="w-full h-28" aria-label="Induced fit model">
+            <path d="M20 95 V40 Q50 40 70 52 L80 60 H120 L130 52 Q150 40 180 40 V95 Z" class="svg-enzyme"/>
+            <circle cx="100" cy="38" r="22" class="svg-sub"/>
+            <text x="100" y="82" text-anchor="middle" class="svg-label">site reshapes on binding</text>
+          </svg>
+          <p class="font-fredoka font-semibold">Induced-fit model</p>
+          <p class="text-sm text-on-surface-variant">The enzyme's shape <strong>changes slightly</strong> as the substrate binds, wrapping around it.</p>
+        </div>
+      </div>
+      <div class="callout callout-key"><span class="material-symbols-outlined">lightbulb</span><div><p class="callout-title">Key Concept</p><p>Most enzymes are proteins, but <strong>not all</strong>: some RNA molecules (ribozymes) also catalyze reactions. That is why "All enzymes are proteins" is <em>false</em>.</p></div></div>
+    </section>
+
+    <div id="cp1" data-toc="Checkpoint 1" data-cp="cp-1"></div>
+    <!-- ===== 04 ===== -->
+    <section id="s4" data-toc="04 · The Cell" class="lesson-card">
+      <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">The Cell</h2></div>
+      <p><strong>Cells</strong> are the basic building blocks of life and the smallest living unit of an organism. They grow, reproduce, use energy, adapt, and respond to their environment. A cell may be a whole organism (a bacterium) or one of billions of cells in a body.</p>
+
+      <div class="widget mt-5">
+        <p class="widget-title"><span class="material-symbols-outlined">compare</span>Prokaryote vs. Eukaryote</p>
+        <div class="inline-flex bg-surface-container-high rounded-full p-1 mt-3" role="tablist">
+          <button class="seg-btn" data-cell="pro">Prokaryotic</button>
+          <button class="seg-btn" data-cell="eu">Eukaryotic</button>
+        </div>
+        <div id="cell-compare" class="mt-4"></div>
+      </div>
+
+      <h3 class="sub-title">Organelle explorer</h3>
+      <p class="text-on-surface-variant">Click any part of the cell. Switch to <strong>Plant</strong> to reveal the plant-only structures.</p>
+      <div class="widget mt-3">
+        <div class="inline-flex bg-surface-container-high rounded-full p-1" role="tablist">
+          <button class="seg-btn" data-ctype="animal">Animal cell</button>
+          <button class="seg-btn" data-ctype="plant">Plant cell</button>
+        </div>
+        <div class="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 mt-4 items-start">
+          <svg id="cell-svg" viewBox="0 0 320 260" class="w-full" role="img" aria-label="Clickable eukaryotic cell diagram">
+            <rect class="org plant-only" data-org="wall" x="6" y="6" width="308" height="248" rx="36"/>
+            <rect class="org" data-org="membrane" x="18" y="18" width="284" height="224" rx="30"/>
+            <rect class="cyto org" data-org="cytoplasm" x="26" y="26" width="268" height="208" rx="24"/>
+            <ellipse class="org plant-only" data-org="vacuole" cx="232" cy="170" rx="50" ry="40"/>
+            <g class="org" data-org="nucleus"><circle cx="120" cy="115" r="42"/><circle cx="128" cy="108" r="12" class="inner"/></g>
+            <g class="org" data-org="rer"><path d="M168 78 q14 -10 28 0 t28 0 M168 92 q14 -10 28 0 t28 0 M168 106 q14 -10 28 0 t28 0" fill="none" stroke-width="6"/><circle cx="174" cy="72" r="2.6" class="dot"/><circle cx="196" cy="70" r="2.6" class="dot"/><circle cx="216" cy="74" r="2.6" class="dot"/><circle cx="182" cy="100" r="2.6" class="dot"/><circle cx="206" cy="99" r="2.6" class="dot"/></g>
+            <g class="org" data-org="ser"><path d="M60 196 q12 -12 24 0 t24 0 t24 0" fill="none" stroke-width="7"/></g>
+            <g class="org" data-org="golgi"><path d="M70 50 q30 -14 60 0 M74 62 q26 -12 52 0 M78 74 q22 -10 44 0" fill="none" stroke-width="6"/></g>
+            <g class="org" data-org="mito"><ellipse cx="220" cy="44" rx="0" ry="0"/><ellipse cx="62" cy="140" rx="26" ry="14"/><path d="M42 140 l6 -8 l6 16 l6 -16 l6 16 l6 -16 l6 16 l6 -8" fill="none" stroke-width="2" class="cristae"/></g>
+            <circle class="org" data-org="lyso" cx="160" cy="200" r="13"/>
+            <circle class="org" data-org="perox" cx="196" cy="214" r="9"/>
+            <g class="org" data-org="ribo"><circle cx="250" cy="70" r="4"/><circle cx="262" cy="80" r="4"/><circle cx="246" cy="88" r="4"/><circle cx="270" cy="62" r="4"/></g>
+            <g class="org plant-only" data-org="chloro"><ellipse cx="230" cy="120" rx="30" ry="15"/><path d="M212 120 h36 M214 114 h32 M214 126 h32" stroke-width="2" class="cristae"/></g>
+          </svg>
+          <div id="org-panel" class="bg-surface-container rounded-2xl p-5 min-h-[180px]"></div>
+        </div>
+        <div id="org-chips" class="flex flex-wrap gap-2 mt-4"></div>
+      </div>
+      <div class="callout callout-key"><span class="material-symbols-outlined">lightbulb</span><div><p class="callout-title">Key Concept</p><p>Mitochondria and chloroplasts both have a <strong>double membrane</strong> and their <strong>own DNA</strong>. Both are believed to have originated as captured bacteria (the endosymbiotic theory).</p></div></div>
+    </section>
+
+    <!-- ===== 05 ===== -->
+    <section id="s5" data-toc="05 · Biochemical Reactions" class="lesson-card">
+      <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Biochemical Reactions</h2></div>
+      <p>Thousands of reactions run in a cell, but most belong to a handful of types. Learn these six and most of metabolism becomes recognizable.</p>
+      <div class="widget mt-4">
+        <p class="widget-title"><span class="material-symbols-outlined">route</span>Reaction-type walker</p>
+        <div id="rxn-pills" class="flex flex-wrap gap-2 mt-3"></div>
+        <div id="rxn-card" class="mt-4 bg-surface-container rounded-2xl p-5"></div>
+      </div>
+      <div class="callout callout-pitfall"><span class="material-symbols-outlined">warning</span><div><p class="callout-title">Common Pitfall</p><p><strong>Hydrolysis</strong> <em>adds</em> water to break a bond. Its reverse, <strong>condensation</strong> (dehydration synthesis), <em>removes</em> water to form a bond. Biopolymers are built by condensation and digested by hydrolysis.</p></div></div>
+      <div class="callout callout-memo"><span class="material-symbols-outlined">psychology</span><div><p class="callout-title">Mnemonic</p><p><strong>OIL RIG</strong>: Oxidation Is Loss, Reduction Is Gain (of electrons).</p></div></div>
+      <h3 class="sub-title">How do cells keep such high internal order?</h3>
+      <p>Living cells are highly ordered, and staying that way costs energy. The energy goes to four jobs:</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+        <div class="mini-tile"><span class="material-symbols-outlined">construction</span>Synthesis of biomolecules</div>
+        <div class="mini-tile"><span class="material-symbols-outlined">swap_vert</span>Transport across membranes</div>
+        <div class="mini-tile"><span class="material-symbols-outlined">directions_run</span>Cell movement</div>
+        <div class="mini-tile"><span class="material-symbols-outlined">delete</span>Waste removal</div>
+      </div>
+    </section>
+
+    <div id="cp2" data-toc="Checkpoint 2" data-cp="cp-2"></div>
+
+    <!-- ===== 06 ===== -->
+    <section id="s6" data-toc="06 · Functional Groups" class="lesson-card">
+      <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Organic Molecules &amp; Functional Groups</h2></div>
+      <p><strong>Functional groups</strong> are the specific parts of molecules that take part in biochemical reactions. The carbon skeleton holds the molecule together; the functional groups decide how it reacts.</p>
+      <h3 class="sub-title">Hydrocarbons: the carbon skeleton</h3>
+      <div class="overflow-x-auto"><table class="qm-table">
+        <thead><tr><th>Class</th><th>C–C bond</th><th>Example</th><th>Saturation</th></tr></thead>
+        <tbody>
+          <tr><td>Alkane</td><td>Single only</td><td>Methane CH<sub>4</sub> (natural gas); octane C<sub>8</sub>H<sub>18</sub> (gasoline)</td><td>Saturated</td></tr>
+          <tr><td>Alkene (olefin)</td><td>Double C=C</td><td>Ethene/ethylene, a fruit-ripening signal</td><td>Unsaturated</td></tr>
+          <tr><td>Alkyne</td><td>Triple C≡C</td><td>Ethyne/acetylene, welding fuel</td><td>Unsaturated</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="bullets mt-3">
+        <li>Hydrocarbons contain only carbon and hydrogen. <strong>Saturated</strong> = the carbons hold the maximum number of H atoms (no double/triple bonds).</li>
+        <li>Many alkenes exist as <strong>cis</strong> or <strong>trans</strong> isomers. Rotation about a double bond has a high energy barrier, so the two forms are different compounds with different properties.</li>
+      </ul>
+      <details class="drawer mt-4">
+        <summary><span class="material-symbols-outlined">nutrition</span>Real-life link: bananas and saturated fats</summary>
+        <div class="drawer-body"><p>Put unripe bananas in a paper bag with an apple: the apple releases <strong>ethene</strong> gas, which triggers ripening. In diet, <strong>animal fats</strong> are mostly <strong>saturated</strong> (straight chains that pack tightly, solid at room temperature), while plant oils have more cis double bonds (kinked chains, liquid).</p></div>
+      </details>
+
+      <h3 class="sub-title">Functional group explorer</h3>
+      <div class="widget mt-3">
+        <div id="fg-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        <div id="fg-panel" class="mt-4 bg-surface-container rounded-2xl p-5"></div>
+      </div>
+
+      <h3 class="sub-title">Many biomolecules are polymers</h3>
+      <p><strong>Biopolymers</strong> are macromolecules made by joining many small organic molecules (<strong>monomers</strong>) through <strong>condensation reactions</strong>. Each monomer unit inside the polymer is called a <strong>residue</strong>.</p>
+      <div class="overflow-x-auto"><table class="qm-table">
+        <thead><tr><th>Biopolymer</th><th>Monomer</th><th>Linkage</th></tr></thead>
+        <tbody>
+          <tr><td>Protein (polypeptide)</td><td>Amino acid</td><td>Peptide (amide) bond</td></tr>
+          <tr><td>Polysaccharide</td><td>Monosaccharide</td><td>Glycosidic bond</td></tr>
+          <tr><td>Nucleic acid (polynucleotide)</td><td>Nucleotide</td><td>Phosphodiester linkage</td></tr>
+        </tbody>
+      </table></div>
+      <p class="text-sm text-on-surface-variant mt-2">Lipids are not true polymers, but fatty acids are joined to glycerol by <strong>ester</strong> linkages.</p>
+    </section>
+
+    <div id="cp3" data-toc="Checkpoint 3" data-cp="cp-3"></div>
+
+    <!-- ===== 07 ===== -->
+    <section id="s7" data-toc="07 · The Four Biomolecules" class="lesson-card">
+      <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">The Four Classes of Biomolecules</h2></div>
+      <p>All life is built from four classes of biomolecules. Pick one to see its building blocks, bonds, and jobs.</p>
+      <div id="bm-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4"></div>
+      <div id="bm-panel" class="mt-4"></div>
+      <details class="drawer mt-5">
+        <summary><span class="material-symbols-outlined">water</span>Why do membranes form on their own?</summary>
+        <div class="drawer-body">
+          <div class="grid sm:grid-cols-[140px_minmax(0,1fr)] gap-4 items-center">
+            <svg viewBox="0 0 140 90" class="w-full" aria-label="Lipid bilayer">
+              <g class="svg-lipid">
+                <circle cx="15" cy="12" r="7"/><circle cx="37" cy="12" r="7"/><circle cx="59" cy="12" r="7"/><circle cx="81" cy="12" r="7"/><circle cx="103" cy="12" r="7"/><circle cx="125" cy="12" r="7"/>
+                <circle cx="15" cy="78" r="7"/><circle cx="37" cy="78" r="7"/><circle cx="59" cy="78" r="7"/><circle cx="81" cy="78" r="7"/><circle cx="103" cy="78" r="7"/><circle cx="125" cy="78" r="7"/>
+              </g>
+              <g class="svg-tail"><path d="M13 19v24M17 19v24M35 19v24M39 19v24M57 19v24M61 19v24M79 19v24M83 19v24M101 19v24M105 19v24M123 19v24M127 19v24"/><path d="M13 47v24M17 47v24M35 47v24M39 47v24M57 47v24M61 47v24M79 47v24M83 47v24M101 47v24M105 47v24M123 47v24M127 47v24"/></g>
+            </svg>
+            <p>Membrane lipids such as glycerophospholipids have a <strong>hydrophilic</strong> (water-loving) head and <strong>hydrophobic</strong> (water-fearing) tails. In water the tails hide from water and the heads face it, forming a <strong>lipid bilayer</strong> with associated proteins: the biological membrane.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== 08 ===== -->
+    <section id="s8" data-toc="08 · Water, Acids & Bases" class="lesson-card">
+      <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">Water in Biochemistry</h2></div>
+      <p>Water is the medium of life. Its polarity and <strong>hydrogen bonding</strong> give it properties no other common small molecule has.</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+        <div class="prop-tile"><p class="font-fredoka font-semibold">High cohesion</p><p>Water molecules cling to each other.</p></div>
+        <div class="prop-tile"><p class="font-fredoka font-semibold">High adhesion</p><p>Water clings to other polar surfaces.</p></div>
+        <div class="prop-tile"><p class="font-fredoka font-semibold">High surface tension</p><p>The surface resists breaking.</p></div>
+        <div class="prop-tile"><p class="font-fredoka font-semibold">High specific heat</p><p>Resists temperature change, stabilizing body temperature.</p></div>
+        <div class="prop-tile"><p class="font-fredoka font-semibold">High heat of vaporization</p><p>Sweating removes a lot of heat.</p></div>
+        <div class="prop-tile"><p class="font-fredoka font-semibold">Liquid at room temp</p><p>H-bonds hold it together despite its small size.</p></div>
+        <div class="prop-tile"><p class="font-fredoka font-semibold">Excellent solvent</p><p>Dissolves ions and polar molecules.</p></div>
+        <div class="prop-tile"><p class="font-fredoka font-semibold">Hydrophobic exclusion</p><p>Pushes nonpolar molecules together.</p></div>
+      </div>
+      <h3 class="sub-title">Weak interactions in aqueous solution</h3>
+      <p>Besides hydrogen bonds (between water molecules and between water and other polar molecules), three weak forces shape biomolecules in water:</p>
+      <ol class="bullets list-decimal">
+        <li><strong>Ionic interactions</strong>: attraction between opposite charges.</li>
+        <li><strong>Van der Waals forces</strong>: weak, short-range attractions between atoms in close contact.</li>
+        <li><strong>Hydrophobic bonding</strong>: nonpolar groups cluster together to avoid water (this drives membrane and protein folding).</li>
+      </ol>
+
+      <h3 class="sub-title">Acids &amp; bases (Brønsted–Lowry)</h3>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div class="mini-tile !justify-start"><span class="material-symbols-outlined">arrow_upward</span><span><strong>Acid</strong> = H<sup>+</sup> (proton) <strong>donor</strong></span></div>
+        <div class="mini-tile !justify-start"><span class="material-symbols-outlined">arrow_downward</span><span><strong>Base</strong> = H<sup>+</sup> (proton) <strong>acceptor</strong></span></div>
+      </div>
+      <h3 class="sub-title">Autoionization of water</h3>
+      <div class="eq">2 H<sub>2</sub>O<sub>(l)</sub> ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup></div>
+      <div class="eq">K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 1.0 × 10<sup>−14</sup> &nbsp;(at 25 °C)</div>
+      <p>In pure water the two ions are equal: [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>] = 1.0 × 10<sup>−7</sup> M, so pH = −log[H<sub>3</sub>O<sup>+</sup>] = <strong>7</strong> (neutral).</p>
+
+      <div class="widget mt-4">
+        <p class="widget-title"><span class="material-symbols-outlined">tune</span>pH slider: drag to change [H<sub>3</sub>O<sup>+</sup>]</p>
+        <input id="ph-slider" type="range" min="1" max="13" step="0.1" value="7" class="w-full mt-4 accent-[var(--primary)]" aria-label="pH">
+        <div id="ph-out" class="grid sm:grid-cols-3 gap-3 mt-3 text-sm"></div>
+      </div>
+
+      <div class="overflow-x-auto mt-5"><table class="qm-table">
+        <thead><tr><th></th><th>Strong</th><th>Weak</th></tr></thead>
+        <tbody>
+          <tr><td>Dissociation</td><td>100% into ions</td><td>Not 100%; governed by K<sub>a</sub> or K<sub>b</sub></td></tr>
+          <tr><td>Acid examples</td><td>HCl, HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, HClO<sub>4</sub></td><td>Acetic acid CH<sub>3</sub>COOH, HF</td></tr>
+          <tr><td>Base examples</td><td>Group I &amp; II hydroxides: NaOH, Ba(OH)<sub>2</sub></td><td>Ammonia NH<sub>3</sub></td></tr>
+        </tbody>
+      </table></div>
+      <p class="text-sm text-on-surface-variant mt-2">Note: HF appears in the slide's strong-acid list, but it only partly dissociates in water, so standard chemistry classifies it as a <strong>weak</strong> acid.</p>
+
+      <h3 class="sub-title">Buffers</h3>
+      <p>A <strong>buffer</strong> is a mix of a weak acid and its conjugate base that resists pH change when acid or base is added. Titrating a weak acid shows a flat region around its pK<sub>a</sub>; that flat region is the buffering zone.</p>
+      <div class="eq">pH = pK<sub>a</sub> + log ( [A<sup>−</sup>] / [HA] ) &nbsp;<span class="text-on-surface-variant text-sm">(Henderson–Hasselbalch)</span></div>
+      <div class="grid sm:grid-cols-2 gap-3 mt-3">
+        <div class="model-card"><p class="font-fredoka font-semibold">Phosphate buffer (inside cells)</p><p class="text-sm">H<sub>2</sub>PO<sub>4</sub><sup>−</sup> ⇌ H<sup>+</sup> + HPO<sub>4</sub><sup>2−</sup> &nbsp; (pK<sub>a</sub> ≈ 6.86)</p></div>
+        <div class="model-card"><p class="font-fredoka font-semibold">Bicarbonate buffer (blood)</p><p class="text-sm">CO<sub>2</sub> + H<sub>2</sub>O ⇌ H<sub>2</sub>CO<sub>3</sub> ⇌ H<sup>+</sup> + HCO<sub>3</sub><sup>−</sup>, keeping blood pH at 7.35–7.45</p></div>
+      </div>
+      <details class="drawer mt-4">
+        <summary><span class="material-symbols-outlined">medical_services</span>Clinical Correlation: acidosis &amp; alkalosis</summary>
+        <div class="drawer-body"><p>Blood pH below 7.35 is <strong>acidosis</strong>; above 7.45 is <strong>alkalosis</strong>. Holding the breath (hypoventilation) builds up CO<sub>2</sub>, shifting the bicarbonate equilibrium right and lowering pH (respiratory acidosis). Hyperventilation blows off CO<sub>2</sub> and raises pH (respiratory alkalosis). Arterial blood gas results are read with exactly this equilibrium.</p></div>
+      </details>
+    </section>
+
+    <div id="cp4" data-toc="Checkpoint 4" data-cp="cp-4"></div>
+
+    <!-- ===== Summary ===== -->
+    <section id="summary" data-toc="Summary" class="lesson-card border-t-8 border-secondary-container">
+      <div class="sec-head"><span class="sec-num"><span class="material-symbols-outlined">summarize</span></span><h2 class="sec-title">Summary &amp; Quick Reference</h2></div>
+      <div class="overflow-x-auto"><table class="qm-table">
+        <thead><tr><th>Biomolecule</th><th>Monomer</th><th>Bond</th><th>Main role</th></tr></thead>
+        <tbody>
+          <tr><td>Carbohydrates</td><td>Monosaccharide (glucose)</td><td>Glycosidic</td><td>Primary energy source; structure (cellulose)</td></tr>
+          <tr><td>Proteins</td><td>Amino acid (20)</td><td>Peptide</td><td>Enzymes, structure, transport</td></tr>
+          <tr><td>Nucleic acids</td><td>Nucleotide</td><td>Phosphodiester</td><td>Store &amp; express genetic information; ATP</td></tr>
+          <tr><td>Lipids</td><td>Fatty acids + glycerol</td><td>Ester</td><td>Membranes (phospholipids), energy storage</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="bullets mt-4">
+        <li><strong>Metabolism</strong> = catabolism (break down, release energy) + anabolism (build up, use energy). Its three jobs: energy, building blocks, waste removal.</li>
+        <li><strong>Enzymes</strong> speed up and regulate pathways; specificity follows the lock-and-key or induced-fit model.</li>
+        <li><strong>Prokaryotes</strong> lack a nucleus and membrane-bound organelles; <strong>eukaryotes</strong> have both.</li>
+        <li>Six reaction types: <strong>nucleophilic substitution, elimination, addition, isomerization, redox, hydrolysis</strong>.</li>
+        <li>Glucose is the body's main <strong>fuel</strong>; <strong>ATP</strong> is the cell's immediate energy <strong>currency</strong>.</li>
+        <li>DNA uses deoxyribose and thymine; RNA uses ribose and <strong>uracil</strong>.</li>
+        <li>K<sub>w</sub> = 1.0 × 10<sup>−14</sup>; neutral pH = 7; blood is buffered at 7.35–7.45 by bicarbonate.</li>
+      </ul>
+    </section>
+
+    <!-- ===== Final review ===== -->
+    <section id="final" data-toc="Final Review" class="space-y-4">
+      <div class="bg-surface-container-lowest rounded-3xl border-t-8 border-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"><span class="material-symbols-outlined text-base">quiz</span>Final Review</span>
+            <h2 class="font-fredoka font-bold text-3xl mt-2">Check Your Understanding</h2>
+          </div>
+          <span id="fr-score" class="font-fredoka font-bold bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5">Score: 0/10</span>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-4 border border-surface-variant mt-5">
+          <span class="material-symbols-outlined text-primary text-3xl">cruelty_free</span>
+          <div class="flex-grow h-3 bg-surface-container-highest rounded-full relative">
+            <div id="yarn-fill" class="absolute top-0 left-0 h-full bg-secondary-container rounded-full transition-all" style="width:0%"></div>
+            <div id="yarn-thumb" class="absolute top-1/2 -translate-y-1/2 -ml-3 w-6 h-6 bg-primary rounded-full border-2 border-surface flex items-center justify-center shadow-sm transition-all" style="left:0%"><span class="material-symbols-outlined filled text-[14px] text-on-primary">pets</span></div>
+          </div>
+          <span id="yarn-count" class="font-fredoka font-bold text-on-surface-variant">0 / 10</span>
+        </div>
+        <div id="fr-dots" class="flex flex-wrap gap-2 mt-4"></div>
+      </div>
+      <div id="fr-stage"></div>
+    </section>
+
+    <footer class="text-center text-sm text-on-surface-variant py-10 space-y-3">
+      <p class="flex items-center justify-center gap-1.5"><span class="material-symbols-outlined filled text-primary">pets</span>quizMeow · CHM104A Introduction to Biochemistry · Paulo M. Edrozo, RMicro</p>
+      <p class="text-xs">Figures in the original slides adapted from Cengage Learning © 2018. Diagrams here are simplified schematics.</p>
+      <button id="reset-all" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5">Reset All Progress</button>
+    </footer>
+  </main>
+</div>
+<script>
+/* ================= DATA ================= */
+const LESSON_KEY = "paulomon_inlesson_intro-biochem_v1";
+const THEME_KEY = "paulomon_theme";
+
+const QM_THEMES = [
+  { id: "light", label: "Light", emoji: "☀️" },
+  { id: "dark", label: "Dark", emoji: "🌙", isDark: true },
+  { id: "matcha", label: "Matcha", emoji: "🍵" },
+  { id: "strawberry", label: "Strawberry", emoji: "🍓" },
+  { id: "pure-black", label: "Pure Black", emoji: "⬛", isDark: true },
+  { id: "chocolate", label: "Chocolate", emoji: "🍫", isDark: true },
+  { id: "vanilla-strawberry", label: "Vanilla Strawberry", emoji: "🌸" },
+  { id: "butterscotch-cream", label: "Butterscotch", emoji: "🧈" },
+  { id: "toffee", label: "Toffee", emoji: "🍬" },
+  { id: "matcha-strawberry", label: "Matcha Strawberry", emoji: "🍓🍵" },
+  { id: "orange-cream", label: "Orange Cream", emoji: "🍊" }
+];
+
+const FUNC_SORT = [
+  { p: "Cellular respiration in mitochondria", a: 0, why: "Breaks down glucose to release energy as ATP." },
+  { p: "Protein synthesis at ribosomes", a: 1, why: "Builds proteins from amino acid building blocks." },
+  { p: "Lysosomal degradation", a: 2, why: "Lysosomes break down worn-out proteins, membranes, and ingested material for disposal or recycling." },
+  { p: "DNA replication in the nucleus", a: 1, why: "Builds new DNA from nucleotide building blocks." },
+  { p: "Photosynthesis in chloroplasts", a: 0, why: "Traps light energy and stores it in glucose: energy production." }
+];
+const FUNC_LABELS = ["Energy", "Building materials", "Waste disposal"];
+
+const META = {
+  cat: [
+    ["Cellular respiration", "Glucose + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O + ATP. How we get energy from food."],
+    ["Glycolysis", "First stage of respiration: glucose → 2 pyruvate. Runs in almost all organisms."],
+    ["Beta-oxidation", "Fatty acids → acetyl-CoA, which enters the citric acid cycle. Major fuel during fasting or long exercise."],
+    ["Protein breakdown (proteolysis)", "Proteins → amino acids, used for energy or new proteins. Rises in starvation or intense exercise."],
+    ["Digestion", "Large food molecules (carbohydrates, proteins, fats) → small absorbable molecules."],
+    ["Glycogenolysis", "Glycogen → glucose when blood sugar drops."]
+  ],
+  ana: [
+    ["Photosynthesis", "Sunlight + H<sub>2</sub>O + CO<sub>2</sub> → glucose. Base of the food chain."],
+    ["Protein synthesis (translation)", "Amino acids → protein, following instructions encoded in DNA. Needed for growth and repair."],
+    ["Glycogenesis", "Glucose → glycogen, stored in liver and muscle for later use."],
+    ["Gluconeogenesis", "Makes new glucose from non-carbohydrates (amino acids, glycerol) during fasting."],
+    ["Lipid synthesis (lipogenesis)", "Acetyl-CoA → fatty acids and triglycerides, for membranes, energy storage, and hormones."],
+    ["DNA replication", "Nucleotides → new DNA strand before cell division."]
+  ]
+};
+
+const CELL_CMP = {
+  pro: { title: "Prokaryotic cells", ex: "Bacteria (and archaea)", rows: [
+    ["Nucleus", "None. DNA sits in the <strong>nucleoid region</strong>"],
+    ["Membrane-bound organelles", "None"],
+    ["Ribosomes", "Yes, free in the cytoplasm (no membrane)"],
+    ["Boundary", "Cell membrane plus a cell wall"],
+    ["Size", "Small, usually 1–10 µm"]]},
+  eu: { title: "Eukaryotic cells", ex: "Animals, plants, fungi, protists", rows: [
+    ["Nucleus", "Yes, enclosed by a double membrane"],
+    ["Membrane-bound organelles", "Yes: mitochondria, ER, Golgi, lysosomes, and more"],
+    ["Ribosomes", "Yes, free and on the rough ER"],
+    ["Basic structures", "Nucleus, cell membrane, cytoplasm with organelles"],
+    ["Size", "Larger, usually 10–100 µm"]]}
+};
+
+const ORGANELLES = {
+  membrane: ["Plasma membrane", "Both", "A lipid/protein/carbohydrate complex that forms a barrier and holds transport and signaling systems."],
+  nucleus: ["Nucleus", "Both", "Double membrane around the chromosomes and nucleolus. Pores allow controlled exchange with the cytoplasm. The <strong>nucleolus</strong> makes the RNA of ribosomes."],
+  mito: ["Mitochondrion", "Both", "Double membrane folded into <strong>cristae</strong>. Produces energy (ATP) through metabolism. Has its own DNA; believed to have originated as a captured bacterium."],
+  chloro: ["Chloroplast (plastid)", "Plant only", "Double membrane with stacked <strong>thylakoid</strong> membranes. Runs photosynthesis, trapping light energy to make sugars. Has its own DNA; also believed to be a captured bacterium."],
+  rer: ["Rough endoplasmic reticulum (RER)", "Both", "Network of membrane channels studded with ribosomes (the 'rough' look). Makes proteins for secretion or for membranes."],
+  ribo: ["Ribosomes", "Both", "Protein + RNA complex that carries out <strong>protein synthesis</strong>. Not membrane-bound, so prokaryotes have them too."],
+  ser: ["Smooth endoplasmic reticulum (SER)", "Both", "Membrane channels without ribosomes. Site of lipid synthesis and metabolism; contains enzymes that detoxify drugs and pesticides."],
+  golgi: ["Golgi apparatus", "Both", "Stacked membranes. Vesicles bring proteins from the RER; the Golgi processes them to mature form and ships them to the membrane or out of the cell."],
+  lyso: ["Lysosome", "Mainly animal", "Membrane-bound sac that degrades proteins and membranes and helps digest material taken in by the cell."],
+  perox: ["Peroxisome (microbody)", "Both", "Produces and breaks down hydrogen peroxide (H<sub>2</sub>O<sub>2</sub>), a toxic by-product of metabolism."],
+  vacuole: ["Central vacuole", "Plant (large)", "Membrane-bound sac holding water and storage materials in plants."],
+  wall: ["Cell wall", "Plant only", "Rigid wall outside the plasma membrane that gives plant cells their shape."],
+  cytoplasm: ["Cytoplasm", "Both", "Everything inside the plasma membrane except the nucleus. Its liquid part is the <strong>cytosol</strong>, which houses the organelles."],
+  cytoskeleton: ["Cytoskeleton", "Both", "Protein filaments (microtubules, microfilaments) in the cytosol. Gives the cell its shape and allows movement."]
+};
+
+const RXNS = [
+  { name: "Nucleophilic substitution", icon: "swap_horiz",
+    def: "One atom or group in a molecule is replaced by a <strong>nucleophile</strong>.",
+    how: "An electron-rich nucleophile donates an electron pair to form a new bond while a <strong>leaving group</strong> departs carrying electrons.",
+    eq: "Nu:<sup>−</sup> + R–LG → R–Nu + LG:<sup>−</sup>",
+    bio: "Hexokinase: an –OH of glucose attacks the terminal phosphate of ATP, giving glucose-6-phosphate + ADP." },
+  { name: "Elimination", icon: "remove_circle",
+    def: "Atoms or groups are <strong>removed</strong> from a molecule, forming a <strong>double bond</strong>.",
+    how: "Two groups (often an H plus a halide or –OH) leave from neighbouring carbons, creating a π bond (an alkene).",
+    eq: "H–C–C–OH → C=C + H<sub>2</sub>O",
+    bio: "Enolase removes water from 2-phosphoglycerate to make phosphoenolpyruvate in glycolysis." },
+  { name: "Addition", icon: "add_circle",
+    def: "Two molecules <strong>combine</strong> into a single product.",
+    how: "<strong>Electrophilic addition</strong> across C=C or C≡C (alkenes, alkynes); <strong>nucleophilic addition</strong> to C=O (aldehydes, ketones). Hydration (adding water to an alkene → alcohol) is a common example.",
+    eq: "C=C + H<sub>2</sub>O → H–C–C–OH",
+    bio: "Fumarase adds water to fumarate to form malate in the citric acid cycle." },
+  { name: "Isomerization", icon: "autorenew",
+    def: "Atoms or groups shift <strong>within</strong> a molecule, forming an <strong>isomer</strong> (same formula, different structure).",
+    how: "Nothing is added or removed; only positions change. Catalysed by <strong>isomerases</strong>.",
+    eq: "A ⇌ A′ (same molecular formula)",
+    bio: "Phosphoglucose isomerase: glucose-6-phosphate ⇌ fructose-6-phosphate." },
+  { name: "Oxidation–reduction (redox)", icon: "bolt",
+    def: "<strong>Electrons transfer</strong> from a donor to an acceptor.",
+    how: "<strong>Oxidation</strong> = loss of electrons (the donor). <strong>Reduction</strong> = gain of electrons (the acceptor). Often seen as gain/loss of H or O atoms. Central to energy production.",
+    eq: "NAD<sup>+</sup> + 2e<sup>−</sup> + H<sup>+</sup> → NADH",
+    bio: "Cellular respiration oxidizes glucose step by step, passing electrons to NAD<sup>+</sup> and finally to O<sub>2</sub>." },
+  { name: "Hydrolysis", icon: "water_drop",
+    def: "A molecule is <strong>split in two by adding water</strong>.",
+    how: "Water's H and OH are added across the broken bond, typically an ester, peptide, or glycosidic bond. The reverse is condensation.",
+    eq: "A–B + H<sub>2</sub>O → A–OH + H–B",
+    bio: "Sucrase: sucrose + H<sub>2</sub>O → glucose + fructose. Digestion is mostly hydrolysis.",
+    note: "The slide summary says 'cleavage of double bond by water'; more precisely, hydrolysis cleaves single bonds such as ester, peptide, and glycosidic bonds." }
+];
+
+const FGROUPS = [
+  { n: "Alcohol", f: "R–OH", d: "Carbon single-bonded to a <strong>hydroxyl</strong> group. Classed as <strong>primary, secondary, or tertiary</strong> by how many carbons are bonded to the C–OH carbon (1, 2, or 3).", e: "Ethanol; the –OH groups of sugars" },
+  { n: "Phenol", f: "Ar–OH", d: "Hydroxyl attached <strong>directly</strong> to an aromatic ring carbon. If a CH<sub>2</sub> sits between the ring and the OH, it is an alcohol, not a phenol.", e: "Side chain of tyrosine" },
+  { n: "Thiol", f: "R–SH", d: "Sulfur analog of an alcohol (<em>thio</em> = sulfur), also called a sulfhydryl group.", e: "Cysteine; forms disulfide bridges in proteins" },
+  { n: "Ether", f: "R–O–R′", d: "Oxygen bonded to two carbons.", e: "Diethyl ether, an early surgical anesthetic" },
+  { n: "Sulfide", f: "R–S–R′", d: "Sulfur analog of an ether, also called a thioether.", e: "Methionine" },
+  { n: "Amine", f: "R–NH<sub>2</sub>", d: "Nitrogen single-bonded to H and C; primary, secondary, or tertiary. Amines are <strong>basic</strong> and readily protonated to ammonium (R–NH<sub>3</sub><sup>+</sup>). Four C on N = quaternary ammonium ion.", e: "Amino group of amino acids" },
+  { n: "Aldehyde", f: "R–CHO", d: "Carbonyl (C=O) carbon bonded to one H and one C. Formaldehyde is the exception, with two H.", e: "Open-chain glucose (an aldose)" },
+  { n: "Ketone", f: "R–CO–R′", d: "Carbonyl carbon bonded to two other carbons.", e: "Open-chain fructose (a ketose); acetone" },
+  { n: "Carboxylic acid", f: "R–COOH", d: "Carbonyl bonded to a hydroxyl. Donates H<sup>+</sup> to become the <strong>carboxylate</strong> ion R–COO<sup>−</sup>.", e: "Fatty acids; the –COO<sup>−</sup> of amino acids" },
+  { n: "Ester", f: "R–COO–R′", d: "A carboxylic acid derivative: the carbonyl is bonded to an –OR′ group.", e: "Fat (triglyceride) linkages" },
+  { n: "Amide", f: "R–CO–NH–R′", d: "A carboxylic acid derivative with the carbonyl bonded to nitrogen.", e: "The peptide bond in proteins" },
+  { n: "Phosphate", f: "R–O–PO<sub>3</sub><sup>2−</sup>", d: "One organic group = <strong>phosphate ester</strong>; two = <strong>phosphate diester</strong>; phosphate–phosphate link = <strong>phosphate anhydride</strong>.", e: "DNA backbone (diester); ATP (anhydrides)" }
+];
+
+const BIOMOLS = [
+  { id: "prot", name: "Proteins", icon: "egg", mono: "Amino acids (20 common)", bond: "Peptide bond", rows: [
+      "Each amino acid has (1) a carboxylate group (–COO<sup>−</sup>), (2) an amino group (–NH<sub>3</sub><sup>+</sup> at body pH), and (3) a unique side chain (R).",
+      "Because they carry both an acidic and a basic group, amino acids can act as <strong>both acids and bases</strong> (amphoteric).",
+      "<strong>Polypeptides</strong>: amino acids joined end to end by peptide bonds.",
+      "<strong>Conformation</strong>: the 3-D shape of a protein, determined by its amino acid sequence.",
+      "<strong>Active site</strong>: a cleft or groove in an enzyme that binds substrates (e.g., egg white lysozyme)."],
+    role: "Enzymes, structure, transport, signaling, defense" },
+  { id: "carb", name: "Carbohydrates", icon: "grain", mono: "Monosaccharides (e.g., glucose, ribose)", bond: "Glycosidic bond", rows: [
+      "Made mainly of <strong>C, H, and O</strong>; also called saccharides.",
+      "Polysaccharides are chains of saccharide monomers.",
+      "Sugars can be drawn as linear (<strong>Fischer projection</strong>) or cyclic (<strong>Haworth</strong>) structures.",
+      "Glucose residues linked by glycosidic bonds form <strong>cellulose</strong> (plant structure) or glycogen and starch (storage)."],
+    role: "The body's <strong>primary energy source</strong> (glucose); energy storage; structure" },
+  { id: "nuc", name: "Nucleic acids", icon: "genetics", mono: "Nucleotides", bond: "Phosphodiester linkage", rows: [
+      "Nucleotide = (1) a five-carbon sugar + (2) a nitrogenous base + (3) phosphate group(s).",
+      "<strong>Deoxyribose</strong> lacks an –OH at C-2; it is the sugar of DNA. RNA uses <strong>ribose</strong>. So the DNA backbone is phosphate + <em>deoxyribose</em>.",
+      "<strong>Purines</strong>: adenine (A), guanine (G). <strong>Pyrimidines</strong>: cytosine (C), thymine (T, DNA only), uracil (U, RNA only).",
+      "<strong>ATP</strong> = adenine + ribose + three phosphates: the cell's energy currency.",
+      "Two polynucleotides form the DNA <strong>double helix</strong>; genetic information is carried by the sequence of base pairs."],
+    role: "Store and transmit genetic information; energy carriers (ATP)" },
+  { id: "lip", name: "Lipids", icon: "opacity", mono: "Fatty acids + glycerol (not a true polymer)", bond: "Ester linkage", rows: [
+      "Organic compounds that are generally <strong>insoluble in water</strong> and biologically active.",
+      "<strong>Fatty acids</strong>, the simplest lipids: a long hydrocarbon chain with a carboxylate group at one end.",
+      "Fatty acids are parts of <strong>glycerophospholipids</strong> (built on glycerol 3-phosphate) and sphingolipids.",
+      "Other lipids: steroids (e.g., cholesterol), terpenes, carotenoids.",
+      "Membrane lipids have a hydrophilic head and hydrophobic tails and form the <strong>lipid bilayer</strong>."],
+    role: "Cell membranes (phospholipids), long-term energy storage, hormones" }
+];
+
+/* ================= QUESTIONS ================= */
+const CHECKPOINTS = {
+  "cp-1": [
+    { id: "cp1-q1", type: "mcq", prompt: "What is the main function of enzymes in biochemical reactions?",
+      options: ["Act as reactants", "Store energy", "Speed up reactions", "Provide structural support"], answer: 2,
+      optionFeedback: [
+        "Reactants are consumed; enzymes come out of the reaction unchanged.",
+        "Energy storage is the job of molecules like glycogen, fats, and ATP, not enzymes.",
+        "Correct! Enzymes are biological catalysts: they speed up reactions and regulate pathway rates.",
+        "Some proteins are structural (like collagen), but that is not what enzymes do."] },
+    { id: "cp1-q2", type: "multi", prompt: "Select ALL processes that are <strong>anabolic</strong>.",
+      options: ["Glycogenesis", "Beta-oxidation", "Gluconeogenesis", "Glycolysis", "Protein synthesis"], answers: [0, 2, 4],
+      explanation: "Glycogenesis (glucose → glycogen), gluconeogenesis (new glucose from non-carbohydrates), and protein synthesis all build larger molecules. Beta-oxidation and glycolysis break molecules down (catabolic)." }
+  ],
+  "cp-2": [
+    { id: "cp2-q1", type: "fitb", prompt: "Which organelle has a double membrane folded into cristae and produces most of the cell's ATP?",
+      placeholder: "Type the organelle...", hint: "Has its own DNA and is thought to descend from a captured bacterium.",
+      acceptedAnswers: ["mitochondrion", "mitochondria", "mitochondrium", "the mitochondrion", "the mitochondria"],
+      explanation: "The <strong>mitochondrion</strong> carries out energy-producing metabolism (cellular respiration) on its folded inner membrane." },
+    { id: "cp2-q2", type: "mcq", prompt: "In a redox reaction, what happens to the molecule that is <strong>reduced</strong>?",
+      options: ["Gains oxygen", "Gains electrons", "Loses electrons", "Loses protons"], answer: 1,
+      optionFeedback: [
+        "Gaining oxygen usually means a molecule has been oxidized.",
+        "Correct! OIL RIG: Reduction Is Gain of electrons.",
+        "Losing electrons is oxidation.",
+        "Proton loss defines an acid in Brønsted–Lowry terms, not reduction."] }
+  ],
+  "cp-3": [
+    { id: "cp3-q1", type: "mcq", prompt: "A hydroxyl group bonded <strong>directly</strong> to a carbon of an aromatic ring is called a(n):",
+      options: ["Alcohol", "Phenol", "Thiol", "Ether"], answer: 1,
+      optionFeedback: [
+        "An alcohol's –OH sits on a non-aromatic carbon. If even one CH<sub>2</sub> separates the ring from the OH, it is an alcohol.",
+        "Correct! A phenol has its –OH attached directly to the aromatic ring.",
+        "A thiol has –SH, not –OH.",
+        "An ether has an oxygen bonded to two carbons (R–O–R′), with no –OH."] },
+    { id: "cp3-q2", type: "tf", prompt: "Alkanes are <em>unsaturated</em> hydrocarbons because they contain only single bonds.", answer: false,
+      explanation: "False. Alkanes are <strong>saturated</strong>: with only single bonds, each carbon holds the maximum number of hydrogens. Alkenes and alkynes are unsaturated." }
+  ],
+  "cp-4": [
+    { id: "cp4-q1", type: "fitb", prompt: "Which nitrogenous base is found in RNA but <em>not</em> in DNA?",
+      placeholder: "Type the base...", hint: "It takes the place of thymine.",
+      acceptedAnswers: ["uracil", "u"],
+      explanation: "<strong>Uracil (U)</strong> replaces thymine (T) in RNA. Both are pyrimidines." },
+    { id: "cp4-q2", type: "mcq", prompt: "In pure water at 25 °C, what is [H<sub>3</sub>O<sup>+</sup>]?",
+      options: ["1.0 × 10<sup>−14</sup> M", "1.0 × 10<sup>−7</sup> M", "7.0 M", "1.0 × 10<sup>7</sup> M"], answer: 1,
+      optionFeedback: [
+        "1.0 × 10<sup>−14</sup> is K<sub>w</sub>, the <em>product</em> [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>].",
+        "Correct! In pure water [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>] = √(1.0 × 10<sup>−14</sup>) = 1.0 × 10<sup>−7</sup> M, giving pH 7.",
+        "7 is the pH, not the concentration.",
+        "Concentrations in water are tiny; the exponent is negative."] }
+  ]
+};
+
+const FINAL_REVIEW = [
+  { id: "fr-1", type: "mcq", prompt: "Which of the following is the basic unit (monomer) of proteins?",
+    options: ["Monosaccharides", "Amino acids", "Fatty acids", "Nucleotides"], answer: 1,
+    optionFeedback: ["Monosaccharides build carbohydrates.", "Correct! Amino acids are joined by peptide bonds to form polypeptides.", "Fatty acids are components of lipids.", "Nucleotides build nucleic acids."] },
+  { id: "fr-2", type: "fitb", prompt: "Cell membranes are built mainly from which type of lipid, with a hydrophilic head and two hydrophobic tails?",
+    placeholder: "Type the lipid type...", hint: "Its head contains a phosphate group.",
+    acceptedAnswers: ["phospholipid", "phospholipids", "glycerophospholipid", "glycerophospholipids", "phospholipid bilayer"],
+    explanation: "<strong>Phospholipids</strong> (glycerophospholipids) arrange into a bilayer: heads face water, tails face each other." },
+  { id: "fr-3", type: "tf", prompt: "All enzymes are proteins.", answer: false,
+    explanation: "False. Most enzymes are proteins, but some RNA molecules (<strong>ribozymes</strong>) also act as catalysts, e.g., in the ribosome." },
+  { id: "fr-4", type: "tf", prompt: "The backbone of DNA consists of phosphate and ribose sugar.", answer: false,
+    explanation: "False. DNA's backbone is phosphate + <strong>deoxyribose</strong> (no –OH at C-2). Ribose is the sugar of RNA." },
+  { id: "fr-5", type: "mcq", prompt: "Which statement correctly describes a <strong>hydrolysis</strong> reaction?",
+    options: ["Water is removed to join two molecules", "Water is added to split a molecule in two", "Electrons move from a donor to an acceptor", "Atoms rearrange within one molecule"], answer: 1,
+    optionFeedback: ["That is condensation (dehydration synthesis), the reverse of hydrolysis.", "Correct! Hydrolysis adds water to break bonds such as peptide, ester, or glycosidic bonds.", "That describes a redox reaction.", "That describes isomerization."] },
+  { id: "fr-6", type: "multi", prompt: "Select ALL of the four major classes of biomolecules.",
+    options: ["Carbohydrates", "Proteins", "Vitamins", "Lipids", "Nucleic acids", "Minerals"], answers: [0, 1, 3, 4],
+    explanation: "The four classes are carbohydrates, proteins, lipids, and nucleic acids. Vitamins and minerals are nutrients, not a biomolecule class." },
+  { id: "fr-7", type: "fitb", prompt: "What bond joins amino acids together in a protein?",
+    placeholder: "Type the bond...", hint: "It is an amide formed by condensation between –COO<sup>−</sup> and –NH<sub>3</sub><sup>+</sup>.",
+    acceptedAnswers: ["peptide", "peptide bond", "peptide bonds", "peptide linkage", "amide", "amide bond"],
+    explanation: "The <strong>peptide bond</strong> (an amide linkage) joins the carboxyl group of one amino acid to the amino group of the next." },
+  { id: "fr-8", type: "mcq", prompt: "Which molecule is the cell's immediate energy currency, directly powering most cellular work?",
+    options: ["DNA", "ATP", "Glucose", "RNA"], answer: 1,
+    optionFeedback: ["DNA stores genetic information, not energy.", "Correct! ATP (adenine + ribose + 3 phosphates) releases energy when its phosphate anhydride bonds are hydrolyzed.", "Glucose is the main <em>fuel</em>, but its energy must first be captured as ATP.", "RNA carries genetic information and helps make proteins."] },
+  { id: "fr-9", type: "tf", prompt: "Amino acids can act as both acids and bases.", answer: true,
+    explanation: "True. The carboxylate group can accept/donate a proton and the amino group can too, so amino acids are <strong>amphoteric</strong>." },
+  { id: "fr-10", type: "multi", prompt: "Select ALL structures found in a typical <strong>prokaryotic</strong> cell.",
+    options: ["Nucleoid region containing DNA", "Membrane-bound nucleus", "Ribosomes", "Mitochondria", "Cell wall"], answers: [0, 2, 4],
+    explanation: "Prokaryotes have a nucleoid, ribosomes (not membrane-bound), a cell membrane, and a cell wall. They lack a nucleus and membrane-bound organelles like mitochondria." }
+];
+</script>
+<script>
+/* ================= ENGINE ================= */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const state = JSON.parse(localStorage.getItem(LESSON_KEY) || "{}");
+
+/* ---- Theme ---- */
+function applyTheme(id) {
+  document.documentElement.setAttribute("data-theme", id);
+  const isDark = QM_THEMES.find(t => t.id === id)?.isDark;
+  document.documentElement.classList.toggle("dark", !!isDark);
+  localStorage.setItem(THEME_KEY, id);
+  $("#theme-emoji").textContent = QM_THEMES.find(t => t.id === id)?.emoji || "☀️";
+}
+applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
+$("#theme-pop").innerHTML = QM_THEMES.map(t => `<button data-t="${t.id}" class="flex items-center gap-2 w-full text-left px-3 py-2 rounded-xl font-fredoka font-medium text-on-surface hover:bg-surface-container">${t.emoji} ${t.label}</button>`).join("");
+$("#theme-btn").addEventListener("click", e => { e.stopPropagation(); $("#theme-pop").classList.toggle("hidden"); });
+$$("#theme-pop button").forEach(b => b.addEventListener("click", () => { applyTheme(b.dataset.t); $("#theme-pop").classList.add("hidden"); }));
+document.addEventListener("click", () => $("#theme-pop").classList.add("hidden"));
+
+/* ---- Sidebar TOC & mobile jump ---- */
+const sections = $$("main section[id^=s], #summary, #final, [id^=cp]");
+const tocHtml = Array.from(sections).map((s, i) => {
+  const label = s.dataset.toc || `Section ${i+1}`;
+  const isCp = s.id.startsWith("cp");
+  return `<a href="#${s.id}" class="toc-item ${isCp?"toc-cp":""} ${i===0?"active":""} px-3 py-2 rounded-xl text-sm font-fredoka font-medium transition-colors">${label}</a>`;
+}).join("");
+$("#side-toc").innerHTML = tocHtml;
+$("#mobile-toc").innerHTML = tocHtml;
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      $$("#side-toc .toc-item, #mobile-toc .toc-item").forEach(l => l.classList.remove("active"));
+      const link = $(`#side-toc a[href="#${e.target.id}"]`);
+      if (link) link.classList.add("active");
+      const linkM = $(`#mobile-toc a[href="#${e.target.id}"]`);
+      if (linkM) linkM.classList.add("active");
+    }
+  });
+}, { rootMargin: "-80px 0px -60% 0px", threshold: 0.1 });
+sections.forEach(s => observer.observe(s));
+
+/* ---- Reading progress ---- */
+window.addEventListener("scroll", () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = h > 0 ? (window.scrollY / h) * 100 : 0;
+  $("#read-progress").style.width = p + "%";
+});
+
+/* ---- Function sorter widget ---- */
+const funcContainer = $("#func-sorter");
+FUNC_SORT.forEach((item, i) => {
+  const el = document.createElement("div");
+  el.className = "flex items-center gap-3 bg-surface-container rounded-xl p-3";
+  el.innerHTML = `<span class="font-fredoka font-bold w-8 text-center">${i+1}</span><span class="flex-1 text-sm">${item.p}</span><select class="func-sel bg-surface-container-high border border-outline-variant rounded-xl px-3 py-1.5 text-sm font-quicksand" data-idx="${i}"><option value="">– Pick –</option>${FUNC_LABELS.map((l, j) => `<option value="${j}">${l}</option>`).join("")}</select>`;
+  funcContainer.appendChild(el);
+});
+funcContainer.addEventListener("change", e => {
+  if (!e.target.matches(".func-sel")) return;
+  const idx = parseInt(e.target.dataset.idx, 10);
+  const val = parseInt(e.target.value, 10);
+  const item = FUNC_SORT[idx];
+  const fb = document.createElement("div");
+  fb.className = `mt-1 text-xs ${val===item.a?"text-secondary-container":"text-error-container"}`;
+  fb.textContent = val===item.a ? "✓ " + item.why : "✗ " + item.why;
+  const old = e.target.parentElement.querySelector(".func-fb");
+  if (old) old.remove();
+  e.target.parentElement.appendChild(fb);
+  fb.classList.add("func-fb");
+});
+
+/* ---- Comparison toggle: cat/anabolic ---- */
+const metaPanel = $("#meta-panel");
+function renderMeta(kind) {
+  metaPanel.innerHTML = META[kind].map(([name, desc]) => `<div class="bg-surface-container rounded-xl p-4"><p class="font-fredoka font-semibold">${name}</p><p class="text-sm text-on-surface-variant mt-1">${desc}</p></div>`).join("");
+}
+$$("#s2 .seg-btn").forEach(b => b.addEventListener("click", () => {
+  $$("#s2 .seg-btn").forEach(x => x.classList.remove("bg-primary","text-on-primary","shadow-sm"));
+  b.classList.add("bg-primary","text-on-primary","shadow-sm");
+  renderMeta(b.dataset.meta);
+}));
+renderMeta("cat");
+
+/* ---- Cell comparison toggle ---- */
+const cellPanel = $("#cell-compare");
+function renderCell(kind) {
+  const d = CELL_CMP[kind];
+  cellPanel.innerHTML = `<div class="bg-surface-container rounded-xl p-4"><p class="font-fredoka font-semibold text-lg">${d.title}</p><p class="text-sm text-on-surface-variant mb-3">${d.ex}</p><table class="qm-table w-full">${d.rows.map(([l,r]) => `<tr><td class="font-medium">${l}</td><td>${r}</td></tr>`).join("")}</table></div>`;
+}
+$$("#s4 .seg-btn[data-cell]").forEach(b => b.addEventListener("click", () => {
+  $$("#s4 .seg-btn[data-cell]").forEach(x => x.classList.remove("bg-primary","text-on-primary","shadow-sm"));
+  b.classList.add("bg-primary","text-on-primary","shadow-sm");
+  renderCell(b.dataset.cell);
+}));
+renderCell("pro");
+
+/* ---- Organelle explorer ---- */
+const orgPanel = $("#org-panel");
+const orgChips = $("#org-chips");
+Object.values(ORGANELLES).forEach(o => {
+  const chip = document.createElement("span");
+  chip.className = "chip bg-surface-container-high border border-outline-variant rounded-full px-3 py-1 text-sm font-fredoka cursor-pointer hover:bg-surface-container";
+  chip.textContent = o[0];
+  chip.dataset.org = o[0].toLowerCase().replace(/[^a-z]+/g, "-");
+  orgChips.appendChild(chip);
+});
+function highlightOrg(key) {
+  const org = ORGANELLES[key];
+  if (!org) return;
+  orgPanel.innerHTML = `<p class="font-fredoka font-semibold text-lg">${org[0]}</p><p class="text-sm text-on-surface-variant mt-1">${org[2]}</p>`;
+  $$("#cell-svg .org").forEach(el => el.classList.toggle("org-highlight", el.dataset.org === key));
+}
+$("#cell-svg").addEventListener("click", e => {
+  const el = e.target.closest(".org");
+  if (el) highlightOrg(el.dataset.org);
+});
+orgChips.addEventListener("click", e => {
+  if (e.target.matches(".chip")) {
+    const key = e.target.dataset.org;
+    const match = Object.keys(ORGANELLES).find(k => ORGANELLES[k][0].toLowerCase().replace(/[^a-z]+/g, "-") === key);
+    if (match) highlightOrg(match);
+  }
+});
+$$("#s4 .seg-btn[data-ctype]").forEach(b => b.addEventListener("click", () => {
+  $$("#s4 .seg-btn[data-ctype]").forEach(x => x.classList.remove("bg-primary","text-on-primary","shadow-sm"));
+  b.classList.add("bg-primary","text-on-primary","shadow-sm");
+  $$("#cell-svg .plant-only").forEach(el => el.style.display = b.dataset.ctype === "plant" ? "" : "none");
+}));
+highlightOrg("nucleus");
+
+/* ---- Reaction type walker ---- */
+const rxnPills = $("#rxn-pills");
+const rxnCard = $("#rxn-card");
+RXNS.forEach((r, i) => {
+  const btn = document.createElement("button");
+  btn.className = `rxn-pill bg-surface-container-high border border-outline-variant rounded-full px-4 py-2 font-fredoka font-medium text-sm transition-all ${i===0?"bg-primary text-on-primary shadow-sm":""}`;
+  btn.textContent = `${i+1}. ${r.name}`;
+  btn.dataset.idx = i;
+  rxnPills.appendChild(btn);
+});
+function renderRxn(i) {
+  const r = RXNS[i];
+  rxnCard.innerHTML = `<p class="font-fredoka font-semibold text-lg">${r.name}</p><p class="text-sm text-on-surface-variant mt-2">${r.def}</p><p class="text-sm mt-2">${r.how}</p><div class="eq my-2">${r.eq}</div><p class="text-sm text-on-surface-variant"><strong>Biological example:</strong> ${r.bio}</p>${r.note?`<p class="text-xs text-on-surface-variant/70 mt-2">${r.note}</p>`:""}`;
+  $$(".rxn-pill").forEach((b, j) => b.classList.toggle("bg-primary", j===i));
+  $$(".rxn-pill").forEach((b, j) => b.classList.toggle("text-on-primary", j===i));
+  $$(".rxn-pill").forEach((b, j) => b.classList.toggle("shadow-sm", j===i));
+}
+rxnPills.addEventListener("click", e => {
+  const b = e.target.closest(".rxn-pill");
+  if (b) renderRxn(parseInt(b.dataset.idx, 10));
+});
+renderRxn(0);
+
+/* ---- Functional group explorer ---- */
+const fgGrid = $("#fg-grid");
+const fgPanel = $("#fg-panel");
+FGROUPS.forEach((g, i) => {
+  const btn = document.createElement("button");
+  btn.className = `fg-chip bg-surface-container-high border border-outline-variant rounded-xl p-3 text-left font-fredoka font-medium text-sm transition-all ${i===0?"bg-primary text-on-primary shadow-sm":""}`;
+  btn.textContent = g.n;
+  btn.dataset.idx = i;
+  fgGrid.appendChild(btn);
+});
+function renderFg(i) {
+  const g = FGROUPS[i];
+  fgPanel.innerHTML = `<p class="font-fredoka font-semibold text-lg">${g.n}</p><p class="font-mono text-sm bg-surface-container-high rounded-lg p-2 mt-1">${g.f}</p><p class="text-sm mt-3">${g.d}</p><p class="text-sm text-on-surface-variant mt-2"><strong>Example(s):</strong> ${g.e}</p>`;
+  $$(".fg-chip").forEach((b, j) => b.classList.toggle("bg-primary", j===i));
+  $$(".fg-chip").forEach((b, j) => b.classList.toggle("text-on-primary", j===i));
+  $$(".fg-chip").forEach((b, j) => b.classList.toggle("shadow-sm", j===i));
+}
+fgGrid.addEventListener("click", e => {
+  const b = e.target.closest(".fg-chip");
+  if (b) renderFg(parseInt(b.dataset.idx, 10));
+});
+renderFg(0);
+
+/* ---- Biomolecule tabs ---- */
+const bmTabs = $("#bm-tabs");
+const bmPanel = $("#bm-panel");
+BIOMOLS.forEach((b, i) => {
+  const btn = document.createElement("button");
+  btn.className = `bm-tab flex flex-col items-center gap-1.5 bg-surface-container-high border border-outline-variant rounded-2xl p-4 font-fredoka font-medium ${i===0?"bg-primary text-on-primary shadow-sm":""}`;
+  btn.innerHTML = `<span class="material-symbols-outlined text-2xl">${b.icon}</span>${b.name}`;
+  btn.dataset.idx = i;
+  bmTabs.appendChild(btn);
+});
+function renderBm(i) {
+  const b = BIOMOLS[i];
+  bmPanel.innerHTML = `<div class="bg-surface-container-lowest rounded-2xl border-t-8 border-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6">
+    <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-3xl">${b.icon}</span><p class="font-fredoka font-bold text-2xl">${b.name}</p></div>
+    <div class="grid sm:grid-cols-3 gap-3 mt-4">
+      <div class="bg-surface-container rounded-xl p-4"><p class="font-fredoka font-semibold">Monomer</p><p class="mt-1">${b.mono}</p></div>
+      <div class="bg-surface-container rounded-xl p-4"><p class="font-fredoka font-semibold">Linkage</p><p class="mt-1">${b.bond}</p></div>
+      <div class="bg-surface-container rounded-xl p-4"><p class="font-fredoka font-semibold">Main role</p><p class="mt-1">${b.role}</p></div>
+    </div>
+    <ul class="bullets mt-5">${b.rows.map(r => `<li>${r}</li>`).join("")}</ul>
+  </div>`;
+  $$(".bm-tab").forEach((x, j) => x.classList.toggle("bg-primary", j===i));
+  $$(".bm-tab").forEach((x, j) => x.classList.toggle("text-on-primary", j===i));
+  $$(".bm-tab").forEach((x, j) => x.classList.toggle("shadow-sm", j===i));
+}
+bmTabs.addEventListener("click", e => {
+  const b = e.target.closest(".bm-tab");
+  if (b) renderBm(parseInt(b.dataset.idx, 10));
+});
+renderBm(0);
+
+/* ---- pH slider ---- */
+const phSlider = $("#ph-slider");
+const phOut = $("#ph-out");
+function updatePh() {
+  const ph = parseFloat(phSlider.value);
+  const h = Math.pow(10, -ph);
+  const oh = 1e-14 / h;
+  phOut.innerHTML = `<div class="bg-surface-container rounded-xl p-4 text-center"><p class="font-fredoka font-semibold">pH</p><p class="font-fredoka text-3xl">${ph.toFixed(1)}</p></div>
+    <div class="bg-surface-container rounded-xl p-4 text-center"><p class="font-fredoka font-semibold">[H<sub>3</sub>O<sup>+</sup>]</p><p class="font-fredoka text-lg font-mono">${h.toExponential(2)} M</p></div>
+    <div class="bg-surface-container rounded-xl p-4 text-center"><p class="font-fredoka font-semibold">[OH<sup>−</sup>]</p><p class="font-fredoka text-lg font-mono">${oh.toExponential(2)} M</p></div>`;
+  if (ph < 7) phSlider.style.background = `linear-gradient(to right, var(--error) 0%, var(--primary) ${(ph/14)*100}%, var(--surface-container-highest) ${(ph/14)*100}%, var(--surface-container-highest) 100%)`;
+  else phSlider.style.background = `linear-gradient(to right, var(--primary) 0%, var(--primary) ${(ph/14)*100}%, var(--surface-container-highest) ${(ph/14)*100}%, var(--surface-container-highest) 100%)`;
+}
+phSlider.addEventListener("input", updatePh);
+updatePh();
+
+/* ---- Checkpoint engine ---- */
+function norm(s) { return (s||"").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, ""); }
+function gradeFitb(ans, accepted) { return accepted.map(norm).includes(norm(ans)); }
+
+function renderCheckpoint(id) {
+  const qs = CHECKPOINTS[id];
+  const container = document.getElementById(id);
+  if (!container || !qs) return;
+  container.className = "checkpoint-card bg-surface-container rounded-3xl p-6 border-2 border-outline-variant/60 relative";
+  container.innerHTML = `<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary">pets</span><span class="font-fredoka font-bold text-sm uppercase tracking-wider text-primary">Checkpoint · Quick Paw-se</span></div>`;
+  qs.forEach((q, qi) => {
+    const qid = `${id}-${q.id}`;
+    const done = state[qid]?.done;
+    const sel = state[qid]?.sel;
+    const correct = state[qid]?.correct;
+    let html = `<div class="q-item mb-6" data-qid="${qid}">`;
+    html += `<p class="q-prompt font-fredoka font-semibold mb-3">${q.prompt}</p>`;
+    if (q.type === "mcq") {
+      html += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?oi===correct?"bg-secondary-container":"":oi===sel?"bg-primary/15 border-primary":""} ${oi===sel?"ring-2 ring-primary":""}" data-oi="${oi}" ${done?"disabled":""}>${o}</button>`).join("")}</div>`;
+    } else if (q.type === "tf") {
+      html += `<div class="space-y-2" role="radiogroup"><button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?true===correct?"bg-secondary-container":"":sel===true?"bg-primary/15 border-primary":""} ${sel===true?"ring-2 ring-primary":""}" data-val="true" ${done?"disabled":""}>True</button><button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?false===correct?"bg-secondary-container":"":sel===false?"bg-primary/15 border-primary":""} ${sel===false?"ring-2 ring-primary":""}" data-val="false" ${done?"disabled":""}>False</button></div>`;
+    } else if (q.type === "fitb") {
+      html += `<div class="flex gap-2 flex-wrap"><input type="text" class="fitb-in flex-1 min-w-[200px] bg-surface-container-high border border-outline-variant rounded-xl px-4 py-3 font-quicksand ${done?correct?"bg-secondary-container":"bg-error-container":""}" placeholder="${q.placeholder}" value="${sel||""}" ${done?"disabled":""}><button type="button" class="fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done?"disabled":""}>Check</button>${q.hint?`<button type="button" class="fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-fredoka font-sm" style="margin-left:auto">${q.hint.includes("Show")?"Show hint":"Hint"}</button>`:""}</div>`;
+      if (q.hint) html += `<p class="fitb-hint-text text-sm text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+    } else if (q.type === "multi") {
+      html += `<div class="space-y-2">${q.options.map((o, oi) => `<label class="multi-opt flex items-center gap-3 cursor-pointer"><input type="checkbox" class="multi-chk w-5 h-5 accent-primary rounded border-outline-variant" data-oi="${oi}" ${sel?.includes(oi)?"checked":""} ${done?"disabled":""}><span class="font-quicksand ${done?oi===correct?"text-secondary-container":"":sel?.includes(oi)?"text-primary":""}">${o}</span></label>`).join("")}</div>`;
+      html += `<button type="button" class="multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done?"disabled":""}>Check Selection</button>`;
+    }
+    if (done) {
+      const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+      const fbIcon = correct ? "check_circle" : "cancel";
+      const fbText = q.optionFeedback ? q.optionFeedback[correct] : q.explanation;
+      html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-3 flex items-start gap-3"><span class="material-symbols-outlined text-lg mt-0.5">${fbIcon}</span><div>${fbText}</div></div>`;
+      html += `<button type="button" class="reset-cp squish-btn mt-3 text-xs font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5">Reset Checkpoint</button>`;
+    }
+    html += `</div>`;
+    container.innerHTML += html;
+  });
+}
+
+function bindCheckpoint(id) {
+  const container = document.getElementById(id);
+  if (!container) return;
+  container.addEventListener("click", e => {
+    const item = e.target.closest(".q-item");
+    if (!item) return;
+    const qid = item.dataset.qid;
+    const cpId = id;
+    const qi = parseInt(qid.split("-").pop().replace(/\D/g, ""), 10) || 0;
+    const q = CHECKPOINTS[cpId][qi];
+    if (!q) return;
+    if (e.target.matches(".mcq-opt") && !e.target.disabled) {
+      const oi = parseInt(e.target.dataset.oi, 10);
+      const correct = oi === q.answer;
+      state[qid] = { done: true, sel: oi, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderCheckpoint(cpId);
+      bindCheckpoint(cpId);
+    }
+    if (e.target.matches(".mcq-opt") && e.target.dataset.val !== undefined && !e.target.disabled) {
+      const val = e.target.dataset.val === "true";
+      const correct = val === q.answer;
+      state[qid] = { done: true, sel: val, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderCheckpoint(cpId);
+      bindCheckpoint(cpId);
+    }
+    if (e.target.matches(".fitb-submit")) {
+      const val = item.querySelector(".fitb-in").value;
+      const correct = gradeFitb(val, q.acceptedAnswers);
+      state[qid] = { done: true, sel: val, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderCheckpoint(cpId);
+      bindCheckpoint(cpId);
+    }
+    if (e.target.matches(".fitb-hint")) {
+      item.querySelector(".fitb-hint-text").classList.toggle("hidden");
+      e.target.textContent = e.target.textContent.includes("Show") ? "Hide hint" : "Show hint";
+    }
+    if (e.target.matches(".multi-submit")) {
+      const checks = Array.from(item.querySelectorAll(".multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
+      const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
+      state[qid] = { done: true, sel: checks, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderCheckpoint(cpId);
+      bindCheckpoint(cpId);
+    }
+    if (e.target.matches(".reset-cp")) {
+      delete state[qid];
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderCheckpoint(cpId);
+      bindCheckpoint(cpId);
+    }
+  });
+}
+
+/* Render & bind all checkpoints */
+Object.keys(CHECKPOINTS).forEach(id => { renderCheckpoint(id); bindCheckpoint(id); });
+
+/* ---- Final review engine ---- */
+const frStage = $("#fr-stage");
+const frScore = $("#fr-score");
+const yarnFill = $("#yarn-fill");
+const yarnThumb = $("#yarn-thumb");
+const yarnCount = $("#yarn-count");
+const frDots = $("#fr-dots");
+let frIndex = 0;
+
+function renderFr() {
+  const q = FINAL_REVIEW[frIndex];
+  const qid = `fr-${q.id}`;
+  const done = state[qid]?.done;
+  const sel = state[qid]?.sel;
+  const correct = state[qid]?.correct;
+  let html = `<div class="fr-item bg-surface-container-lowest rounded-3xl border-t-8 border-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8" data-qid="${qid}">`;
+  html += `<div class="flex items-center justify-between mb-4"><span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">${q.type.toUpperCase()}</span><span class="text-sm text-on-surface-variant">Question ${frIndex+1} of ${FINAL_REVIEW.length}</span></div>`;
+  html += `<p class="fr-prompt font-fredoka font-semibold text-xl mb-4">${q.prompt}</p>`;
+  if (q.type === "mcq") {
+    html += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?oi===correct?"bg-secondary-container":"":oi===sel?"bg-primary/15 border-primary":""} ${oi===sel?"ring-2 ring-primary":""}" data-oi="${oi}" ${done?"disabled":""}>${o}</button>`).join("")}</div>`;
+  } else if (q.type === "tf") {
+    html += `<div class="space-y-2" role="radiogroup"><button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?true===correct?"bg-secondary-container":"":sel===true?"bg-primary/15 border-primary":""} ${sel===true?"ring-2 ring-primary":""}" data-val="true" ${done?"disabled":""}>True</button><button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?false===correct?"bg-secondary-container":"":sel===false?"bg-primary/15 border-primary":""} ${sel===false?"ring-2 ring-primary":""}" data-val="false" ${done?"disabled":""}>False</button></div>`;
+  } else if (q.type === "fitb") {
+    html += `<div class="flex gap-2 flex-wrap"><input type="text" class="fr-fitb-in flex-1 min-w-[200px] bg-surface-container-high border border-outline-variant rounded-xl px-4 py-3 font-quicksand ${done?correct?"bg-secondary-container":"bg-error-container":""}" placeholder="${q.placeholder}" value="${sel||""}" ${done?"disabled":""}><button type="button" class="fr-fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done?"disabled":""}>Check</button>${q.hint?`<button type="button" class="fr-fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-fredoka font-sm" style="margin-left:auto">${q.hint.includes("Show")?"Show hint":"Hint"}</button>`:""}</div>`;
+    if (q.hint) html += `<p class="fr-fitb-hint-text text-sm text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+  } else if (q.type === "multi") {
+    html += `<div class="space-y-2">${q.options.map((o, oi) => `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer"><input type="checkbox" class="fr-multi-chk w-5 h-5 accent-primary rounded border-outline-variant" data-oi="${oi}" ${sel?.includes(oi)?"checked":""} ${done?"disabled":""}><span class="font-quicksand ${done?oi===correct?"text-secondary-container":"":sel?.includes(oi)?"text-primary":""}">${o}</span></label>`).join("")}</div>`;
+    html += `<button type="button" class="fr-multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done?"disabled":""}>Check Selection</button>`;
+  }
+  if (done) {
+    const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+    const fbIcon = correct ? "check_circle" : "cancel";
+    const fbText = q.optionFeedback ? q.optionFeedback[correct] : q.explanation;
+    html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-4 flex items-start gap-3"><span class="material-symbols-outlined text-lg mt-0.5">${fbIcon}</span><div>${fbText}</div></div>`;
+  }
+  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant/50"><button class="fr-prev squish-btn text-sm font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-4 py-2" ${frIndex===0?"disabled":""}>&larr; Back</button><div class="fr-dots-row flex gap-1">${FINAL_REVIEW.map((_, i) => `<button class="fr-dot w-2.5 h-2.5 rounded-full transition-all ${i===frIndex?"bg-primary w-6":i<frIndex?"bg-secondary-container":"bg-surface-container-high"}" data-fr="${i}" ${state[`fr-${FINAL_REVIEW[i].id}`]?.done?"aria-current":""}></button>`).join("")}</div><button class="fr-next squish-btn text-sm font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-4 py-2" ${frIndex===FINAL_REVIEW.length-1?"disabled":""}>Next &rarr;</button></div>`;
+  html += `</div>`;
+  frStage.innerHTML = html;
+  updateFrBar();
+  bindFr();
+}
+
+function updateFrBar() {
+  let doneCount = 0, correctCount = 0;
+  FINAL_REVIEW.forEach(q => {
+    const s = state[`fr-${q.id}`];
+    if (s?.done) { doneCount++; if (s.correct) correctCount++; }
+  });
+  const pct = FINAL_REVIEW.length ? doneCount / FINAL_REVIEW.length * 100 : 0;
+  yarnFill.style.width = pct + "%";
+  yarnThumb.style.left = pct + "%";
+  yarnCount.textContent = `${doneCount} / ${FINAL_REVIEW.length}`;
+  frScore.textContent = `Score: ${correctCount}/${FINAL_REVIEW.length}`;
+}
+
+function bindFr() {
+  const item = frStage.querySelector(".fr-item");
+  if (!item) return;
+  const qid = item.dataset.qid;
+  const qi = parseInt(qid.replace("fr-", "").replace(/\D/g, ""), 10);
+  const q = FINAL_REVIEW[qi];
+  if (!q) return;
+
+  item.addEventListener("click", e => {
+    if (e.target.matches(".fr-opt") && !e.target.disabled) {
+      const oi = parseInt(e.target.dataset.oi, 10);
+      const correct = oi === q.answer;
+      state[qid] = { done: true, sel: oi, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderFr();
+    }
+    if (e.target.matches(".fr-opt") && e.target.dataset.val !== undefined && !e.target.disabled) {
+      const val = e.target.dataset.val === "true";
+      const correct = val === q.answer;
+      state[qid] = { done: true, sel: val, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderFr();
+    }
+    if (e.target.matches(".fr-fitb-submit")) {
+      const val = item.querySelector(".fr-fitb-in").value;
+      const correct = gradeFitb(val, q.acceptedAnswers);
+      state[qid] = { done: true, sel: val, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderFr();
+    }
+    if (e.target.matches(".fr-fitb-hint")) {
+      item.querySelector(".fr-fitb-hint-text").classList.toggle("hidden");
+      e.target.textContent = e.target.textContent.includes("Show") ? "Hide hint" : "Show hint";
+    }
+    if (e.target.matches(".fr-multi-submit")) {
+      const checks = Array.from(item.querySelectorAll(".fr-multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
+      const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
+      state[qid] = { done: true, sel: checks, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderFr();
+    }
+    if (e.target.matches(".fr-prev")) {
+      frIndex = Math.max(0, frIndex - 1);
+      renderFr();
+    }
+    if (e.target.matches(".fr-next")) {
+      frIndex = Math.min(FINAL_REVIEW.length - 1, frIndex + 1);
+      renderFr();
+    }
+    if (e.target.matches(".fr-dot")) {
+      frIndex = parseInt(e.target.dataset.fr, 10);
+      renderFr();
+    }
+  });
+}
+
+renderFr();
+
+/* ---- Reset all progress ---- */
+$("#reset-all").addEventListener("click", () => {
+  if (confirm("This will erase all your checkpoint answers and final review progress for this lesson. Continue?")) {
+    localStorage.removeItem(LESSON_KEY);
+    location.reload();
+  }
+});
+</script></body></html>
