@@ -15,6 +15,7 @@
   rel="stylesheet"
 />
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://3Dmol.org/build/3Dmol-min.js" defer></script>
 <script>
   tailwind.config = {
     darkMode: "class",
@@ -445,10 +446,61 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+/* Signature Material 'pets' Pawprint Background (Hero / Accent Frame - Light) */
 .paw-pattern {
-  background-color: var(--surface-container-low);
-  background-image: radial-gradient(color-mix(in srgb, var(--primary) 12%, transparent) 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
+  background-color: #fdf1da;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.22'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+/* Signature Material 'pets' Pawprint Background (Hero / Accent Frame - Dark Modes) */
+.dark .paw-pattern,
+[data-theme="dark"] .paw-pattern,
+[data-theme="pure-black"] .paw-pattern,
+[data-theme="chocolate"] .paw-pattern {
+  background-color: #1f1a16;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.14'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+/* Subtle Material 'pets' Pawprint Page Canvas Texture (Adapts to any theme's --surface) */
+.paw-pattern-subtle {
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23887365' fill-opacity='0.07'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.1)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.1)'/%3E%3C/svg%3E");
+}
+/* Orientation-responsive lesson navigation:
+   - Portrait window  -> sticky top horizontal jump strip (.qm-top-nav)
+   - Landscape window -> sticky left sidebar Lesson Map (.qm-side-nav) */
+.qm-top-nav {
+  display: block;
+}
+.qm-side-nav {
+  display: none;
+}
+.qm-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+@media (orientation: landscape) and (min-width: 768px) {
+  .qm-top-nav {
+    display: none !important;
+  }
+  .qm-side-nav {
+    display: block !important;
+    max-height: calc(100vh - 6.5rem);
+    overflow-y: auto;
+  }
+  .qm-shell {
+    grid-template-columns: clamp(210px, 22vw, 260px) minmax(0, 1fr);
+  }
+}
+@media (orientation: portrait), (max-width: 767px) {
+  .qm-top-nav {
+    display: block !important;
+  }
+  .qm-side-nav {
+    display: none !important;
+  }
+  .qm-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .answer-chip-shadow {
   transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
@@ -457,9 +509,22 @@
   transform: translateY(-1px);
   border-color: var(--primary);
 }
+.matte-glass {
+  background-color: color-mix(in srgb, var(--surface-container-lowest) 52%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
 .toc-item {
   color: var(--on-surface-variant);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+#side-toc .toc-item {
+  display: block;
+  line-height: 1.35;
+}
+#mobile-toc .toc-item {
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .toc-item:hover {
   background: var(--surface-container);
@@ -925,9 +990,9 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 </style>
 </head>
-<body class="bg-surface text-on-surface font-quicksand antialiased">
+<body class="paw-pattern-subtle bg-surface text-on-surface font-quicksand antialiased">
 <!-- ===== Sticky header ===== -->
-<header class="sticky top-0 z-40 h-16 bg-surface-container-lowest border-b border-surface-variant" style="backdrop-filter:blur(12px)">
+<header class="matte-glass sticky top-0 z-40 h-16 border-b border-surface-variant">
   <div class="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-3">
     <a href="#top" class="flex items-center gap-2 min-w-0">
       <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
@@ -945,17 +1010,17 @@
   <div class="absolute left-0 bottom-0 h-1 w-full bg-surface-container-highest"><div id="read-progress" class="h-full bg-primary-container" style="width:0%"></div></div>
 </header>
 
-<!-- Mobile jump strip -->
-<nav class="lg:hidden sticky top-16 z-30 bg-surface border-b border-surface-variant">
-  <div id="mobile-toc" class="flex gap-2 overflow-x-auto px-4 py-2 no-scrollbar"></div>
+<!-- Portrait sticky top jump strip -->
+<nav aria-label="Lesson sections (portrait)" class="qm-top-nav matte-glass sticky top-16 z-30 border-b border-surface-variant">
+  <div id="mobile-toc" class="max-w-7xl mx-auto flex gap-2 overflow-x-auto px-4 md:px-8 py-2 no-scrollbar"></div>
 </nav>
 
-<div id="top" class="max-w-7xl mx-auto px-4 md:px-8 py-8 grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-8">
-  <!-- ===== Sidebar TOC ===== -->
-  <aside class="hidden lg:block sticky top-24 self-start">
-    <div class="bg-surface-container-lowest rounded-3xl border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-4">
+<div id="top" class="qm-shell max-w-7xl mx-auto px-4 md:px-8 py-8">
+  <!-- ===== Landscape sticky sidebar TOC ===== -->
+  <aside class="qm-side-nav sticky top-24 self-start no-scrollbar">
+    <div class="matte-glass rounded-3xl border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-4">
       <p class="font-fredoka text-xs font-bold uppercase tracking-wider text-on-surface-variant px-2 mb-2">Lesson Map</p>
-      <nav id="side-toc" class="flex flex-col gap-1 text-sm"></nav>
+      <nav id="side-toc" aria-label="Lesson sections (landscape)" class="flex flex-col gap-1 text-sm"></nav>
     </div>
   </aside>
 
@@ -1674,6 +1739,33 @@
       <p>All life is built from four classes of biomolecules. Pick one to see its building blocks, bonds, and jobs.</p>
       <div id="bm-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4"></div>
       <div id="bm-panel" class="mt-4"></div>
+
+      <!-- 3D Biomolecule & Enzyme Structure Explorer (3Dmol.js) -->
+      <div class="widget mt-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="widget-title !mb-0"><span class="material-symbols-outlined text-primary">view_in_ar</span>Interactive 3D Biomolecule Viewer</p>
+          <span class="text-xs font-fredoka text-on-surface-variant">Drag to rotate · Scroll to zoom</span>
+        </div>
+        <div id="biochem-3d-mols" class="flex flex-wrap gap-1.5 mt-3" role="tablist" aria-label="3D biomolecule structures">
+          <button type="button" class="mol3d-btn squish-btn bg-primary text-on-primary border border-primary rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold" data-mol="1AKI">Lysozyme Enzyme (PDB: 1AKI)</button>
+          <button type="button" class="mol3d-btn squish-btn bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold text-on-surface" data-mol="1BNA">DNA Double Helix (PDB: 1BNA)</button>
+          <button type="button" class="mol3d-btn squish-btn bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold text-on-surface" data-mol="4HHB">Hemoglobin (PDB: 4HHB)</button>
+          <button type="button" class="mol3d-btn squish-btn bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold text-on-surface" data-mol="5957">ATP (PubChem: 5957)</button>
+        </div>
+        <div id="biochem-3d-stage" class="h-80 w-full rounded-2xl bg-surface-container-lowest border border-outline-variant relative overflow-hidden mt-3">
+          <div id="biochem-3d-status" class="absolute inset-0 flex items-center justify-center text-sm font-fredoka text-on-surface-variant p-4 text-center pointer-events-none">Loading 3D structure…</div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="style3d-btn squish-btn bg-primary-container text-on-primary-container border border-outline-variant rounded-xl px-3 py-1 text-xs font-fredoka font-semibold" data-style="cartoon">Cartoon</button>
+            <button type="button" class="style3d-btn squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-3 py-1 text-xs font-fredoka font-semibold" data-style="stick">Stick</button>
+            <button type="button" class="style3d-btn squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-3 py-1 text-xs font-fredoka font-semibold" data-style="sphere">Sphere</button>
+            <button type="button" id="biochem-3d-spin" class="squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-3 py-1 text-xs font-fredoka font-semibold">Spin: Off</button>
+            <button type="button" id="biochem-3d-reset" class="squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-3 py-1 text-xs font-fredoka font-semibold">Reset View</button>
+          </div>
+          <p id="biochem-3d-caption" class="text-xs text-on-surface-variant flex-1 min-w-[220px]">Notice the folded 3D conformation and deep active-site cleft where lysozyme binds bacterial cell walls.</p>
+        </div>
+      </div>
       <details class="drawer mt-5">
         <summary><span class="material-symbols-outlined">water</span>Why do membranes form on their own?</summary>
         <div class="drawer-body">
@@ -2200,7 +2292,10 @@ const observer = new IntersectionObserver(entries => {
       const link = $(`#side-toc a[href="#${e.target.id}"]`);
       if (link) link.classList.add("active");
       const linkM = $(`#mobile-toc a[href="#${e.target.id}"]`);
-      if (linkM) linkM.classList.add("active");
+      if (linkM) {
+        linkM.classList.add("active");
+        linkM.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+      }
     }
   });
 }, { rootMargin: "-80px 0px -60% 0px", threshold: 0.1 });
@@ -2791,6 +2886,106 @@ frStage.addEventListener("keydown", e => {
 });
 
 renderFr();
+
+/* ---- Interactive 3D Biomolecule Viewer (3Dmol.js) ---- */
+(function initBiochem3D() {
+  const stage = $("#biochem-3d-stage");
+  const statusEl = $("#biochem-3d-status");
+  const captionEl = $("#biochem-3d-caption");
+  const spinBtn = $("#biochem-3d-spin");
+  const resetBtn = $("#biochem-3d-reset");
+  if (!stage) return;
+
+  const MOL_META = {
+    "1AKI": { query: "pdb:1AKI", defaultStyle: "cartoon", cap: "<strong>Lysozyme (PDB: 1AKI):</strong> Notice the folded 3D conformation and deep active-site cleft where lysozyme binds bacterial cell walls." },
+    "1BNA": { query: "pdb:1BNA", defaultStyle: "stick", cap: "<strong>DNA Double Helix (PDB: 1BNA):</strong> Two antiparallel polynucleotide strands linked by phosphodiester backbones and stacked base pairs." },
+    "4HHB": { query: "pdb:4HHB", defaultStyle: "cartoon", cap: "<strong>Hemoglobin (PDB: 4HHB):</strong> Four folded polypeptide subunits (quaternary structure) carrying heme groups for O<sub>2</sub> transport." },
+    "5957": { query: "cid:5957", defaultStyle: "stick", cap: "<strong>ATP (PubChem: 5957):</strong> Adenine + ribose + three phosphate groups—the cell's immediate energy currency." }
+  };
+
+  let viewer = null;
+  let activeMol = "1AKI";
+  let activeStyle = "cartoon";
+  let spinning = false;
+
+  function applyStyle(styleName) {
+    if (!viewer) return;
+    activeStyle = styleName;
+    viewer.setStyle({}, {});
+    if (styleName === "cartoon") {
+      const hasProtein = activeMol !== "5957";
+      if (hasProtein) {
+        viewer.setStyle({}, { cartoon: { color: "spectrum" } });
+        viewer.setStyle({ hetflag: true }, { stick: { colorscheme: "Jmol" } });
+      } else {
+        viewer.setStyle({}, { stick: { colorscheme: "Jmol" } });
+      }
+    } else if (styleName === "stick") {
+      viewer.setStyle({}, { stick: { colorscheme: "Jmol" } });
+    } else if (styleName === "sphere") {
+      viewer.setStyle({}, { sphere: { colorscheme: "Jmol", scale: 0.78 } });
+    }
+    viewer.render();
+    $$(".style3d-btn").forEach(b => {
+      const on = b.dataset.style === styleName;
+      b.classList.toggle("bg-primary-container", on);
+      b.classList.toggle("text-on-primary-container", on);
+      b.classList.toggle("bg-surface-container-lowest", !on);
+      b.classList.toggle("text-on-surface", !on);
+    });
+  }
+
+  function loadMol(id) {
+    activeMol = id;
+    const meta = MOL_META[id];
+    if (!meta) return;
+    captionEl.innerHTML = meta.cap;
+    $$(".mol3d-btn").forEach(b => {
+      const on = b.dataset.mol === id;
+      b.classList.toggle("bg-primary", on);
+      b.classList.toggle("text-on-primary", on);
+      b.classList.toggle("border-primary", on);
+      b.classList.toggle("bg-surface-container-lowest", !on);
+      b.classList.toggle("text-on-surface", !on);
+    });
+    if (!window.$3Dmol) {
+      statusEl.textContent = "3Dmol.js requires an internet connection to fetch live PDB/PubChem structures.";
+      statusEl.style.display = "flex";
+      return;
+    }
+    if (!viewer) {
+      viewer = $3Dmol.createViewer(stage, { backgroundColor: "0x00000000" });
+    }
+    statusEl.textContent = "Loading 3D structure…";
+    statusEl.style.display = "flex";
+    viewer.clear();
+    $3Dmol.download(meta.query, viewer, {}, () => {
+      statusEl.style.display = "none";
+      applyStyle(meta.defaultStyle);
+      viewer.zoomTo();
+      viewer.render();
+    });
+  }
+
+  $("#biochem-3d-mols").addEventListener("click", e => {
+    const b = e.target.closest(".mol3d-btn");
+    if (b) loadMol(b.dataset.mol);
+  });
+  $$(".style3d-btn").forEach(b => b.addEventListener("click", () => applyStyle(b.dataset.style)));
+  spinBtn.addEventListener("click", () => {
+    if (!viewer) return;
+    spinning = !spinning;
+    viewer.spin(spinning ? "y" : false, 0.8);
+    spinBtn.textContent = spinning ? "Spin: On" : "Spin: Off";
+  });
+  resetBtn.addEventListener("click", () => {
+    if (!viewer) return;
+    viewer.zoomTo();
+    viewer.render();
+  });
+
+  window.addEventListener("load", () => loadMol("1AKI"));
+})();
 
 /* ---- Reset all progress ---- */
 $("#reset-all").addEventListener("click", () => {
