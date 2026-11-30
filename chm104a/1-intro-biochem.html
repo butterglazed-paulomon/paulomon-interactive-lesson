@@ -68,49 +68,6 @@
 </script>
 <style>
 /* ==== Feline Academic Theme CSS ==== */
-@import "tailwindcss";
-
-@theme {
-  --color-primary: var(--primary);
-  --color-on-primary: var(--on-primary);
-  --color-primary-container: var(--primary-container);
-  --color-on-primary-container: var(--on-primary-container);
-  --color-primary-fixed: var(--primary-fixed);
-  --color-primary-fixed-dim: var(--primary-fixed-dim);
-  --color-secondary: var(--secondary);
-  --color-on-secondary: var(--on-secondary);
-  --color-secondary-container: var(--secondary-container);
-  --color-on-secondary-container: var(--on-secondary-container);
-  --color-secondary-fixed: var(--secondary-fixed);
-  --color-tertiary: var(--tertiary);
-  --color-on-tertiary: var(--on-tertiary);
-  --color-tertiary-container: var(--tertiary-container);
-  --color-on-tertiary-container: var(--on-tertiary-container);
-  --color-tertiary-fixed: var(--tertiary-fixed);
-  --color-surface: var(--surface);
-  --color-surface-dim: var(--surface-dim);
-  --color-surface-bright: var(--surface-bright);
-  --color-surface-variant: var(--surface-variant);
-  --color-surface-container: var(--surface-container);
-  --color-surface-container-low: var(--surface-container-low);
-  --color-surface-container-lowest: var(--surface-container-lowest);
-  --color-surface-container-high: var(--surface-container-high);
-  --color-surface-container-highest: var(--surface-container-highest);
-  --color-on-surface: var(--on-surface);
-  --color-on-surface-variant: var(--on-surface-variant);
-  --color-on-background: var(--on-background);
-  --color-outline: var(--outline);
-  --color-outline-variant: var(--outline-variant);
-  --color-inverse-surface: var(--inverse-surface);
-  --color-inverse-on-surface: var(--inverse-on-surface);
-  --color-error: var(--error);
-  --color-on-error: var(--on-error);
-  --color-error-container: var(--error-container);
-  --color-on-error-container: var(--on-error-container);
-
-  --font-quicksand: var(--font-quicksand);
-  --font-fredoka: var(--font-fredoka);
-}
 
 /* 1. Light (Default — Feline Academic Ginger & Cream) */
 :root,
@@ -177,7 +134,7 @@
   --surface-container-low: #1c1c19;
   --surface-container: #21201e;
   --surface-container-high: #2b2a28;
-  --surface-container-highest: #e5e2dd;
+  --surface-container-highest: #3a3835;
   --on-surface: #f3f0eb;
   --on-surface-variant: #dcdad5;
   --on-background: #f3f0eb;
@@ -471,49 +428,135 @@
 }
 
 /* ==== Component styles (motifs, squish buttons, patterns) ==== */
-<div id="qm-theme-bar" class="flex flex-wrap gap-1.5 p-2 bg-surface-container-lowest border border-surface-variant rounded-2xl shadow-sm"></div>
-<script>
-  const QM_THEMES = [
-    { id: "light", label: "Light", emoji: "☀️" },
-    { id: "dark", label: "Dark", emoji: "🌙", isDark: true },
-    { id: "matcha", label: "Matcha", emoji: "🍵" },
-    { id: "strawberry", label: "Strawberry", emoji: "🍓" },
-    { id: "pure-black", label: "Pure Black", emoji: "⬛", isDark: true },
-    { id: "chocolate", label: "Chocolate", emoji: "🍫", isDark: true },
-    { id: "vanilla-strawberry", label: "Vanilla Strawberry", emoji: "🌸" },
-    { id: "butterscotch-cream", label: "Butterscotch", emoji: "🧈" },
-    { id: "toffee", label: "Toffee", emoji: "🍬" },
-    { id: "matcha-strawberry", label: "Matcha Strawberry", emoji: "🍓🍵" },
-    { id: "orange-cream", label: "Orange Cream", emoji: "🍊" },
-  ];
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+.squish-btn {
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+.squish-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.squish-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.squish-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.paw-pattern {
+  background-color: var(--surface-container-low);
+  background-image: radial-gradient(color-mix(in srgb, var(--primary) 12%, transparent) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+.answer-chip-shadow {
+  transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.answer-chip-shadow:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+}
+.toc-item {
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+.toc-item:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.toc-item.toc-cp {
+  font-size: 0.78rem;
+  color: var(--primary);
+}
+.toc-item.active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+}
 
-  function setQuizMeowTheme(id) {
-    const html = document.documentElement;
-    html.setAttribute("data-theme", id);
-    const meta = QM_THEMES.find(t => t.id === id);
-    html.classList.toggle("dark", Boolean(meta && meta.isDark));
-    renderThemeBar(id);
-  }
-
-  function renderThemeBar(activeId) {
-    const bar = document.getElementById("qm-theme-bar");
-    if (!bar) return;
-    bar.innerHTML = QM_THEMES.map(t => `
-      <button
-        onclick="setQuizMeowTheme('${t.id}')"
-        class="px-2.5 py-1.5 rounded-xl font-fredoka text-xs font-semibold flex items-center gap-1 transition-colors ${
-          activeId === t.id
-            ? "bg-primary-container text-on-primary-container"
-            : "bg-surface-container text-on-surface-variant hover:bg-surface-variant"
-        }"
-      >
-        <span>${t.emoji}</span><span>${t.label}</span>
-      </button>
-    `).join("");
-  }
-
-  setQuizMeowTheme("light");
-</script>
+/* ==== Cell Organelle Palette (Light & Dark theme-aware) ==== */
+:root {
+  --cell-stage-bg: var(--surface-container-lowest);
+  --cell-wall-fill: #d7eac2;
+  --cell-wall-stroke: #4c7c3b;
+  --cell-wall-inner: #a4c986;
+  --cell-mem-animal-fill: #f9e0b8;
+  --cell-mem-animal-stroke: #c4762c;
+  --cell-mem-plant-fill: #e7f4d7;
+  --cell-mem-plant-stroke: #639649;
+  --cell-cyto-animal: #fff7ea;
+  --cell-cyto-plant: #f4faee;
+  --org-nucleus-env: #7d5ba6;
+  --org-nucleus-fill: #b99be0;
+  --org-nucleolus: #5b3a87;
+  --org-rer-stroke: #2f7fa3;
+  --org-rer-fill: #b8e0f2;
+  --org-ser-stroke: #c96e4b;
+  --org-ser-fill: #f7c7b0;
+  --org-golgi-stroke: #c97f18;
+  --org-golgi-fill: #fad38c;
+  --org-mito-stroke: #b54524;
+  --org-mito-fill: #ea7852;
+  --org-mito-cristae: #fff0e3;
+  --org-chloro-stroke: #1f6b3b;
+  --org-chloro-fill: #4eb36e;
+  --org-chloro-grana: #1c5c33;
+  --org-vacuole-stroke: #3c8eb5;
+  --org-vacuole-fill: #b5e4f7;
+  --org-vacuole-shine: rgba(255, 255, 255, 0.58);
+  --org-lyso-stroke: #9e2f54;
+  --org-lyso-fill: #e86b92;
+  --org-perox-stroke: #9e7410;
+  --org-perox-fill: #efc24a;
+  --org-ribo-fill: #3d4f63;
+  --org-cytoskel-stroke: #a18874;
+  --org-label-bg: rgba(255, 252, 247, 0.94);
+  --org-label-stroke: rgba(136, 115, 101, 0.45);
+  --org-label-text: #1c1c19;
+}
+.dark,
+[data-theme="dark"],
+[data-theme="pure-black"],
+[data-theme="chocolate"] {
+  --cell-stage-bg: var(--surface-container-low);
+  --cell-wall-fill: #24381f;
+  --cell-wall-stroke: #72ad5b;
+  --cell-wall-inner: #3d6332;
+  --cell-mem-animal-fill: #3a2b1d;
+  --cell-mem-animal-stroke: #e39b54;
+  --cell-mem-plant-fill: #203121;
+  --cell-mem-plant-stroke: #7ab864;
+  --cell-cyto-animal: #2a231c;
+  --cell-cyto-plant: #1a261c;
+  --org-nucleus-env: #b495db;
+  --org-nucleus-fill: #5f4185;
+  --org-nucleolus: #d9c4f7;
+  --org-rer-stroke: #6ec2e6;
+  --org-rer-fill: #234c61;
+  --org-ser-stroke: #eba082;
+  --org-ser-fill: #593224;
+  --org-golgi-stroke: #f2b455;
+  --org-golgi-fill: #5e3f14;
+  --org-mito-stroke: #f59b7a;
+  --org-mito-fill: #a84223;
+  --org-mito-cristae: #ffe0cc;
+  --org-chloro-stroke: #7ee09f;
+  --org-chloro-fill: #266b3e;
+  --org-chloro-grana: #96f0b4;
+  --org-vacuole-stroke: #6ec3e8;
+  --org-vacuole-fill: #1f4c61;
+  --org-vacuole-shine: rgba(255, 255, 255, 0.16);
+  --org-lyso-stroke: #f594b3;
+  --org-lyso-fill: #9c3053;
+  --org-perox-stroke: #f5d376;
+  --org-perox-fill: #946d14;
+  --org-ribo-fill: #cbd5e1;
+  --org-cytoskel-stroke: #8f7a68;
+  --org-label-bg: rgba(28, 28, 25, 0.92);
+  --org-label-stroke: rgba(219, 193, 178, 0.35);
+  --org-label-text: #f3f0eb;
+}
 
 /* ==== Lesson-specific additions ==== */
 .lesson-card {
@@ -771,12 +814,81 @@
   transition: all 0.15s;
 }
 .chip:hover { background: var(--surface-container); }
-.org-highlight {
-  filter: drop-shadow(0 0 6px var(--primary));
-  stroke: var(--primary);
-  stroke-width: 2;
+.chip.chip-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
 }
-.org plant-only { display: none; }
+.cell-stage {
+  background: var(--cell-stage-bg);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+.cell-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.cell-svg .org {
+  cursor: pointer;
+  transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cell-svg .org:hover {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--primary) 65%, transparent));
+}
+.cell-svg.has-selection .org.org-internal:not(.org-highlight) {
+  opacity: 0.52;
+}
+.cell-svg .org.org-highlight {
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 7px var(--primary)) drop-shadow(0 0 2px var(--primary));
+}
+.cell-svg .org-boundary.org-highlight {
+  filter: drop-shadow(0 0 6px var(--primary));
+}
+.cell-svg .org-boundary.org-highlight > path,
+.cell-svg .org-boundary.org-highlight > rect,
+.cell-svg .org-boundary.org-highlight > ellipse {
+  stroke: var(--primary) !important;
+  stroke-width: 4.5 !important;
+}
+.cell-svg .org-labels {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.cell-svg.show-labels .org-labels {
+  opacity: 1;
+}
+.cell-svg .lbl-line {
+  stroke: var(--org-label-stroke);
+  stroke-width: 1.1;
+  stroke-dasharray: 2.5 2;
+  fill: none;
+}
+.cell-svg .lbl-pill {
+  fill: var(--org-label-bg);
+  stroke: var(--org-label-stroke);
+  stroke-width: 0.9;
+}
+.cell-svg .lbl-txt {
+  font-family: "Fredoka", sans-serif;
+  font-size: 9.2px;
+  font-weight: 600;
+  fill: var(--org-label-text);
+}
+.cell-svg .hit-area {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12;
+  pointer-events: stroke;
+}
 .rxn-pill, .fg-chip {
   cursor: pointer;
   transition: all 0.2s;
@@ -813,7 +925,7 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 </style>
 </head>
-<body class="bg-surface text-on-surface font-quicksand antialiased"><body class="bg-surface text-on-surface font-quicksand antialiased">
+<body class="bg-surface text-on-surface font-quicksand antialiased">
 <!-- ===== Sticky header ===== -->
 <header class="sticky top-0 z-40 h-16 bg-surface-container-lowest border-b border-surface-variant" style="backdrop-filter:blur(12px)">
   <div class="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-3">
@@ -995,31 +1107,497 @@
       </div>
 
       <h3 class="sub-title">Organelle explorer</h3>
-      <p class="text-on-surface-variant">Click any part of the cell. Switch to <strong>Plant</strong> to reveal the plant-only structures.</p>
+      <p class="text-on-surface-variant">Click any organelle in the cell or pick a chip below. Switch between <strong>Animal</strong>, <strong>Plant</strong>, or <strong>Compare</strong> to spot the structural differences.</p>
       <div class="widget mt-3">
-        <div class="inline-flex bg-surface-container-high rounded-full p-1" role="tablist">
-          <button class="seg-btn" data-ctype="animal">Animal cell</button>
-          <button class="seg-btn" data-ctype="plant">Plant cell</button>
+        <!-- Explorer toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex bg-surface-container-high rounded-full p-1" role="tablist" aria-label="Cell view mode">
+            <button type="button" class="seg-btn bg-primary text-on-primary shadow-sm" data-ctype="animal" role="tab" aria-selected="true">Animal cell</button>
+            <button type="button" class="seg-btn" data-ctype="plant" role="tab" aria-selected="false">Plant cell</button>
+            <button type="button" class="seg-btn" data-ctype="compare" role="tab" aria-selected="false">Compare both</button>
+          </div>
+          <button type="button" id="toggle-cell-labels" class="squish-btn inline-flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold text-on-surface-variant" aria-pressed="false">
+            <span class="material-symbols-outlined text-base">label</span>
+            <span>Show labels</span>
+          </button>
         </div>
-        <div class="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 mt-4 items-start">
-          <svg id="cell-svg" viewBox="0 0 320 260" class="w-full" role="img" aria-label="Clickable eukaryotic cell diagram">
-            <rect class="org plant-only" data-org="wall" x="6" y="6" width="308" height="248" rx="36"/>
-            <rect class="org" data-org="membrane" x="18" y="18" width="284" height="224" rx="30"/>
-            <rect class="cyto org" data-org="cytoplasm" x="26" y="26" width="268" height="208" rx="24"/>
-            <ellipse class="org plant-only" data-org="vacuole" cx="232" cy="170" rx="50" ry="40"/>
-            <g class="org" data-org="nucleus"><circle cx="120" cy="115" r="42"/><circle cx="128" cy="108" r="12" class="inner"/></g>
-            <g class="org" data-org="rer"><path d="M168 78 q14 -10 28 0 t28 0 M168 92 q14 -10 28 0 t28 0 M168 106 q14 -10 28 0 t28 0" fill="none" stroke-width="6"/><circle cx="174" cy="72" r="2.6" class="dot"/><circle cx="196" cy="70" r="2.6" class="dot"/><circle cx="216" cy="74" r="2.6" class="dot"/><circle cx="182" cy="100" r="2.6" class="dot"/><circle cx="206" cy="99" r="2.6" class="dot"/></g>
-            <g class="org" data-org="ser"><path d="M60 196 q12 -12 24 0 t24 0 t24 0" fill="none" stroke-width="7"/></g>
-            <g class="org" data-org="golgi"><path d="M70 50 q30 -14 60 0 M74 62 q26 -12 52 0 M78 74 q22 -10 44 0" fill="none" stroke-width="6"/></g>
-            <g class="org" data-org="mito"><ellipse cx="220" cy="44" rx="0" ry="0"/><ellipse cx="62" cy="140" rx="26" ry="14"/><path d="M42 140 l6 -8 l6 16 l6 -16 l6 16 l6 -16 l6 16 l6 -8" fill="none" stroke-width="2" class="cristae"/></g>
-            <circle class="org" data-org="lyso" cx="160" cy="200" r="13"/>
-            <circle class="org" data-org="perox" cx="196" cy="214" r="9"/>
-            <g class="org" data-org="ribo"><circle cx="250" cy="70" r="4"/><circle cx="262" cy="80" r="4"/><circle cx="246" cy="88" r="4"/><circle cx="270" cy="62" r="4"/></g>
-            <g class="org plant-only" data-org="chloro"><ellipse cx="230" cy="120" rx="30" ry="15"/><path d="M212 120 h36 M214 114 h32 M214 126 h32" stroke-width="2" class="cristae"/></g>
-          </svg>
-          <div id="org-panel" class="bg-surface-container rounded-2xl p-5 min-h-[180px]"></div>
+
+        <!-- Stage + Inspector layout -->
+        <div id="cell-explorer-grid" class="grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-4 mt-4 items-start">
+          <div id="cell-stages-wrap" class="grid grid-cols-1 gap-3">
+            <!-- ANIMAL CELL STAGE -->
+            <div id="stage-animal" class="cell-stage p-2.5">
+              <div class="flex items-center justify-between px-1.5 pb-1.5">
+                <span class="inline-flex items-center gap-1.5 font-fredoka text-xs font-bold uppercase tracking-wider text-primary">
+                  <span class="material-symbols-outlined text-base">pets</span>Animal Cell
+                </span>
+                <span id="hover-tag-animal" class="text-[11px] font-fredoka font-medium text-on-surface-variant">Flexible membrane · No cell wall</span>
+              </div>
+              <svg id="animal-cell-svg" viewBox="0 0 420 310" class="cell-svg" role="img" aria-label="Interactive animal cell diagram">
+                <defs>
+                  <radialGradient id="animal-cyto-grad" cx="46%" cy="46%" r="58%">
+                    <stop offset="0%" stop-color="var(--cell-cyto-animal)" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="var(--cell-mem-animal-fill)" stop-opacity="0.72"/>
+                  </radialGradient>
+                  <radialGradient id="animal-nuc-grad" cx="38%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="var(--org-nucleus-fill)"/>
+                    <stop offset="100%" stop-color="var(--org-nucleus-env)"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- 1. Plasma Membrane (flexible organic outer boundary) -->
+                <g class="org org-boundary" data-org="membrane" tabindex="0" aria-label="Plasma membrane">
+                  <title>Plasma membrane</title>
+                  <path d="M 108 38 C 168 18, 266 20, 326 48 C 378 72, 396 130, 384 188 C 373 240, 326 278, 256 286 C 186 294, 102 284, 60 244 C 24 210, 22 142, 46 92 C 62 59, 82 47, 108 38 Z"
+                        fill="var(--cell-mem-animal-fill)" stroke="var(--cell-mem-animal-stroke)" stroke-width="5"/>
+                  <path d="M 112 45 C 168 27, 263 29, 320 55 C 369 78, 386 132, 375 186 C 364 234, 320 270, 254 278 C 188 286, 108 276, 68 238 C 34 206, 33 144, 55 97 C 70 66, 88 54, 112 45 Z"
+                        fill="none" stroke="var(--cell-mem-animal-stroke)" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.65"/>
+                </g>
+
+                <!-- 2. Cytoplasm (interior cytosol) -->
+                <g class="org org-boundary" data-org="cytoplasm" tabindex="0" aria-label="Cytoplasm">
+                  <title>Cytoplasm (cytosol)</title>
+                  <path d="M 114 48 C 169 30, 261 32, 317 58 C 365 80, 382 132, 371 185 C 361 232, 318 267, 253 275 C 189 282, 110 273, 71 236 C 38 204, 37 144, 58 99 C 72 68, 90 57, 114 48 Z"
+                        fill="url(#animal-cyto-grad)" stroke="none"/>
+                </g>
+
+                <!-- 3. Cytoskeleton (microtubules & microfilaments across cytosol) -->
+                <g class="org org-internal" data-org="cytoskeleton" tabindex="0" aria-label="Cytoskeleton">
+                  <title>Cytoskeleton</title>
+                  <path class="hit-area" d="M 64 134 Q 145 192 246 254 M 114 238 Q 214 196 348 164 M 126 62 Q 212 104 344 82"/>
+                  <path d="M 64 134 Q 145 192 246 254" fill="none" stroke="var(--org-cytoskel-stroke)" stroke-width="1.6" stroke-dasharray="6 4" opacity="0.72"/>
+                  <path d="M 114 238 Q 214 196 348 164" fill="none" stroke="var(--org-cytoskel-stroke)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.72"/>
+                  <path d="M 126 62 Q 212 104 344 82" fill="none" stroke="var(--org-cytoskel-stroke)" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.65"/>
+                  <path d="M 278 242 Q 318 190 354 134" fill="none" stroke="var(--org-cytoskel-stroke)" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.62"/>
+                </g>
+
+                <!-- 4. Rough ER (ribosome-studded membranes hugging the nucleus) -->
+                <g class="org org-internal" data-org="rer" tabindex="0" aria-label="Rough endoplasmic reticulum">
+                  <title>Rough endoplasmic reticulum (RER)</title>
+                  <path class="hit-area" d="M 220 96 C 248 92, 266 114, 262 146 C 258 168, 240 182, 218 184"/>
+                  <path d="M 218 96 C 242 94, 254 114, 250 144 C 247 164, 232 178, 212 181" fill="none" stroke="var(--org-rer-stroke)" stroke-width="7.5" stroke-linecap="round"/>
+                  <path d="M 218 96 C 242 94, 254 114, 250 144 C 247 164, 232 178, 212 181" fill="none" stroke="var(--org-rer-fill)" stroke-width="3.4" stroke-linecap="round"/>
+                  <path d="M 232 88 C 260 88, 272 114, 267 148 C 263 172, 246 188, 224 192" fill="none" stroke="var(--org-rer-stroke)" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M 232 88 C 260 88, 272 114, 267 148 C 263 172, 246 188, 224 192" fill="none" stroke="var(--org-rer-fill)" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M 248 92 C 276 96, 286 122, 280 152 C 276 172, 262 186, 244 194" fill="none" stroke="var(--org-rer-stroke)" stroke-width="6.5" stroke-linecap="round"/>
+                  <path d="M 248 92 C 276 96, 286 122, 280 152 C 276 172, 262 186, 244 194" fill="none" stroke="var(--org-rer-fill)" stroke-width="2.6" stroke-linecap="round"/>
+                  <!-- Studded ribosomes -->
+                  <g fill="var(--org-ribo-fill)">
+                    <circle cx="234" cy="94" r="2.2"/><circle cx="250" cy="108" r="2.2"/><circle cx="253" cy="130" r="2.2"/><circle cx="247" cy="154" r="2.2"/><circle cx="233" cy="173" r="2.2"/>
+                    <circle cx="252" cy="87" r="2.2"/><circle cx="268" cy="106" r="2.2"/><circle cx="271" cy="132" r="2.2"/><circle cx="264" cy="160" r="2.2"/><circle cx="248" cy="182" r="2.2"/>
+                    <circle cx="274" cy="100" r="2.2"/><circle cx="285" cy="126" r="2.2"/><circle cx="282" cy="154" r="2.2"/><circle cx="266" cy="180" r="2.2"/>
+                  </g>
+                </g>
+
+                <!-- 5. Smooth ER (ribosome-free tubular network branching off RER) -->
+                <g class="org org-internal" data-org="ser" tabindex="0" aria-label="Smooth endoplasmic reticulum">
+                  <title>Smooth endoplasmic reticulum (SER)</title>
+                  <path class="hit-area" d="M 262 192 Q 288 184 306 204 M 274 218 Q 302 224 328 206"/>
+                  <path d="M 262 190 C 274 182, 290 184, 296 196 C 302 208, 316 208, 326 196" fill="none" stroke="var(--org-ser-stroke)" stroke-width="7.5" stroke-linecap="round"/>
+                  <path d="M 262 190 C 274 182, 290 184, 296 196 C 302 208, 316 208, 326 196" fill="none" stroke="var(--org-ser-fill)" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M 268 208 C 282 216, 296 206, 304 218 C 312 230, 326 226, 334 214" fill="none" stroke="var(--org-ser-stroke)" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M 268 208 C 282 216, 296 206, 304 218 C 312 230, 326 226, 334 214" fill="none" stroke="var(--org-ser-fill)" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M 284 186 L 280 226 M 306 202 L 302 232" fill="none" stroke="var(--org-ser-stroke)" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M 284 186 L 280 226 M 306 202 L 302 232" fill="none" stroke="var(--org-ser-fill)" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
+
+                <!-- 6. Nucleus (double envelope, pores, chromatin, nucleolus) -->
+                <g class="org org-internal" data-org="nucleus" tabindex="0" aria-label="Nucleus">
+                  <title>Nucleus &amp; Nucleolus</title>
+                  <circle cx="176" cy="142" r="46" fill="url(#animal-nuc-grad)" stroke="var(--org-nucleus-env)" stroke-width="3.2"/>
+                  <circle cx="176" cy="142" r="40.5" fill="none" stroke="var(--cell-cyto-animal)" stroke-width="1.6" stroke-dasharray="6 4.5" opacity="0.82"/>
+                  <!-- Chromatin strands -->
+                  <path d="M 149 132 Q 160 120 168 130 T 156 154 M 184 114 Q 198 122 194 134 M 164 166 Q 178 172 194 160" fill="none" stroke="var(--org-nucleolus)" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+                  <!-- Nucleolus -->
+                  <circle cx="184" cy="138" r="15" fill="var(--org-nucleolus)" opacity="0.88"/>
+                  <circle cx="179" cy="133" r="4" fill="#ffffff" opacity="0.25"/>
+                </g>
+
+                <!-- 7. Golgi Apparatus (cisternae stack + budding vesicles) -->
+                <g class="org org-internal" data-org="golgi" tabindex="0" aria-label="Golgi apparatus">
+                  <title>Golgi apparatus</title>
+                  <path class="hit-area" d="M 106 218 Q 144 234 180 220 M 114 242 Q 146 254 176 240"/>
+                  <path d="M 110 210 Q 144 224 176 210" fill="none" stroke="var(--org-golgi-stroke)" stroke-width="7.5" stroke-linecap="round"/>
+                  <path d="M 110 210 Q 144 224 176 210" fill="none" stroke="var(--org-golgi-fill)" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M 104 223 Q 144 239 182 223" fill="none" stroke="var(--org-golgi-stroke)" stroke-width="7.5" stroke-linecap="round"/>
+                  <path d="M 104 223 Q 144 239 182 223" fill="none" stroke="var(--org-golgi-fill)" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M 110 236 Q 144 251 178 236" fill="none" stroke="var(--org-golgi-stroke)" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M 110 236 Q 144 251 178 236" fill="none" stroke="var(--org-golgi-fill)" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M 120 249 Q 144 260 168 249" fill="none" stroke="var(--org-golgi-stroke)" stroke-width="6.5" stroke-linecap="round"/>
+                  <path d="M 120 249 Q 144 260 168 249" fill="none" stroke="var(--org-golgi-fill)" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Secretory vesicles -->
+                  <circle cx="96" cy="228" r="4.5" fill="var(--org-golgi-fill)" stroke="var(--org-golgi-stroke)" stroke-width="1.8"/>
+                  <circle cx="187" cy="238" r="4" fill="var(--org-golgi-fill)" stroke="var(--org-golgi-stroke)" stroke-width="1.8"/>
+                  <circle cx="144" cy="264" r="4.2" fill="var(--org-golgi-fill)" stroke="var(--org-golgi-stroke)" stroke-width="1.8"/>
+                </g>
+
+                <!-- 8. Mitochondria (two detailed bean-shaped organelles with serpentine cristae) -->
+                <g class="org org-internal" data-org="mito" tabindex="0" aria-label="Mitochondria">
+                  <title>Mitochondrion</title>
+                  <g transform="translate(96, 98) rotate(-28)">
+                    <rect x="-30" y="-14" width="60" height="28" rx="14" fill="var(--org-mito-fill)" stroke="var(--org-mito-stroke)" stroke-width="2.4"/>
+                    <path d="M -21 0 C -17 -9, -12 -9, -11 0 C -10 9, -5 9, -4 0 C -3 -9, 2 -9, 3 0 C 4 9, 9 9, 10 0 C 11 -9, 16 -9, 21 0" fill="none" stroke="var(--org-mito-cristae)" stroke-width="2.3" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(328, 122) rotate(26)">
+                    <rect x="-28" y="-13" width="56" height="26" rx="13" fill="var(--org-mito-fill)" stroke="var(--org-mito-stroke)" stroke-width="2.4"/>
+                    <path d="M -19 0 C -15 -8, -11 -8, -10 0 C -9 8, -4 8, -3 0 C -2 -8, 2 -8, 3 0 C 4 8, 9 8, 10 0 C 11 -8, 15 -8, 19 0" fill="none" stroke="var(--org-mito-cristae)" stroke-width="2.2" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <!-- 9. Lysosomes (prominent digestive sacs in animal cells) -->
+                <g class="org org-internal" data-org="lyso" tabindex="0" aria-label="Lysosomes">
+                  <title>Lysosome (mainly animal)</title>
+                  <g>
+                    <circle cx="80" cy="172" r="14.5" fill="var(--org-lyso-fill)" stroke="var(--org-lyso-stroke)" stroke-width="2.2"/>
+                    <circle cx="75" cy="168" r="2.2" fill="#ffffff" opacity="0.55"/>
+                    <circle cx="84" cy="176" r="1.8" fill="var(--org-lyso-stroke)" opacity="0.55"/>
+                    <circle cx="83" cy="167" r="1.5" fill="var(--org-lyso-stroke)" opacity="0.55"/>
+                  </g>
+                  <g>
+                    <circle cx="272" cy="64" r="11.5" fill="var(--org-lyso-fill)" stroke="var(--org-lyso-stroke)" stroke-width="2"/>
+                    <circle cx="268" cy="61" r="1.8" fill="#ffffff" opacity="0.55"/>
+                    <circle cx="276" cy="67" r="1.5" fill="var(--org-lyso-stroke)" opacity="0.55"/>
+                  </g>
+                </g>
+
+                <!-- 10. Peroxisomes (golden microbodies with dense core) -->
+                <g class="org org-internal" data-org="perox" tabindex="0" aria-label="Peroxisomes">
+                  <title>Peroxisome (microbody)</title>
+                  <g>
+                    <circle cx="224" cy="244" r="11" fill="var(--org-perox-fill)" stroke="var(--org-perox-stroke)" stroke-width="2"/>
+                    <rect x="220.5" y="240.5" width="7" height="7" rx="1.5" fill="var(--org-perox-stroke)" opacity="0.58" transform="rotate(20 224 244)"/>
+                  </g>
+                  <g>
+                    <circle cx="176" cy="66" r="9.5" fill="var(--org-perox-fill)" stroke="var(--org-perox-stroke)" stroke-width="2"/>
+                    <rect x="173" y="63" width="6" height="6" rx="1.2" fill="var(--org-perox-stroke)" opacity="0.58" transform="rotate(15 176 66)"/>
+                  </g>
+                </g>
+
+                <!-- 11. Free Ribosomes (polysome clusters in cytosol) -->
+                <g class="org org-internal" data-org="ribo" tabindex="0" aria-label="Free ribosomes">
+                  <title>Ribosomes (free in cytosol)</title>
+                  <!-- Generous invisible click circles over clusters -->
+                  <circle cx="114" cy="144" r="16" fill="transparent"/>
+                  <circle cx="342" cy="166" r="16" fill="transparent"/>
+                  <circle cx="218" cy="204" r="14" fill="transparent"/>
+                  <g fill="var(--org-ribo-fill)">
+                    <circle cx="107" cy="140" r="2.7"/><circle cx="116" cy="136" r="2.7"/><circle cx="121" cy="144" r="2.7"/><circle cx="112" cy="151" r="2.7"/>
+                    <circle cx="336" cy="161" r="2.7"/><circle cx="346" cy="160" r="2.7"/><circle cx="349" cy="169" r="2.7"/><circle cx="339" cy="172" r="2.7"/>
+                    <circle cx="212" cy="203" r="2.5"/><circle cx="220" cy="200" r="2.5"/><circle cx="224" cy="208" r="2.5"/>
+                  </g>
+                </g>
+
+                <!-- Optional study labels (toggled via Show labels) -->
+                <g class="org-labels" aria-hidden="true">
+                  <line class="lbl-line" x1="82" y1="84" x2="54" y2="54"/>
+                  <rect class="lbl-pill" x="6" y="38" width="90" height="18" rx="9"/>
+                  <text class="lbl-txt" x="51" y="50" text-anchor="middle">Mitochondrion</text>
+
+                  <line class="lbl-line" x1="176" y1="56" x2="176" y2="30"/>
+                  <rect class="lbl-pill" x="139" y="12" width="76" height="18" rx="9"/>
+                  <text class="lbl-txt" x="177" y="24" text-anchor="middle">Peroxisome</text>
+
+                  <line class="lbl-line" x1="278" y1="54" x2="304" y2="32"/>
+                  <rect class="lbl-pill" x="268" y="14" width="68" height="18" rx="9"/>
+                  <text class="lbl-txt" x="302" y="26" text-anchor="middle">Lysosome</text>
+
+                  <line class="lbl-line" x1="176" y1="142" x2="176" y2="112"/>
+                  <rect class="lbl-pill" x="148" y="102" width="56" height="17" rx="8.5"/>
+                  <text class="lbl-txt" x="176" y="113.5" text-anchor="middle">Nucleus</text>
+
+                  <line class="lbl-line" x1="270" y1="112" x2="334" y2="74"/>
+                  <rect class="lbl-pill" x="330" y="64" width="66" height="18" rx="9"/>
+                  <text class="lbl-txt" x="363" y="76" text-anchor="middle">Rough ER</text>
+
+                  <line class="lbl-line" x1="346" y1="166" x2="366" y2="156"/>
+                  <rect class="lbl-pill" x="342" y="146" width="68" height="18" rx="9"/>
+                  <text class="lbl-txt" x="376" y="158" text-anchor="middle">Ribosomes</text>
+
+                  <line class="lbl-line" x1="316" y1="224" x2="348" y2="256"/>
+                  <rect class="lbl-pill" x="320" y="252" width="74" height="18" rx="9"/>
+                  <text class="lbl-txt" x="357" y="264" text-anchor="middle">Smooth ER</text>
+
+                  <line class="lbl-line" x1="126" y1="254" x2="90" y2="282"/>
+                  <rect class="lbl-pill" x="30" y="276" width="100" height="18" rx="9"/>
+                  <text class="lbl-txt" x="80" y="288" text-anchor="middle">Golgi apparatus</text>
+
+                  <line class="lbl-line" x1="40" y1="172" x2="26" y2="212"/>
+                  <rect class="lbl-pill" x="6" y="210" width="68" height="18" rx="9"/>
+                  <text class="lbl-txt" x="40" y="222" text-anchor="middle">Membrane</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- PLANT CELL STAGE -->
+            <div id="stage-plant" class="cell-stage p-2.5 hidden">
+              <div class="flex items-center justify-between px-1.5 pb-1.5">
+                <span class="inline-flex items-center gap-1.5 font-fredoka text-xs font-bold uppercase tracking-wider text-secondary">
+                  <span class="material-symbols-outlined text-base">eco</span>Plant Cell
+                </span>
+                <span id="hover-tag-plant" class="text-[11px] font-fredoka font-medium text-on-surface-variant">Cell wall · Chloroplasts · Large vacuole</span>
+              </div>
+              <svg id="plant-cell-svg" viewBox="0 0 420 310" class="cell-svg" role="img" aria-label="Interactive plant cell diagram">
+                <defs>
+                  <radialGradient id="plant-cyto-grad" cx="40%" cy="42%" r="65%">
+                    <stop offset="0%" stop-color="var(--cell-cyto-plant)"/>
+                    <stop offset="100%" stop-color="var(--cell-mem-plant-fill)"/>
+                  </radialGradient>
+                  <radialGradient id="plant-nuc-grad" cx="38%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="var(--org-nucleus-fill)"/>
+                    <stop offset="100%" stop-color="var(--org-nucleus-env)"/>
+                  </radialGradient>
+                  <linearGradient id="vacuole-grad" x1="15%" y1="10%" x2="85%" y2="90%">
+                    <stop offset="0%" stop-color="var(--org-vacuole-fill)" stop-opacity="0.96"/>
+                    <stop offset="100%" stop-color="var(--org-vacuole-stroke)" stop-opacity="0.48"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- 1. Rigid Cell Wall (chamfered botanical polygon with cellulose layers & plasmodesmata notches) -->
+                <g class="org org-boundary" data-org="wall" tabindex="0" aria-label="Cell wall">
+                  <title>Cell wall (plant only)</title>
+                  <path d="M 88 18 L 332 18 Q 346 18 356 28 L 388 60 Q 398 70 398 84 L 398 226 Q 398 240 388 250 L 356 282 Q 346 292 332 292 L 88 292 Q 74 292 64 282 L 32 250 Q 22 240 22 226 L 22 84 Q 22 70 32 60 L 64 28 Q 74 18 88 18 Z"
+                        fill="var(--cell-wall-fill)" stroke="var(--cell-wall-stroke)" stroke-width="5"/>
+                  <path d="M 92 25 L 328 25 Q 340 25 348 33 L 380 65 Q 389 74 389 86 L 389 224 Q 389 236 380 245 L 348 277 Q 340 285 328 285 L 92 285 Q 80 285 72 277 L 40 245 Q 31 236 31 224 L 31 86 Q 31 74 40 65 L 72 33 Q 80 25 92 25 Z"
+                        fill="none" stroke="var(--cell-wall-inner)" stroke-width="2" opacity="0.8"/>
+                  <!-- Plasmodesmata pores along the rigid wall -->
+                  <g stroke="var(--cell-wall-stroke)" stroke-width="2" stroke-linecap="round" opacity="0.55">
+                    <line x1="210" y1="18" x2="210" y2="33"/>
+                    <line x1="210" y1="277" x2="210" y2="292"/>
+                    <line x1="22" y1="155" x2="37" y2="155"/>
+                    <line x1="383" y1="155" x2="398" y2="155"/>
+                  </g>
+                </g>
+
+                <!-- 2. Plasma Membrane (pressed snugly inside the cell wall) -->
+                <g class="org org-boundary" data-org="membrane" tabindex="0" aria-label="Plasma membrane">
+                  <title>Plasma membrane</title>
+                  <path d="M 95 34 L 325 34 Q 336 34 344 42 L 372 70 Q 380 78 380 89 L 380 221 Q 380 232 372 240 L 344 268 Q 336 276 325 276 L 95 276 Q 84 276 76 268 L 48 240 Q 40 232 40 221 L 40 89 Q 40 78 48 70 L 76 42 Q 84 34 95 34 Z"
+                        fill="var(--cell-mem-plant-fill)" stroke="var(--cell-mem-plant-stroke)" stroke-width="3.2"/>
+                </g>
+
+                <!-- 3. Cytoplasm -->
+                <g class="org org-boundary" data-org="cytoplasm" tabindex="0" aria-label="Cytoplasm">
+                  <title>Cytoplasm (cytosol)</title>
+                  <path d="M 97 38 L 323 38 Q 333 38 340 45 L 368 73 Q 375 80 375 90 L 375 220 Q 375 230 368 237 L 340 265 Q 333 272 323 272 L 97 272 Q 87 272 80 265 L 52 237 Q 45 230 45 220 L 45 90 Q 45 80 52 73 L 80 45 Q 87 38 97 38 Z"
+                        fill="url(#plant-cyto-grad)" stroke="none"/>
+                </g>
+
+                <!-- 4. Cytoskeleton -->
+                <g class="org org-internal" data-org="cytoskeleton" tabindex="0" aria-label="Cytoskeleton">
+                  <title>Cytoskeleton</title>
+                  <path class="hit-area" d="M 62 112 Q 134 198 206 256 M 88 248 Q 186 196 364 136 M 92 58 Q 192 98 314 68"/>
+                  <path d="M 62 112 Q 134 198 206 256" fill="none" stroke="var(--org-cytoskel-stroke)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.68"/>
+                  <path d="M 88 248 Q 186 196 364 136" fill="none" stroke="var(--org-cytoskel-stroke)" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.65"/>
+                  <path d="M 92 58 Q 192 98 314 68" fill="none" stroke="var(--org-cytoskel-stroke)" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.6"/>
+                </g>
+
+                <!-- 5. Large Central Vacuole (plant-characteristic water & storage sac) -->
+                <g class="org org-internal" data-org="vacuole" tabindex="0" aria-label="Central vacuole">
+                  <title>Central vacuole (large in plants)</title>
+                  <path d="M 226 112 C 266 106, 314 112, 328 144 C 340 174, 336 220, 312 242 C 288 262, 232 258, 208 234 C 190 215, 194 176, 202 146 C 208 124, 214 114, 226 112 Z"
+                        fill="url(#vacuole-grad)" stroke="var(--org-vacuole-stroke)" stroke-width="2.6"/>
+                  <!-- Water surface gloss highlight -->
+                  <path d="M 224 128 C 248 120, 286 122, 304 138" fill="none" stroke="var(--org-vacuole-shine)" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="220" cy="144" r="4" fill="var(--org-vacuole-shine)"/>
+                </g>
+
+                <!-- 6. Rough ER (wrapping the lower arc of the displaced nucleus) -->
+                <g class="org org-internal" data-org="rer" tabindex="0" aria-label="Rough endoplasmic reticulum">
+                  <title>Rough endoplasmic reticulum (RER)</title>
+                  <path class="hit-area" d="M 88 156 Q 130 182 172 156 M 86 172 Q 132 198 176 170"/>
+                  <path d="M 88 156 C 110 172, 148 172, 170 152" fill="none" stroke="var(--org-rer-stroke)" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M 88 156 C 110 172, 148 172, 170 152" fill="none" stroke="var(--org-rer-fill)" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M 84 169 C 112 187, 152 187, 176 164" fill="none" stroke="var(--org-rer-stroke)" stroke-width="6.5" stroke-linecap="round"/>
+                  <path d="M 84 169 C 112 187, 152 187, 176 164" fill="none" stroke="var(--org-rer-fill)" stroke-width="2.7" stroke-linecap="round"/>
+                  <path d="M 88 182 C 116 198, 152 198, 174 178" fill="none" stroke="var(--org-rer-stroke)" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M 88 182 C 116 198, 152 198, 174 178" fill="none" stroke="var(--org-rer-fill)" stroke-width="2.4" stroke-linecap="round"/>
+                  <g fill="var(--org-ribo-fill)">
+                    <circle cx="98" cy="164" r="2"/><circle cx="122" cy="171" r="2"/><circle cx="148" cy="168" r="2"/><circle cx="168" cy="156" r="2"/>
+                    <circle cx="96" cy="178" r="2"/><circle cx="126" cy="186" r="2"/><circle cx="154" cy="182" r="2"/><circle cx="174" cy="169" r="2"/>
+                    <circle cx="114" cy="194" r="2"/><circle cx="142" cy="195" r="2"/><circle cx="166" cy="186" r="2"/>
+                  </g>
+                </g>
+
+                <!-- 7. Smooth ER (tubular network below RER) -->
+                <g class="org org-internal" data-org="ser" tabindex="0" aria-label="Smooth endoplasmic reticulum">
+                  <title>Smooth endoplasmic reticulum (SER)</title>
+                  <path class="hit-area" d="M 68 202 Q 96 220 124 208 M 74 224 Q 102 240 126 226"/>
+                  <path d="M 68 206 C 78 198, 92 200, 98 210 C 104 220, 114 218, 122 208" fill="none" stroke="var(--org-ser-stroke)" stroke-width="6.8" stroke-linecap="round"/>
+                  <path d="M 68 206 C 78 198, 92 200, 98 210 C 104 220, 114 218, 122 208" fill="none" stroke="var(--org-ser-fill)" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M 76 226 C 86 234, 98 224, 106 234 C 114 242, 124 236, 128 226" fill="none" stroke="var(--org-ser-stroke)" stroke-width="6.5" stroke-linecap="round"/>
+                  <path d="M 76 226 C 86 234, 98 224, 106 234 C 114 242, 124 236, 128 226" fill="none" stroke="var(--org-ser-fill)" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M 88 204 L 86 234 M 108 212 L 106 238" fill="none" stroke="var(--org-ser-stroke)" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M 88 204 L 86 234 M 108 212 L 106 238" fill="none" stroke="var(--org-ser-fill)" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+
+                <!-- 8. Nucleus (displaced to upper-left by the large central vacuole) -->
+                <g class="org org-internal" data-org="nucleus" tabindex="0" aria-label="Nucleus">
+                  <title>Nucleus &amp; Nucleolus</title>
+                  <circle cx="126" cy="116" r="37" fill="url(#plant-nuc-grad)" stroke="var(--org-nucleus-env)" stroke-width="3"/>
+                  <circle cx="126" cy="116" r="32" fill="none" stroke="var(--cell-cyto-plant)" stroke-width="1.5" stroke-dasharray="5.5 4" opacity="0.82"/>
+                  <path d="M 106 108 Q 114 98 122 106 M 132 94 Q 144 102 140 112 M 114 134 Q 128 140 140 130" fill="none" stroke="var(--org-nucleolus)" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+                  <circle cx="132" cy="112" r="12.5" fill="var(--org-nucleolus)" opacity="0.88"/>
+                  <circle cx="128" cy="108" r="3.4" fill="#ffffff" opacity="0.25"/>
+                </g>
+
+                <!-- 9. Golgi Apparatus -->
+                <g class="org org-internal" data-org="golgi" tabindex="0" aria-label="Golgi apparatus">
+                  <title>Golgi apparatus</title>
+                  <path class="hit-area" d="M 138 224 Q 166 236 192 224 M 142 246 Q 166 256 188 246"/>
+                  <path d="M 140 220 Q 166 232 190 220" fill="none" stroke="var(--org-golgi-stroke)" stroke-width="6.8" stroke-linecap="round"/>
+                  <path d="M 140 220 Q 166 232 190 220" fill="none" stroke="var(--org-golgi-fill)" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M 136 232 Q 166 245 194 232" fill="none" stroke="var(--org-golgi-stroke)" stroke-width="6.8" stroke-linecap="round"/>
+                  <path d="M 136 232 Q 166 245 194 232" fill="none" stroke="var(--org-golgi-fill)" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M 142 244 Q 166 256 190 244" fill="none" stroke="var(--org-golgi-stroke)" stroke-width="6.2" stroke-linecap="round"/>
+                  <path d="M 142 244 Q 166 256 190 244" fill="none" stroke="var(--org-golgi-fill)" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 150 255 Q 166 263 182 255" fill="none" stroke="var(--org-golgi-stroke)" stroke-width="5.6" stroke-linecap="round"/>
+                  <path d="M 150 255 Q 166 263 182 255" fill="none" stroke="var(--org-golgi-fill)" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="130" cy="242" r="3.8" fill="var(--org-golgi-fill)" stroke="var(--org-golgi-stroke)" stroke-width="1.6"/>
+                  <circle cx="198" cy="244" r="3.5" fill="var(--org-golgi-fill)" stroke="var(--org-golgi-stroke)" stroke-width="1.6"/>
+                </g>
+
+                <!-- 10. Chloroplasts (three plant-only plastids with stacked thylakoid grana) -->
+                <g class="org org-internal" data-org="chloro" tabindex="0" aria-label="Chloroplasts">
+                  <title>Chloroplast (plant only)</title>
+                  <!-- Chloroplast 1 (top-center) -->
+                  <g transform="translate(242, 68) rotate(4)">
+                    <ellipse cx="0" cy="0" rx="29" ry="14.5" fill="var(--org-chloro-fill)" stroke="var(--org-chloro-stroke)" stroke-width="2.4"/>
+                    <ellipse cx="0" cy="0" rx="24.5" ry="10.8" fill="none" stroke="var(--org-chloro-stroke)" stroke-width="1" opacity="0.45"/>
+                    <!-- Stroma lamella connecting grana -->
+                    <line x1="-16" y1="0" x2="16" y2="0" stroke="var(--org-chloro-grana)" stroke-width="1.5"/>
+                    <!-- 3 stacked thylakoid grana -->
+                    <g fill="var(--org-chloro-grana)">
+                      <rect x="-18" y="-6.5" width="9" height="3" rx="1.5"/><rect x="-18" y="-2" width="9" height="3" rx="1.5"/><rect x="-18" y="2.5" width="9" height="3" rx="1.5"/>
+                      <rect x="-4.5" y="-7.5" width="9" height="3" rx="1.5"/><rect x="-4.5" y="-3" width="9" height="3" rx="1.5"/><rect x="-4.5" y="1.5" width="9" height="3" rx="1.5"/><rect x="-4.5" y="5.5" width="9" height="2.6" rx="1.3"/>
+                      <rect x="9" y="-6.5" width="9" height="3" rx="1.5"/><rect x="9" y="-2" width="9" height="3" rx="1.5"/><rect x="9" y="2.5" width="9" height="3" rx="1.5"/>
+                    </g>
+                  </g>
+                  <!-- Chloroplast 2 (top-right) -->
+                  <g transform="translate(332, 92) rotate(36)">
+                    <ellipse cx="0" cy="0" rx="26" ry="13" fill="var(--org-chloro-fill)" stroke="var(--org-chloro-stroke)" stroke-width="2.2"/>
+                    <line x1="-14" y1="0" x2="14" y2="0" stroke="var(--org-chloro-grana)" stroke-width="1.4"/>
+                    <g fill="var(--org-chloro-grana)">
+                      <rect x="-15" y="-5.5" width="8" height="2.6" rx="1.3"/><rect x="-15" y="-1.5" width="8" height="2.6" rx="1.3"/><rect x="-15" y="2.5" width="8" height="2.6" rx="1.3"/>
+                      <rect x="-4" y="-6.5" width="8" height="2.6" rx="1.3"/><rect x="-4" y="-2.5" width="8" height="2.6" rx="1.3"/><rect x="-4" y="1.5" width="8" height="2.6" rx="1.3"/>
+                      <rect x="7" y="-5.5" width="8" height="2.6" rx="1.3"/><rect x="7" y="-1.5" width="8" height="2.6" rx="1.3"/><rect x="7" y="2.5" width="8" height="2.6" rx="1.3"/>
+                    </g>
+                  </g>
+                  <!-- Chloroplast 3 (left side) -->
+                  <g transform="translate(66, 152) rotate(-84)">
+                    <ellipse cx="0" cy="0" rx="24" ry="12" fill="var(--org-chloro-fill)" stroke="var(--org-chloro-stroke)" stroke-width="2.2"/>
+                    <line x1="-12" y1="0" x2="12" y2="0" stroke="var(--org-chloro-grana)" stroke-width="1.4"/>
+                    <g fill="var(--org-chloro-grana)">
+                      <rect x="-13" y="-5" width="7" height="2.4" rx="1.2"/><rect x="-13" y="-1.2" width="7" height="2.4" rx="1.2"/><rect x="-13" y="2.4" width="7" height="2.4" rx="1.2"/>
+                      <rect x="-3.5" y="-5.5" width="7" height="2.4" rx="1.2"/><rect x="-3.5" y="-1.5" width="7" height="2.4" rx="1.2"/><rect x="-3.5" y="2.5" width="7" height="2.4" rx="1.2"/>
+                      <rect x="6" y="-5" width="7" height="2.4" rx="1.2"/><rect x="6" y="-1.2" width="7" height="2.4" rx="1.2"/><rect x="6" y="2.4" width="7" height="2.4" rx="1.2"/>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- 11. Mitochondria (plants ALSO run cellular respiration!) -->
+                <g class="org org-internal" data-org="mito" tabindex="0" aria-label="Mitochondria">
+                  <title>Mitochondrion</title>
+                  <g transform="translate(174, 64) rotate(-14)">
+                    <rect x="-22" y="-10.5" width="44" height="21" rx="10.5" fill="var(--org-mito-fill)" stroke="var(--org-mito-stroke)" stroke-width="2.1"/>
+                    <path d="M -15 0 C -12 -6.5, -8 -6.5, -7 0 C -6 6.5, -2 6.5, -1 0 C 0 -6.5, 4 -6.5, 5 0 C 6 6.5, 10 6.5, 15 0" fill="none" stroke="var(--org-mito-cristae)" stroke-width="1.9" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(354, 184) rotate(-84)">
+                    <rect x="-23" y="-10.5" width="46" height="21" rx="10.5" fill="var(--org-mito-fill)" stroke="var(--org-mito-stroke)" stroke-width="2.1"/>
+                    <path d="M -16 0 C -13 -6.5, -8 -6.5, -7 0 C -6 6.5, -2 6.5, -1 0 C 0 -6.5, 4 -6.5, 5 0 C 6 6.5, 10 6.5, 16 0" fill="none" stroke="var(--org-mito-cristae)" stroke-width="1.9" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <!-- 12. Peroxisomes -->
+                <g class="org org-internal" data-org="perox" tabindex="0" aria-label="Peroxisomes">
+                  <title>Peroxisome (microbody)</title>
+                  <g>
+                    <circle cx="184" cy="126" r="9.5" fill="var(--org-perox-fill)" stroke="var(--org-perox-stroke)" stroke-width="2"/>
+                    <rect x="181" y="123" width="6" height="6" rx="1.2" fill="var(--org-perox-stroke)" opacity="0.58" transform="rotate(18 184 126)"/>
+                  </g>
+                  <g>
+                    <circle cx="286" cy="96" r="8.5" fill="var(--org-perox-fill)" stroke="var(--org-perox-stroke)" stroke-width="1.9"/>
+                    <rect x="283.5" y="93.5" width="5" height="5" rx="1" fill="var(--org-perox-stroke)" opacity="0.58" transform="rotate(24 286 96)"/>
+                  </g>
+                </g>
+
+                <!-- 13. Free Ribosomes -->
+                <g class="org org-internal" data-org="ribo" tabindex="0" aria-label="Free ribosomes">
+                  <title>Ribosomes (free in cytosol)</title>
+                  <circle cx="74" cy="84" r="14" fill="transparent"/>
+                  <circle cx="192" cy="204" r="13" fill="transparent"/>
+                  <circle cx="338" cy="242" r="14" fill="transparent"/>
+                  <g fill="var(--org-ribo-fill)">
+                    <circle cx="68" cy="82" r="2.5"/><circle cx="76" cy="78" r="2.5"/><circle cx="80" cy="86" r="2.5"/><circle cx="71" cy="91" r="2.5"/>
+                    <circle cx="187" cy="202" r="2.4"/><circle cx="194" cy="199" r="2.4"/><circle cx="196" cy="208" r="2.4"/>
+                    <circle cx="333" cy="239" r="2.5"/><circle cx="342" cy="237" r="2.5"/><circle cx="341" cy="246" r="2.5"/>
+                  </g>
+                </g>
+
+                <!-- Optional study labels (toggled via Show labels) -->
+                <g class="org-labels" aria-hidden="true">
+                  <line class="lbl-line" x1="88" y1="22" x2="62" y2="14"/>
+                  <rect class="lbl-pill" x="8" y="6" width="66" height="17" rx="8.5"/>
+                  <text class="lbl-txt" x="41" y="17.5" text-anchor="middle">Cell wall</text>
+
+                  <line class="lbl-line" x1="174" y1="54" x2="164" y2="24"/>
+                  <rect class="lbl-pill" x="115" y="6" width="90" height="17" rx="8.5"/>
+                  <text class="lbl-txt" x="160" y="17.5" text-anchor="middle">Mitochondrion</text>
+
+                  <line class="lbl-line" x1="254" y1="54" x2="278" y2="24"/>
+                  <rect class="lbl-pill" x="240" y="6" width="78" height="17" rx="8.5"/>
+                  <text class="lbl-txt" x="279" y="17.5" text-anchor="middle">Chloroplast</text>
+
+                  <rect class="lbl-pill" x="98" y="88" width="56" height="17" rx="8.5"/>
+                  <text class="lbl-txt" x="126" y="99.5" text-anchor="middle">Nucleus</text>
+
+                  <rect class="lbl-pill" x="215" y="176" width="100" height="18" rx="9"/>
+                  <text class="lbl-txt" x="265" y="188" text-anchor="middle">Central vacuole</text>
+
+                  <line class="lbl-line" x1="106" y1="184" x2="48" y2="206"/>
+                  <rect class="lbl-pill" x="6" y="198" width="64" height="17" rx="8.5"/>
+                  <text class="lbl-txt" x="38" y="209.5" text-anchor="middle">Rough ER</text>
+
+                  <line class="lbl-line" x1="86" y1="234" x2="54" y2="266"/>
+                  <rect class="lbl-pill" x="10" y="264" width="72" height="17" rx="8.5"/>
+                  <text class="lbl-txt" x="46" y="275.5" text-anchor="middle">Smooth ER</text>
+
+                  <line class="lbl-line" x1="166" y1="258" x2="166" y2="282"/>
+                  <rect class="lbl-pill" x="116" y="280" width="100" height="17" rx="8.5"/>
+                  <text class="lbl-txt" x="166" y="291.5" text-anchor="middle">Golgi apparatus</text>
+
+                  <line class="lbl-line" x1="378" y1="230" x2="386" y2="274"/>
+                  <rect class="lbl-pill" x="338" y="274" width="74" height="17" rx="8.5"/>
+                  <text class="lbl-txt" x="375" y="285.5" text-anchor="middle">Membrane</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- ORGANELLE INSPECTOR PANEL -->
+          <div id="org-panel" class="bg-surface-container-lowest border border-outline-variant/80 rounded-2xl p-5 min-h-[220px] flex flex-col justify-between shadow-sm"></div>
         </div>
-        <div id="org-chips" class="flex flex-wrap gap-2 mt-4"></div>
+
+        <!-- Quick structural comparison bar -->
+        <div class="grid sm:grid-cols-3 gap-2 mt-4 text-xs">
+          <div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-3 py-2">
+            <span class="font-fredoka font-semibold text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-sm">eco</span>Plant-only</span>
+            <p class="text-on-surface-variant mt-0.5">Cell wall, chloroplasts, large central vacuole</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-3 py-2">
+            <span class="font-fredoka font-semibold text-primary flex items-center gap-1"><span class="material-symbols-outlined text-sm">pets</span>Mainly animal</span>
+            <p class="text-on-surface-variant mt-0.5">Lysosomes &amp; flexible irregular cell membrane</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-3 py-2">
+            <span class="font-fredoka font-semibold text-on-surface flex items-center gap-1"><span class="material-symbols-outlined text-sm">hub</span>Shared eukaryotic</span>
+            <p class="text-on-surface-variant mt-0.5">Nucleus, ER, Golgi, mitochondria, ribosomes, peroxisomes, cytoskeleton</p>
+          </div>
+        </div>
+
+        <!-- Organelle jump chips -->
+        <div class="mt-4">
+          <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-2">Jump to an organelle</p>
+          <div id="org-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
       </div>
       <div class="callout callout-key"><span class="material-symbols-outlined">lightbulb</span><div><p class="callout-title">Key Concept</p><p>Mitochondria and chloroplasts both have a <strong>double membrane</strong> and their <strong>own DNA</strong>. Both are believed to have originated as captured bacteria (the endosymbiotic theory).</p></div></div>
     </section>
@@ -1292,20 +1870,132 @@ const CELL_CMP = {
 };
 
 const ORGANELLES = {
-  membrane: ["Plasma membrane", "Both", "A lipid/protein/carbohydrate complex that forms a barrier and holds transport and signaling systems."],
-  nucleus: ["Nucleus", "Both", "Double membrane around the chromosomes and nucleolus. Pores allow controlled exchange with the cytoplasm. The <strong>nucleolus</strong> makes the RNA of ribosomes."],
-  mito: ["Mitochondrion", "Both", "Double membrane folded into <strong>cristae</strong>. Produces energy (ATP) through metabolism. Has its own DNA; believed to have originated as a captured bacterium."],
-  chloro: ["Chloroplast (plastid)", "Plant only", "Double membrane with stacked <strong>thylakoid</strong> membranes. Runs photosynthesis, trapping light energy to make sugars. Has its own DNA; also believed to be a captured bacterium."],
-  rer: ["Rough endoplasmic reticulum (RER)", "Both", "Network of membrane channels studded with ribosomes (the 'rough' look). Makes proteins for secretion or for membranes."],
-  ribo: ["Ribosomes", "Both", "Protein + RNA complex that carries out <strong>protein synthesis</strong>. Not membrane-bound, so prokaryotes have them too."],
-  ser: ["Smooth endoplasmic reticulum (SER)", "Both", "Membrane channels without ribosomes. Site of lipid synthesis and metabolism; contains enzymes that detoxify drugs and pesticides."],
-  golgi: ["Golgi apparatus", "Both", "Stacked membranes. Vesicles bring proteins from the RER; the Golgi processes them to mature form and ships them to the membrane or out of the cell."],
-  lyso: ["Lysosome", "Mainly animal", "Membrane-bound sac that degrades proteins and membranes and helps digest material taken in by the cell."],
-  perox: ["Peroxisome (microbody)", "Both", "Produces and breaks down hydrogen peroxide (H<sub>2</sub>O<sub>2</sub>), a toxic by-product of metabolism."],
-  vacuole: ["Central vacuole", "Plant (large)", "Membrane-bound sac holding water and storage materials in plants."],
-  wall: ["Cell wall", "Plant only", "Rigid wall outside the plasma membrane that gives plant cells their shape."],
-  cytoplasm: ["Cytoplasm", "Both", "Everything inside the plasma membrane except the nucleus. Its liquid part is the <strong>cytosol</strong>, which houses the organelles."],
-  cytoskeleton: ["Cytoskeleton", "Both", "Protein filaments (microtubules, microfilaments) in the cytosol. Gives the cell its shape and allows movement."]
+  nucleus: {
+    name: "Nucleus",
+    scope: "Both",
+    inAnimal: true,
+    inPlant: true,
+    swatch: "var(--org-nucleus-env)",
+    focus: "DNA storage, replication & ribosome RNA assembly",
+    desc: "Double membrane around the chromosomes and nucleolus. Nuclear pores allow controlled exchange with the cytoplasm. The <strong>nucleolus</strong> makes the RNA of ribosomes."
+  },
+  membrane: {
+    name: "Plasma membrane",
+    scope: "Both",
+    inAnimal: true,
+    inPlant: true,
+    swatch: "var(--cell-mem-animal-stroke)",
+    focus: "Selective barrier, transport & cell signaling",
+    desc: "A lipid/protein/carbohydrate bilayer complex that forms a selective barrier and holds transport channels and signaling receptors. Flexible in animal cells; pressed against the cell wall in plants."
+  },
+  wall: {
+    name: "Cell wall",
+    scope: "Plant only",
+    inAnimal: false,
+    inPlant: true,
+    swatch: "var(--cell-wall-stroke)",
+    focus: "Cellulose structural rigidity & osmotic protection",
+    desc: "Rigid cellulose-rich wall outside the plasma membrane that gives plant cells their faceted shape and prevents bursting when water enters."
+  },
+  chloro: {
+    name: "Chloroplast (plastid)",
+    scope: "Plant only",
+    inAnimal: false,
+    inPlant: true,
+    swatch: "var(--org-chloro-fill)",
+    focus: "Photosynthesis (light energy → sugars)",
+    desc: "Double membrane with stacked <strong>thylakoid</strong> membranes (grana). Runs photosynthesis, trapping light energy to make sugars. Has its own DNA; also believed to have originated as a captured bacterium."
+  },
+  vacuole: {
+    name: "Central vacuole",
+    scope: "Plant (large)",
+    inAnimal: false,
+    inPlant: true,
+    swatch: "var(--org-vacuole-stroke)",
+    focus: "Water storage, turgor pressure & ion balance",
+    desc: "Large membrane-bound sac holding water, ions, and storage materials in plants. Often fills most of the cell volume, pushing the nucleus to the side and maintaining upright turgor pressure."
+  },
+  mito: {
+    name: "Mitochondrion",
+    scope: "Both",
+    inAnimal: true,
+    inPlant: true,
+    swatch: "var(--org-mito-fill)",
+    focus: "Cellular respiration & ATP production",
+    desc: "Double membrane folded into <strong>cristae</strong>. Produces energy (ATP) through metabolism in both animal and plant cells. Has its own DNA; believed to have originated as a captured bacterium."
+  },
+  rer: {
+    name: "Rough ER (RER)",
+    scope: "Both",
+    inAnimal: true,
+    inPlant: true,
+    swatch: "var(--org-rer-stroke)",
+    focus: "Synthesis & folding of secretory/membrane proteins",
+    desc: "Network of membrane channels continuous with the nuclear envelope and studded with ribosomes (the 'rough' look). Makes proteins for secretion or for membranes."
+  },
+  ser: {
+    name: "Smooth ER (SER)",
+    scope: "Both",
+    inAnimal: true,
+    inPlant: true,
+    swatch: "var(--org-ser-stroke)",
+    focus: "Lipid synthesis & drug/toxin detoxification",
+    desc: "Tubular membrane channels without ribosomes. Site of lipid synthesis and metabolism; contains enzymes that detoxify drugs and pesticides."
+  },
+  golgi: {
+    name: "Golgi apparatus",
+    scope: "Both",
+    inAnimal: true,
+    inPlant: true,
+    swatch: "var(--org-golgi-stroke)",
+    focus: "Protein modification, sorting & vesicular shipping",
+    desc: "Stacked flattened membranes. Vesicles bring proteins from the RER; the Golgi modifies them to mature form and ships them to the membrane or out of the cell."
+  },
+  ribo: {
+    name: "Ribosomes",
+    scope: "Both",
+    inAnimal: true,
+    inPlant: true,
+    swatch: "var(--org-ribo-fill)",
+    focus: "Translation (amino acids → polypeptides)",
+    desc: "Protein + RNA complex that carries out <strong>protein synthesis</strong>. Not membrane-bound, so prokaryotes have them too. Found free in the cytosol or attached to the rough ER."
+  },
+  lyso: {
+    name: "Lysosome",
+    scope: "Mainly animal",
+    inAnimal: true,
+    inPlant: false,
+    swatch: "var(--org-lyso-fill)",
+    focus: "Hydrolytic digestion & cellular recycling",
+    desc: "Membrane-bound sac packed with digestive enzymes that degrades worn-out proteins and membranes and digests material taken in by the cell. (In plants, the central vacuole handles most recycling.)"
+  },
+  perox: {
+    name: "Peroxisome (microbody)",
+    scope: "Both",
+    inAnimal: true,
+    inPlant: true,
+    swatch: "var(--org-perox-fill)",
+    focus: "Oxidation & H₂O₂ breakdown (catalase)",
+    desc: "Oxidative microbody that produces and breaks down hydrogen peroxide (H<sub>2</sub>O<sub>2</sub>), a toxic by-product of metabolism, converting it safely into water and oxygen."
+  },
+  cytoplasm: {
+    name: "Cytoplasm",
+    scope: "Both",
+    inAnimal: true,
+    inPlant: true,
+    swatch: "var(--cell-mem-animal-fill)",
+    focus: "Aqueous reaction medium (e.g., glycolysis)",
+    desc: "Everything inside the plasma membrane except the nucleus. Its liquid part is the <strong>cytosol</strong>, which houses the organelles and hosts core pathways like glycolysis."
+  },
+  cytoskeleton: {
+    name: "Cytoskeleton",
+    scope: "Both",
+    inAnimal: true,
+    inPlant: true,
+    swatch: "var(--org-cytoskel-stroke)",
+    focus: "Structural scaffolding & intracellular transport",
+    desc: "Protein filaments (microtubules, microfilaments) threading through the cytosol. Gives the cell its shape, anchors organelles, and guides cell and vesicle movement."
+  }
 };
 
 const RXNS = [
@@ -1527,81 +2217,223 @@ window.addEventListener("scroll", () => {
 const funcContainer = $("#func-sorter");
 FUNC_SORT.forEach((item, i) => {
   const el = document.createElement("div");
-  el.className = "flex items-center gap-3 bg-surface-container rounded-xl p-3";
-  el.innerHTML = `<span class="font-fredoka font-bold w-8 text-center">${i+1}</span><span class="flex-1 text-sm">${item.p}</span><select class="func-sel bg-surface-container-high border border-outline-variant rounded-xl px-3 py-1.5 text-sm font-quicksand" data-idx="${i}"><option value="">– Pick –</option>${FUNC_LABELS.map((l, j) => `<option value="${j}">${l}</option>`).join("")}</select>`;
+  el.className = "bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-3";
+  el.innerHTML = `<div class="flex flex-wrap items-center gap-3"><span class="font-fredoka font-bold w-6 text-center text-primary">${i+1}</span><span class="flex-1 min-w-[180px] text-sm">${item.p}</span><select class="func-sel bg-surface-container-high border border-outline-variant rounded-xl px-3 py-1.5 text-sm font-quicksand text-on-surface" data-idx="${i}"><option value="">– Pick –</option>${FUNC_LABELS.map((l, j) => `<option value="${j}">${l}</option>`).join("")}</select></div>`;
   funcContainer.appendChild(el);
 });
 funcContainer.addEventListener("change", e => {
   if (!e.target.matches(".func-sel")) return;
+  const card = e.target.closest(".bg-surface-container-lowest");
+  const old = card.querySelector(".func-fb");
+  if (old) old.remove();
+  if (e.target.value === "") return;
   const idx = parseInt(e.target.dataset.idx, 10);
   const val = parseInt(e.target.value, 10);
   const item = FUNC_SORT[idx];
+  const isRight = val === item.a;
   const fb = document.createElement("div");
-  fb.className = `mt-1 text-xs ${val===item.a?"text-secondary-container":"text-error-container"}`;
-  fb.textContent = val===item.a ? "✓ " + item.why : "✗ " + item.why;
-  const old = e.target.parentElement.querySelector(".func-fb");
-  if (old) old.remove();
-  e.target.parentElement.appendChild(fb);
-  fb.classList.add("func-fb");
+  fb.className = `func-fb mt-2 text-xs rounded-lg px-3 py-1.5 font-medium ${isRight ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container"}`;
+  fb.textContent = (isRight ? "✓ " : "✗ ") + item.why;
+  card.appendChild(fb);
 });
 
 /* ---- Comparison toggle: cat/anabolic ---- */
 const metaPanel = $("#meta-panel");
 function renderMeta(kind) {
-  metaPanel.innerHTML = META[kind].map(([name, desc]) => `<div class="bg-surface-container rounded-xl p-4"><p class="font-fredoka font-semibold">${name}</p><p class="text-sm text-on-surface-variant mt-1">${desc}</p></div>`).join("");
+  metaPanel.innerHTML = META[kind].map(([name, desc]) => `<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-4"><p class="font-fredoka font-semibold">${name}</p><p class="text-sm text-on-surface-variant mt-1">${desc}</p></div>`).join("");
+  $$("#s2 .seg-btn").forEach(x => {
+    const active = x.dataset.meta === kind;
+    x.classList.toggle("bg-primary", active);
+    x.classList.toggle("text-on-primary", active);
+    x.classList.toggle("shadow-sm", active);
+    x.setAttribute("aria-selected", active ? "true" : "false");
+  });
 }
-$$("#s2 .seg-btn").forEach(b => b.addEventListener("click", () => {
-  $$("#s2 .seg-btn").forEach(x => x.classList.remove("bg-primary","text-on-primary","shadow-sm"));
-  b.classList.add("bg-primary","text-on-primary","shadow-sm");
-  renderMeta(b.dataset.meta);
-}));
+$$("#s2 .seg-btn").forEach(b => b.addEventListener("click", () => renderMeta(b.dataset.meta)));
 renderMeta("cat");
 
 /* ---- Cell comparison toggle ---- */
 const cellPanel = $("#cell-compare");
 function renderCell(kind) {
   const d = CELL_CMP[kind];
-  cellPanel.innerHTML = `<div class="bg-surface-container rounded-xl p-4"><p class="font-fredoka font-semibold text-lg">${d.title}</p><p class="text-sm text-on-surface-variant mb-3">${d.ex}</p><table class="qm-table w-full">${d.rows.map(([l,r]) => `<tr><td class="font-medium">${l}</td><td>${r}</td></tr>`).join("")}</table></div>`;
+  cellPanel.innerHTML = `<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-4"><p class="font-fredoka font-semibold text-lg">${d.title}</p><p class="text-sm text-on-surface-variant mb-3">${d.ex}</p><table class="qm-table w-full">${d.rows.map(([l,r]) => `<tr><td class="font-medium">${l}</td><td>${r}</td></tr>`).join("")}</table></div>`;
+  $$("#s4 .seg-btn[data-cell]").forEach(x => {
+    const active = x.dataset.cell === kind;
+    x.classList.toggle("bg-primary", active);
+    x.classList.toggle("text-on-primary", active);
+    x.classList.toggle("shadow-sm", active);
+    x.setAttribute("aria-selected", active ? "true" : "false");
+  });
 }
-$$("#s4 .seg-btn[data-cell]").forEach(b => b.addEventListener("click", () => {
-  $$("#s4 .seg-btn[data-cell]").forEach(x => x.classList.remove("bg-primary","text-on-primary","shadow-sm"));
-  b.classList.add("bg-primary","text-on-primary","shadow-sm");
-  renderCell(b.dataset.cell);
-}));
+$$("#s4 .seg-btn[data-cell]").forEach(b => b.addEventListener("click", () => renderCell(b.dataset.cell)));
 renderCell("pro");
 
-/* ---- Organelle explorer ---- */
+/* ---- Organelle explorer (Animal, Plant, & Side-by-Side Compare) ---- */
 const orgPanel = $("#org-panel");
 const orgChips = $("#org-chips");
-Object.values(ORGANELLES).forEach(o => {
-  const chip = document.createElement("span");
-  chip.className = "chip bg-surface-container-high border border-outline-variant rounded-full px-3 py-1 text-sm font-fredoka cursor-pointer hover:bg-surface-container";
-  chip.textContent = o[0];
-  chip.dataset.org = o[0].toLowerCase().replace(/[^a-z]+/g, "-");
+const animalStage = $("#stage-animal");
+const plantStage = $("#stage-plant");
+const animalSvg = $("#animal-cell-svg");
+const plantSvg = $("#plant-cell-svg");
+const explorerGrid = $("#cell-explorer-grid");
+const stagesWrap = $("#cell-stages-wrap");
+const hoverTagAnimal = $("#hover-tag-animal");
+const hoverTagPlant = $("#hover-tag-plant");
+const labelToggleBtn = $("#toggle-cell-labels");
+
+let activeCellMode = "animal";
+let activeOrgKey = "nucleus";
+let labelsVisible = false;
+
+Object.entries(ORGANELLES).forEach(([key, o]) => {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "chip inline-flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1 text-xs font-fredoka font-medium text-on-surface";
+  chip.dataset.org = key;
+  const tag = !o.inAnimal ? `<span class="text-[10px] opacity-75">· Plant</span>` : !o.inPlant ? `<span class="text-[10px] opacity-75">· Animal</span>` : "";
+  chip.innerHTML = `<span class="w-2.5 h-2.5 rounded-full shrink-0 border border-black/15" style="background:${o.swatch}"></span><span>${o.name}</span>${tag}`;
   orgChips.appendChild(chip);
 });
-function highlightOrg(key) {
+
+function setCellMode(mode) {
+  activeCellMode = mode;
+  $$("#s4 .seg-btn[data-ctype]").forEach(x => {
+    const active = x.dataset.ctype === mode;
+    x.classList.toggle("bg-primary", active);
+    x.classList.toggle("text-on-primary", active);
+    x.classList.toggle("shadow-sm", active);
+    x.setAttribute("aria-selected", active ? "true" : "false");
+  });
+
+  if (mode === "animal") {
+    animalStage.classList.remove("hidden");
+    plantStage.classList.add("hidden");
+    explorerGrid.className = "grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-4 mt-4 items-start";
+    stagesWrap.className = "grid grid-cols-1 gap-3";
+  } else if (mode === "plant") {
+    animalStage.classList.add("hidden");
+    plantStage.classList.remove("hidden");
+    explorerGrid.className = "grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-4 mt-4 items-start";
+    stagesWrap.className = "grid grid-cols-1 gap-3";
+  } else {
+    animalStage.classList.remove("hidden");
+    plantStage.classList.remove("hidden");
+    explorerGrid.className = "grid grid-cols-1 gap-4 mt-4 items-start";
+    stagesWrap.className = "grid md:grid-cols-2 gap-3";
+  }
+  highlightOrg(activeOrgKey, { autoSwitch: false });
+}
+
+function highlightOrg(key, opts = { autoSwitch: false }) {
   const org = ORGANELLES[key];
   if (!org) return;
-  orgPanel.innerHTML = `<p class="font-fredoka font-semibold text-lg">${org[0]}</p><p class="text-sm text-on-surface-variant mt-1">${org[2]}</p>`;
-  $$("#cell-svg .org").forEach(el => el.classList.toggle("org-highlight", el.dataset.org === key));
-}
-$("#cell-svg").addEventListener("click", e => {
-  const el = e.target.closest(".org");
-  if (el) highlightOrg(el.dataset.org);
-});
-orgChips.addEventListener("click", e => {
-  if (e.target.matches(".chip")) {
-    const key = e.target.dataset.org;
-    const match = Object.keys(ORGANELLES).find(k => ORGANELLES[k][0].toLowerCase().replace(/[^a-z]+/g, "-") === key);
-    if (match) highlightOrg(match);
+  let switchNotice = "";
+
+  if (opts.autoSwitch && activeCellMode !== "compare") {
+    if (activeCellMode === "animal" && !org.inAnimal && org.inPlant) {
+      activeCellMode = "plant";
+      setCellMode("plant");
+      switchNotice = "Switched to Plant cell to highlight this structure.";
+    } else if (activeCellMode === "plant" && !org.inPlant && org.inAnimal) {
+      activeCellMode = "animal";
+      setCellMode("animal");
+      switchNotice = "Switched to Animal cell to highlight this structure.";
+    }
   }
+  activeOrgKey = key;
+
+  const badgeClass = !org.inAnimal
+    ? "bg-secondary-container text-on-secondary-container"
+    : !org.inPlant
+      ? "bg-primary-container text-on-primary-container"
+      : "bg-surface-container-high text-on-surface-variant";
+
+  const missingInView = (activeCellMode === "animal" && !org.inAnimal) || (activeCellMode === "plant" && !org.inPlant);
+  const altMode = !org.inAnimal ? "plant" : "animal";
+  const altLabel = !org.inAnimal ? "Switch to Plant cell" : "Switch to Animal cell";
+
+  orgPanel.innerHTML = `
+    <div>
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-4 h-4 rounded-full shrink-0 border border-black/15 shadow-sm" style="background:${org.swatch}"></span>
+          <p class="font-fredoka font-bold text-lg leading-snug text-on-surface">${org.name}</p>
+        </div>
+        <span class="${badgeClass} font-fredoka text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0">${org.scope}</span>
+      </div>
+      <p class="text-sm text-on-surface-variant mt-3 leading-relaxed">${org.desc}</p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-outline-variant/60 space-y-2">
+      <p class="text-xs text-on-surface-variant flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-base text-primary">biotech</span>
+        <span><strong class="text-on-surface">Biochemical role:</strong> ${org.focus}</span>
+      </p>
+      ${switchNotice ? `<p class="text-xs font-fredoka text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-sm">swap_horiz</span>${switchNotice}</p>` : ""}
+      ${missingInView ? `<button type="button" id="org-switch-btn" class="squish-btn mt-1 inline-flex items-center gap-1.5 text-xs font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-3 py-1.5"><span class="material-symbols-outlined text-sm">visibility</span>${altLabel}</button>` : ""}
+    </div>
+  `;
+
+  const switchBtn = $("#org-switch-btn");
+  if (switchBtn) switchBtn.addEventListener("click", () => setCellMode(altMode));
+
+  [animalSvg, plantSvg].forEach(svg => {
+    const isBoundary = key === "membrane" || key === "wall" || key === "cytoplasm";
+    svg.classList.toggle("has-selection", !isBoundary);
+    svg.querySelectorAll(".org").forEach(el => {
+      el.classList.toggle("org-highlight", el.dataset.org === key);
+    });
+  });
+
+  $$("#org-chips .chip").forEach(ch => {
+    ch.classList.toggle("chip-active", ch.dataset.org === key);
+  });
+}
+
+function bindCellSvg(svg, tagEl, defaultCaption) {
+  svg.addEventListener("click", e => {
+    const el = e.target.closest(".org");
+    if (el) highlightOrg(el.dataset.org, { autoSwitch: false });
+  });
+  svg.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      const el = e.target.closest(".org");
+      if (el) {
+        e.preventDefault();
+        highlightOrg(el.dataset.org, { autoSwitch: false });
+      }
+    }
+  });
+  svg.addEventListener("mouseover", e => {
+    const el = e.target.closest(".org");
+    if (el && ORGANELLES[el.dataset.org]) {
+      tagEl.textContent = `Click to inspect: ${ORGANELLES[el.dataset.org].name}`;
+    }
+  });
+  svg.addEventListener("mouseleave", () => {
+    tagEl.textContent = defaultCaption;
+  });
+}
+
+bindCellSvg(animalSvg, hoverTagAnimal, "Flexible membrane · No cell wall");
+bindCellSvg(plantSvg, hoverTagPlant, "Cell wall · Chloroplasts · Large vacuole");
+
+orgChips.addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (chip) highlightOrg(chip.dataset.org, { autoSwitch: true });
 });
-$$("#s4 .seg-btn[data-ctype]").forEach(b => b.addEventListener("click", () => {
-  $$("#s4 .seg-btn[data-ctype]").forEach(x => x.classList.remove("bg-primary","text-on-primary","shadow-sm"));
-  b.classList.add("bg-primary","text-on-primary","shadow-sm");
-  $$("#cell-svg .plant-only").forEach(el => el.style.display = b.dataset.ctype === "plant" ? "" : "none");
-}));
+
+$$("#s4 .seg-btn[data-ctype]").forEach(b => b.addEventListener("click", () => setCellMode(b.dataset.ctype)));
+
+labelToggleBtn.addEventListener("click", () => {
+  labelsVisible = !labelsVisible;
+  [animalSvg, plantSvg].forEach(svg => svg.classList.toggle("show-labels", labelsVisible));
+  labelToggleBtn.setAttribute("aria-pressed", labelsVisible ? "true" : "false");
+  labelToggleBtn.classList.toggle("bg-primary-container", labelsVisible);
+  labelToggleBtn.classList.toggle("text-on-primary-container", labelsVisible);
+  labelToggleBtn.querySelector("span:last-child").textContent = labelsVisible ? "Hide labels" : "Show labels";
+});
+
+setCellMode("animal");
 highlightOrg("nucleus");
 
 /* ---- Reaction type walker ---- */
@@ -1701,94 +2533,116 @@ updatePh();
 function norm(s) { return (s||"").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, ""); }
 function gradeFitb(ans, accepted) { return accepted.map(norm).includes(norm(ans)); }
 
+function optionStateClasses(done, isCorrectOpt, isSelected) {
+  if (!done) return "border-outline-variant/60 bg-surface-container-lowest hover:border-primary";
+  if (isCorrectOpt) return "border-secondary bg-secondary-container text-on-secondary-container font-semibold";
+  if (isSelected) return "border-error bg-error-container text-on-error-container";
+  return "border-outline-variant/40 bg-surface-container-low opacity-70";
+}
+
 function renderCheckpoint(id) {
   const qs = CHECKPOINTS[id];
-  const container = document.getElementById(id);
+  const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
   if (!container || !qs) return;
   container.className = "checkpoint-card bg-surface-container rounded-3xl p-6 border-2 border-outline-variant/60 relative";
-  container.innerHTML = `<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary">pets</span><span class="font-fredoka font-bold text-sm uppercase tracking-wider text-primary">Checkpoint · Quick Paw-se</span></div>`;
+  let out = `<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary">pets</span><span class="font-fredoka font-bold text-sm uppercase tracking-wider text-primary">Checkpoint · Quick Paw-se</span></div>`;
   qs.forEach((q, qi) => {
     const qid = `${id}-${q.id}`;
     const done = state[qid]?.done;
     const sel = state[qid]?.sel;
     const correct = state[qid]?.correct;
-    let html = `<div class="q-item mb-6" data-qid="${qid}">`;
-    html += `<p class="q-prompt font-fredoka font-semibold mb-3">${q.prompt}</p>`;
+    out += `<div class="q-item ${qi < qs.length - 1 ? "mb-6 pb-6 border-b border-outline-variant/50" : ""}" data-qid="${qid}" data-qi="${qi}">`;
+    out += `<p class="q-prompt font-fredoka font-semibold mb-3">${q.prompt}</p>`;
     if (q.type === "mcq") {
-      html += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?oi===correct?"bg-secondary-container":"":oi===sel?"bg-primary/15 border-primary":""} ${oi===sel?"ring-2 ring-primary":""}" data-oi="${oi}" ${done?"disabled":""}>${o}</button>`).join("")}</div>`;
+      out += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
     } else if (q.type === "tf") {
-      html += `<div class="space-y-2" role="radiogroup"><button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?true===correct?"bg-secondary-container":"":sel===true?"bg-primary/15 border-primary":""} ${sel===true?"ring-2 ring-primary":""}" data-val="true" ${done?"disabled":""}>True</button><button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?false===correct?"bg-secondary-container":"":sel===false?"bg-primary/15 border-primary":""} ${sel===false?"ring-2 ring-primary":""}" data-val="false" ${done?"disabled":""}>False</button></div>`;
+      out += `<div class="space-y-2" role="radiogroup">${[true, false].map(val => `<button type="button" class="tf-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
     } else if (q.type === "fitb") {
-      html += `<div class="flex gap-2 flex-wrap"><input type="text" class="fitb-in flex-1 min-w-[200px] bg-surface-container-high border border-outline-variant rounded-xl px-4 py-3 font-quicksand ${done?correct?"bg-secondary-container":"bg-error-container":""}" placeholder="${q.placeholder}" value="${sel||""}" ${done?"disabled":""}><button type="button" class="fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done?"disabled":""}>Check</button>${q.hint?`<button type="button" class="fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-fredoka font-sm" style="margin-left:auto">${q.hint.includes("Show")?"Show hint":"Hint"}</button>`:""}</div>`;
-      if (q.hint) html += `<p class="fitb-hint-text text-sm text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+      const safeVal = (sel || "").replace(/"/g, "&quot;");
+      out += `<div class="flex gap-2 flex-wrap"><input type="text" class="fitb-in flex-1 min-w-[200px] bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3 font-quicksand text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-fredoka text-sm font-semibold">Show hint</button>` : ""}</div>`;
+      if (q.hint) out += `<p class="fitb-hint-text text-sm text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
     } else if (q.type === "multi") {
-      html += `<div class="space-y-2">${q.options.map((o, oi) => `<label class="multi-opt flex items-center gap-3 cursor-pointer"><input type="checkbox" class="multi-chk w-5 h-5 accent-primary rounded border-outline-variant" data-oi="${oi}" ${sel?.includes(oi)?"checked":""} ${done?"disabled":""}><span class="font-quicksand ${done?oi===correct?"text-secondary-container":"":sel?.includes(oi)?"text-primary":""}">${o}</span></label>`).join("")}</div>`;
-      html += `<button type="button" class="multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done?"disabled":""}>Check Selection</button>`;
+      out += `<div class="space-y-2">${q.options.map((o, oi) => {
+        const isTarget = q.answers.includes(oi);
+        const isChecked = sel?.includes(oi);
+        const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
+        return `<label class="multi-opt flex items-center gap-3 cursor-pointer bg-surface-container-lowest border border-outline-variant/50 rounded-xl px-3.5 py-2.5"><input type="checkbox" class="multi-chk w-5 h-5 accent-[var(--primary)] rounded border-outline-variant" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`;
+      }).join("")}</div>`;
+      if (!done) out += `<button type="button" class="multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka font-semibold">Check Selection</button>`;
     }
     if (done) {
       const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
       const fbIcon = correct ? "check_circle" : "cancel";
-      const fbText = q.optionFeedback ? q.optionFeedback[correct] : q.explanation;
-      html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-3 flex items-start gap-3"><span class="material-symbols-outlined text-lg mt-0.5">${fbIcon}</span><div>${fbText}</div></div>`;
-      html += `<button type="button" class="reset-cp squish-btn mt-3 text-xs font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5">Reset Checkpoint</button>`;
+      const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+      out += `<div class="feedback ${fbClass} rounded-xl p-4 mt-3 flex items-start gap-3 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
+      out += `<button type="button" class="reset-cp squish-btn mt-3 text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-1.5 text-on-surface">Try Again</button>`;
     }
-    html += `</div>`;
-    container.innerHTML += html;
+    out += `</div>`;
   });
+  container.innerHTML = out;
 }
 
 function bindCheckpoint(id) {
-  const container = document.getElementById(id);
-  if (!container) return;
+  const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
+  if (!container || container.dataset.bound) return;
+  container.dataset.bound = "1";
   container.addEventListener("click", e => {
     const item = e.target.closest(".q-item");
     if (!item) return;
     const qid = item.dataset.qid;
-    const cpId = id;
-    const qi = parseInt(qid.split("-").pop().replace(/\D/g, ""), 10) || 0;
-    const q = CHECKPOINTS[cpId][qi];
+    const qi = parseInt(item.dataset.qi, 10);
+    const q = CHECKPOINTS[id]?.[qi];
     if (!q) return;
-    if (e.target.matches(".mcq-opt") && !e.target.disabled) {
-      const oi = parseInt(e.target.dataset.oi, 10);
-      const correct = oi === q.answer;
-      state[qid] = { done: true, sel: oi, correct };
+
+    const mcqBtn = e.target.closest(".mcq-opt");
+    if (mcqBtn && !mcqBtn.disabled) {
+      const oi = parseInt(mcqBtn.dataset.oi, 10);
+      state[qid] = { done: true, sel: oi, correct: oi === q.answer };
       localStorage.setItem(LESSON_KEY, JSON.stringify(state));
-      renderCheckpoint(cpId);
-      bindCheckpoint(cpId);
+      renderCheckpoint(id);
+      return;
     }
-    if (e.target.matches(".mcq-opt") && e.target.dataset.val !== undefined && !e.target.disabled) {
-      const val = e.target.dataset.val === "true";
-      const correct = val === q.answer;
-      state[qid] = { done: true, sel: val, correct };
+    const tfBtn = e.target.closest(".tf-opt");
+    if (tfBtn && !tfBtn.disabled) {
+      const val = tfBtn.dataset.val === "true";
+      state[qid] = { done: true, sel: val, correct: val === q.answer };
       localStorage.setItem(LESSON_KEY, JSON.stringify(state));
-      renderCheckpoint(cpId);
-      bindCheckpoint(cpId);
+      renderCheckpoint(id);
+      return;
     }
-    if (e.target.matches(".fitb-submit")) {
+    if (e.target.closest(".fitb-submit")) {
       const val = item.querySelector(".fitb-in").value;
-      const correct = gradeFitb(val, q.acceptedAnswers);
-      state[qid] = { done: true, sel: val, correct };
+      if (!val.trim()) return;
+      state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) };
       localStorage.setItem(LESSON_KEY, JSON.stringify(state));
-      renderCheckpoint(cpId);
-      bindCheckpoint(cpId);
+      renderCheckpoint(id);
+      return;
     }
-    if (e.target.matches(".fitb-hint")) {
-      item.querySelector(".fitb-hint-text").classList.toggle("hidden");
-      e.target.textContent = e.target.textContent.includes("Show") ? "Hide hint" : "Show hint";
+    const hintBtn = e.target.closest(".fitb-hint");
+    if (hintBtn) {
+      const h = item.querySelector(".fitb-hint-text");
+      h.classList.toggle("hidden");
+      hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint";
+      return;
     }
-    if (e.target.matches(".multi-submit")) {
+    if (e.target.closest(".multi-submit")) {
       const checks = Array.from(item.querySelectorAll(".multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
       const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
       state[qid] = { done: true, sel: checks, correct };
       localStorage.setItem(LESSON_KEY, JSON.stringify(state));
-      renderCheckpoint(cpId);
-      bindCheckpoint(cpId);
+      renderCheckpoint(id);
+      return;
     }
-    if (e.target.matches(".reset-cp")) {
+    if (e.target.closest(".reset-cp")) {
       delete state[qid];
       localStorage.setItem(LESSON_KEY, JSON.stringify(state));
-      renderCheckpoint(cpId);
-      bindCheckpoint(cpId);
+      renderCheckpoint(id);
+    }
+  });
+  container.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches(".fitb-in")) {
+      e.preventDefault();
+      e.target.closest(".q-item")?.querySelector(".fitb-submit")?.click();
     }
   });
 }
@@ -1815,27 +2669,32 @@ function renderFr() {
   html += `<div class="flex items-center justify-between mb-4"><span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">${q.type.toUpperCase()}</span><span class="text-sm text-on-surface-variant">Question ${frIndex+1} of ${FINAL_REVIEW.length}</span></div>`;
   html += `<p class="fr-prompt font-fredoka font-semibold text-xl mb-4">${q.prompt}</p>`;
   if (q.type === "mcq") {
-    html += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?oi===correct?"bg-secondary-container":"":oi===sel?"bg-primary/15 border-primary":""} ${oi===sel?"ring-2 ring-primary":""}" data-oi="${oi}" ${done?"disabled":""}>${o}</button>`).join("")}</div>`;
+    html += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
   } else if (q.type === "tf") {
-    html += `<div class="space-y-2" role="radiogroup"><button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?true===correct?"bg-secondary-container":"":sel===true?"bg-primary/15 border-primary":""} ${sel===true?"ring-2 ring-primary":""}" data-val="true" ${done?"disabled":""}>True</button><button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 border-surface-container-high bg-surface-container-high font-quicksand ${done?false===correct?"bg-secondary-container":"":sel===false?"bg-primary/15 border-primary":""} ${sel===false?"ring-2 ring-primary":""}" data-val="false" ${done?"disabled":""}>False</button></div>`;
+    html += `<div class="space-y-2" role="radiogroup">${[true, false].map(val => `<button type="button" class="fr-tf-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
   } else if (q.type === "fitb") {
-    html += `<div class="flex gap-2 flex-wrap"><input type="text" class="fr-fitb-in flex-1 min-w-[200px] bg-surface-container-high border border-outline-variant rounded-xl px-4 py-3 font-quicksand ${done?correct?"bg-secondary-container":"bg-error-container":""}" placeholder="${q.placeholder}" value="${sel||""}" ${done?"disabled":""}><button type="button" class="fr-fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done?"disabled":""}>Check</button>${q.hint?`<button type="button" class="fr-fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-fredoka font-sm" style="margin-left:auto">${q.hint.includes("Show")?"Show hint":"Hint"}</button>`:""}</div>`;
+    const safeVal = (sel || "").replace(/"/g, "&quot;");
+    html += `<div class="flex gap-2 flex-wrap"><input type="text" class="fr-fitb-in flex-1 min-w-[200px] bg-surface-container-high border border-outline-variant rounded-xl px-4 py-3 font-quicksand text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fr-fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fr-fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-fredoka text-sm font-semibold">Show hint</button>` : ""}</div>`;
     if (q.hint) html += `<p class="fr-fitb-hint-text text-sm text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
   } else if (q.type === "multi") {
-    html += `<div class="space-y-2">${q.options.map((o, oi) => `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer"><input type="checkbox" class="fr-multi-chk w-5 h-5 accent-primary rounded border-outline-variant" data-oi="${oi}" ${sel?.includes(oi)?"checked":""} ${done?"disabled":""}><span class="font-quicksand ${done?oi===correct?"text-secondary-container":"":sel?.includes(oi)?"text-primary":""}">${o}</span></label>`).join("")}</div>`;
-    html += `<button type="button" class="fr-multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done?"disabled":""}>Check Selection</button>`;
+    html += `<div class="space-y-2">${q.options.map((o, oi) => {
+      const isTarget = q.answers.includes(oi);
+      const isChecked = sel?.includes(oi);
+      const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
+      return `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer bg-surface-container border border-outline-variant/50 rounded-xl px-3.5 py-2.5"><input type="checkbox" class="fr-multi-chk w-5 h-5 accent-[var(--primary)] rounded border-outline-variant" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`;
+    }).join("")}</div>`;
+    if (!done) html += `<button type="button" class="fr-multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka font-semibold">Check Selection</button>`;
   }
   if (done) {
     const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
     const fbIcon = correct ? "check_circle" : "cancel";
-    const fbText = q.optionFeedback ? q.optionFeedback[correct] : q.explanation;
-    html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-4 flex items-start gap-3"><span class="material-symbols-outlined text-lg mt-0.5">${fbIcon}</span><div>${fbText}</div></div>`;
+    const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+    html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-4 flex items-start gap-3 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
   }
-  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant/50"><button class="fr-prev squish-btn text-sm font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-4 py-2" ${frIndex===0?"disabled":""}>&larr; Back</button><div class="fr-dots-row flex gap-1">${FINAL_REVIEW.map((_, i) => `<button class="fr-dot w-2.5 h-2.5 rounded-full transition-all ${i===frIndex?"bg-primary w-6":i<frIndex?"bg-secondary-container":"bg-surface-container-high"}" data-fr="${i}" ${state[`fr-${FINAL_REVIEW[i].id}`]?.done?"aria-current":""}></button>`).join("")}</div><button class="fr-next squish-btn text-sm font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-4 py-2" ${frIndex===FINAL_REVIEW.length-1?"disabled":""}>Next &rarr;</button></div>`;
+  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant/50"><button type="button" class="fr-prev squish-btn text-sm font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-4 py-2" ${frIndex === 0 ? "disabled" : ""}>&larr; Back</button><span class="text-xs font-fredoka text-on-surface-variant">${frIndex + 1} / ${FINAL_REVIEW.length}</span><button type="button" class="fr-next squish-btn text-sm font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-4 py-2" ${frIndex === FINAL_REVIEW.length - 1 ? "disabled" : ""}>Next &rarr;</button></div>`;
   html += `</div>`;
   frStage.innerHTML = html;
   updateFrBar();
-  bindFr();
 }
 
 function updateFrBar() {
@@ -1849,63 +2708,87 @@ function updateFrBar() {
   yarnThumb.style.left = pct + "%";
   yarnCount.textContent = `${doneCount} / ${FINAL_REVIEW.length}`;
   frScore.textContent = `Score: ${correctCount}/${FINAL_REVIEW.length}`;
+
+  frDots.innerHTML = FINAL_REVIEW.map((q, i) => {
+    const s = state[`fr-${q.id}`];
+    const isCur = i === frIndex;
+    const statusCls = s?.done
+      ? (s.correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error")
+      : "bg-surface-container text-on-surface-variant border-outline-variant";
+    return `<button type="button" class="fr-jump squish-btn w-8 h-8 rounded-xl border font-fredoka text-xs font-bold ${statusCls} ${isCur ? "ring-2 ring-primary ring-offset-1" : ""}" data-fr="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`;
+  }).join("");
 }
 
-function bindFr() {
+frDots.addEventListener("click", e => {
+  const btn = e.target.closest(".fr-jump");
+  if (btn) {
+    frIndex = parseInt(btn.dataset.fr, 10);
+    renderFr();
+  }
+});
+
+frStage.addEventListener("click", e => {
   const item = frStage.querySelector(".fr-item");
   if (!item) return;
-  const qid = item.dataset.qid;
-  const qi = parseInt(qid.replace("fr-", "").replace(/\D/g, ""), 10);
-  const q = FINAL_REVIEW[qi];
-  if (!q) return;
+  const q = FINAL_REVIEW[frIndex];
+  const qid = `fr-${q.id}`;
 
-  item.addEventListener("click", e => {
-    if (e.target.matches(".fr-opt") && !e.target.disabled) {
-      const oi = parseInt(e.target.dataset.oi, 10);
-      const correct = oi === q.answer;
-      state[qid] = { done: true, sel: oi, correct };
-      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
-      renderFr();
-    }
-    if (e.target.matches(".fr-opt") && e.target.dataset.val !== undefined && !e.target.disabled) {
-      const val = e.target.dataset.val === "true";
-      const correct = val === q.answer;
-      state[qid] = { done: true, sel: val, correct };
-      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
-      renderFr();
-    }
-    if (e.target.matches(".fr-fitb-submit")) {
-      const val = item.querySelector(".fr-fitb-in").value;
-      const correct = gradeFitb(val, q.acceptedAnswers);
-      state[qid] = { done: true, sel: val, correct };
-      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
-      renderFr();
-    }
-    if (e.target.matches(".fr-fitb-hint")) {
-      item.querySelector(".fr-fitb-hint-text").classList.toggle("hidden");
-      e.target.textContent = e.target.textContent.includes("Show") ? "Hide hint" : "Show hint";
-    }
-    if (e.target.matches(".fr-multi-submit")) {
-      const checks = Array.from(item.querySelectorAll(".fr-multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
-      const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
-      state[qid] = { done: true, sel: checks, correct };
-      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
-      renderFr();
-    }
-    if (e.target.matches(".fr-prev")) {
-      frIndex = Math.max(0, frIndex - 1);
-      renderFr();
-    }
-    if (e.target.matches(".fr-next")) {
-      frIndex = Math.min(FINAL_REVIEW.length - 1, frIndex + 1);
-      renderFr();
-    }
-    if (e.target.matches(".fr-dot")) {
-      frIndex = parseInt(e.target.dataset.fr, 10);
-      renderFr();
-    }
-  });
-}
+  const mcqBtn = e.target.closest(".fr-opt");
+  if (mcqBtn && !mcqBtn.disabled) {
+    const oi = parseInt(mcqBtn.dataset.oi, 10);
+    state[qid] = { done: true, sel: oi, correct: oi === q.answer };
+    localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+    renderFr();
+    return;
+  }
+  const tfBtn = e.target.closest(".fr-tf-opt");
+  if (tfBtn && !tfBtn.disabled) {
+    const val = tfBtn.dataset.val === "true";
+    state[qid] = { done: true, sel: val, correct: val === q.answer };
+    localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+    renderFr();
+    return;
+  }
+  if (e.target.closest(".fr-fitb-submit")) {
+    const val = item.querySelector(".fr-fitb-in").value;
+    if (!val.trim()) return;
+    state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) };
+    localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+    renderFr();
+    return;
+  }
+  const hintBtn = e.target.closest(".fr-fitb-hint");
+  if (hintBtn) {
+    const h = item.querySelector(".fr-fitb-hint-text");
+    h.classList.toggle("hidden");
+    hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint";
+    return;
+  }
+  if (e.target.closest(".fr-multi-submit")) {
+    const checks = Array.from(item.querySelectorAll(".fr-multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
+    const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
+    state[qid] = { done: true, sel: checks, correct };
+    localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+    renderFr();
+    return;
+  }
+  if (e.target.closest(".fr-prev")) {
+    frIndex = Math.max(0, frIndex - 1);
+    renderFr();
+    return;
+  }
+  if (e.target.closest(".fr-next")) {
+    frIndex = Math.min(FINAL_REVIEW.length - 1, frIndex + 1);
+    renderFr();
+  }
+});
+
+frStage.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.matches(".fr-fitb-in")) {
+    e.preventDefault();
+    frStage.querySelector(".fr-fitb-submit")?.click();
+  }
+});
 
 renderFr();
 
