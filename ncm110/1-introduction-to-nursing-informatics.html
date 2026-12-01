@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Nursing Informatics — NCM110 | quizMeow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "var(--primary)",
+        "on-primary": "var(--on-primary)",
+        "primary-container": "var(--primary-container)",
+        "on-primary-container": "var(--on-primary-container)",
+        "primary-fixed": "var(--primary-fixed)",
+        "primary-fixed-dim": "var(--primary-fixed-dim)",
+        secondary: "var(--secondary)",
+        "on-secondary": "var(--on-secondary)",
+        "secondary-container": "var(--secondary-container)",
+        "on-secondary-container": "var(--on-secondary-container)",
+        "secondary-fixed": "var(--secondary-fixed)",
+        tertiary: "var(--tertiary)",
+        "on-tertiary": "var(--on-tertiary)",
+        "tertiary-container": "var(--tertiary-container)",
+        "on-tertiary-container": "var(--on-tertiary-container)",
+        "tertiary-fixed": "var(--tertiary-fixed)",
+        surface: "var(--surface)",
+        "surface-dim": "var(--surface-dim)",
+        "surface-bright": "var(--surface-bright)",
+        "surface-variant": "var(--surface-variant)",
+        "surface-container": "var(--surface-container)",
+        "surface-container-low": "var(--surface-container-low)",
+        "surface-container-lowest": "var(--surface-container-lowest)",
+        "surface-container-high": "var(--surface-container-high)",
+        "surface-container-highest": "var(--surface-container-highest)",
+        "on-surface": "var(--on-surface)",
+        "on-surface-variant": "var(--on-surface-variant)",
+        "on-background": "var(--on-background)",
+        outline: "var(--outline)",
+        "outline-variant": "var(--outline-variant)",
+        "inverse-surface": "var(--inverse-surface)",
+        "inverse-on-surface": "var(--inverse-on-surface)",
+        error: "var(--error)",
+        "on-error": "var(--on-error)",
+        "error-container": "var(--error-container)",
+        "on-error-container": "var(--on-error-container)",
+      },
+      fontFamily: {
+        quicksand: ["Quicksand", "sans-serif"],
+        fredoka: ["Fredoka", "sans-serif"],
+      },
+    },
+  },
+};
+</script>
+<style>
+/* ===== 1. Light (Default) ===== */
+:root,
+[data-theme="light"] {
+  --primary: #944a00;
+  --on-primary: #ffffff;
+  --primary-container: #f48c36;
+  --on-primary-container: #602e00;
+  --primary-fixed: #ffdcc5;
+  --primary-fixed-dim: #ffb784;
+  --secondary: #196b50;
+  --on-secondary: #ffffff;
+  --secondary-container: #a2efcd;
+  --on-secondary-container: #1f6f54;
+  --secondary-fixed: #a5f2d0;
+  --tertiary: #755a2c;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #c3a16d;
+  --on-tertiary-container: #4f380d;
+  --tertiary-fixed: #ffdead;
+  --surface: #fcf9f4;
+  --surface-dim: #dcdad5;
+  --surface-bright: #fcf9f4;
+  --surface-variant: #e5e2dd;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3ee;
+  --surface-container: #f0ede9;
+  --surface-container-high: #ebe8e3;
+  --surface-container-highest: #e5e2dd;
+  --on-surface: #1c1c19;
+  --on-surface-variant: #554337;
+  --on-background: #1c1c19;
+  --outline: #887365;
+  --outline-variant: #dbc1b2;
+  --inverse-surface: #31302d;
+  --inverse-on-surface: #f3f0eb;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+/* ===== 2. Dark ===== */
+.dark,
+[data-theme="dark"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #713700;
+  --on-primary-container: #ffdcc5;
+  --secondary: #a2efcd;
+  --secondary-container: #196b50;
+  --on-secondary-container: #a2efcd;
+  --tertiary: #e5c18a;
+  --tertiary-container: #5c4318;
+  --on-tertiary-container: #ffdead;
+  --surface: #1a1a1a;
+  --surface-dim: #141413;
+  --surface-bright: #31302d;
+  --surface-variant: #31302d;
+  --surface-container-lowest: #242424;
+  --surface-container-low: #1c1c19;
+  --surface-container: #21201e;
+  --surface-container-high: #2b2a28;
+  --surface-container-highest: #363533;
+  --on-surface: #e7e2dc;
+  --on-surface-variant: #d3c4b4;
+  --on-background: #e7e2dc;
+  --outline: #9c8e82;
+  --outline-variant: #4f4539;
+  --inverse-surface: #e7e2dc;
+  --inverse-on-surface: #31302d;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+/* ===== 3. Matcha ===== */
+[data-theme="matcha"] {
+  --primary: #3a7d5c;
+  --on-primary: #ffffff;
+  --primary-container: #a5d6b8;
+  --on-primary-container: #1b4332;
+  --secondary: #6b9080;
+  --secondary-container: #d0e8dc;
+  --on-secondary-container: #2c5446;
+  --tertiary: #7c8b6e;
+  --tertiary-container: #d4e8c2;
+  --on-tertiary-container: #3a4a2e;
+  --surface: #f4f9f0;
+  --surface-dim: #d4dcd0;
+  --surface-bright: #f4f9f0;
+  --surface-variant: #dce5d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eef5e8;
+  --surface-container: #e8f0e2;
+  --surface-container-high: #e0e8da;
+  --surface-container-highest: #d8e0d2;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #3e5c4a;
+  --on-background: #1a2b1e;
+  --outline: #6a907a;
+  --outline-variant: #b8d4c4;
+  --inverse-surface: #2c3e30;
+  --inverse-on-surface: #e8f4ec;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+/* ===== 4. Strawberry ===== */
+[data-theme="strawberry"] {
+  --primary: #c4324a;
+  --on-primary: #ffffff;
+  --primary-container: #ffa4b2;
+  --on-primary-container: #7c1c30;
+  --secondary: #d47088;
+  --secondary-container: #ffe0e8;
+  --on-secondary-container: #8c2040;
+  --tertiary: #b06878;
+  --tertiary-container: #ffd0d8;
+  --on-tertiary-container: #6a2838;
+  --surface: #fef4f4;
+  --surface-dim: #e0d4d4;
+  --surface-bright: #fef4f4;
+  --surface-variant: #f0dce0;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #faf0f0;
+  --surface-container: #f4e8e8;
+  --surface-container-high: #ece0e0;
+  --surface-container-highest: #e4d8d8;
+  --on-surface: #2c1418;
+  --on-surface-variant: #6e3040;
+  --on-background: #2c1418;
+  --outline: #a06070;
+  --outline-variant: #e8c0c8;
+  --inverse-surface: #3e2028;
+  --inverse-on-surface: #fce8ec;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+/* ===== 5. Pure Black ===== */
+[data-theme="pure-black"] {
+  --primary: #f48c36;
+  --on-primary: #000000;
+  --primary-container: #713700;
+  --on-primary-container: #ffdcc5;
+  --secondary: #a2efcd;
+  --secondary-container: #0a4030;
+  --on-secondary-container: #a2efcd;
+  --tertiary: #e5c18a;
+  --tertiary-container: #4f380d;
+  --on-tertiary-container: #ffdead;
+  --surface: #000000;
+  --surface-dim: #000000;
+  --surface-bright: #1a1a1a;
+  --surface-variant: #1a1a1a;
+  --surface-container-lowest: #0a0a0a;
+  --surface-container-low: #111111;
+  --surface-container: #161616;
+  --surface-container-high: #1c1c1c;
+  --surface-container-highest: #222222;
+  --on-surface: #e0dcd6;
+  --on-surface-variant: #bab0a4;
+  --on-background: #e0dcd6;
+  --outline: #7a7068;
+  --outline-variant: #3a3430;
+  --inverse-surface: #e0dcd6;
+  --inverse-on-surface: #000000;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+/* ===== 6. Chocolate ===== */
+[data-theme="chocolate"] {
+  --primary: #e8a87c;
+  --on-primary: #2e1505;
+  --primary-container: #6b3818;
+  --on-primary-container: #ffddc5;
+  --secondary: #d4a882;
+  --secondary-container: #4a2c10;
+  --on-secondary-container: #f0d0b0;
+  --tertiary: #c8b090;
+  --tertiary-container: #3a2808;
+  --on-tertiary-container: #e8d0a8;
+  --surface: #1c1008;
+  --surface-dim: #120a04;
+  --surface-bright: #2e1c10;
+  --surface-variant: #342014;
+  --surface-container-lowest: #150c06;
+  --surface-container-low: #1a1008;
+  --surface-container: #20140a;
+  --surface-container-high: #2a1a0e;
+  --surface-container-highest: #342014;
+  --on-surface: #f0dcc8;
+  --on-surface-variant: #c8a882;
+  --on-background: #f0dcc8;
+  --outline: #8a6848;
+  --outline-variant: #5a3c24;
+  --inverse-surface: #f0dcc8;
+  --inverse-on-surface: #1c1008;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #5a1c14;
+  --on-error-container: #ffdad6;
+}
+/* ===== 7. Vanilla Strawberry ===== */
+[data-theme="vanilla-strawberry"] {
+  --primary: #e05478;
+  --primary-container: #ffdce6;
+  --on-primary-container: #8c1c40;
+  --secondary: #d4809c;
+  --secondary-container: #fff0f4;
+  --on-secondary-container: #7a2c48;
+  --tertiary: #e8b4c4;
+  --tertiary-container: #fff8fa;
+  --on-tertiary-container: #6a3048;
+  --surface: #fffaf0;
+  --surface-dim: #e8dcd4;
+  --surface-bright: #fffaf0;
+  --surface-variant: #ffe8d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff8f0;
+  --surface-container: #fff4e8;
+  --surface-container-high: #ffeede;
+  --surface-container-highest: #ffe8d4;
+  --on-surface: #2c1018;
+  --on-surface-variant: #7c3850;
+  --on-background: #2c1018;
+  --outline: #b06080;
+  --outline-variant: #f0ccd8;
+  --inverse-surface: #4a2030;
+  --inverse-on-surface: #ffe8f0;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+/* ===== 8. Butterscotch Cream ===== */
+[data-theme="butterscotch-cream"] {
+  --primary: #c07800;
+  --primary-container: #ffd080;
+  --on-primary-container: #5a3800;
+  --secondary: #8c6820;
+  --secondary-container: #ffe8a0;
+  --on-secondary-container: #4a3800;
+  --tertiary: #a0885c;
+  --tertiary-container: #f8e0b8;
+  --on-tertiary-container: #483008;
+  --surface: #fffdf0;
+  --surface-dim: #e8e4d0;
+  --surface-bright: #fffdf0;
+  --surface-variant: #f4ecc8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fefaec;
+  --surface-container: #fcf6e0;
+  --surface-container-high: #f8f0d4;
+  --surface-container-highest: #f4ecc8;
+  --on-surface: #281c00;
+  --on-surface-variant: #6a4c18;
+  --on-background: #281c00;
+  --outline: #9a7a38;
+  --outline-variant: #e8d0a0;
+  --inverse-surface: #3c2c08;
+  --inverse-on-surface: #fcf4d8;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+/* ===== 9. Matcha Strawberry ===== */
+[data-theme="matcha-strawberry"] {
+  --primary: #2d6a4f;
+  --primary-container: #a8d5b5;
+  --on-primary-container: #1b4332;
+  --secondary: #c9184a;
+  --secondary-container: #ffd6e0;
+  --on-secondary-container: #80002a;
+  --tertiary: #9b6e50;
+  --tertiary-container: #f0d0b8;
+  --on-tertiary-container: #4a2c10;
+  --surface: #f6fbf0;
+  --surface-dim: #d4dcd0;
+  --surface-bright: #f6fbf0;
+  --surface-variant: #d6e0d0;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eef7e8;
+  --surface-container: #e6f0e0;
+  --surface-container-high: #dee8d8;
+  --surface-container-highest: #d6e0d0;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #4a6050;
+  --on-background: #1a2b1e;
+  --outline: #6a9070;
+  --outline-variant: #b8d8c0;
+  --inverse-surface: #2c3e30;
+  --inverse-on-surface: #e8f4ec;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+/* ===== 10. Toffee ===== */
+[data-theme="toffee"] {
+  --primary: #8b5e3c;
+  --primary-container: #e8c4a0;
+  --on-primary-container: #4a2c10;
+  --secondary: #a07848;
+  --secondary-container: #f0dcc0;
+  --on-secondary-container: #5a3c18;
+  --tertiary: #b89060;
+  --tertiary-container: #f8e8d0;
+  --on-tertiary-container: #5c3c18;
+  --surface: #fdf6ee;
+  --surface-dim: #e0d4c8;
+  --surface-bright: #fdf6ee;
+  --surface-variant: #e4d4bc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8f0e4;
+  --surface-container: #f2e8d8;
+  --surface-container-high: #ece0cc;
+  --surface-container-highest: #e4d4bc;
+  --on-surface: #2a1808;
+  --on-surface-variant: #7a5030;
+  --on-background: #2a1808;
+  --outline: #a07850;
+  --outline-variant: #e8d0b0;
+  --inverse-surface: #3c2410;
+  --inverse-on-surface: #fdf0e0;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+/* ===== 11. Orange Cream ===== */
+[data-theme="orange-cream"] {
+  --primary: #d45a00;
+  --primary-container: #ffb87a;
+  --on-primary-container: #6a2c00;
+  --secondary: #c87040;
+  --secondary-container: #ffeacc;
+  --on-secondary-container: #5c3018;
+  --tertiary: #d49060;
+  --tertiary-container: #ffe8d8;
+  --on-tertiary-container: #5a2c10;
+  --surface: #fff8f4;
+  --surface-dim: #e8dcd5;
+  --surface-bright: #fff8f4;
+  --surface-variant: #ffe4d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff4ec;
+  --surface-container: #fff0e4;
+  --surface-container-high: #ffeadc;
+  --surface-container-highest: #ffe4d4;
+  --on-surface: #2a1400;
+  --on-surface-variant: #6e3820;
+  --on-background: #2a1400;
+  --outline: #a06040;
+  --outline-variant: #f0d0b8;
+  --inverse-surface: #402008;
+  --inverse-on-surface: #fff0e8;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+/* ===== Base ===== */
+body { background-color: var(--surface); color: var(--on-surface); min-height: 100vh; }
+
+/* ===== Paw patterns ===== */
+.paw-pattern {
+  background-color: #fdf1da;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.22'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.dark .paw-pattern,[data-theme="dark"] .paw-pattern,[data-theme="pure-black"] .paw-pattern,[data-theme="chocolate"] .paw-pattern {
+  background-color: #1f1a16;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.14'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.paw-pattern-subtle {
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23887365' fill-opacity='0.07'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.1)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.1)'/%3E%3C/svg%3E");
+}
+
+/* ===== Cat ear card ===== */
+.cat-ear-card { clip-path: polygon(0 15px, 15px 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%); }
+
+/* ===== Tactile shadows ===== */
+.squish-btn { border-bottom-width: 3px; transition: all 0.1s ease-in-out; }
+.squish-btn:active { transform: translateY(2px); border-bottom-width: 1px; margin-bottom: 2px; }
+.answer-chip-shadow { box-shadow: 0 4px 0 0 var(--outline-variant); transition: all 0.15s ease; }
+.answer-chip-shadow:active { transform: translateY(4px); box-shadow: 0 0 0 0 var(--outline-variant); }
+.answer-chip-selected { box-shadow: 0 4px 0 0 var(--primary); }
+.answer-chip-selected:active { transform: translateY(4px); box-shadow: 0 0 0 0 var(--primary); }
+.btn-primary-shadow { box-shadow: 0 4px 0 0 var(--primary); }
+.btn-primary-shadow:active { transform: translateY(4px); box-shadow: 0 0 0 0 var(--primary); }
+
+/* ===== Material Symbols ===== */
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.material-symbols-fill,.material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+
+/* ===== Matte glass ===== */
+.matte-glass {
+  background-color: color-mix(in srgb, var(--surface-container-lowest) 52%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+/* ===== TOC ===== */
+.toc-item { color: var(--on-surface-variant); transition: background-color 0.15s ease, color 0.15s ease; }
+#side-toc .toc-item { display: block; line-height: 1.35; }
+#mobile-toc .toc-item { white-space: nowrap; flex-shrink: 0; }
+.toc-item:hover { background: var(--surface-container); color: var(--on-surface); }
+.toc-item.toc-cp { font-size: 0.78rem; color: var(--primary); }
+.toc-item.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
+
+/* ===== Orientation-responsive nav ===== */
+.qm-top-nav { display: block; }
+.qm-side-nav { display: none; }
+.qm-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (orientation: landscape) and (min-width: 768px) {
+  .qm-top-nav { display: none !important; }
+  .qm-side-nav { display: block !important; max-height: calc(100vh - 6.5rem); overflow-y: auto; }
+  .qm-shell { grid-template-columns: clamp(210px, 22vw, 260px) minmax(0, 1fr); }
+}
+@media (orientation: portrait), (max-width: 767px) {
+  .qm-top-nav { display: block !important; }
+  .qm-side-nav { display: none !important; }
+  .qm-shell { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== DIKW pyramid ===== */
+.dikw-layer { cursor: pointer; transition: all 0.25s ease; outline: none; }
+.dikw-layer:hover, .dikw-layer:focus-visible { filter: brightness(1.08); }
+.dikw-layer.active { filter: brightness(1.12); stroke-width: 3.5; }
+
+/* ===== Venn diagram ===== */
+.venn-circle { transition: all 0.3s ease; cursor: pointer; opacity: 0.58; outline: none; }
+.venn-circle:hover, .venn-circle:focus-visible, .venn-circle.active { opacity: 0.82; stroke-width: 3; }
+
+/* ===== Safe color-mix tint helpers (Tailwind v3 CDN cannot apply /opacity to hex CSS vars) ===== */
+.tint-primary {
+  background-color: color-mix(in srgb, var(--primary-container) 22%, transparent);
+  border-color: var(--primary-container);
+}
+.tint-secondary {
+  background-color: color-mix(in srgb, var(--secondary-container) 34%, transparent);
+  border-color: color-mix(in srgb, var(--secondary) 45%, transparent);
+}
+.tint-secondary-soft {
+  background-color: color-mix(in srgb, var(--secondary-container) 55%, transparent);
+  border-color: var(--secondary);
+}
+.tint-tertiary {
+  background-color: color-mix(in srgb, var(--tertiary-container) 32%, transparent);
+  border-color: var(--tertiary-container);
+}
+.tint-error {
+  background-color: color-mix(in srgb, var(--error-container) 34%, transparent);
+  border-color: color-mix(in srgb, var(--error) 40%, transparent);
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ===== Knowledge flow stepper ===== */
+.kflow-step { transition: all 0.2s ease; }
+.kflow-step.active { transform: scale(1.05); }
+
+/* ===== Theme popover ===== */
+/* Removed — using Tailwind .hidden class instead */
+
+/* ===== Progress bar ===== */
+#reading-progress { transition: width 0.15s linear; }
+
+/* ===== Smooth scroll ===== */
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+</style>
+</head>
+<body class="font-quicksand paw-pattern-subtle">
+
+<!-- ===== STICKY HEADER ===== -->
+<header class="matte-glass sticky top-0 z-40 h-16 border-b border-surface-variant">
+  <div class="h-full flex items-center justify-between gap-3 px-4 md:px-6 max-w-[1400px] mx-auto">
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="../index.html" class="squish-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-fredoka text-xs font-semibold shrink-0" title="Back to Lesson Library">
+        <span class="material-symbols-outlined text-base">arrow_back</span><span class="hidden sm:inline">Library</span>
+      </a>
+      <a href="#top" class="flex items-center gap-2 min-w-0">
+        <span class="material-symbols-outlined filled text-primary text-2xl">pets</span>
+        <span class="font-fredoka font-bold text-on-surface text-lg hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
+        <span class="hidden md:inline text-on-surface-variant">·</span>
+        <span class="font-fredoka font-semibold text-on-surface-variant text-sm truncate">NCM110 · Nursing Informatics</span>
+      </a>
+    </div>
+    <div class="relative shrink-0">
+      <button type="button" id="theme-btn" class="squish-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container border border-outline-variant text-on-surface font-fredoka text-xs font-semibold" aria-haspopup="true" aria-expanded="false">
+        <span class="material-symbols-outlined text-base text-primary">palette</span>
+        <span id="theme-emoji">☀️</span>
+      </button>
+      <div id="theme-pop" class="hidden absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-variant rounded-2xl shadow-[0px_8px_32px_rgba(0,0,0,0.14)] p-2 grid grid-cols-2 gap-1.5 z-50"></div>
+    </div>
+  </div>
+  <div class="absolute left-0 bottom-0 h-1 w-full bg-surface-container-highest">
+    <div id="reading-progress" class="h-full bg-primary-container rounded-r-full" style="width:0%"></div>
+  </div>
+</header>
+
+<!-- ===== MOBILE TOP NAV ===== -->
+<nav aria-label="Lesson sections (portrait)" class="qm-top-nav matte-glass sticky top-16 z-30 border-b border-surface-variant">
+  <div id="mobile-toc" class="max-w-[1400px] mx-auto flex gap-1.5 px-4 md:px-6 py-2 overflow-x-auto no-scrollbar"></div>
+</nav>
+
+<!-- ===== SHELL ===== -->
+<div id="top" class="qm-shell max-w-[1400px] mx-auto px-4 md:px-6 py-6">
+  <!-- SIDE NAV -->
+  <aside class="qm-side-nav sticky top-24 self-start no-scrollbar">
+    <div class="matte-glass rounded-3xl border border-surface-variant p-4 shadow-[0px_4px_20px_rgba(0,0,0,0.05)]">
+      <p class="font-fredoka font-bold text-on-surface text-xs uppercase tracking-wider mb-2.5 px-2 flex items-center gap-1.5">
+        <span class="material-symbols-outlined filled text-primary text-base">menu_book</span> Lesson Map
+      </p>
+      <nav id="side-toc" aria-label="Lesson sections (landscape)" class="space-y-0.5"></nav>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="min-w-0 space-y-8 pb-16">
+
+    <!-- ===== HERO ===== -->
+    <section class="paw-pattern rounded-[2rem] p-3 md:p-4" id="sec-hero">
+      <div class="bg-surface-container-lowest rounded-[1.75rem] border-t-8 border-primary-container p-6 md:p-10 shadow-[0px_8px_32px_rgba(0,0,0,0.10)] relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-primary-container blur-2xl opacity-10 pointer-events-none"></div>
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container font-fredoka font-bold text-xs px-3.5 py-1 rounded-full mb-4 uppercase tracking-wider"><span class="material-symbols-outlined text-base">monitor_heart</span>NCM110 · Lesson 1</span>
+          <h1 class="font-fredoka font-bold text-3xl md:text-5xl text-on-surface mb-2 leading-tight" style="letter-spacing:-0.02em">Introduction to Nursing Informatics</h1>
+          <p class="font-fredoka text-lg md:text-xl text-primary mb-4">Where Clinical Expertise Meets Technology</p>
+          <p class="text-on-surface-variant font-quicksand text-base md:text-lg max-w-2xl leading-relaxed mb-6">In the age of electronic health records, telehealth, and AI-assisted diagnostics, <strong class="text-on-surface font-semibold">Nursing Informatics</strong> is the bridge between clinical expertise and the technology that amplifies it. This isn't about fixing computers — it's about managing <em>knowledge</em> to deliver safer, smarter patient care.</p>
+          <div class="flex flex-wrap gap-2.5 text-xs font-fredoka font-semibold">
+            <span class="bg-surface-container text-on-surface-variant border border-outline-variant px-3 py-1.5 rounded-full flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">schedule</span> ~15 min</span>
+            <span class="bg-surface-container text-on-surface-variant border border-outline-variant px-3 py-1.5 rounded-full flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">layers</span> 6 Sections</span>
+            <span class="bg-surface-container text-on-surface-variant border border-outline-variant px-3 py-1.5 rounded-full flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">pets</span> 2 Checkpoints</span>
+            <span class="bg-surface-container text-on-surface-variant border border-outline-variant px-3 py-1.5 rounded-full flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">quiz</span> 8 Review Items</span>
+          </div>
+
+          <!-- Learning Objectives -->
+          <div class="mt-6 bg-surface-container rounded-2xl p-5 border border-outline-variant/60">
+            <p class="font-fredoka font-semibold text-on-surface mb-2 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">flag</span>By the end of this lesson, you should be able to:
+            </p>
+            <ul class="list-disc pl-6 space-y-1 text-sm md:text-base text-on-surface-variant">
+              <li>Define Nursing Informatics and explain how it integrates nursing science, computer science, and information science.</li>
+              <li>Describe the DIKW (Data-Information-Knowledge-Wisdom) framework and apply it to clinical scenarios.</li>
+              <li>Explain the concept of nurses as knowledge workers and the four knowledge processes.</li>
+              <li>Identify emerging technologies (AI, metaverse) shaping the future of nursing informatics.</li>
+            </ul>
+          </div>
+
+          <!-- Purr-fessor's Tip -->
+          <p class="mt-5 text-xs md:text-sm text-on-surface-variant italic flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-primary">pets</span>
+            Paulomon-sensei · Purr-fessor's tip: the DIKW pyramid and Venn diagram are interactive—click each layer to explore!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 01: What is Nursing Informatics ===== -->
+    <section id="sec-01" class="scroll-mt-28">
+      <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8">
+        <span class="inline-block bg-primary-container text-on-primary-container font-fredoka font-bold text-xs px-3 py-1 rounded-full mb-4">01</span>
+        <h3 class="font-fredoka font-bold text-2xl text-on-surface mb-4">What is Nursing Informatics?</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-6">
+          <div class="md:col-span-7 space-y-4">
+            <div class="tint-primary border-l-4 border-primary rounded-r-2xl p-4">
+              <p class="font-fredoka font-semibold text-primary text-sm mb-1">ANA Official Definition</p>
+              <p class="text-on-surface leading-relaxed">Nursing Informatics is <strong>"the specialty that integrates nursing science, computer science, and information science</strong> to manage and communicate data, information, knowledge, and wisdom in nursing practice."</p>
+            </div>
+            <p class="text-on-surface-variant leading-relaxed">The goal is to optimize how nurses <strong class="text-on-surface">utilize technology to care for patients</strong> — not just to "fix computers." It sits at the intersection of three sciences, each contributing a distinct lens to patient care.</p>
+          </div>
+          <div class="md:col-span-5 flex items-center justify-center">
+            <!-- Venn Diagram SVG -->
+            <div class="w-full max-w-[280px]">
+              <svg id="venn-svg" viewBox="0 0 300 280" class="w-full" role="img" aria-label="Interactive Venn diagram showing Nursing Science, Computer Science, and Information Science overlapping to form Nursing Informatics">
+                <circle class="venn-circle" id="venn-nursing" cx="150" cy="100" r="80" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" tabindex="0" role="button" aria-label="Nursing Science" onclick="showVenn('nursing')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showVenn('nursing')}"/>
+                <circle class="venn-circle" id="venn-computer" cx="110" cy="170" r="80" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" tabindex="0" role="button" aria-label="Computer Science" onclick="showVenn('computer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showVenn('computer')}"/>
+                <circle class="venn-circle" id="venn-info" cx="190" cy="170" r="80" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" tabindex="0" role="button" aria-label="Information Science" onclick="showVenn('info')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showVenn('info')}"/>
+                <text x="150" y="70" text-anchor="middle" fill="var(--on-primary-container)" font-family="Fredoka" font-size="11" font-weight="600" pointer-events="none">Nursing</text>
+                <text x="150" y="84" text-anchor="middle" fill="var(--on-primary-container)" font-family="Fredoka" font-size="11" font-weight="600" pointer-events="none">Science</text>
+                <text x="75" y="200" text-anchor="middle" fill="var(--on-secondary-container)" font-family="Fredoka" font-size="11" font-weight="600" pointer-events="none">Computer</text>
+                <text x="75" y="214" text-anchor="middle" fill="var(--on-secondary-container)" font-family="Fredoka" font-size="11" font-weight="600" pointer-events="none">Science</text>
+                <text x="225" y="200" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="Fredoka" font-size="11" font-weight="600" pointer-events="none">Information</text>
+                <text x="225" y="214" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="Fredoka" font-size="11" font-weight="600" pointer-events="none">Science</text>
+                <circle class="venn-circle" id="venn-ni" cx="150" cy="146" r="22" fill="var(--surface-container-lowest)" stroke="var(--primary)" stroke-width="2" style="opacity:0.92" tabindex="0" role="button" aria-label="Nursing Informatics Center Intersection" onclick="showVenn('ni')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showVenn('ni')}"/>
+                <text x="150" y="150" text-anchor="middle" fill="var(--primary)" font-family="Fredoka" font-size="11" font-weight="700" pointer-events="none">NI</text>
+              </svg>
+              <div id="venn-info-card" class="mt-3 bg-surface-container rounded-2xl p-3 border border-outline-variant text-sm text-on-surface-variant min-h-[76px] transition-all">
+                <p class="text-center italic">Click a circle to learn more about each science</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tint-error border rounded-2xl p-4 flex items-start gap-3">
+          <span class="material-symbols-outlined text-error text-xl mt-0.5">warning</span>
+          <div>
+            <p class="font-fredoka font-semibold text-on-surface text-sm mb-1">Common Misconception</p>
+            <p class="text-on-surface-variant text-sm">Nursing Informatics is <strong class="text-error">NOT</strong> "just fixing computers." It is about <strong>optimizing how nurses utilize technology</strong> to improve data management, communication, and ultimately patient outcomes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 02: The Three Pillars ===== -->
+    <section id="sec-02" class="scroll-mt-28">
+      <div class="bg-surface-container rounded-3xl p-6 md:p-8">
+        <span class="inline-block bg-primary-container text-on-primary-container font-fredoka font-bold text-xs px-3 py-1 rounded-full mb-4">02</span>
+        <h3 class="font-fredoka font-bold text-2xl text-on-surface mb-6">The Three Pillars</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Nursing Science -->
+          <div class="cat-ear-card bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-sm">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="material-symbols-outlined filled text-primary">medical_services</span>
+              <h4 class="font-fredoka font-bold text-on-surface">Nursing Science</h4>
+            </div>
+            <p class="text-on-surface-variant text-sm leading-relaxed">Clinical practice, patient care workflows, and medical expertise. This is the <strong>domain knowledge</strong> — what nurses do at the bedside every single day.</p>
+          </div>
+          <!-- Information Science -->
+          <div class="cat-ear-card bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-sm">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="material-symbols-outlined filled text-tertiary">database</span>
+              <h4 class="font-fredoka font-bold text-on-surface">Information Science</h4>
+            </div>
+            <p class="text-on-surface-variant text-sm leading-relaxed">How we <strong>collect, store, retrieve, and process</strong> data. It answers: "How do we organize all this health information so it's accessible when we need it?"</p>
+          </div>
+          <!-- Computer Science -->
+          <div class="cat-ear-card bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-sm">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="material-symbols-outlined filled text-secondary">computer</span>
+              <h4 class="font-fredoka font-bold text-on-surface">Computer Science</h4>
+            </div>
+            <p class="text-on-surface-variant text-sm leading-relaxed">The <strong>hardware, software, and algorithms</strong> that make processing possible. EHR systems, clinical decision support tools, and data pipelines all fall here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 03: Knowledge Processes ===== -->
+    <section id="sec-03" class="scroll-mt-28">
+      <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8">
+        <span class="inline-block bg-primary-container text-on-primary-container font-fredoka font-bold text-xs px-3 py-1 rounded-full mb-4">03</span>
+        <h3 class="font-fredoka font-bold text-2xl text-on-surface mb-2">Knowledge Processes</h3>
+        <p class="text-on-surface-variant mb-6">Four interconnected stages describe how nurses work with information daily. Click each step to explore.</p>
+
+        <!-- Knowledge Flow Stepper -->
+        <div class="flex flex-wrap gap-2 mb-5" id="kflow-pills">
+          <button onclick="showKFlow(0)" class="kflow-pill squish-btn font-fredoka font-semibold text-sm px-4 py-2 rounded-xl border border-primary bg-primary text-on-primary">1. Acquisition</button>
+          <button onclick="showKFlow(1)" class="kflow-pill squish-btn font-fredoka font-semibold text-sm px-4 py-2 rounded-xl border border-outline-variant bg-surface-container text-on-surface-variant">2. Processing</button>
+          <button onclick="showKFlow(2)" class="kflow-pill squish-btn font-fredoka font-semibold text-sm px-4 py-2 rounded-xl border border-outline-variant bg-surface-container text-on-surface-variant">3. Generation</button>
+          <button onclick="showKFlow(3)" class="kflow-pill squish-btn font-fredoka font-semibold text-sm px-4 py-2 rounded-xl border border-outline-variant bg-surface-container text-on-surface-variant">4. Dissemination</button>
+        </div>
+        <div id="kflow-card" class="bg-surface-container rounded-2xl p-5 border border-outline-variant min-h-[120px] transition-all"></div>
+      </div>
+    </section>
+
+    <!-- ===== CHECKPOINT 1 ===== -->
+    <section id="cp-1" data-cp="cp-1" class="scroll-mt-28">
+      <div class="bg-surface-container rounded-3xl p-6 border-2 border-outline-variant relative">
+        <div class="absolute -top-4 left-6 bg-surface-container rounded-full px-3 py-1 flex items-center gap-1.5 border border-outline-variant">
+          <span class="material-symbols-outlined filled text-primary text-lg">pets</span>
+          <span class="font-fredoka font-semibold text-primary text-xs">Checkpoint · Quick Paw-se</span>
+        </div>
+        <div class="pt-4" id="cp-1-container"></div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 04: DIKW Framework ===== -->
+    <section id="sec-04" class="scroll-mt-28">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-7 bg-surface-container-lowest rounded-3xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8">
+          <span class="inline-block bg-primary-container text-on-primary-container font-fredoka font-bold text-xs px-3 py-1 rounded-full mb-4">04</span>
+          <h3 class="font-fredoka font-bold text-2xl text-on-surface mb-4">The DIKW Framework</h3>
+          <p class="text-on-surface-variant leading-relaxed mb-4">The DIKW hierarchy is the conceptual backbone of Nursing Informatics. It describes the transformation from raw numbers to clinical <strong class="text-on-surface">Wisdom</strong> — the ultimate goal.</p>
+          <div id="dikw-detail" class="bg-surface-container rounded-2xl p-4 border border-outline-variant min-h-[140px]">
+            <p class="text-on-surface-variant text-sm italic text-center">Click a layer on the pyramid to explore →</p>
+          </div>
+        </div>
+        <div class="md:col-span-5 flex items-center justify-center">
+          <!-- DIKW Pyramid SVG -->
+          <div class="w-full max-w-[300px]">
+            <svg viewBox="0 0 300 320" class="w-full" role="img" aria-label="Interactive DIKW Pyramid: Data at base, Wisdom at top">
+              <!-- Wisdom -->
+              <polygon class="dikw-layer" id="dikw-wisdom" points="150,20 200,100 100,100" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" tabindex="0" role="button" aria-label="Wisdom layer" onclick="showDIKW('wisdom')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDIKW('wisdom')}"/>
+              <text x="150" y="72" text-anchor="middle" fill="var(--on-secondary-container)" font-family="Fredoka" font-size="13" font-weight="700" pointer-events="none">Wisdom</text>
+              <!-- Knowledge -->
+              <polygon class="dikw-layer" id="dikw-knowledge" points="100,105 200,105 230,180 70,180" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" tabindex="0" role="button" aria-label="Knowledge layer" onclick="showDIKW('knowledge')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDIKW('knowledge')}"/>
+              <text x="150" y="150" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="Fredoka" font-size="13" font-weight="700" pointer-events="none">Knowledge</text>
+              <!-- Information -->
+              <polygon class="dikw-layer" id="dikw-information" points="70,185 230,185 260,260 40,260" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" tabindex="0" role="button" aria-label="Information layer" onclick="showDIKW('information')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDIKW('information')}"/>
+              <text x="150" y="230" text-anchor="middle" fill="var(--on-primary-container)" font-family="Fredoka" font-size="13" font-weight="700" pointer-events="none">Information</text>
+              <!-- Data -->
+              <polygon class="dikw-layer" id="dikw-data" points="40,265 260,265 280,310 20,310" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" tabindex="0" role="button" aria-label="Data layer" onclick="showDIKW('data')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDIKW('data')}"/>
+              <text x="150" y="295" text-anchor="middle" fill="var(--on-surface)" font-family="Fredoka" font-size="13" font-weight="700" pointer-events="none">Data</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 05: Nurses as Knowledge Workers ===== -->
+    <section id="sec-05" class="scroll-mt-28">
+      <div class="bg-surface-container rounded-3xl p-6 md:p-8">
+        <span class="inline-block bg-primary-container text-on-primary-container font-fredoka font-bold text-xs px-3 py-1 rounded-full mb-4">05</span>
+        <h3 class="font-fredoka font-bold text-2xl text-on-surface mb-4">Nurses as Knowledge Workers</h3>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-7 space-y-4">
+            <p class="text-on-surface-variant leading-relaxed">The concept of a <strong class="text-on-surface">"knowledge worker"</strong> was coined by management theorist <strong>Peter Drucker in 1959</strong>. He described professionals who work primarily with information rather than manual labor — and nurses are a prime example.</p>
+            <div class="space-y-3">
+              <p class="font-fredoka font-semibold text-on-surface">Nurses function as knowledge:</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-primary-container text-on-primary-container font-fredoka font-semibold text-xs px-3 py-1.5 rounded-full">Acquirers</span>
+                <span class="bg-secondary-container text-on-secondary-container font-fredoka font-semibold text-xs px-3 py-1.5 rounded-full">Users</span>
+                <span class="bg-tertiary-container text-on-tertiary-container font-fredoka font-semibold text-xs px-3 py-1.5 rounded-full">Engineers</span>
+                <span class="bg-surface-container-high text-on-surface font-fredoka font-semibold text-xs px-3 py-1.5 rounded-full border border-outline-variant">Managers</span>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-5">
+            <div class="tint-tertiary border rounded-2xl p-5">
+              <p class="font-fredoka font-semibold text-on-surface text-sm mb-2 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-tertiary text-lg">clinical_notes</span> Clinical Example
+              </p>
+              <p class="text-on-surface-variant text-sm leading-relaxed">A nurse takes vital signs (<strong>acquiring data</strong>), notices the patient's heart rate is elevated and temperature is rising (<strong>processing information</strong>), recognizes a pattern suggesting possible sepsis (<strong>generating knowledge</strong>), and immediately calls the physician to initiate the sepsis protocol (<strong>dissemination</strong>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHECKPOINT 2 ===== -->
+    <section id="cp-2" data-cp="cp-2" class="scroll-mt-28">
+      <div class="bg-surface-container rounded-3xl p-6 border-2 border-outline-variant relative">
+        <div class="absolute -top-4 left-6 bg-surface-container rounded-full px-3 py-1 flex items-center gap-1.5 border border-outline-variant">
+          <span class="material-symbols-outlined filled text-primary text-lg">pets</span>
+          <span class="font-fredoka font-semibold text-primary text-xs">Checkpoint · Quick Paw-se</span>
+        </div>
+        <div class="pt-4" id="cp-2-container"></div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 06: Future of Nursing Informatics ===== -->
+    <section id="sec-06" class="scroll-mt-28">
+      <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8">
+        <span class="inline-block bg-primary-container text-on-primary-container font-fredoka font-bold text-xs px-3 py-1 rounded-full mb-4">06</span>
+        <h3 class="font-fredoka font-bold text-2xl text-on-surface mb-6">The Future of Nursing Informatics</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant">
+            <span class="material-symbols-outlined filled text-primary text-3xl mb-3 block">view_in_ar</span>
+            <h4 class="font-fredoka font-bold text-on-surface mb-2">The Metaverse</h4>
+            <p class="text-on-surface-variant text-sm leading-relaxed">Expanding realities in healthcare for nursing education and patient interaction — virtual simulation labs, VR-based patient encounters, and immersive training environments.</p>
+          </div>
+          <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant">
+            <span class="material-symbols-outlined filled text-secondary text-3xl mb-3 block">psychology</span>
+            <h4 class="font-fredoka font-bold text-on-surface mb-2">Artificial Intelligence</h4>
+            <p class="text-on-surface-variant text-sm leading-relaxed">Machine learning and predictive analytics support clinical decision-making — from early warning systems for patient deterioration to automated documentation assistance.</p>
+          </div>
+          <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant">
+            <span class="material-symbols-outlined filled text-tertiary text-3xl mb-3 block">favorite</span>
+            <h4 class="font-fredoka font-bold text-on-surface mb-2">The Art of Caring</h4>
+            <p class="text-on-surface-variant text-sm leading-relaxed">Maintaining the <strong>human element of caring</strong> even in "technology-laden environments." Technology should empower, not replace, the nurse-patient relationship.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SUMMARY ===== -->
+    <section id="sec-summary" class="scroll-mt-28">
+      <div class="tint-primary border rounded-3xl p-6 md:p-8">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined filled text-primary text-2xl">auto_awesome</span>
+          <h3 class="font-fredoka font-bold text-xl text-on-surface">Summary & Quick Reference</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="space-y-2">
+            <div class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span><span class="text-on-surface-variant">NI integrates <strong class="text-on-surface">Nursing + Computer + Information Sciences</strong></span></div>
+            <div class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span><span class="text-on-surface-variant">It is about <strong class="text-on-surface">managing knowledge</strong>, not fixing computers</span></div>
+            <div class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span><span class="text-on-surface-variant">Knowledge processes: <strong class="text-on-surface">Acquire → Process → Generate → Disseminate</strong></span></div>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span><span class="text-on-surface-variant">DIKW: <strong class="text-on-surface">Data → Information → Knowledge → Wisdom</strong></span></div>
+            <div class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span><span class="text-on-surface-variant">Nurses are <strong class="text-on-surface">knowledge workers</strong> (Peter Drucker, 1959)</span></div>
+            <div class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span><span class="text-on-surface-variant">The ultimate goal is <strong class="text-on-surface">Wisdom</strong> — sound judgment for patient care</span></div>
+          </div>
+        </div>
+        <p class="text-on-surface-variant text-xs mt-4 pt-3 border-t border-outline-variant">Reference: McGonigle, D., & Mastrian, K. G. (2025). <em>Nursing Informatics and the Foundation of Knowledge</em> (6th ed.). Jones & Bartlett Learning.</p>
+      </div>
+    </section>
+
+    <!-- ===== FINAL REVIEW ===== -->
+    <section id="sec-review" class="scroll-mt-28">
+      <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant border-t-8 border-t-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="material-symbols-outlined filled text-primary text-2xl">cruelty_free</span>
+              <h3 class="font-fredoka font-bold text-xl text-on-surface">Final Self-Check Review</h3>
+            </div>
+            <p class="text-on-surface-variant text-sm">8 mixed-format questions across all sections</p>
+          </div>
+          <div id="fr-score-pill" class="bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5 font-fredoka font-bold text-sm">
+            Score: 0 / 8
+          </div>
+        </div>
+        <!-- Yarn-Ball Progress -->
+        <div class="bg-surface-container rounded-xl p-3.5 flex items-center gap-3.5 border border-outline-variant mb-4">
+          <span class="material-symbols-outlined text-primary text-2xl">cruelty_free</span>
+          <div class="flex-1 bg-surface-container-highest rounded-full h-3 relative">
+            <div id="fr-progress-bar" class="absolute top-0 left-0 h-full bg-secondary-container rounded-full transition-all" style="width:0%"></div>
+            <div id="fr-yarn-thumb" class="absolute top-1/2 -translate-y-1/2 -ml-3 w-6 h-6 bg-primary rounded-full border-2 border-surface flex items-center justify-center shadow-sm transition-all" style="left:0%">
+              <span class="material-symbols-outlined filled text-[13px] text-on-primary">pets</span>
+            </div>
+          </div>
+          <span id="fr-progress-text" class="font-fredoka font-bold text-sm text-on-surface-variant">0 / 8</span>
+        </div>
+        <!-- Jump Pills -->
+        <div id="fr-jump-pills" class="flex flex-wrap gap-1.5 mb-6"></div>
+        <!-- Question Card -->
+        <div id="fr-question-card" class="min-h-[200px]"></div>
+        <!-- Navigation -->
+        <div class="flex justify-between mt-6">
+          <button id="fr-prev" onclick="frNav(-1)" class="squish-btn font-fredoka font-semibold text-sm px-5 py-2 rounded-xl border border-outline-variant bg-surface-container text-on-surface-variant disabled:opacity-40" disabled>
+            <span class="material-symbols-outlined text-sm align-middle">arrow_back</span> Back
+          </button>
+          <button id="fr-next" onclick="frNav(1)" class="squish-btn font-fredoka font-semibold text-sm px-5 py-2 rounded-xl border border-primary bg-primary text-on-primary">
+            Next <span class="material-symbols-outlined text-sm align-middle">arrow_forward</span>
+          </button>
+        </div>
+        <!-- Completion -->
+        <div id="fr-completion" class="hidden mt-6 text-center"></div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="text-center text-sm text-on-surface-variant py-10 space-y-3">
+      <p class="flex items-center justify-center gap-1.5 font-fredoka">
+        <span class="material-symbols-outlined filled text-primary">pets</span>
+        quizMeow · NCM110 Introduction to Nursing Informatics
+      </p>
+      <p class="text-xs">Created for my students &lt;3 by <a href="https://github.com/butterglazed-paulomon" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">@tinkeringwithPaulomon</a></p>
+      <p class="text-xs">Based on slides by Paulo M. Edrozo, PGDCS, RMicro. Content adapted from McGonigle &amp; Mastrian, <em>Nursing Informatics and the Foundation of Knowledge</em> (6th ed., Jones &amp; Bartlett, 2025).</p>
+      <button onclick="resetAllProgress()" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5">Reset All Progress</button>
+    </footer>
+  </main>
+</div>
+
+<script>
+// ===== THEME SYSTEM =====
+const QM_THEMES = [
+  { id: "light", label: "Light", emoji: "☀️" },
+  { id: "dark", label: "Dark", emoji: "🌙", isDark: true },
+  { id: "matcha", label: "Matcha", emoji: "🍵" },
+  { id: "strawberry", label: "Strawberry", emoji: "🍓" },
+  { id: "pure-black", label: "Pure Black", emoji: "⬛", isDark: true },
+  { id: "chocolate", label: "Chocolate", emoji: "🍫", isDark: true },
+  { id: "vanilla-strawberry", label: "Vanilla Strawberry", emoji: "🌸" },
+  { id: "butterscotch-cream", label: "Butterscotch", emoji: "🧈" },
+  { id: "toffee", label: "Toffee", emoji: "🍬" },
+  { id: "matcha-strawberry", label: "Matcha Strawberry", emoji: "🍓🍵" },
+  { id: "orange-cream", label: "Orange Cream", emoji: "🍊" },
+];
+
+function applyTheme(id) {
+  const html = document.documentElement;
+  html.setAttribute("data-theme", id);
+  const meta = QM_THEMES.find(t => t.id === id);
+  html.classList.toggle("dark", Boolean(meta && meta.isDark));
+  document.getElementById("theme-emoji").textContent = meta ? meta.emoji : "☀️";
+  localStorage.setItem("paulomon_theme", id);
+}
+
+// Initialize theme from localStorage
+applyTheme(localStorage.getItem("paulomon_theme") || "light");
+
+// Populate theme picker
+document.getElementById("theme-pop").innerHTML = QM_THEMES.map(t => 
+  `<button type="button" data-theme="${t.id}" class="flex items-center gap-2 w-full text-left px-3 py-2 rounded-xl font-fredoka text-xs font-semibold text-on-surface hover:bg-surface-container transition-colors">${t.emoji} ${t.label}</button>`
+).join("");
+
+// Theme toggle button
+document.getElementById("theme-btn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  const pop = document.getElementById("theme-pop");
+  const isOpen = pop.classList.toggle("hidden") === false;
+  document.getElementById("theme-btn").setAttribute("aria-expanded", isOpen ? "true" : "false");
+});
+
+// Theme selection
+document.querySelectorAll("#theme-pop button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    applyTheme(btn.dataset.theme);
+    document.getElementById("theme-pop").classList.add("hidden");
+    document.getElementById("theme-btn").setAttribute("aria-expanded", "false");
+  });
+});
+
+// Close on outside click
+document.addEventListener("click", () => {
+  document.getElementById("theme-pop").classList.add("hidden");
+  document.getElementById("theme-btn").setAttribute("aria-expanded", "false");
+});
+
+// ===== TOC =====
+const SECTIONS = [
+  { id: "sec-01", label: "01 · What is NI?" },
+  { id: "sec-02", label: "02 · Three Pillars" },
+  { id: "sec-03", label: "03 · Knowledge Processes" },
+  { id: "cp-1", label: "✦ Checkpoint 1", isCp: true },
+  { id: "sec-04", label: "04 · DIKW Framework" },
+  { id: "sec-05", label: "05 · Knowledge Workers" },
+  { id: "cp-2", label: "✦ Checkpoint 2", isCp: true },
+  { id: "sec-06", label: "06 · Future of NI" },
+  { id: "sec-summary", label: "Summary" },
+  { id: "sec-review", label: "Final Review" },
+];
+
+function buildTOC() {
+  const sideToc = document.getElementById("side-toc");
+  const mobToc = document.getElementById("mobile-toc");
+  SECTIONS.forEach(s => {
+    const cls = `toc-item font-quicksand font-semibold text-xs px-3 py-2 rounded-xl cursor-pointer ${s.isCp ? "toc-cp" : ""}`;
+    const sideBtn = document.createElement("a");
+    sideBtn.href = "#" + s.id;
+    sideBtn.className = cls;
+    sideBtn.textContent = s.label;
+    sideBtn.dataset.sec = s.id;
+    sideToc.appendChild(sideBtn);
+    const mobBtn = sideBtn.cloneNode(true);
+    mobToc.appendChild(mobBtn);
+  });
+}
+
+// IntersectionObserver for active section
+function initObserver() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll(".toc-item").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(`.toc-item[data-sec="${e.target.id}"]`).forEach(t => {
+          t.classList.add("active");
+          // Scroll mobile toc
+          const mob = document.getElementById("mobile-toc");
+          if (mob.contains(t)) t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        });
+      }
+    });
+  }, { rootMargin: "-20% 0px -60% 0px", threshold: 0 });
+  SECTIONS.forEach(s => {
+    const el = document.getElementById(s.id);
+    if (el) obs.observe(el);
+  });
+}
+
+// Reading progress
+function updateProgress() {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+  document.getElementById("reading-progress").style.width = Math.min(pct, 100) + "%";
+}
+window.addEventListener("scroll", updateProgress, { passive: true });
+
+// ===== VENN DIAGRAM =====
+const VENN_DATA = {
+  nursing: { title: "Nursing Science", desc: "Clinical practice, patient care workflows, evidence-based medicine, and bedside expertise. This is the domain knowledge that defines what nurses do." },
+  computer: { title: "Computer Science", desc: "The hardware, software, networking, and algorithms that enable digital health information systems — EHRs, clinical decision support, telehealth platforms." },
+  info: { title: "Information Science", desc: "The study of how data is collected, organized, stored, retrieved, and processed. It ensures the right information reaches the right person at the right time." },
+  ni: { title: "Nursing Informatics (Center Intersection)", desc: "Where all three sciences converge — integrating clinical care, computing tools, and structured information to transform data into clinical wisdom." },
+};
+function showVenn(key) {
+  document.querySelectorAll(".venn-circle").forEach(c => c.classList.remove("active"));
+  const target = document.getElementById("venn-" + key);
+  if (target) target.classList.add("active");
+  const d = VENN_DATA[key];
+  if (!d) return;
+  document.getElementById("venn-info-card").innerHTML = `<p class="font-fredoka font-semibold text-on-surface text-sm mb-1">${d.title}</p><p class="text-on-surface-variant text-sm">${d.desc}</p>`;
+}
+
+// ===== KNOWLEDGE FLOW STEPPER =====
+const KFLOW = [
+  { title: "Knowledge Acquisition", icon: "search", desc: "Getting the information — such as assessing a patient, taking vital signs, reviewing lab results, or interviewing the patient about symptoms.", example: "A nurse takes a patient's temperature and records it as 101.3°F." },
+  { title: "Knowledge Processing", icon: "analytics", desc: "Analyzing and interpreting the acquired data — comparing values against normal ranges, identifying patterns, and contextualizing findings.", example: "The nurse recognizes 101.3°F is elevated and cross-references it with the patient's other symptoms (tachycardia, chills)." },
+  { title: "Knowledge Generation", icon: "lightbulb", desc: "Creating new insights, nursing diagnoses, or care plans based on processed information — synthesizing evidence with clinical reasoning.", example: "The nurse generates a clinical hypothesis: 'possible early-onset sepsis' and formulates a preliminary care plan." },
+  { title: "Knowledge Dissemination", icon: "share", desc: "Sharing findings with the healthcare team — communicating assessments, updating the medical record, and alerting physicians.", example: "The nurse uses SBAR communication to notify the physician and documents the assessment in the EHR." },
+];
+function showKFlow(idx) {
+  const pills = document.querySelectorAll(".kflow-pill");
+  pills.forEach((p, i) => {
+    if (i === idx) {
+      p.className = "kflow-pill squish-btn font-fredoka font-semibold text-sm px-4 py-2 rounded-xl border border-primary bg-primary text-on-primary";
+    } else {
+      p.className = "kflow-pill squish-btn font-fredoka font-semibold text-sm px-4 py-2 rounded-xl border border-outline-variant bg-surface-container text-on-surface-variant";
+    }
+  });
+  const k = KFLOW[idx];
+  document.getElementById("kflow-card").innerHTML = `
+    <div class="flex items-center gap-2 mb-3">
+      <span class="material-symbols-outlined filled text-primary text-xl">${k.icon}</span>
+      <h4 class="font-fredoka font-bold text-on-surface">${k.title}</h4>
+    </div>
+    <p class="text-on-surface-variant text-sm leading-relaxed mb-3">${k.desc}</p>
+    <div class="tint-tertiary border rounded-xl p-3">
+      <p class="font-fredoka font-semibold text-xs text-tertiary mb-1">Clinical Example</p>
+      <p class="text-on-surface-variant text-sm">${k.example}</p>
+    </div>`;
+}
+
+// ===== DIKW PYRAMID =====
+const DIKW = {
+  data: { title: "Data", color: "outline", desc: "Raw facts and numbers without context or meaning.", example: "\"99.5\" — \"100\" — \"120/80\"", insight: "Data alone tells us nothing. These are just numbers on a screen until a nurse gives them context." },
+  information: { title: "Information", color: "primary", desc: "Data organized with context and meaning attached.", example: "\"Temperature is 99.5°F\" — \"Heart rate is 100 bpm\" — \"Blood pressure is 120/80 mmHg\"", insight: "Now we know what these numbers represent. The data has been labeled and structured." },
+  knowledge: { title: "Knowledge", color: "tertiary", desc: "Understanding of information through synthesis and pattern recognition.", example: "\"Tachycardia (HR 100) combined with fever (99.5°F) may indicate an infectious process.\"", insight: "The nurse connects the dots — recognizing that these two findings together suggest a clinical problem." },
+  wisdom: { title: "Wisdom", color: "secondary", desc: "The appropriate application of knowledge to a specific human problem, guided by experience and judgment.", example: "\"Initiating the sepsis protocol, ordering blood cultures, starting fluid resuscitation, and monitoring for signs of septic shock.\"", insight: "This is the ultimate goal — translating knowledge into the right action for this patient at this moment." },
+};
+function showDIKW(key) {
+  document.querySelectorAll(".dikw-layer").forEach(l => l.classList.remove("active"));
+  const target = document.getElementById("dikw-" + key);
+  if (target) target.classList.add("active");
+  const d = DIKW[key];
+  if (!d) return;
+  document.getElementById("dikw-detail").innerHTML = `
+    <h4 class="font-fredoka font-bold text-on-surface mb-2">${d.title}</h4>
+    <p class="text-on-surface-variant text-sm mb-3">${d.desc}</p>
+    <div class="tint-primary border rounded-xl p-3 mb-2">
+      <p class="font-fredoka font-semibold text-xs text-primary mb-1">Example</p>
+      <p class="text-on-surface text-sm">${d.example}</p>
+    </div>
+    <p class="text-on-surface-variant text-xs italic">${d.insight}</p>`;
+}
+
+// ===== ASSESSMENT ENGINE =====
+const SLUG = "paulomon_inlesson_ncm110_intro_ni_v1";
+
+const CHECKPOINTS = {
+  "cp-1": [
+    {
+      id: "cp1-q1",
+      type: "mcq",
+      prompt: "According to the ANA, Nursing Informatics integrates three sciences. Which of the following is NOT one of them?",
+      options: ["Nursing Science", "Computer Science", "Cognitive Science", "Information Science"],
+      answer: 2,
+      optionFeedback: [
+        "Nursing Science is one of the three core sciences in the ANA definition.",
+        "Computer Science is one of the three core sciences in the ANA definition.",
+        "Correct! The ANA definition specifically names Nursing Science, Computer Science, and Information Science. Cognitive Science is related but not part of the ANA's triad.",
+        "Information Science is one of the three core sciences in the ANA definition."
+      ]
+    },
+    {
+      id: "cp1-q2",
+      type: "tf",
+      prompt: "Nursing Informatics is primarily about fixing computers and troubleshooting hardware in hospitals.",
+      answer: false,
+      explanation: "False! Nursing Informatics is NOT about fixing computers. It is about managing and communicating data, information, knowledge, and wisdom to optimize patient care through technology."
+    }
+  ],
+  "cp-2": [
+    {
+      id: "cp2-q1",
+      type: "fitb",
+      prompt: "In the DIKW framework, the highest level is __________, which involves applying knowledge and experience to exercise sound clinical judgment.",
+      placeholder: "Type the highest DIKW level...",
+      hint: "It starts with 'W' and represents the ultimate goal of nursing informatics.",
+      acceptedAnswers: ["wisdom", "Wisdom"],
+      explanation: "Wisdom is the pinnacle of the DIKW hierarchy. It represents the appropriate application of knowledge to a specific human problem, guided by experience and sound judgment."
+    },
+    {
+      id: "cp2-q2",
+      type: "mcq",
+      prompt: "The concept of 'knowledge worker' was coined by which management theorist?",
+      options: ["Florence Nightingale", "Peter Drucker", "Virginia Henderson", "Patricia Benner"],
+      answer: 1,
+      optionFeedback: [
+        "Florence Nightingale pioneered modern nursing but did not coin the term 'knowledge worker.'",
+        "Correct! Peter Drucker coined the term 'knowledge worker' in 1959, describing professionals who work primarily with information.",
+        "Virginia Henderson defined nursing functions but did not coin 'knowledge worker.'",
+        "Patricia Benner developed the Novice-to-Expert model but did not coin 'knowledge worker.'"
+      ]
+    }
+  ]
+};
+
+const FINAL_REVIEW = [
+  {
+    id: "fr-1", type: "mcq",
+    prompt: "What is the primary goal of Nursing Informatics according to the ANA?",
+    options: [
+      "To replace nurses with automated systems",
+      "To manage and communicate data, information, knowledge, and wisdom in nursing practice",
+      "To teach nurses how to repair medical equipment",
+      "To develop new programming languages for healthcare"
+    ],
+    answer: 1,
+    optionFeedback: [
+      "NI aims to support nurses, not replace them.",
+      "Correct! The ANA defines NI as integrating sciences to manage and communicate data, information, knowledge, and wisdom in nursing practice.",
+      "NI is not about equipment repair — it's about optimizing information workflows.",
+      "While computer science is part of NI, the goal is not developing programming languages."
+    ]
+  },
+  {
+    id: "fr-2", type: "tf",
+    prompt: "In the DIKW framework, 'Information' comes before 'Data' in the hierarchy.",
+    answer: false,
+    explanation: "False. The correct order from bottom to top is: Data → Information → Knowledge → Wisdom. Data (raw facts) must first exist before it can be given context to become Information."
+  },
+  {
+    id: "fr-3", type: "fitb",
+    prompt: "The three sciences that form the foundation of Nursing Informatics are Nursing Science, Computer Science, and __________ Science.",
+    placeholder: "Type the missing science...",
+    hint: "This science deals with how data is collected, stored, and retrieved.",
+    acceptedAnswers: ["information", "Information", "info"],
+    explanation: "Information Science is the third pillar. It focuses on how we collect, organize, store, retrieve, and process data to make it useful."
+  },
+  {
+    id: "fr-4", type: "multi",
+    prompt: "Select ALL that are roles of nurses as knowledge workers:",
+    options: ["Knowledge Acquirers", "Knowledge Users", "Knowledge Engineers", "Knowledge Destroyers"],
+    answers: [0, 1, 2],
+    explanation: "Nurses function as knowledge Acquirers (gathering data), Users (applying knowledge), and Engineers (creating systems/workflows). 'Knowledge Destroyers' is not a role."
+  },
+  {
+    id: "fr-5", type: "mcq",
+    prompt: "A nurse records a heart rate of 100 bpm. At which DIKW level does this recorded value exist?",
+    options: ["Data", "Information", "Knowledge", "Wisdom"],
+    answer: 1,
+    optionFeedback: [
+      "Just '100' without context would be data, but 'heart rate of 100 bpm' has been labeled — that's information.",
+      "Correct! Once the raw number (100) is given context ('heart rate' and 'bpm'), it becomes Information — data with meaning.",
+      "Knowledge would involve interpreting this — e.g., recognizing it as tachycardia.",
+      "Wisdom would involve deciding what action to take based on this finding."
+    ]
+  },
+  {
+    id: "fr-6", type: "tf",
+    prompt: "Peter Drucker coined the term 'knowledge worker' in 1959.",
+    answer: true,
+    explanation: "True! Peter Drucker, the management theorist, introduced the concept of the 'knowledge worker' in 1959 to describe professionals whose primary resource is information."
+  },
+  {
+    id: "fr-7", type: "mcq",
+    prompt: "Which of the following best represents 'Wisdom' in the DIKW framework?",
+    options: [
+      "Recording a temperature of 101°F",
+      "Noting that 101°F is above normal range",
+      "Recognizing that fever + tachycardia may indicate infection",
+      "Initiating the sepsis protocol and monitoring for shock"
+    ],
+    answer: 3,
+    optionFeedback: [
+      "Recording '101°F' is raw data capture — the Data level.",
+      "Labeling it 'above normal' gives context — this is Information.",
+      "Connecting two findings to suggest infection is Knowledge — pattern recognition.",
+      "Correct! Taking decisive action based on knowledge and clinical judgment is Wisdom — the appropriate application of knowledge to a specific patient problem."
+    ]
+  },
+  {
+    id: "fr-8", type: "fitb",
+    prompt: "The future of Nursing Informatics includes the Metaverse, AI, and maintaining the __________ of caring even in technology-laden environments.",
+    placeholder: "Type the missing word...",
+    hint: "Think about the humanistic, creative aspect of nursing.",
+    acceptedAnswers: ["art", "Art", "human element", "human art"],
+    explanation: "The 'Art of Caring' emphasizes that even as technology advances, the human element — compassion, empathy, therapeutic presence — must be maintained in nursing practice."
+  }
+];
+
+// State
+let frIndex = 0;
+let frAnswers = {};
+let frScore = 0;
+let cpState = {};
+
+function normFITB(s) {
+  return s.trim().toLowerCase().replace(/\s+/g, " ").replace(/[.,;:!?]+$/, "");
+}
+
+// ---- Render checkpoint ----
+function renderCheckpoint(cpId) {
+  const container = document.querySelector(`[data-cp="${cpId}"]`) ?
+    document.querySelector(`[data-cp="${cpId}"]`).querySelector(`#${cpId}-container`) || document.getElementById(`${cpId}-container`) :
+    document.getElementById(`${cpId}-container`);
+  if (!container || container.dataset.bound === "1") return;
+  container.dataset.bound = "1";
+  const questions = CHECKPOINTS[cpId];
+  if (!questions) return;
+  questions.forEach((q, qi) => {
+    const div = document.createElement("div");
+    div.className = "q-item mb-6";
+    div.dataset.qi = qi;
+    let html = `<p class="font-fredoka font-semibold text-on-surface mb-3">Q${qi + 1}. ${q.prompt}</p>`;
+    if (q.type === "mcq") {
+      html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">`;
+      q.options.forEach((opt, oi) => {
+        html += `<button class="mcq-opt answer-chip-shadow text-left px-4 py-3 rounded-2xl bg-surface-container-lowest border border-outline-variant font-quicksand font-semibold text-sm text-on-surface-variant hover:bg-surface-variant transition-colors" data-oi="${oi}" data-qi="${qi}" data-cp="${cpId}"><span class="font-fredoka text-primary mr-2">${String.fromCharCode(65+oi)}.</span>${opt}</button>`;
+      });
+      html += `</div>`;
+    } else if (q.type === "tf") {
+      html += `<div class="flex gap-3">
+        <button class="tf-opt answer-chip-shadow px-6 py-3 rounded-2xl bg-surface-container-lowest border border-outline-variant font-fredoka font-semibold text-sm text-on-surface-variant hover:bg-surface-variant transition-colors" data-val="true" data-qi="${qi}" data-cp="${cpId}">True</button>
+        <button class="tf-opt answer-chip-shadow px-6 py-3 rounded-2xl bg-surface-container-lowest border border-outline-variant font-fredoka font-semibold text-sm text-on-surface-variant hover:bg-surface-variant transition-colors" data-val="false" data-qi="${qi}" data-cp="${cpId}">False</button>
+      </div>`;
+    } else if (q.type === "fitb") {
+      html += `<div class="flex gap-2 items-center">
+        <input type="text" class="fitb-input flex-1 px-4 py-3 rounded-2xl bg-surface-container-lowest border border-outline-variant font-quicksand text-sm text-on-surface focus:border-primary focus:outline-none" placeholder="${q.placeholder || 'Type your answer...'}" data-qi="${qi}" data-cp="${cpId}">
+        <button class="fitb-check squish-btn px-4 py-3 rounded-2xl bg-primary text-on-primary font-fredoka font-semibold text-sm border-b-3 border-primary" data-qi="${qi}" data-cp="${cpId}">Check</button>
+      </div>`;
+      if (q.hint) {
+        html += `<p class="text-on-surface-variant text-xs mt-2 italic"><span class="material-symbols-outlined text-xs align-middle">lightbulb</span> Hint: ${q.hint}</p>`;
+      }
+    }
+    html += `<div class="cp-feedback mt-3" data-qi="${qi}" data-cp="${cpId}"></div>`;
+    div.innerHTML = html;
+    container.appendChild(div);
+  });
+
+  // Bind events
+  container.addEventListener("click", (e) => {
+    const mcqBtn = e.target.closest(".mcq-opt");
+    if (mcqBtn) {
+      const qi = parseInt(mcqBtn.dataset.qi);
+      const oi = parseInt(mcqBtn.dataset.oi);
+      const cp = mcqBtn.dataset.cp;
+      gradeCPQuestion(cp, qi, oi, "mcq");
+      return;
+    }
+    const tfBtn = e.target.closest(".tf-opt");
+    if (tfBtn) {
+      const qi = parseInt(tfBtn.dataset.qi);
+      const val = tfBtn.dataset.val === "true";
+      const cp = tfBtn.dataset.cp;
+      gradeCPQuestion(cp, qi, val, "tf");
+      return;
+    }
+    const fitbBtn = e.target.closest(".fitb-check");
+    if (fitbBtn) {
+      const qi = parseInt(fitbBtn.dataset.qi);
+      const cp = fitbBtn.dataset.cp;
+      const input = container.querySelector(`.fitb-input[data-qi="${qi}"]`);
+      if (input && input.value.trim()) {
+        gradeCPQuestion(cp, qi, input.value, "fitb");
+      }
+    }
+  });
+
+  // Enter key for fitb
+  container.querySelectorAll(".fitb-input").forEach(inp => {
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && inp.value.trim()) {
+        const qi = parseInt(inp.dataset.qi);
+        const cp = inp.dataset.cp;
+        gradeCPQuestion(cp, qi, inp.value, "fitb");
+      }
+    });
+  });
+}
+
+function gradeCPQuestion(cpId, qi, answer, type) {
+  const q = CHECKPOINTS[cpId][qi];
+  const fbEl = document.querySelector(`.cp-feedback[data-qi="${qi}"][data-cp="${cpId}"]`);
+  let correct = false;
+  let feedbackText = "";
+
+  if (type === "mcq") {
+    correct = answer === q.answer;
+    feedbackText = q.optionFeedback ? q.optionFeedback[answer] : (correct ? "Correct!" : "Incorrect.");
+    // Style options
+    const opts = document.querySelectorAll(`.mcq-opt[data-qi="${qi}"][data-cp="${cpId}"]`);
+    opts.forEach((o, i) => {
+      o.disabled = true;
+      o.classList.remove("answer-chip-shadow", "hover:bg-surface-variant");
+      if (i === q.answer) {
+        o.classList.add("bg-secondary-container", "text-on-secondary-container", "border-secondary");
+        o.classList.remove("bg-surface-container-lowest", "border-outline-variant", "text-on-surface-variant");
+      } else if (i === answer && !correct) {
+        o.classList.add("bg-error-container", "text-on-error-container", "border-error");
+        o.classList.remove("bg-surface-container-lowest", "border-outline-variant", "text-on-surface-variant");
+      }
+    });
+  } else if (type === "tf") {
+    correct = answer === q.answer;
+    feedbackText = q.explanation || (correct ? "Correct!" : "Incorrect.");
+    const opts = document.querySelectorAll(`.tf-opt[data-qi="${qi}"][data-cp="${cpId}"]`);
+    opts.forEach(o => {
+      o.disabled = true;
+      o.classList.remove("answer-chip-shadow", "hover:bg-surface-variant");
+      const isCorrectOpt = (o.dataset.val === "true") === q.answer;
+      if (isCorrectOpt) {
+        o.classList.add("bg-secondary-container", "text-on-secondary-container", "border-secondary");
+        o.classList.remove("bg-surface-container-lowest", "border-outline-variant", "text-on-surface-variant");
+      } else if ((o.dataset.val === "true") === answer && !correct) {
+        o.classList.add("bg-error-container", "text-on-error-container", "border-error");
+        o.classList.remove("bg-surface-container-lowest", "border-outline-variant", "text-on-surface-variant");
+      }
+    });
+  } else if (type === "fitb") {
+    const norm = normFITB(answer);
+    correct = q.acceptedAnswers.some(a => normFITB(a) === norm);
+    feedbackText = q.explanation || (correct ? "Correct!" : `Incorrect. Accepted answers: ${q.acceptedAnswers.join(", ")}`);
+    const inp = document.querySelector(`.fitb-input[data-qi="${qi}"][data-cp="${cpId}"]`);
+    if (inp) {
+      inp.value = answer;
+      inp.disabled = true;
+      inp.classList.remove("border-outline-variant");
+      inp.classList.add(correct ? "border-secondary" : "border-error");
+    }
+    const checkBtn = document.querySelector(`.fitb-check[data-qi="${qi}"][data-cp="${cpId}"]`);
+    if (checkBtn) {
+      checkBtn.disabled = true;
+      checkBtn.classList.add("opacity-50", "pointer-events-none");
+    }
+  }
+
+  cpState[q.id] = { answer, type };
+  saveCPProgress();
+
+  fbEl.innerHTML = `
+    <div class="flex items-start gap-2 p-3 rounded-xl border ${correct ? 'tint-secondary' : 'tint-error'}">
+      <span class="material-symbols-outlined ${correct ? 'text-secondary' : 'text-error'} text-lg mt-0.5">${correct ? 'check_circle' : 'cancel'}</span>
+      <p class="text-sm text-on-surface-variant">${feedbackText}</p>
+    </div>`;
+}
+
+function saveCPProgress() {
+  try {
+    localStorage.setItem(SLUG + "_cp", JSON.stringify(cpState));
+  } catch (e) {}
+}
+function loadCPProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SLUG + "_cp"));
+    if (saved) cpState = saved;
+  } catch (e) {}
+}
+function restoreCheckpoints() {
+  Object.keys(CHECKPOINTS).forEach(cpId => {
+    CHECKPOINTS[cpId].forEach((q, qi) => {
+      const saved = cpState[q.id];
+      if (saved !== undefined) {
+        gradeCPQuestion(cpId, qi, saved.answer, saved.type);
+      }
+    });
+  });
+}
+
+// ---- Final Review ----
+function renderFRQuestion() {
+  const q = FINAL_REVIEW[frIndex];
+  const card = document.getElementById("fr-question-card");
+  const answered = frAnswers[q.id] !== undefined;
+
+  let typeBadge = "";
+  switch (q.type) {
+    case "mcq": typeBadge = "MCQ"; break;
+    case "tf": typeBadge = "True / False"; break;
+    case "fitb": typeBadge = "Fill in the Blank"; break;
+    case "multi": typeBadge = "Select All"; break;
+  }
+
+  let html = `<div class="mb-3"><span class="bg-tertiary-container text-on-tertiary-container font-fredoka font-semibold text-xs px-3 py-1 rounded-full">${typeBadge}</span></div>
+    <p class="font-fredoka font-semibold text-on-surface mb-4">Q${frIndex + 1}. ${q.prompt}</p>`;
+
+  if (q.type === "mcq") {
+    html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="fr-opts">`;
+    q.options.forEach((opt, oi) => {
+      let cls = "fr-mcq-opt answer-chip-shadow text-left px-4 py-3 rounded-2xl border font-quicksand font-semibold text-sm transition-colors";
+      if (answered) {
+        cls += " pointer-events-none";
+        if (oi === q.answer) cls += " bg-secondary-container text-on-secondary-container border-secondary";
+        else if (oi === frAnswers[q.id].sel && !frAnswers[q.id].correct) cls += " bg-error-container text-on-error-container border-error";
+        else cls += " bg-surface-container-lowest border-outline-variant text-on-surface-variant opacity-60";
+      } else {
+        cls += " bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:bg-surface-variant cursor-pointer";
+      }
+      html += `<button class="${cls}" data-oi="${oi}" onclick="gradeFR('mcq',${oi})"><span class="font-fredoka text-primary mr-2">${String.fromCharCode(65+oi)}.</span>${opt}</button>`;
+    });
+    html += `</div>`;
+  } else if (q.type === "tf") {
+    html += `<div class="flex gap-3" id="fr-opts">`;
+    [true, false].forEach(val => {
+      let cls = "fr-tf-opt answer-chip-shadow px-6 py-3 rounded-2xl border font-fredoka font-semibold text-sm transition-colors";
+      if (answered) {
+        cls += " pointer-events-none";
+        if (val === q.answer) cls += " bg-secondary-container text-on-secondary-container border-secondary";
+        else if (val === frAnswers[q.id].sel && !frAnswers[q.id].correct) cls += " bg-error-container text-on-error-container border-error";
+        else cls += " bg-surface-container-lowest border-outline-variant text-on-surface-variant opacity-60";
+      } else {
+        cls += " bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:bg-surface-variant cursor-pointer";
+      }
+      html += `<button class="${cls}" data-val="${val}" onclick="gradeFR('tf',${val})">${val ? 'True' : 'False'}</button>`;
+    });
+    html += `</div>`;
+  } else if (q.type === "fitb") {
+    const prevVal = answered ? frAnswers[q.id].sel : "";
+    const inputCls = answered
+      ? `border ${frAnswers[q.id].correct ? 'border-secondary' : 'border-error'}`
+      : "border-outline-variant";
+    html += `<div class="flex gap-2 items-center">
+      <input type="text" id="fr-fitb-input" class="flex-1 px-4 py-3 rounded-2xl bg-surface-container-lowest border ${inputCls} font-quicksand text-sm text-on-surface focus:border-primary focus:outline-none" placeholder="${q.placeholder || 'Type your answer...'}" value="${prevVal}" ${answered ? 'disabled' : ''}>
+      ${answered ? '' : '<button class="squish-btn px-4 py-3 rounded-2xl bg-primary text-on-primary font-fredoka font-semibold text-sm" onclick="gradeFR(\'fitb\')">Check</button>'}
+    </div>`;
+    if (q.hint && !answered) {
+      html += `<p class="text-on-surface-variant text-xs mt-2 italic"><span class="material-symbols-outlined text-xs align-middle">lightbulb</span> Hint: ${q.hint}</p>`;
+    }
+  } else if (q.type === "multi") {
+    html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="fr-opts">`;
+    q.options.forEach((opt, oi) => {
+      let cls = "fr-multi-opt text-left px-4 py-3 rounded-2xl border font-quicksand font-semibold text-sm transition-colors";
+      if (answered) {
+        cls += " pointer-events-none";
+        const isCorrect = q.answers.includes(oi);
+        const wasSelected = frAnswers[q.id].sel.includes(oi);
+        if (isCorrect && wasSelected) cls += " bg-secondary-container text-on-secondary-container border-secondary";
+        else if (isCorrect && !wasSelected) cls += " tint-secondary-soft text-on-secondary-container border-dashed";
+        else if (!isCorrect && wasSelected) cls += " bg-error-container text-on-error-container border-error";
+        else cls += " bg-surface-container-lowest border-outline-variant text-on-surface-variant opacity-60";
+      } else {
+        cls += " answer-chip-shadow bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:bg-surface-variant cursor-pointer";
+      }
+      html += `<button class="${cls}" data-oi="${oi}" onclick="toggleMulti(this,${oi})">${opt}</button>`;
+    });
+    html += `</div>`;
+    if (!answered) {
+      html += `<button class="squish-btn btn-primary-shadow mt-4 px-5 py-2.5 rounded-xl bg-primary text-on-primary font-fredoka font-semibold text-sm" onclick="gradeFR('multi')">Check Selection</button>`;
+    }
+  }
+
+  // Feedback
+  if (answered) {
+    const a = frAnswers[q.id];
+    let fbText = "";
+    if (q.type === "mcq" && q.optionFeedback) fbText = q.optionFeedback[a.sel];
+    else fbText = q.explanation || (a.correct ? "Correct!" : "Incorrect.");
+    html += `<div class="mt-4 flex items-start gap-2 p-3 rounded-xl border ${a.correct ? 'tint-secondary' : 'tint-error'}">
+      <span class="material-symbols-outlined ${a.correct ? 'text-secondary' : 'text-error'} text-lg mt-0.5">${a.correct ? 'check_circle' : 'cancel'}</span>
+      <p class="text-sm text-on-surface-variant">${fbText}</p>
+    </div>`;
+  }
+
+  card.innerHTML = html;
+
+  // FITB enter key
+  if (q.type === "fitb" && !answered) {
+    const inp = document.getElementById("fr-fitb-input");
+    if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && inp.value.trim()) gradeFR("fitb"); });
+  }
+
+  updateFRUI();
+}
+
+let multiSelected = [];
+function toggleMulti(btn, oi) {
+  const idx = multiSelected.indexOf(oi);
+  if (idx > -1) {
+    multiSelected.splice(idx, 1);
+    btn.classList.remove("answer-chip-selected", "bg-primary-container", "text-on-primary-container", "border-primary");
+    btn.classList.add("answer-chip-shadow", "bg-surface-container-lowest", "border-outline-variant", "text-on-surface-variant");
+  } else {
+    multiSelected.push(oi);
+    btn.classList.add("answer-chip-selected", "bg-primary-container", "text-on-primary-container", "border-primary");
+    btn.classList.remove("answer-chip-shadow", "bg-surface-container-lowest", "border-outline-variant", "text-on-surface-variant");
+  }
+}
+
+function gradeFR(type, val) {
+  const q = FINAL_REVIEW[frIndex];
+  if (frAnswers[q.id] !== undefined) return;
+  let correct = false;
+  let sel = val;
+
+  if (type === "mcq") {
+    correct = val === q.answer;
+    sel = val;
+  } else if (type === "tf") {
+    correct = val === q.answer;
+    sel = val;
+  } else if (type === "fitb") {
+    const inp = document.getElementById("fr-fitb-input");
+    if (!inp || !inp.value.trim()) return;
+    sel = inp.value;
+    correct = q.acceptedAnswers.some(a => normFITB(a) === normFITB(sel));
+  } else if (type === "multi") {
+    if (multiSelected.length === 0) return;
+    sel = [...multiSelected].sort((a, b) => a - b);
+    const correctSorted = [...q.answers].sort((a, b) => a - b);
+    correct = sel.length === correctSorted.length && sel.every((v, i) => v === correctSorted[i]);
+    multiSelected = [];
+  }
+
+  frAnswers[q.id] = { sel, correct };
+  frScore = FINAL_REVIEW.filter(item => frAnswers[item.id]?.correct).length;
+  saveFRProgress();
+  renderFRQuestion();
+  if (Object.keys(frAnswers).length === FINAL_REVIEW.length) showCompletion();
+}
+
+function frNav(dir) {
+  const newIdx = frIndex + dir;
+  if (newIdx < 0) return;
+  if (newIdx >= FINAL_REVIEW.length) {
+    const firstUnanswered = FINAL_REVIEW.findIndex(q => frAnswers[q.id] === undefined);
+    if (firstUnanswered !== -1) {
+      frIndex = firstUnanswered;
+      multiSelected = [];
+      renderFRQuestion();
+    } else {
+      showCompletion();
+    }
+    return;
+  }
+  frIndex = newIdx;
+  multiSelected = [];
+  renderFRQuestion();
+}
+
+function updateFRUI() {
+  // Yarn-ball progress tracks answered questions
+  const answered = Object.keys(frAnswers).length;
+  const pct = (answered / FINAL_REVIEW.length) * 100;
+  document.getElementById("fr-progress-bar").style.width = pct + "%";
+  const thumb = document.getElementById("fr-yarn-thumb");
+  if (thumb) thumb.style.left = pct + "%";
+  document.getElementById("fr-progress-text").textContent = `${answered} / ${FINAL_REVIEW.length}`;
+  document.getElementById("fr-score-pill").textContent = `Score: ${frScore} / ${FINAL_REVIEW.length}`;
+
+  // Nav buttons
+  document.getElementById("fr-prev").disabled = frIndex === 0;
+  const nextBtn = document.getElementById("fr-next");
+  if (frIndex === FINAL_REVIEW.length - 1) {
+    nextBtn.innerHTML = 'Finish <span class="material-symbols-outlined text-sm align-middle">check</span>';
+  } else {
+    nextBtn.innerHTML = 'Next <span class="material-symbols-outlined text-sm align-middle">arrow_forward</span>';
+  }
+
+  // Jump pills
+  const pillsEl = document.getElementById("fr-jump-pills");
+  pillsEl.innerHTML = FINAL_REVIEW.map((q, i) => {
+    let cls = "w-8 h-8 rounded-full font-fredoka font-bold text-xs flex items-center justify-center cursor-pointer transition-colors ";
+    if (i === frIndex) cls += "ring-2 ring-primary ";
+    if (frAnswers[q.id] !== undefined) {
+      cls += frAnswers[q.id].correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+    } else {
+      cls += "bg-surface-container text-on-surface-variant";
+    }
+    return `<button type="button" class="${cls}" onclick="frIndex=${i};multiSelected=[];renderFRQuestion();">${i + 1}</button>`;
+  }).join("");
+}
+
+function retryMissedFR() {
+  const missed = FINAL_REVIEW.filter(q => frAnswers[q.id] && !frAnswers[q.id].correct);
+  if (!missed.length) return;
+  missed.forEach(q => delete frAnswers[q.id]);
+  frScore = FINAL_REVIEW.filter(q => frAnswers[q.id]?.correct).length;
+  frIndex = FINAL_REVIEW.findIndex(q => q.id === missed[0].id);
+  multiSelected = [];
+  saveFRProgress();
+  document.getElementById("fr-completion").classList.add("hidden");
+  renderFRQuestion();
+}
+
+function restartFR() {
+  frAnswers = {};
+  frScore = 0;
+  frIndex = 0;
+  multiSelected = [];
+  saveFRProgress();
+  document.getElementById("fr-completion").classList.add("hidden");
+  renderFRQuestion();
+}
+
+function showCompletion() {
+  const total = FINAL_REVIEW.length;
+  const allAnswered = Object.keys(frAnswers).length === total;
+  const compEl = document.getElementById("fr-completion");
+  if (!allAnswered) {
+    compEl.classList.add("hidden");
+    return;
+  }
+
+  const pct = Math.round((frScore / total) * 100);
+  const missed = FINAL_REVIEW.filter(q => frAnswers[q.id] && !frAnswers[q.id].correct);
+  let tier = "", msg = "";
+  if (pct >= 90) { tier = "🏆 Purr-fect!"; msg = "Outstanding mastery! You've demonstrated excellent understanding of Nursing Informatics fundamentals."; }
+  else if (pct >= 70) { tier = "😺 Great Work!"; msg = "Solid understanding! Review the items you missed to reach purr-fection."; }
+  else if (pct >= 50) { tier = "🐱 Getting There!"; msg = "Good effort! Revisit the sections above and try again — you've got this!"; }
+  else { tier = "📚 Keep Studying!"; msg = "Review the lesson material above, then come back for another round. Every paw-step forward counts!"; }
+
+  compEl.innerHTML = `
+    <div class="tint-primary rounded-2xl p-6 border">
+      <p class="font-fredoka font-bold text-3xl text-on-surface mb-2">${tier}</p>
+      <p class="font-fredoka font-bold text-5xl text-primary mb-3">${pct}%</p>
+      <p class="text-on-surface-variant mb-4">${msg}</p>
+      <p class="text-on-surface-variant text-sm mb-5">${frScore} out of ${total} correct</p>
+      <div class="flex flex-wrap justify-center gap-2.5 mb-5">
+        ${missed.length ? `<button type="button" onclick="retryMissedFR()" class="squish-btn bg-primary text-on-primary font-fredoka font-semibold text-sm rounded-xl px-4 py-2">Retry Missed (${missed.length})</button>` : ""}
+        <button type="button" onclick="restartFR()" class="squish-btn bg-surface-container border border-outline-variant font-fredoka font-semibold text-sm rounded-xl px-4 py-2 text-on-surface">Restart Final Review</button>
+      </div>
+      ${missed.length ? `<div class="text-left max-w-md mx-auto space-y-2">
+        <p class="font-fredoka font-semibold text-sm text-on-surface">Review Missed Items:</p>
+        ${missed.map(q => `
+          <div class="tint-error rounded-xl p-3 border text-left">
+            <p class="text-sm text-on-surface font-semibold">Q${FINAL_REVIEW.indexOf(q) + 1}: ${q.prompt.substring(0, 80)}${q.prompt.length > 80 ? "..." : ""}</p>
+            <p class="text-xs text-on-surface-variant mt-1">${q.explanation || (q.optionFeedback ? q.optionFeedback[q.answer] : '')}</p>
+          </div>`).join('')}
+      </div>` : ''}
+    </div>`;
+  compEl.classList.remove("hidden");
+}
+
+function saveFRProgress() {
+  try {
+    localStorage.setItem(SLUG + "_fr", JSON.stringify({ answers: frAnswers, score: frScore }));
+  } catch(e) {}
+}
+function loadFRProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SLUG + "_fr"));
+    if (saved) {
+      frAnswers = saved.answers || {};
+      frScore = FINAL_REVIEW.filter(q => frAnswers[q.id]?.correct).length;
+    }
+  } catch(e) {}
+}
+
+function resetAllProgress() {
+  if (!confirm("Reset all lesson progress? This clears checkpoint and review answers.")) return;
+  localStorage.removeItem(SLUG + "_fr");
+  localStorage.removeItem(SLUG + "_cp");
+  frAnswers = {};
+  frScore = 0;
+  frIndex = 0;
+  multiSelected = [];
+  cpState = {};
+  document.getElementById("fr-completion").classList.add("hidden");
+  renderFRQuestion();
+  // Re-render checkpoints
+  ["cp-1", "cp-2"].forEach(cpId => {
+    const c = document.getElementById(cpId + "-container");
+    if (c) { c.innerHTML = ""; c.dataset.bound = ""; renderCheckpoint(cpId); }
+  });
+}
+
+// ===== INIT =====
+document.addEventListener("DOMContentLoaded", () => {
+  // Theme
+  const savedTheme = localStorage.getItem("paulomon_theme") || "light";
+  applyTheme(savedTheme);
+
+  // TOC
+  buildTOC();
+  initObserver();
+
+  // Interactive widgets initial active states
+  showVenn("nursing");
+  showDIKW("wisdom");
+  showKFlow(0);
+
+  // Checkpoints
+  loadCPProgress();
+  renderCheckpoint("cp-1");
+  renderCheckpoint("cp-2");
+  restoreCheckpoints();
+
+  // Final review
+  loadFRProgress();
+  renderFRQuestion();
+  if (Object.keys(frAnswers).length === FINAL_REVIEW.length) showCompletion();
+});
+</script>
+</body>
+</html>

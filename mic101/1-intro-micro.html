@@ -820,12 +820,17 @@ body {
 <!-- ===== Sticky Header ===== -->
 <header class="matte-glass sticky top-0 z-40 h-16 border-b border-surface-variant">
   <div class="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-3">
-    <a href="#top" class="flex items-center gap-2 min-w-0">
-      <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
-      <span class="font-fredoka font-bold text-xl text-on-surface hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
-      <span class="hidden md:inline text-on-surface-variant">·</span>
-      <span class="font-fredoka font-semibold text-on-surface-variant truncate text-sm md:text-base">MIC101 · Introduction to Microbiology</span>
-    </a>
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="../index.html" class="squish-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-fredoka text-xs font-semibold shrink-0" title="Back to Lesson Library">
+        <span class="material-symbols-outlined text-base">arrow_back</span><span class="hidden sm:inline">Library</span>
+      </a>
+      <a href="#top" class="flex items-center gap-2 min-w-0">
+        <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
+        <span class="font-fredoka font-bold text-xl text-on-surface hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
+        <span class="hidden md:inline text-on-surface-variant">·</span>
+        <span class="font-fredoka font-semibold text-on-surface-variant truncate text-sm md:text-base">MIC101 · Introduction to Microbiology</span>
+      </a>
+    </div>
     <div class="relative">
       <button type="button" id="theme-btn" class="squish-btn flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5 font-fredoka text-sm font-semibold text-on-surface" aria-haspopup="true" aria-expanded="false">
         <span class="material-symbols-outlined text-lg text-primary">palette</span>
@@ -887,7 +892,7 @@ body {
         <span class="meta-chip"><span class="material-symbols-outlined text-base">quiz</span>10-item final review</span>
       </div>
 
-      <div class="mt-6 bg-surface-container rounded-2xl p-5 border border-outline-variant/60">
+      <div class="mt-6 bg-surface-container rounded-2xl p-5 border border-outline-variant">
         <p class="font-fredoka font-semibold text-on-surface mb-2 flex items-center gap-2">
           <span class="material-symbols-outlined text-primary">flag</span>By the end of this lesson, you should be able to:
         </p>
@@ -902,7 +907,7 @@ body {
 
       <p class="mt-5 text-xs md:text-sm text-on-surface-variant italic flex items-center gap-2">
         <span class="material-symbols-outlined text-base text-primary">pets</span>
-        Paulo M. Edrozo, RMicro · Purr-fessor's tip: click any textbook figure to zoom in, and try each Quick Paw-se checkpoint before scrolling ahead.
+        Paulomon-sensei · Purr-fessor's tip: click any textbook figure to zoom in, and try each Quick Paw-se checkpoint before scrolling ahead.
       </p>
     </div>
   </section>
@@ -922,7 +927,7 @@ body {
     </p>
 
     <div class="grid md:grid-cols-2 gap-4 mt-4">
-      <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant/70">
+      <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant">
         <div class="flex items-center gap-2.5 mb-2">
           <span class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center font-fredoka font-bold">1</span>
           <h3 class="font-fredoka font-bold text-lg text-on-surface">Basic Science: Understanding Life</h3>
@@ -931,7 +936,7 @@ body {
           Microbes are fast-growing, experimentally tractable <strong>model organisms</strong> for uncovering the fundamental rules of cellular biochemistry, genetics, and physiology in both unicellular and multicellular life.
         </p>
       </div>
-      <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant/70">
+      <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant">
         <div class="flex items-center gap-2.5 mb-2">
           <span class="w-9 h-9 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center font-fredoka font-bold">2</span>
           <h3 class="font-fredoka font-bold text-lg text-on-surface">Applied Science: Benefiting Humans</h3>
@@ -944,27 +949,27 @@ body {
 
     <h3 class="sub-title">Five reasons microorganisms matter to all life</h3>
     <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-3">
-      <div class="bg-surface-container-low border border-outline-variant/60 rounded-2xl p-4">
+      <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-4">
         <span class="material-symbols-outlined text-primary text-2xl">history</span>
         <p class="font-fredoka font-semibold text-sm mt-1.5">Oldest form of life</p>
         <p class="text-xs text-on-surface-variant mt-1">First cells emerged ~3.8–3.9 billion years ago.</p>
       </div>
-      <div class="bg-surface-container-low border border-outline-variant/60 rounded-2xl p-4">
+      <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-4">
         <span class="material-symbols-outlined text-primary text-2xl">public</span>
         <p class="font-fredoka font-semibold text-sm mt-1.5">Largest living mass</p>
         <p class="text-xs text-on-surface-variant mt-1">Microbes make up the greatest total biomass on Earth.</p>
       </div>
-      <div class="bg-surface-container-low border border-outline-variant/60 rounded-2xl p-4">
+      <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-4">
         <span class="material-symbols-outlined text-secondary text-2xl">cycle</span>
         <p class="font-fredoka font-semibold text-sm mt-1.5">Biogeochemical cycles</p>
         <p class="text-xs text-on-surface-variant mt-1">Drive global transformations of C, N, S, and P.</p>
       </div>
-      <div class="bg-surface-container-low border border-outline-variant/60 rounded-2xl p-4">
+      <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-4">
         <span class="material-symbols-outlined text-secondary text-2xl">volcano</span>
         <p class="font-fredoka font-semibold text-sm mt-1.5">Extreme habitats</p>
         <p class="text-xs text-on-surface-variant mt-1">Thrive in boiling vents, acid mines, deep rock, and polar ice.</p>
       </div>
-      <div class="bg-surface-container-low border border-outline-variant/60 rounded-2xl p-4 sm:col-span-2 lg:col-span-1">
+      <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-4 sm:col-span-2 lg:col-span-1">
         <span class="material-symbols-outlined text-primary text-2xl">favorite</span>
         <p class="font-fredoka font-semibold text-sm mt-1.5">Essential to others</p>
         <p class="text-xs text-on-surface-variant mt-1">Plants and animals depend on microbes to survive.</p>
@@ -1002,7 +1007,7 @@ body {
               <span class="material-symbols-outlined text-sm">label</span><span>Show labels</span>
             </button>
           </div>
-          <div class="bg-surface-container-lowest border border-outline-variant/80 rounded-2xl p-2.5">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-2.5">
             <div class="flex items-center justify-between px-1 pb-1">
               <span class="font-fredoka text-[11px] font-bold uppercase tracking-wider text-secondary">Rod-Shaped Bacterium (Bacillus)</span>
               <span id="bact-hover" class="font-fredoka text-[11px] text-on-surface-variant">Click any part to inspect</span>
@@ -1077,7 +1082,7 @@ body {
               </g>
             </svg>
           </div>
-          <div id="bact-info" class="mt-3 bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-3.5 text-sm"></div>
+          <div id="bact-info" class="mt-3 bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 text-sm"></div>
           <div id="bact-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
         </div>
       </div>
@@ -1126,13 +1131,13 @@ body {
     <h3 class="sub-title">Cells as Catalysts &amp; Coding Devices (Figure 1.4)</h3>
     <div class="grid md:grid-cols-12 gap-6 items-center mt-2">
       <div class="md:col-span-6 space-y-3">
-        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
           <p class="font-fredoka font-bold text-primary flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">bolt</span>1. Cells as Catalytic Machines</p>
           <p class="text-sm text-on-surface-variant mt-1 leading-relaxed">
             Cells carry out chemical reactions using <strong>enzymes</strong>—protein catalysts that accelerate metabolic reactions, conserve energy (<span class="font-mono text-xs bg-surface-container-high px-1.5 py-0.5 rounded">ADP + P<sub>i</sub> &rarr; ATP</span>), and generate macromolecule precursors (sugars, amino acids, fatty acids).
           </p>
         </div>
-        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
           <p class="font-fredoka font-bold text-secondary flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">genetics</span>2. Cells as Coding Devices</p>
           <p class="text-sm text-on-surface-variant mt-1 leading-relaxed">
             Cells store and process genetic information in <strong>DNA</strong> (deoxyribonucleic acid) and pass it to offspring during reproduction and evolution:
@@ -1212,22 +1217,22 @@ body {
     </p>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
         <span class="material-symbols-outlined text-primary text-2xl">groups</span>
         <p class="font-fredoka font-bold mt-1">Microbial community</p>
         <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Populations of interacting microorganisms coexisting in nature.</p>
       </div>
-      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
         <span class="material-symbols-outlined text-secondary text-2xl">forest</span>
         <p class="font-fredoka font-bold mt-1">Habitat</p>
         <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">The specific environment in which a microbial population lives.</p>
       </div>
-      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
         <span class="material-symbols-outlined text-primary text-2xl">public</span>
         <p class="font-fredoka font-bold mt-1">Ecosystem</p>
         <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">All living organisms <strong>plus</strong> the physical and chemical constituents of their environment.</p>
       </div>
-      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
         <span class="material-symbols-outlined text-secondary text-2xl">eco</span>
         <p class="font-fredoka font-bold mt-1">Microbial ecology</p>
         <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">The study of microorganisms in their natural environments.</p>
@@ -1235,7 +1240,7 @@ body {
     </div>
 
     <div class="grid md:grid-cols-2 gap-4 mt-5">
-      <div class="bg-surface-container-low border border-outline-variant/70 rounded-2xl p-5">
+      <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-5">
         <p class="font-fredoka font-semibold text-on-surface flex items-center gap-2">
           <span class="material-symbols-outlined text-primary">tune</span>Environment &rarr; Controls Microbes
         </p>
@@ -1247,7 +1252,7 @@ body {
           <li><strong>Environmental conditions:</strong> Temperature, pH, and oxygen (O<sub>2</sub>) levels.</li>
         </ul>
       </div>
-      <div class="bg-surface-container-low border border-outline-variant/70 rounded-2xl p-5">
+      <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-5">
         <p class="font-fredoka font-semibold text-on-surface flex items-center gap-2">
           <span class="material-symbols-outlined text-secondary">sync_alt</span>Microbes &rarr; Reshape Environment
         </p>
@@ -1278,7 +1283,7 @@ body {
         <div class="widget mt-4">
           <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">schedule</span>Interactive Deep-Time Clock (Figure 1.6)</p>
           <div id="evo-pills" class="flex flex-wrap gap-1.5 mt-3"></div>
-          <div id="evo-card" class="mt-3 bg-surface-container-lowest border border-outline-variant/70 rounded-2xl p-4"></div>
+          <div id="evo-card" class="mt-3 bg-surface-container-lowest border border-outline-variant rounded-2xl p-4"></div>
         </div>
       </div>
 
@@ -1294,17 +1299,17 @@ body {
 
     <h3 class="sub-title">The Extent of Microbial Life Today</h3>
     <div class="grid sm:grid-cols-3 gap-3 mt-3">
-      <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant/60 text-center">
+      <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant text-center">
         <p class="font-fredoka font-bold text-3xl text-primary">5 &times; 10<sup>30</sup></p>
         <p class="font-fredoka font-semibold text-sm mt-1">Estimated Microbial Cells</p>
         <p class="text-xs text-on-surface-variant mt-1">Inhabiting virtually every environment imaginable on Earth.</p>
       </div>
-      <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant/60 text-center">
+      <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant text-center">
         <span class="material-symbols-outlined text-secondary text-3xl">layers</span>
         <p class="font-fredoka font-semibold text-sm mt-1">Oceanic &amp; Terrestrial Subsurfaces</p>
         <p class="text-xs text-on-surface-variant mt-1">Where the vast majority of Earth's microbial cells actually reside.</p>
       </div>
-      <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant/60 text-center">
+      <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant text-center">
         <p class="font-fredoka font-bold text-2xl text-primary">C · N · P</p>
         <p class="font-fredoka font-semibold text-sm mt-1">Global Nutrient Reservoirs</p>
         <p class="text-xs text-on-surface-variant mt-1">Microbial biomass stores enormous fractions of essential elements.</p>
@@ -1337,7 +1342,7 @@ body {
   </section>
 
   <!-- ===== Part II Divider Banner ===== -->
-  <div class="bg-surface-container-lowest border-2 border-primary-container/60 rounded-3xl p-6 md:p-7 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+  <div class="bg-surface-container-lowest border-2 border-primary-container rounded-3xl p-6 md:p-7 flex flex-wrap items-center justify-between gap-4 shadow-sm">
     <div>
       <span class="inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
         <span class="material-symbols-outlined text-base">explore</span>Part II · Sections 1.6–1.10
@@ -1349,7 +1354,7 @@ body {
   </div>
 
   <!-- ===== Guided Timeline Wrapper for Sections 06–09 ===== -->
-  <div class="border-l-4 border-primary-container/55 pl-4 md:pl-8 space-y-10">
+  <div class="border-l-4 border-primary-container pl-4 md:pl-8 space-y-10">
 
     <!-- ===== 06 · The Historical Roots of Microbiology ===== -->
     <section id="s6" data-toc="06 · Historical Roots" class="lesson-card relative">
@@ -1368,7 +1373,7 @@ body {
 
       <div class="grid md:grid-cols-2 gap-5 mt-5">
         <!-- Hooke -->
-        <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant/70 flex flex-col justify-between gap-4">
+        <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant flex flex-col justify-between gap-4">
           <div>
             <span class="font-fredoka text-xs font-bold uppercase tracking-wider text-primary">1635–1703</span>
             <h3 class="font-fredoka font-bold text-xl text-on-surface mt-0.5">Robert Hooke</h3>
@@ -1386,7 +1391,7 @@ body {
         </div>
 
         <!-- Leeuwenhoek -->
-        <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant/70 flex flex-col justify-between gap-4">
+        <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant flex flex-col justify-between gap-4">
           <div>
             <span class="font-fredoka text-xs font-bold uppercase tracking-wider text-secondary">1632–1723</span>
             <h3 class="font-fredoka font-bold text-xl text-on-surface mt-0.5">Antoni van Leeuwenhoek</h3>
@@ -1435,22 +1440,22 @@ body {
       </p>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
           <span class="material-symbols-outlined text-primary">flip</span>
           <p class="font-fredoka font-semibold text-sm mt-1">Optical Isomers</p>
           <p class="text-xs text-on-surface-variant mt-1">Living organisms discriminate selectively between mirror-image optical isomers.</p>
         </div>
-        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
           <span class="material-symbols-outlined text-primary">science</span>
           <p class="font-fredoka font-semibold text-sm mt-1">Biological Fermentation</p>
           <p class="text-xs text-on-surface-variant mt-1">Proved alcoholic fermentation is driven by living microbes, not purely spontaneous chemistry.</p>
         </div>
-        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
           <span class="material-symbols-outlined text-secondary">clean_hands</span>
           <p class="font-fredoka font-semibold text-sm mt-1">Aseptic Technique</p>
           <p class="text-xs text-on-surface-variant mt-1">Disproving spontaneous generation led directly to sterilization &amp; contamination control.</p>
         </div>
-        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+        <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
           <span class="material-symbols-outlined text-secondary">vaccines</span>
           <p class="font-fredoka font-semibold text-sm mt-1">Pioneering Vaccines</p>
           <p class="text-xs text-on-surface-variant mt-1">Developed vaccines for <strong>anthrax</strong>, <strong>fowl cholera</strong>, and <strong>rabies</strong>.</p>
@@ -1498,7 +1503,7 @@ body {
       </p>
 
       <!-- Solid media evolution strip -->
-      <div class="mt-4 bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+      <div class="mt-4 bg-surface-container rounded-2xl p-4 border border-outline-variant">
         <p class="font-fredoka font-semibold text-sm text-on-surface flex items-center gap-1.5">
           <span class="material-symbols-outlined text-primary text-lg">petri_dish</span>Rise of Pure Cultures via Solid Media
         </p>
@@ -1510,7 +1515,7 @@ body {
           <span class="text-primary">&rarr;</span>
           <span class="bg-surface-container-lowest border border-outline-variant px-3 py-1.5 rounded-xl">2. Nutrient gelatin</span>
           <span class="text-primary">&rarr;</span>
-          <span class="bg-secondary-container text-on-secondary-container border border-secondary/40 px-3 py-1.5 rounded-xl">3. Nutrient agar (uniform &amp; reproducible!)</span>
+          <span class="bg-secondary-container text-on-secondary-container border border-secondary px-3 py-1.5 rounded-xl">3. Nutrient agar (uniform &amp; reproducible!)</span>
         </div>
       </div>
 
@@ -1556,7 +1561,7 @@ body {
       </p>
 
       <div class="grid md:grid-cols-2 gap-5 mt-4">
-        <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant/70">
+        <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant">
           <span class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold px-2.5 py-0.5 rounded-full">1851–1931</span>
           <h3 class="font-fredoka font-bold text-xl text-on-surface mt-2">Martinus Beijerinck</h3>
           <p class="font-fredoka text-sm font-semibold text-primary mt-0.5">Enrichment Culture Technique</p>
@@ -1565,7 +1570,7 @@ body {
             <li>Classic example: selectively isolating <strong>nitrogen-fixing bacteria</strong> using nitrogen-free media (only organisms that fix atmospheric N<sub>2</sub> can grow).</li>
           </ul>
         </div>
-        <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant/70">
+        <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant">
           <span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold px-2.5 py-0.5 rounded-full">1856–1953</span>
           <h3 class="font-fredoka font-bold text-xl text-on-surface mt-2">Sergei Winogradsky</h3>
           <p class="font-fredoka text-sm font-semibold text-secondary mt-0.5">Chemolithotrophy &amp; Biogeochemistry</p>
@@ -1655,7 +1660,7 @@ body {
       </div>
 
       <!-- Yarn-Ball Progress Indicator -->
-      <div class="bg-surface-container rounded-2xl p-4 flex items-center gap-4 border border-outline-variant/60 mt-5">
+      <div class="bg-surface-container rounded-2xl p-4 flex items-center gap-4 border border-outline-variant mt-5">
         <span class="material-symbols-outlined text-primary text-3xl">cruelty_free</span>
         <div class="flex-grow h-3 bg-surface-container-highest rounded-full relative">
           <div id="yarn-fill" class="absolute top-0 left-0 h-full bg-secondary-container rounded-full transition-all duration-300" style="width:0%"></div>
@@ -1678,9 +1683,10 @@ body {
   <footer class="text-center text-sm text-on-surface-variant py-10 space-y-3">
     <p class="flex items-center justify-center gap-1.5 font-fredoka">
       <span class="material-symbols-outlined filled text-primary">pets</span>
-      quizMeow · MIC101 Introduction to Microbiology · Paulo M. Edrozo, RMicro
+      quizMeow · MIC101 Introduction to Microbiology
     </p>
-    <p class="text-xs">Lecture figures adapted from Brock Biology of Microorganisms / Pearson Education &amp; Cengage Learning slides. Interactive schematic &amp; assessments built for self-paced study.</p>
+    <p class="text-xs">Created for my students &lt;3 by <a href="https://github.com/butterglazed-paulomon" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">@tinkeringwithPaulomon</a></p>
+    <p class="text-xs">Lecture figures adapted from <em>Brock Biology of Microorganisms</em> (16th ed., Madigan et al., Pearson, 2021). Interactive schematics &amp; assessments built for self-paced study.</p>
     <button type="button" id="reset-all" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2 text-on-surface">
       Reset All Progress
     </button>
@@ -2245,7 +2251,7 @@ function renderProps(filter) {
     const badge = p.scope === "universal"
       ? `<span class="bg-secondary-container text-on-secondary-container font-fredoka text-[10px] font-bold px-2 py-0.5 rounded-full">ALL cells</span>`
       : `<span class="bg-primary-container text-on-primary-container font-fredoka text-[10px] font-bold px-2 py-0.5 rounded-full">SOME cells</span>`;
-    return `<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-4">
+    return `<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4">
       <div class="flex items-center justify-between gap-2">
         <span class="material-symbols-outlined text-primary">${p.icon}</span>${badge}
       </div>
@@ -2298,7 +2304,7 @@ function renderImpact(idx) {
   const listHtml = `<ul class="bullets text-sm space-y-1.5">${m.points.map(pt => `<li>${pt}</li>`).join("")}</ul>`;
   if (m.fig) {
     $("#impact-panel").innerHTML = `
-      <div class="bg-surface-container-lowest border border-outline-variant/70 rounded-2xl p-5 grid md:grid-cols-12 gap-5 items-center">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 grid md:grid-cols-12 gap-5 items-center">
         <div class="md:col-span-6">
           <p class="font-fredoka font-bold text-lg text-on-surface mb-2.5 flex items-center gap-2"><span class="material-symbols-outlined text-primary">${m.icon}</span>${m.title}</p>
           ${listHtml}
@@ -2314,7 +2320,7 @@ function renderImpact(idx) {
       </div>`;
   } else {
     $("#impact-panel").innerHTML = `
-      <div class="bg-surface-container-lowest border border-outline-variant/70 rounded-2xl p-5">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5">
         <p class="font-fredoka font-bold text-lg text-on-surface mb-2.5 flex items-center gap-2"><span class="material-symbols-outlined text-primary">${m.icon}</span>${m.title}</p>
         ${listHtml}
       </div>`;
@@ -2337,7 +2343,7 @@ renderImpact(0);
 function renderPasteur(idx) {
   const s = PASTEUR_STEPS[idx];
   $("#pasteur-stage").innerHTML = `
-    <div class="bg-surface-container-lowest border border-outline-variant/70 rounded-2xl p-4 md:p-5 grid md:grid-cols-12 gap-5 items-center">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 md:p-5 grid md:grid-cols-12 gap-5 items-center">
       <div class="md:col-span-7">
         <figure class="slide-fig !p-2">
           <div class="slide-fig-plate" data-zoom="${s.img}" data-caption="${s.cap.replace(/"/g, "&quot;")}">
@@ -2349,7 +2355,7 @@ function renderPasteur(idx) {
         <span class="inline-block bg-primary-container text-on-primary-container font-fredoka text-xs font-bold px-2.5 py-0.5 rounded-full">Step ${idx + 1} of 3</span>
         <p class="font-fredoka font-bold text-lg text-on-surface">${s.step}</p>
         <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">${s.cap}</p>
-        <div class="bg-surface-container rounded-xl p-3 text-xs md:text-sm text-on-surface-variant border border-outline-variant/60">${s.takeaway}</div>
+        <div class="bg-surface-container rounded-xl p-3 text-xs md:text-sm text-on-surface-variant border border-outline-variant">${s.takeaway}</div>
       </div>
     </div>`;
   $$("#s7 .seg-btn[data-pasteur]").forEach(b => {
@@ -2365,7 +2371,7 @@ renderPasteur(0);
 
 /* ---- Widget 6: Koch's Postulates Interactive Cards ---- */
 $("#koch-steps").innerHTML = KOCH_POSTULATES.map((k, i) => `
-  <button type="button" class="koch-btn w-full text-left rounded-2xl p-3.5 border transition-all ${i === 0 ? "bg-surface-container-lowest border-primary shadow-sm" : "bg-surface-container-low border-outline-variant/60 hover:border-primary"}" data-idx="${i}">
+  <button type="button" class="koch-btn w-full text-left rounded-2xl p-3.5 border transition-all ${i === 0 ? "bg-surface-container-lowest border-primary shadow-sm" : "bg-surface-container-low border-outline-variant hover:border-primary"}" data-idx="${i}">
     <div class="flex items-center justify-between gap-2">
       <span class="font-fredoka font-bold text-sm text-primary">Postulate ${k.num}</span>
       <span class="font-fredoka text-[11px] font-semibold bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full">${k.tool}</span>
@@ -2383,7 +2389,7 @@ $("#koch-steps").addEventListener("click", e => {
     b.classList.toggle("border-primary", active);
     b.classList.toggle("shadow-sm", active);
     b.classList.toggle("bg-surface-container-low", !active);
-    b.classList.toggle("border-outline-variant/60", !active);
+    b.classList.toggle("border-outline-variant", !active);
   });
 });
 
@@ -2392,12 +2398,12 @@ function renderMod(key) {
   const data = MODERN_BRANCHES[key];
   if (key === "molecular") {
     $("#mod-panel").innerHTML = `
-      <div class="bg-surface-container-lowest border border-outline-variant/70 rounded-2xl p-5 space-y-4">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 space-y-4">
         <p class="font-fredoka font-bold text-lg text-on-surface">${data.heading}</p>
         <p class="text-sm text-on-surface-variant leading-relaxed">${data.biotech}</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
           ${data.omics.map((o, i) => `
-            <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+            <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
               <div class="flex items-center justify-between">
                 <span class="font-fredoka text-xs font-bold text-primary">Layer ${i + 1}</span>
                 <span class="bg-secondary-container text-on-secondary-container font-fredoka text-[11px] font-bold px-2 py-0.5 rounded-full">${o.target}</span>
@@ -2409,11 +2415,11 @@ function renderMod(key) {
       </div>`;
   } else {
     $("#mod-panel").innerHTML = `
-      <div class="bg-surface-container-lowest border border-outline-variant/70 rounded-2xl p-5">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5">
         <p class="font-fredoka font-bold text-lg text-on-surface mb-3">${data.heading}</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           ${data.items.map(it => `
-            <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant/60">
+            <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
               <span class="material-symbols-outlined text-primary text-2xl">${it.icon}</span>
               <p class="font-fredoka font-bold text-sm text-on-surface mt-1.5">${it.name}</p>
               <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">${it.note}</p>
@@ -2437,24 +2443,24 @@ function norm(s) { return (s || "").trim().toLowerCase().replace(/\s+/g, " ").re
 function gradeFitb(ans, accepted) { return accepted.map(norm).includes(norm(ans)); }
 
 function optionStateClasses(done, isCorrectOpt, isSelected) {
-  if (!done) return "border-outline-variant/60 bg-surface-container-lowest hover:border-primary text-on-surface";
+  if (!done) return "border-outline-variant bg-surface-container-lowest hover:border-primary text-on-surface";
   if (isCorrectOpt) return "border-secondary bg-secondary-container text-on-secondary-container font-semibold";
   if (isSelected) return "border-error bg-error-container text-on-error-container";
-  return "border-outline-variant/40 bg-surface-container-low text-on-surface-variant opacity-70";
+  return "border-outline-variant bg-surface-container-low text-on-surface-variant opacity-70";
 }
 
 function renderCheckpoint(id) {
   const qs = CHECKPOINTS[id];
   const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
   if (!container || !qs) return;
-  container.className = "checkpoint-card bg-surface-container rounded-3xl p-6 border-2 border-outline-variant/70 relative shadow-sm";
+  container.className = "checkpoint-card bg-surface-container rounded-3xl p-6 border-2 border-outline-variant relative shadow-sm";
   let out = `<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined filled text-primary">pets</span><span class="font-fredoka font-bold text-sm uppercase tracking-wider text-primary">Checkpoint · Quick Paw-se</span></div>`;
   qs.forEach((q, qi) => {
     const qid = `${id}-${q.id}`;
     const done = state[qid]?.done;
     const sel = state[qid]?.sel;
     const correct = state[qid]?.correct;
-    out += `<div class="q-item ${qi < qs.length - 1 ? "mb-6 pb-6 border-b border-outline-variant/50" : ""}" data-qid="${qid}" data-qi="${qi}">`;
+    out += `<div class="q-item ${qi < qs.length - 1 ? "mb-6 pb-6 border-b border-outline-variant" : ""}" data-qid="${qid}" data-qi="${qi}">`;
     out += `<p class="q-prompt font-fredoka font-semibold text-on-surface mb-3">${q.prompt}</p>`;
     if (q.type === "mcq") {
       out += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
@@ -2469,7 +2475,7 @@ function renderCheckpoint(id) {
         const isTarget = q.answers.includes(oi);
         const isChecked = sel?.includes(oi);
         const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
-        return `<label class="multi-opt flex items-center gap-3 cursor-pointer bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-3.5 py-2.5 text-sm"><input type="checkbox" class="multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`;
+        return `<label class="multi-opt flex items-center gap-3 cursor-pointer bg-surface-container-lowest border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm"><input type="checkbox" class="multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`;
       }).join("")}</div>`;
       if (!done) out += `<button type="button" class="multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka text-sm font-semibold">Check Selection</button>`;
     }
@@ -2587,7 +2593,7 @@ function renderFr() {
       const isTarget = q.answers.includes(oi);
       const isChecked = sel?.includes(oi);
       const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
-      return `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer bg-surface-container border border-outline-variant/60 rounded-xl px-4 py-3"><input type="checkbox" class="fr-multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand text-sm md:text-base ${lblCls}">${o}</span></label>`;
+      return `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer bg-surface-container border border-outline-variant rounded-xl px-4 py-3"><input type="checkbox" class="fr-multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand text-sm md:text-base ${lblCls}">${o}</span></label>`;
     }).join("")}</div>`;
     if (!done) html += `<button type="button" class="fr-multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka font-semibold">Check Selection</button>`;
   }
@@ -2599,7 +2605,7 @@ function renderFr() {
     html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-4 flex items-start gap-3 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
   }
 
-  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant/50">
+  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant">
     <button type="button" class="fr-prev squish-btn text-sm font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-4 py-2 text-on-surface" ${frIndex === 0 ? "disabled" : ""}>&larr; Back</button>
     <span class="text-xs font-fredoka text-on-surface-variant">${frIndex + 1} / ${FINAL_REVIEW.length}</span>
     <button type="button" class="fr-next squish-btn text-sm font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-4 py-2" ${frIndex === FINAL_REVIEW.length - 1 ? "disabled" : ""}>Next &rarr;</button>

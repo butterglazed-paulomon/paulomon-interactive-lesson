@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Lessons · quizMeow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "var(--primary)",
+            "on-primary": "var(--on-primary)",
+            "primary-container": "var(--primary-container)",
+            "on-primary-container": "var(--on-primary-container)",
+            "primary-fixed": "var(--primary-fixed)",
+            "primary-fixed-dim": "var(--primary-fixed-dim)",
+            secondary: "var(--secondary)",
+            "on-secondary": "var(--on-secondary)",
+            "secondary-container": "var(--secondary-container)",
+            "on-secondary-container": "var(--on-secondary-container)",
+            "secondary-fixed": "var(--secondary-fixed)",
+            tertiary: "var(--tertiary)",
+            "on-tertiary": "var(--on-tertiary)",
+            "tertiary-container": "var(--tertiary-container)",
+            "on-tertiary-container": "var(--on-tertiary-container)",
+            "tertiary-fixed": "var(--tertiary-fixed)",
+            surface: "var(--surface)",
+            "surface-dim": "var(--surface-dim)",
+            "surface-bright": "var(--surface-bright)",
+            "surface-variant": "var(--surface-variant)",
+            "surface-container": "var(--surface-container)",
+            "surface-container-low": "var(--surface-container-low)",
+            "surface-container-lowest": "var(--surface-container-lowest)",
+            "surface-container-high": "var(--surface-container-high)",
+            "surface-container-highest": "var(--surface-container-highest)",
+            "on-surface": "var(--on-surface)",
+            "on-surface-variant": "var(--on-surface-variant)",
+            "on-background": "var(--on-background)",
+            outline: "var(--outline)",
+            "outline-variant": "var(--outline-variant)",
+            "inverse-surface": "var(--inverse-surface)",
+            "inverse-on-surface": "var(--inverse-on-surface)",
+            error: "var(--error)",
+            "on-error": "var(--on-error)",
+            "error-container": "var(--error-container)",
+            "on-error-container": "var(--on-error-container)",
+          },
+          fontFamily: {
+            quicksand: ["Quicksand", "sans-serif"],
+            fredoka: ["Fredoka", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 1. Light (Default) */
+    :root, [data-theme="light"] {
+      --primary: #944a00; --on-primary: #ffffff;
+      --primary-container: #f48c36; --on-primary-container: #602e00;
+      --primary-fixed: #ffdcc5; --primary-fixed-dim: #ffb784;
+      --secondary: #196b50; --on-secondary: #ffffff;
+      --secondary-container: #a2efcd; --on-secondary-container: #1f6f54;
+      --secondary-fixed: #a5f2d0;
+      --tertiary: #755a2c; --on-tertiary: #ffffff;
+      --tertiary-container: #c3a16d; --on-tertiary-container: #4f380d;
+      --tertiary-fixed: #ffdead;
+      --surface: #fcf9f4; --surface-dim: #dcdad5; --surface-bright: #fcf9f4;
+      --surface-variant: #e5e2dd;
+      --surface-container-lowest: #ffffff; --surface-container-low: #f6f3ee;
+      --surface-container: #f0ede9; --surface-container-high: #ebe8e3;
+      --surface-container-highest: #e5e2dd;
+      --on-surface: #1c1c19; --on-surface-variant: #554337;
+      --on-background: #1c1c19;
+      --outline: #887365; --outline-variant: #dbc1b2;
+      --inverse-surface: #31302d; --inverse-on-surface: #f3f0eb;
+      --error: #ba1a1a; --on-error: #ffffff;
+      --error-container: #ffdad6; --on-error-container: #410002;
+      --font-quicksand: 'Quicksand', sans-serif;
+      --font-fredoka: 'Fredoka', sans-serif;
+    }
+    /* 2. Dark */
+    .dark, [data-theme="dark"] {
+      --primary: #f48c36; --on-primary: #301400;
+      --primary-container: #713700; --on-primary-container: #ffdcc5;
+      --secondary: #a2efcd; --secondary-container: #196b50;
+      --on-secondary-container: #a2efcd;
+      --tertiary: #e5c18a; --tertiary-container: #5c4318;
+      --on-tertiary-container: #ffdead;
+      --surface: #1a1a1a; --surface-dim: #141413; --surface-bright: #31302d;
+      --surface-variant: #31302d;
+      --surface-container-lowest: #242424; --surface-container-low: #1c1c19;
+      --surface-container: #21201e; --surface-container-high: #2b2a28;
+      --surface-container-highest: #3a3835;
+      --on-surface: #f3f0eb; --on-surface-variant: #dcdad5;
+      --on-background: #f3f0eb;
+      --outline: #887365; --outline-variant: #554337;
+      --inverse-surface: #f3f0eb; --inverse-on-surface: #1c1c19;
+      --error: #ffb4ab; --on-error: #690005;
+      --error-container: #93000a; --on-error-container: #ffdad6;
+    }
+    /* 3. Matcha */
+    [data-theme="matcha"] {
+      --primary: #2d6a4f; --primary-container: #95d5b2; --on-primary-container: #1b4332;
+      --secondary: #52796f; --secondary-container: #cce3d9; --on-secondary-container: #2f4a44;
+      --tertiary: #7d9d76; --tertiary-container: #c1ddb8; --on-tertiary-container: #2c4428;
+      --surface: #f0f4ed; --surface-dim: #d4d8d2; --surface-bright: #f0f4ed;
+      --surface-variant: #d8e0d5;
+      --surface-container-lowest: #ffffff; --surface-container-low: #eaf0e7;
+      --surface-container: #e4ebe1; --surface-container-high: #dee5db;
+      --surface-container-highest: #d8e0d5;
+      --on-surface: #1a2b1e; --on-surface-variant: #3d5c45; --on-background: #1a2b1e;
+      --outline: #5a7a62; --outline-variant: #b8d4c0;
+      --inverse-surface: #2f3e34; --inverse-on-surface: #e8f0eb;
+    }
+    /* 4. Strawberry */
+    [data-theme="strawberry"] {
+      --primary: #c9184a; --primary-container: #ff8fa3; --on-primary-container: #80002a;
+      --secondary: #b5464f; --secondary-container: #ffdce0; --on-secondary-container: #7c2d35;
+      --tertiary: #d47d8a; --tertiary-container: #ffd8de; --on-tertiary-container: #8f3944;
+      --surface: #fff8f8; --surface-dim: #e8d8da; --surface-bright: #fff8f8;
+      --surface-variant: #fbe0e3;
+      --surface-container-lowest: #ffffff; --surface-container-low: #fef2f3;
+      --surface-container: #fdeced; --surface-container-high: #fce6e8;
+      --surface-container-highest: #fbe0e3;
+      --on-surface: #2b0a12; --on-surface-variant: #7a3a42; --on-background: #2b0a12;
+      --outline: #a06070; --outline-variant: #f0c8d0;
+      --inverse-surface: #4a1a22; --inverse-on-surface: #fce8ec;
+    }
+    /* 5. Pure Black */
+    [data-theme="pure-black"] {
+      --primary: #f48c36; --on-primary: #301400;
+      --primary-container: #4a2800; --on-primary-container: #ffdcc5;
+      --secondary: #86d5b2; --secondary-container: #003d28; --on-secondary-container: #86d5b2;
+      --tertiary: #d4b580; --tertiary-container: #3a2a08; --on-tertiary-container: #d4b580;
+      --surface: #000000; --surface-dim: #000000; --surface-bright: #1a1a1a;
+      --surface-variant: #1c1c1c;
+      --surface-container-lowest: #050505; --surface-container-low: #0a0a0a;
+      --surface-container: #0f0f0f; --surface-container-high: #151515;
+      --surface-container-highest: #1c1c1c;
+      --on-surface: #eeeeee; --on-surface-variant: #aaaaaa; --on-background: #eeeeee;
+      --outline: #555555; --outline-variant: #333333;
+      --inverse-surface: #eeeeee; --inverse-on-surface: #111111;
+      --error: #ffb4ab; --on-error: #690005;
+      --error-container: #93000a; --on-error-container: #ffdad6;
+    }
+    /* 6. Chocolate */
+    [data-theme="chocolate"] {
+      --primary: #e8a87c; --on-primary: #2e1505;
+      --primary-container: #6b3818; --on-primary-container: #ffddc5;
+      --secondary: #d4a882; --secondary-container: #4a2c10; --on-secondary-container: #f0d0b0;
+      --tertiary: #c8b090; --tertiary-container: #3d2e1a; --on-tertiary-container: #e8d0b0;
+      --surface: #1c1008; --surface-dim: #141008; --surface-bright: #2e2018;
+      --surface-variant: #2e2018;
+      --surface-container-lowest: #100a04; --surface-container-low: #1a1208;
+      --surface-container: #201810; --surface-container-high: #2a2018;
+      --surface-container-highest: #352a20;
+      --on-surface: #f0e8d8; --on-surface-variant: #c8b8a0; --on-background: #f0e8d8;
+      --outline: #8a7560; --outline-variant: #4a3828;
+      --inverse-surface: #f0e8d8; --inverse-on-surface: #1c1008;
+    }
+    /* 7. Vanilla Strawberry */
+    [data-theme="vanilla-strawberry"] {
+      --primary: #e05478; --primary-container: #ffdce6; --on-primary-container: #a01040;
+      --secondary: #c87090; --secondary-container: #ffe8f0; --on-secondary-container: #8a3050;
+      --tertiary: #d4908a; --tertiary-container: #ffe0d8; --on-tertiary-container: #8a4040;
+      --surface: #fffaf0; --surface-dim: #e8e0d8; --surface-bright: #fffaf0;
+      --surface-variant: #f8e8e0;
+      --surface-container-lowest: #ffffff; --surface-container-low: #fef5ea;
+      --surface-container: #fdf0e5; --surface-container-high: #fceae0;
+      --surface-container-highest: #f8e8e0;
+      --on-surface: #2a1518; --on-surface-variant: #6a3848; --on-background: #2a1518;
+      --outline: #a07080; --outline-variant: #e8c8d0;
+      --inverse-surface: #3a1820; --inverse-on-surface: #fce8ec;
+    }
+    /* 8. Butterscotch Cream */
+    [data-theme="butterscotch-cream"] {
+      --primary: #c07800; --primary-container: #ffd080; --on-primary-container: #805000;
+      --secondary: #a08040; --secondary-container: #f0e0b0; --on-secondary-container: #605020;
+      --tertiary: #b09850; --tertiary-container: #f0e0a0; --on-tertiary-container: #706020;
+      --surface: #fffdf0; --surface-dim: #e8e0d0; --surface-bright: #fffdf0;
+      --surface-variant: #f0e8d8;
+      --surface-container-lowest: #ffffff; --surface-container-low: #fef8e8;
+      --surface-container: #fdf4e0; --surface-container-high: #fcf0d8;
+      --surface-container-highest: #f0e8d8;
+      --on-surface: #2a2010; --on-surface-variant: #6a5830; --on-background: #2a2010;
+      --outline: #907840; --outline-variant: #d8c898;
+      --inverse-surface: #3a3018; --inverse-on-surface: #f8f0e0;
+    }
+    /* 9. Matcha Strawberry */
+    [data-theme="matcha-strawberry"] {
+      --primary: #2d6a4f; --primary-container: #95d5b2; --on-primary-container: #1b4332;
+      --secondary: #c9184a; --secondary-container: #ffdce0; --on-secondary-container: #80002a;
+      --tertiary: #d47d8a; --tertiary-container: #ffd8de; --on-tertiary-container: #8f3944;
+      --surface: #f6fbf0; --surface-dim: #d8e0d0; --surface-bright: #f6fbf0;
+      --surface-variant: #e0e8d8;
+      --surface-container-lowest: #ffffff; --surface-container-low: #f0f8ea;
+      --surface-container: #eaf4e4; --surface-container-high: #e4f0de;
+      --surface-container-highest: #e0e8d8;
+      --on-surface: #1a2b1e; --on-surface-variant: #3d5c45; --on-background: #1a2b1e;
+      --outline: #5a7a62; --outline-variant: #b8d4c0;
+      --inverse-surface: #2f3e34; --inverse-on-surface: #e8f0eb;
+    }
+    /* 10. Toffee */
+    [data-theme="toffee"] {
+      --primary: #8b5e3c; --primary-container: #e8c4a0; --on-primary-container: #5a3820;
+      --secondary: #a08060; --secondary-container: #e8d8c0; --on-secondary-container: #604830;
+      --tertiary: #b09070; --tertiary-container: #e0c8b0; --on-tertiary-container: #685040;
+      --surface: #fdf6ee; --surface-dim: #e0d8d0; --surface-bright: #fdf6ee;
+      --surface-variant: #e8e0d8;
+      --surface-container-lowest: #ffffff; --surface-container-low: #f8f0e8;
+      --surface-container: #f4ece4; --surface-container-high: #f0e8e0;
+      --surface-container-highest: #e8e0d8;
+      --on-surface: #2a2018; --on-surface-variant: #5a4838; --on-background: #2a2018;
+      --outline: #887060; --outline-variant: #d0c0b0;
+      --inverse-surface: #3a3028; --inverse-on-surface: #f8f0e8;
+    }
+    /* 11. Orange Cream */
+    [data-theme="orange-cream"] {
+      --primary: #d45a00; --primary-container: #ffb87a; --on-primary-container: #8a3800;
+      --secondary: #c08040; --secondary-container: #ffe0b0; --on-secondary-container: #806020;
+      --tertiary: #d09060; --tertiary-container: #ffd8a0; --on-tertiary-container: #886040;
+      --surface: #fff8f4; --surface-dim: #e8e0d8; --surface-bright: #fff8f4;
+      --surface-variant: #f0e8e0;
+      --surface-container-lowest: #ffffff; --surface-container-low: #fef4ee;
+      --surface-container: #fdf0e8; --surface-container-high: #fcece2;
+      --surface-container-highest: #f0e8e0;
+      --on-surface: #2a1810; --on-surface-variant: #6a4830; --on-background: #2a1810;
+      --outline: #a07850; --outline-variant: #d8c0a0;
+      --inverse-surface: #3a2818; --inverse-on-surface: #f8f0e8;
+    }
+
+    body { background-color: var(--surface); color: var(--on-surface); min-height: 100vh; }
+
+    .paw-pattern {
+      background-color: #fdf1da;
+      background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.22'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+    }
+    .dark .paw-pattern, [data-theme="dark"] .paw-pattern,
+    [data-theme="pure-black"] .paw-pattern, [data-theme="chocolate"] .paw-pattern {
+      background-color: #1f1a16;
+      background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.14'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+    }
+    .paw-pattern-subtle {
+      background-color: var(--surface);
+      background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23887365' fill-opacity='0.07'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.1)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.1)'/%3E%3C/svg%3E");
+    }
+
+    .squish-btn { border-bottom-width: 3px; transition: all 0.1s ease-in-out; }
+    .squish-btn:active { transform: translateY(2px); border-bottom-width: 1px; margin-bottom: 2px; }
+
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+    .cat-ear-card {
+      clip-path: polygon(0 15px, 15px 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+    }
+
+    /* Lesson card hover */
+    .lesson-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0px 12px 40px rgba(0,0,0,0.12);
+    }
+
+    /* Meta chip */
+    .meta-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.75rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 9999px;
+    }
+
+    /* Subject accent stripe */
+    .subject-stripe {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+      border-radius: 9999px 0 0 9999px;
+    }
+
+    /* Matte glass — standardized 52% surface-container-lowest translucency */
+    .matte-glass {
+      background-color: color-mix(in srgb, var(--surface-container-lowest) 52%, transparent);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+    }
+    .subject-icon-box {
+      background-color: color-mix(in srgb, var(--primary-container) 22%, transparent);
+    }
+    /* Additional styles for new features */
+    .lesson-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .filter-pill {
+      transition: all 0.2s;
+    }
+    .filter-pill.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .stat-card {
+      background: var(--surface-container-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: 1rem;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .progress-paw {
+      display: inline-block;
+      transition: all 0.3s;
+      opacity: 0.3;
+    }
+    .progress-paw.completed {
+      opacity: 1;
+      color: var(--primary);
+      animation: pawBounce 0.5s ease;
+    }
+    @keyframes pawBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+    .hidden-section {
+      display: none;
+    }
+  </style>
+</head>
+<body class="paw-pattern-subtle font-quicksand antialiased">
+
+  <header class="matte-glass sticky top-0 z-50 border-b border-outline-variant">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined filled text-primary text-2xl">pets</span>
+        <span class="font-fredoka font-bold text-xl text-on-surface">quiz<span class="text-primary">Meow</span></span>
+      </div>
+      
+      <!-- Search box (desktop) -->
+      <div class="search-box hidden md:block flex-1 max-w-md mx-4">
+        <span class="search-icon material-symbols-outlined text-on-surface-variant text-lg">search</span>
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="Search lessons..."
+          class="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-container border border-outline-variant text-on-surface text-sm focus:outline-none focus:border-primary transition-colors"
+        />
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle-btn" type="button"
+                aria-haspopup="true" aria-expanded="false"
+                class="squish-btn flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5 font-fredoka text-xs font-semibold text-on-surface hover:bg-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-base text-primary">palette</span><span id="theme-emoji">☀️</span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile search -->
+    <div class="max-w-5xl mx-auto px-4 pb-3 md:hidden">
+      <div class="search-box">
+        <span class="search-icon material-symbols-outlined text-on-surface-variant text-lg">search</span>
+        <input 
+          type="text" 
+          id="search-input-mobile" 
+          placeholder="Search lessons..."
+          class="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-container border border-outline-variant text-on-surface text-sm focus:outline-none focus:border-primary transition-colors"
+        />
+      </div>
+    </div>
+    
+    <!-- Theme picker dropdown -->
+    <div id="theme-panel" class="hidden max-w-5xl mx-auto px-4 pb-3">
+      <div id="qm-theme-bar" class="flex flex-wrap gap-1.5 p-2 bg-surface-container-lowest border border-surface-variant rounded-2xl shadow-sm"></div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-10">
+
+    <!-- ===== Hero Section ===== -->
+    <section class="paw-pattern rounded-[2rem] p-3 md:p-4">
+      <div class="bg-surface-container-lowest rounded-[2rem] border-t-8 border-primary-container shadow-[0px_8px_32px_rgba(0,0,0,0.12)] p-6 md:p-10 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-primary-container blur-2xl opacity-10"></div>
+        <div class="absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-secondary-container blur-2xl opacity-15 pointer-events-none"></div>
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            <span class="material-symbols-outlined text-base">menu_book</span>Interactive Lessons
+          </span>
+          <h1 class="font-fredoka font-bold text-4xl md:text-5xl leading-tight mt-4 text-on-surface" style="letter-spacing:-0.02em">
+            Lesson Library
+          </h1>
+          <p class="font-fredoka text-xl text-primary mt-1">Self-paced interactive study lessons</p>
+          <p class="text-base md:text-lg mt-4 text-on-surface-variant leading-relaxed max-w-3xl">
+            Browse all available interactive lessons below. Each one features embedded checkpoints, micro-interactives, and a final self-check review. Pick a subject and start learning at your own pace. Miawan na!
+          </p>
+          
+          <!-- Stats Dashboard -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
+            <div class="stat-card">
+              <span class="material-symbols-outlined filled text-primary text-2xl">description</span>
+              <div>
+                <p class="font-fredoka font-bold text-lg text-on-surface" id="total-lessons">3</p>
+                <p class="text-xs text-on-surface-variant">Lessons</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="material-symbols-outlined filled text-secondary text-2xl">school</span>
+              <div>
+                <p class="font-fredoka font-bold text-lg text-on-surface" id="total-subjects">3</p>
+                <p class="text-xs text-on-surface-variant">Subjects</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="material-symbols-outlined filled text-tertiary text-2xl">pets</span>
+              <div>
+                <p class="font-fredoka font-bold text-lg text-on-surface" id="total-checkpoints">10</p>
+                <p class="text-xs text-on-surface-variant">Checkpoints</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="material-symbols-outlined filled text-primary text-2xl">schedule</span>
+              <div>
+                <p class="font-fredoka font-bold text-lg text-on-surface" id="total-completed">0</p>
+                <p class="text-xs text-on-surface-variant">Completed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Filter Pills ===== -->
+    <section>
+      <div class="flex flex-wrap gap-2" id="filter-pills">
+        <button data-filter="all" class="filter-pill active squish-btn font-fredoka font-semibold text-sm px-4 py-2 rounded-xl border border-outline-variant bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-base align-middle mr-1">grid_view</span>All Lessons
+        </button>
+        <button data-filter="MIC101" class="filter-pill squish-btn font-fredoka font-semibold text-sm px-4 py-2 rounded-xl border border-outline-variant bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-base align-middle mr-1">biotech</span>MIC101
+        </button>
+        <button data-filter="CHM104A" class="filter-pill squish-btn font-fredoka font-semibold text-sm px-4 py-2 rounded-xl border border-outline-variant bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-base align-middle mr-1">science</span>CHM104A
+        </button>
+        <button data-filter="NCM110" class="filter-pill squish-btn font-fredoka font-semibold text-sm px-4 py-2 rounded-xl border border-outline-variant bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-base align-middle mr-1">local_hospital</span>NCM110
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Subject: MIC101 ===== -->
+    <section data-subject="MIC101" class="lesson-section">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined filled text-primary text-2xl">biotech</span>
+        <h2 class="font-fredoka font-bold text-2xl text-on-surface">MIC101 — Microbiology</h2>
+      </div>
+      <a href="mic101/1-intro-micro.html" data-lesson-id="mic101-1" class="lesson-card block bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] overflow-hidden relative pl-2">
+        <div class="subject-stripe bg-primary-container"></div>
+        <div class="p-5 md:p-7 ml-2">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container font-fredoka text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                  <span class="material-symbols-outlined text-sm">biotech</span>Lesson 1
+                </span>
+                <span class="progress-paw material-symbols-outlined filled text-sm" data-lesson="mic101-1">pets</span>
+              </div>
+              <h3 class="font-fredoka font-bold text-xl md:text-2xl text-on-surface">Introduction to Microbiology</h3>
+              <p class="font-fredoka text-sm text-primary mt-0.5">Microbial Life, Human Impact &amp; Pathways of Discovery</p>
+              <p class="text-sm text-on-surface-variant mt-3 leading-relaxed max-w-2xl">
+                Microorganisms are the oldest, most abundant, and most metabolically versatile forms of life on Earth. This lesson explores how microbes shaped our planet, drive global nutrient cycles, and anchor modern biotechnology.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">schedule</span>~40 min</span>
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">menu_book</span>10 Sections</span>
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">pets</span>4 Checkpoints</span>
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">quiz</span>10-item Final Review</span>
+              </div>
+            </div>
+            <div class="hidden md:flex items-center justify-center w-16 h-16 subject-icon-box rounded-2xl shrink-0 mt-2">
+              <span class="material-symbols-outlined filled text-primary text-3xl">biotech</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <!-- ===== Subject: CHM104A ===== -->
+    <section data-subject="CHM104A" class="lesson-section">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined filled text-primary text-2xl">science</span>
+        <h2 class="font-fredoka font-bold text-2xl text-on-surface">CHM104A — Biochemistry</h2>
+      </div>
+      <a href="chm104a/1-intro-biochem.html" data-lesson-id="chm104a-1" class="lesson-card block bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] overflow-hidden relative pl-2">
+        <div class="subject-stripe bg-primary-container"></div>
+        <div class="p-5 md:p-7 ml-2">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container font-fredoka text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                  <span class="material-symbols-outlined text-sm">science</span>Lesson 1
+                </span>
+                <span class="progress-paw material-symbols-outlined filled text-sm" data-lesson="chm104a-1">pets</span>
+              </div>
+              <h3 class="font-fredoka font-bold text-xl md:text-2xl text-on-surface">Introduction to Biochemistry</h3>
+              <p class="font-fredoka text-sm text-primary mt-0.5">Understanding the Chemistry of Life</p>
+              <p class="text-sm text-on-surface-variant mt-3 leading-relaxed max-w-2xl">
+                Every heartbeat, every breath, every lab value on a patient's chart is the readout of chemical reactions happening inside cells. This lesson builds the vocabulary you need: metabolism, the cell, functional groups, biomolecules, and the water they swim in.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">schedule</span>~45 min</span>
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">menu_book</span>8 Sections</span>
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">pets</span>4 Checkpoints</span>
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">quiz</span>10-item Final Review</span>
+              </div>
+            </div>
+            <div class="hidden md:flex items-center justify-center w-16 h-16 subject-icon-box rounded-2xl shrink-0 mt-2">
+              <span class="material-symbols-outlined filled text-primary text-3xl">science</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <!-- ===== Subject: NCM110 ===== -->
+    <section data-subject="NCM110" class="lesson-section">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined filled text-primary text-2xl">local_hospital</span>
+        <h2 class="font-fredoka font-bold text-2xl text-on-surface">NCM110 — Nursing Informatics</h2>
+      </div>
+      <a href="ncm110/1-introduction-to-nursing-informatics.html" data-lesson-id="ncm110-1" class="lesson-card block bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] overflow-hidden relative pl-2">
+        <div class="subject-stripe bg-primary-container"></div>
+        <div class="p-5 md:p-7 ml-2">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container font-fredoka text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                  <span class="material-symbols-outlined text-sm">local_hospital</span>Lesson 1
+                </span>
+                <span class="progress-paw material-symbols-outlined filled text-sm" data-lesson="ncm110-1">pets</span>
+              </div>
+              <h3 class="font-fredoka font-bold text-xl md:text-2xl text-on-surface">Introduction to Nursing Informatics</h3>
+              <p class="font-fredoka text-sm text-primary mt-0.5">Where Clinical Expertise Meets Technology</p>
+              <p class="text-sm text-on-surface-variant mt-3 leading-relaxed max-w-2xl">
+                In the age of electronic health records, telehealth, and AI-assisted diagnostics, Nursing Informatics is the bridge between clinical expertise and the technology that amplifies it. This isn't about fixing computers — it's about managing knowledge to deliver safer, smarter patient care.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">schedule</span>~15 min</span>
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">layers</span>6 Sections</span>
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">pets</span>2 Checkpoints</span>
+                <span class="meta-chip"><span class="material-symbols-outlined text-sm">quiz</span>8-item Final Review</span>
+              </div>
+            </div>
+            <div class="hidden md:flex items-center justify-center w-16 h-16 subject-icon-box rounded-2xl shrink-0 mt-2">
+              <span class="material-symbols-outlined filled text-primary text-3xl">monitor_heart</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="text-center text-sm text-on-surface-variant py-10 space-y-2">
+    <p class="flex items-center justify-center gap-1.5">
+      <span class="material-symbols-outlined filled text-primary">pets</span>
+      quizMeow · Interactive Lesson Library · @tinkeringwithPaulomon
+    </p>
+    <p class="text-xs">Created for my students <3</p>
+  </footer>
+
+  <!-- ===== Theme Switcher JS ===== -->
+  <script>
+    const QM_THEMES = [
+      { id: "light", label: "Light", emoji: "☀️" },
+      { id: "dark", label: "Dark", emoji: "🌙", isDark: true },
+      { id: "matcha", label: "Matcha", emoji: "🍵" },
+      { id: "strawberry", label: "Strawberry", emoji: "🍓" },
+      { id: "pure-black", label: "Pure Black", emoji: "⬛", isDark: true },
+      { id: "chocolate", label: "Chocolate", emoji: "🍫", isDark: true },
+      { id: "vanilla-strawberry", label: "Vanilla Strawberry", emoji: "🌸" },
+      { id: "butterscotch-cream", label: "Butterscotch", emoji: "🧈" },
+      { id: "toffee", label: "Toffee", emoji: "🍬" },
+      { id: "matcha-strawberry", label: "Matcha Strawberry", emoji: "🍓🍵" },
+      { id: "orange-cream", label: "Orange Cream", emoji: "🍊" },
+    ];
+
+    function setQuizMeowTheme(id) {
+      const html = document.documentElement;
+      html.setAttribute("data-theme", id);
+      const meta = QM_THEMES.find(t => t.id === id);
+      html.classList.toggle("dark", Boolean(meta && meta.isDark));
+      const emojiEl = document.getElementById("theme-emoji");
+      if (emojiEl) emojiEl.textContent = meta ? meta.emoji : "☀️";
+      localStorage.setItem("paulomon_theme", id);
+      renderThemeBar(id);
+    }
+
+    function renderThemeBar(activeId) {
+      const bar = document.getElementById("qm-theme-bar");
+      if (!bar) return;
+      bar.innerHTML = QM_THEMES.map(t => `
+        <button
+          type="button"
+          onclick="setQuizMeowTheme('${t.id}'); document.getElementById('theme-panel').classList.add('hidden'); document.getElementById('theme-toggle-btn').setAttribute('aria-expanded','false');"
+          class="px-2.5 py-1.5 rounded-xl font-fredoka text-xs font-semibold flex items-center gap-1 transition-colors ${
+            activeId === t.id
+              ? "bg-primary-container text-on-primary-container"
+              : "bg-surface-container text-on-surface-variant hover:bg-surface-variant"
+          }"
+        >
+          <span>${t.emoji}</span><span>${t.label}</span>
+        </button>
+      `).join("");
+    }
+
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const themePanel = document.getElementById("theme-panel");
+    themeToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = themePanel.classList.contains("hidden");
+      themePanel.classList.toggle("hidden", !willOpen);
+      themeToggleBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#theme-panel") && !e.target.closest("#theme-toggle-btn")) {
+        themePanel.classList.add("hidden");
+        themeToggleBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Init with unified paulomon_theme (fallback to legacy qm-theme if present)
+    const saved = localStorage.getItem("paulomon_theme") || localStorage.getItem("qm-theme") || "light";
+    setQuizMeowTheme(saved);
+
+    // ===== Search & Filter Functionality =====
+    const searchInputs = [document.getElementById('search-input'), document.getElementById('search-input-mobile')];
+    const filterButtons = document.querySelectorAll('.filter-pill');
+    const lessonSections = document.querySelectorAll('.lesson-section');
+    let currentFilter = 'all';
+
+    function applyFiltersAndSearch() {
+      const searchQuery = (searchInputs[0]?.value || '').toLowerCase();
+      
+      lessonSections.forEach(section => {
+        const subject = section.dataset.subject;
+        const lessonCard = section.querySelector('.lesson-card');
+        const title = lessonCard?.querySelector('h3')?.textContent.toLowerCase() || '';
+        const subtitle = lessonCard?.querySelector('.font-fredoka.text-sm')?.textContent.toLowerCase() || '';
+        const description = lessonCard?.querySelector('.text-on-surface-variant')?.textContent.toLowerCase() || '';
+        
+        const matchesFilter = currentFilter === 'all' || subject === currentFilter;
+        const matchesSearch = !searchQuery || 
+          title.includes(searchQuery) || 
+          subtitle.includes(searchQuery) || 
+          description.includes(searchQuery) ||
+          subject.toLowerCase().includes(searchQuery);
+        
+        if (matchesFilter && matchesSearch) {
+          section.classList.remove('hidden-section');
+        } else {
+          section.classList.add('hidden-section');
+        }
+      });
+    }
+
+    // Search handlers
+    searchInputs.forEach(input => {
+      if (input) {
+        input.addEventListener('input', (e) => {
+          applyFiltersAndSearch();
+          // Sync both search boxes
+          searchInputs.forEach(i => { if (i !== input) i.value = e.target.value; });
+        });
+      }
+    });
+
+    // Filter handlers
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFiltersAndSearch();
+      });
+    });
+
+    // ===== Progress Tracking =====
+    const PROGRESS_KEY = 'paulomon_lesson_progress';
+    
+    function getProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markLessonComplete(lessonId) {
+      const progress = getProgress();
+      progress[lessonId] = { completed: true, timestamp: Date.now() };
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+      updateProgressDisplay();
+    }
+
+    function updateProgressDisplay() {
+      const progress = getProgress();
+      
+      // Update paw indicators
+      document.querySelectorAll('.progress-paw').forEach(paw => {
+        const lessonId = paw.dataset.lesson;
+        if (progress[lessonId]?.completed) {
+          paw.classList.add('completed');
+        }
+      });
+
+      // Update stats
+      const completedCount = Object.keys(progress).length;
+      const totalCompletedEl = document.getElementById('total-completed');
+      if (totalCompletedEl) {
+        totalCompletedEl.textContent = completedCount;
+      }
+    }
+
+    // Track when user clicks a lesson link
+    document.querySelectorAll('.lesson-card[data-lesson-id]').forEach(card => {
+      card.addEventListener('click', function(e) {
+        const lessonId = this.dataset.lessonId;
+        const href = this.getAttribute('href');
+        
+        // Set a flag that this lesson was opened
+        sessionStorage.setItem('opened_lesson', lessonId);
+        
+        // Check if final review was completed when they return
+        window.addEventListener('focus', function checkCompletion() {
+          setTimeout(() => {
+            const openedLesson = sessionStorage.getItem('opened_lesson');
+            if (openedLesson) {
+              // Check if the lesson's final review is complete
+              const frKey = `paulomon_inlesson_${openedLesson.replace('-', '_')}_fr`;
+              try {
+                const frData = JSON.parse(localStorage.getItem(frKey) || '{}');
+                // If they have answered all final review questions, mark as complete
+                if (frData.answers && Object.keys(frData.answers).length >= 8) {
+                  markLessonComplete(openedLesson);
+                }
+              } catch (e) {}
+              sessionStorage.removeItem('opened_lesson');
+            }
+          }, 500);
+          window.removeEventListener('focus', checkCompletion);
+        }, { once: true });
+      });
+    });
+
+    // Initial progress display
+    updateProgressDisplay();
+  </script>
+
+</body>
+</html>

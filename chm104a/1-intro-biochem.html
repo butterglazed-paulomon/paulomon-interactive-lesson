@@ -125,7 +125,7 @@
   --secondary-container: #196b50;
   --on-secondary-container: #a2efcd;
   --tertiary: #e5c18a;
-  --tertiary-container: #c3a16d;
+  --tertiary-container: #5c4318;
   --on-tertiary-container: #ffdead;
   --surface: #1a1a1a;
   --surface-dim: #141413;
@@ -994,12 +994,17 @@
 <!-- ===== Sticky header ===== -->
 <header class="matte-glass sticky top-0 z-40 h-16 border-b border-surface-variant">
   <div class="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-3">
-    <a href="#top" class="flex items-center gap-2 min-w-0">
-      <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
-      <span class="font-fredoka font-bold text-xl text-on-surface hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
-      <span class="hidden md:inline text-on-surface-variant">·</span>
-      <span class="font-fredoka font-semibold text-on-surface-variant truncate text-sm md:text-base">Introduction to Biochemistry</span>
-    </a>
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="../index.html" class="squish-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-fredoka text-xs font-semibold shrink-0" title="Back to Lesson Library">
+        <span class="material-symbols-outlined text-base">arrow_back</span><span class="hidden sm:inline">Library</span>
+      </a>
+      <a href="#top" class="flex items-center gap-2 min-w-0">
+        <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
+        <span class="font-fredoka font-bold text-xl text-on-surface hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
+        <span class="hidden md:inline text-on-surface-variant">·</span>
+        <span class="font-fredoka font-semibold text-on-surface-variant truncate text-sm md:text-base">CHM104A · Introduction to Biochemistry</span>
+      </a>
+    </div>
     <div class="relative">
       <button id="theme-btn" class="squish-btn flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5 font-fredoka text-sm font-semibold text-on-surface" aria-haspopup="true" aria-expanded="false">
         <span class="material-symbols-outlined text-lg">palette</span><span id="theme-emoji">☀️</span>
@@ -1050,7 +1055,7 @@
             <li>Explain why water's properties, K<sub>w</sub>, pH, and buffers matter for living systems.</li>
           </ul>
         </div>
-        <p class="mt-5 text-sm text-on-surface-variant italic flex items-center gap-2"><span class="material-symbols-outlined text-base">person</span>Paulo M. Edrozo, RMicro · Purr-fessor's tip: try each checkpoint before peeking back up.</p>
+        <p class="mt-5 text-sm text-on-surface-variant italic flex items-center gap-2"><span class="material-symbols-outlined text-base text-primary">pets</span>Paulomon-sensei · Purr-fessor's tip: try each checkpoint before peeking back up.</p>
       </div>
     </section>
 
@@ -1639,20 +1644,20 @@
           </div>
 
           <!-- ORGANELLE INSPECTOR PANEL -->
-          <div id="org-panel" class="bg-surface-container-lowest border border-outline-variant/80 rounded-2xl p-5 min-h-[220px] flex flex-col justify-between shadow-sm"></div>
+          <div id="org-panel" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 min-h-[220px] flex flex-col justify-between shadow-sm"></div>
         </div>
 
         <!-- Quick structural comparison bar -->
         <div class="grid sm:grid-cols-3 gap-2 mt-4 text-xs">
-          <div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-3 py-2">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-2">
             <span class="font-fredoka font-semibold text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-sm">eco</span>Plant-only</span>
             <p class="text-on-surface-variant mt-0.5">Cell wall, chloroplasts, large central vacuole</p>
           </div>
-          <div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-3 py-2">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-2">
             <span class="font-fredoka font-semibold text-primary flex items-center gap-1"><span class="material-symbols-outlined text-sm">pets</span>Mainly animal</span>
             <p class="text-on-surface-variant mt-0.5">Lysosomes &amp; flexible irregular cell membrane</p>
           </div>
-          <div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl px-3 py-2">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-2">
             <span class="font-fredoka font-semibold text-on-surface flex items-center gap-1"><span class="material-symbols-outlined text-sm">hub</span>Shared eukaryotic</span>
             <p class="text-on-surface-variant mt-0.5">Nucleus, ER, Golgi, mitochondria, ribosomes, peroxisomes, cytoskeleton</p>
           </div>
@@ -1890,11 +1895,13 @@
         <div id="fr-dots" class="flex flex-wrap gap-2 mt-4"></div>
       </div>
       <div id="fr-stage"></div>
+      <div id="fr-complete" class="hidden"></div>
     </section>
 
     <footer class="text-center text-sm text-on-surface-variant py-10 space-y-3">
-      <p class="flex items-center justify-center gap-1.5"><span class="material-symbols-outlined filled text-primary">pets</span>quizMeow · CHM104A Introduction to Biochemistry · Paulo M. Edrozo, RMicro</p>
-      <p class="text-xs">Figures in the original slides adapted from Cengage Learning © 2018. Diagrams here are simplified schematics.</p>
+      <p class="flex items-center justify-center gap-1.5"><span class="material-symbols-outlined filled text-primary">pets</span>quizMeow · CHM104A Introduction to Biochemistry</p>
+      <p class="text-xs">Created for my students &lt;3 by <a href="https://github.com/butterglazed-paulomon" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">@tinkeringwithPaulomon</a></p>
+      <p class="text-xs">Figures adapted from original slides (Cengage Learning, 2018). Diagrams here are simplified schematics.</p>
       <button id="reset-all" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5">Reset All Progress</button>
     </footer>
   </main>
@@ -2312,7 +2319,7 @@ window.addEventListener("scroll", () => {
 const funcContainer = $("#func-sorter");
 FUNC_SORT.forEach((item, i) => {
   const el = document.createElement("div");
-  el.className = "bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-3";
+  el.className = "bg-surface-container-lowest border border-outline-variant rounded-xl p-3";
   el.innerHTML = `<div class="flex flex-wrap items-center gap-3"><span class="font-fredoka font-bold w-6 text-center text-primary">${i+1}</span><span class="flex-1 min-w-[180px] text-sm">${item.p}</span><select class="func-sel bg-surface-container-high border border-outline-variant rounded-xl px-3 py-1.5 text-sm font-quicksand text-on-surface" data-idx="${i}"><option value="">– Pick –</option>${FUNC_LABELS.map((l, j) => `<option value="${j}">${l}</option>`).join("")}</select></div>`;
   funcContainer.appendChild(el);
 });
@@ -2335,7 +2342,7 @@ funcContainer.addEventListener("change", e => {
 /* ---- Comparison toggle: cat/anabolic ---- */
 const metaPanel = $("#meta-panel");
 function renderMeta(kind) {
-  metaPanel.innerHTML = META[kind].map(([name, desc]) => `<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-4"><p class="font-fredoka font-semibold">${name}</p><p class="text-sm text-on-surface-variant mt-1">${desc}</p></div>`).join("");
+  metaPanel.innerHTML = META[kind].map(([name, desc]) => `<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4"><p class="font-fredoka font-semibold">${name}</p><p class="text-sm text-on-surface-variant mt-1">${desc}</p></div>`).join("");
   $$("#s2 .seg-btn").forEach(x => {
     const active = x.dataset.meta === kind;
     x.classList.toggle("bg-primary", active);
@@ -2351,7 +2358,7 @@ renderMeta("cat");
 const cellPanel = $("#cell-compare");
 function renderCell(kind) {
   const d = CELL_CMP[kind];
-  cellPanel.innerHTML = `<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-4"><p class="font-fredoka font-semibold text-lg">${d.title}</p><p class="text-sm text-on-surface-variant mb-3">${d.ex}</p><table class="qm-table w-full">${d.rows.map(([l,r]) => `<tr><td class="font-medium">${l}</td><td>${r}</td></tr>`).join("")}</table></div>`;
+  cellPanel.innerHTML = `<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4"><p class="font-fredoka font-semibold text-lg">${d.title}</p><p class="text-sm text-on-surface-variant mb-3">${d.ex}</p><table class="qm-table w-full">${d.rows.map(([l,r]) => `<tr><td class="font-medium">${l}</td><td>${r}</td></tr>`).join("")}</table></div>`;
   $$("#s4 .seg-btn[data-cell]").forEach(x => {
     const active = x.dataset.cell === kind;
     x.classList.toggle("bg-primary", active);
@@ -2458,7 +2465,7 @@ function highlightOrg(key, opts = { autoSwitch: false }) {
       </div>
       <p class="text-sm text-on-surface-variant mt-3 leading-relaxed">${org.desc}</p>
     </div>
-    <div class="mt-4 pt-3 border-t border-outline-variant/60 space-y-2">
+    <div class="mt-4 pt-3 border-t border-outline-variant space-y-2">
       <p class="text-xs text-on-surface-variant flex items-center gap-1.5">
         <span class="material-symbols-outlined text-base text-primary">biotech</span>
         <span><strong class="text-on-surface">Biochemical role:</strong> ${org.focus}</span>
@@ -2543,7 +2550,7 @@ RXNS.forEach((r, i) => {
 });
 function renderRxn(i) {
   const r = RXNS[i];
-  rxnCard.innerHTML = `<p class="font-fredoka font-semibold text-lg">${r.name}</p><p class="text-sm text-on-surface-variant mt-2">${r.def}</p><p class="text-sm mt-2">${r.how}</p><div class="eq my-2">${r.eq}</div><p class="text-sm text-on-surface-variant"><strong>Biological example:</strong> ${r.bio}</p>${r.note?`<p class="text-xs text-on-surface-variant/70 mt-2">${r.note}</p>`:""}`;
+  rxnCard.innerHTML = `<p class="font-fredoka font-semibold text-lg">${r.name}</p><p class="text-sm text-on-surface-variant mt-2">${r.def}</p><p class="text-sm mt-2">${r.how}</p><div class="eq my-2">${r.eq}</div><p class="text-sm text-on-surface-variant"><strong>Biological example:</strong> ${r.bio}</p>${r.note?`<p class="text-xs text-on-surface-variant opacity-75 mt-2">${r.note}</p>`:""}`;
   $$(".rxn-pill").forEach((b, j) => b.classList.toggle("bg-primary", j===i));
   $$(".rxn-pill").forEach((b, j) => b.classList.toggle("text-on-primary", j===i));
   $$(".rxn-pill").forEach((b, j) => b.classList.toggle("shadow-sm", j===i));
@@ -2629,24 +2636,24 @@ function norm(s) { return (s||"").trim().toLowerCase().replace(/\s+/g, " ").repl
 function gradeFitb(ans, accepted) { return accepted.map(norm).includes(norm(ans)); }
 
 function optionStateClasses(done, isCorrectOpt, isSelected) {
-  if (!done) return "border-outline-variant/60 bg-surface-container-lowest hover:border-primary";
+  if (!done) return "border-outline-variant bg-surface-container-lowest hover:border-primary";
   if (isCorrectOpt) return "border-secondary bg-secondary-container text-on-secondary-container font-semibold";
   if (isSelected) return "border-error bg-error-container text-on-error-container";
-  return "border-outline-variant/40 bg-surface-container-low opacity-70";
+  return "border-outline-variant bg-surface-container-low opacity-70";
 }
 
 function renderCheckpoint(id) {
   const qs = CHECKPOINTS[id];
   const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
   if (!container || !qs) return;
-  container.className = "checkpoint-card bg-surface-container rounded-3xl p-6 border-2 border-outline-variant/60 relative";
+  container.className = "checkpoint-card bg-surface-container rounded-3xl p-6 border-2 border-outline-variant relative";
   let out = `<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary">pets</span><span class="font-fredoka font-bold text-sm uppercase tracking-wider text-primary">Checkpoint · Quick Paw-se</span></div>`;
   qs.forEach((q, qi) => {
     const qid = `${id}-${q.id}`;
     const done = state[qid]?.done;
     const sel = state[qid]?.sel;
     const correct = state[qid]?.correct;
-    out += `<div class="q-item ${qi < qs.length - 1 ? "mb-6 pb-6 border-b border-outline-variant/50" : ""}" data-qid="${qid}" data-qi="${qi}">`;
+    out += `<div class="q-item ${qi < qs.length - 1 ? "mb-6 pb-6 border-b border-outline-variant" : ""}" data-qid="${qid}" data-qi="${qi}">`;
     out += `<p class="q-prompt font-fredoka font-semibold mb-3">${q.prompt}</p>`;
     if (q.type === "mcq") {
       out += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
@@ -2661,7 +2668,7 @@ function renderCheckpoint(id) {
         const isTarget = q.answers.includes(oi);
         const isChecked = sel?.includes(oi);
         const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
-        return `<label class="multi-opt flex items-center gap-3 cursor-pointer bg-surface-container-lowest border border-outline-variant/50 rounded-xl px-3.5 py-2.5"><input type="checkbox" class="multi-chk w-5 h-5 accent-[var(--primary)] rounded border-outline-variant" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`;
+        return `<label class="multi-opt flex items-center gap-3 cursor-pointer bg-surface-container-lowest border border-outline-variant rounded-xl px-3.5 py-2.5"><input type="checkbox" class="multi-chk w-5 h-5 accent-[var(--primary)] rounded border-outline-variant" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`;
       }).join("")}</div>`;
       if (!done) out += `<button type="button" class="multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka font-semibold">Check Selection</button>`;
     }
@@ -2747,12 +2754,58 @@ Object.keys(CHECKPOINTS).forEach(id => { renderCheckpoint(id); bindCheckpoint(id
 
 /* ---- Final review engine ---- */
 const frStage = $("#fr-stage");
+const frComplete = $("#fr-complete");
 const frScore = $("#fr-score");
 const yarnFill = $("#yarn-fill");
 const yarnThumb = $("#yarn-thumb");
 const yarnCount = $("#yarn-count");
 const frDots = $("#fr-dots");
 let frIndex = 0;
+
+function renderFrComplete(doneCount, correctCount) {
+  if (!frComplete) return;
+  if (doneCount < FINAL_REVIEW.length) {
+    frComplete.classList.add("hidden");
+    frComplete.innerHTML = "";
+    return;
+  }
+  const pct = Math.round((correctCount / FINAL_REVIEW.length) * 100);
+  const missed = FINAL_REVIEW.filter(q => !state[`fr-${q.id}`]?.correct);
+  let tier = "📚 Keep Studying!", msg = "Revisit the sections above and retry the missed items — every paw-step counts.";
+  if (pct >= 90) { tier = "🏆 Purr-fect!"; msg = "Outstanding mastery of biochemistry foundations!"; }
+  else if (pct >= 70) { tier = "😺 Great Work!"; msg = "Solid grasp of the core chemistry of life. Polish the missed items below to hit 100%."; }
+  else if (pct >= 50) { tier = "🐱 Getting There!"; msg = "Good momentum — review the missed questions and take another pass."; }
+
+  frComplete.classList.remove("hidden");
+  frComplete.innerHTML = `<div class="bg-surface-container-lowest rounded-3xl border-t-8 border-secondary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8 text-center">
+    <p class="font-fredoka font-bold text-2xl text-on-surface">${tier}</p>
+    <p class="font-fredoka font-bold text-5xl text-primary my-2">${pct}%</p>
+    <p class="text-sm text-on-surface-variant mb-4">${correctCount} / ${FINAL_REVIEW.length} correct · ${msg}</p>
+    <div class="flex flex-wrap justify-center gap-2.5">
+      ${missed.length ? `<button type="button" id="fr-retry-missed" class="squish-btn bg-primary text-on-primary font-fredoka font-semibold text-sm rounded-xl px-4 py-2">Retry Missed (${missed.length})</button>` : ""}
+      <button type="button" id="fr-retry-all" class="squish-btn bg-surface-container border border-outline-variant font-fredoka font-semibold text-sm rounded-xl px-4 py-2 text-on-surface">Restart Final Review</button>
+    </div>
+  </div>`;
+
+  const retryMissed = $("#fr-retry-missed");
+  if (retryMissed) {
+    retryMissed.addEventListener("click", () => {
+      missed.forEach(q => delete state[`fr-${q.id}`]);
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      frIndex = FINAL_REVIEW.findIndex(q => q.id === missed[0].id);
+      renderFr();
+    });
+  }
+  const retryAll = $("#fr-retry-all");
+  if (retryAll) {
+    retryAll.addEventListener("click", () => {
+      FINAL_REVIEW.forEach(q => delete state[`fr-${q.id}`]);
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      frIndex = 0;
+      renderFr();
+    });
+  }
+}
 
 function renderFr() {
   const q = FINAL_REVIEW[frIndex];
@@ -2776,7 +2829,7 @@ function renderFr() {
       const isTarget = q.answers.includes(oi);
       const isChecked = sel?.includes(oi);
       const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
-      return `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer bg-surface-container border border-outline-variant/50 rounded-xl px-3.5 py-2.5"><input type="checkbox" class="fr-multi-chk w-5 h-5 accent-[var(--primary)] rounded border-outline-variant" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`;
+      return `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer bg-surface-container border border-outline-variant rounded-xl px-3.5 py-2.5"><input type="checkbox" class="fr-multi-chk w-5 h-5 accent-[var(--primary)] rounded border-outline-variant" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`;
     }).join("")}</div>`;
     if (!done) html += `<button type="button" class="fr-multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka font-semibold">Check Selection</button>`;
   }
@@ -2786,7 +2839,7 @@ function renderFr() {
     const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
     html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-4 flex items-start gap-3 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
   }
-  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant/50"><button type="button" class="fr-prev squish-btn text-sm font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-4 py-2" ${frIndex === 0 ? "disabled" : ""}>&larr; Back</button><span class="text-xs font-fredoka text-on-surface-variant">${frIndex + 1} / ${FINAL_REVIEW.length}</span><button type="button" class="fr-next squish-btn text-sm font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-4 py-2" ${frIndex === FINAL_REVIEW.length - 1 ? "disabled" : ""}>Next &rarr;</button></div>`;
+  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant"><button type="button" class="fr-prev squish-btn text-sm font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-4 py-2" ${frIndex === 0 ? "disabled" : ""}>&larr; Back</button><span class="text-xs font-fredoka text-on-surface-variant">${frIndex + 1} / ${FINAL_REVIEW.length}</span><button type="button" class="fr-next squish-btn text-sm font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-4 py-2" ${frIndex === FINAL_REVIEW.length - 1 ? "disabled" : ""}>Next &rarr;</button></div>`;
   html += `</div>`;
   frStage.innerHTML = html;
   updateFrBar();
@@ -2812,6 +2865,7 @@ function updateFrBar() {
       : "bg-surface-container text-on-surface-variant border-outline-variant";
     return `<button type="button" class="fr-jump squish-btn w-8 h-8 rounded-xl border font-fredoka text-xs font-bold ${statusCls} ${isCur ? "ring-2 ring-primary ring-offset-1" : ""}" data-fr="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`;
   }).join("");
+  renderFrComplete(doneCount, correctCount);
 }
 
 frDots.addEventListener("click", e => {

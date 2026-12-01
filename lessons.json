@@ -1,0 +1,52 @@
+{
+  "lessons": [
+    {
+      "id": "mic101-1",
+      "course": "MIC101",
+      "courseTitle": "Microbiology",
+      "icon": "biotech",
+      "color": "primary",
+      "number": 1,
+      "title": "Introduction to Microbiology",
+      "subtitle": "Microbial Life, Human Impact & Pathways of Discovery",
+      "description": "Microorganisms are the oldest, most abundant, and most metabolically versatile forms of life on Earth. This lesson explores how microbes shaped our planet, drive global nutrient cycles, and anchor modern biotechnology.",
+      "path": "mic101/1-intro-micro.html",
+      "readTime": "~40 min",
+      "sections": 10,
+      "checkpoints": 4,
+      "reviewItems": 10
+    },
+    {
+      "id": "chm104a-1",
+      "course": "CHM104A",
+      "courseTitle": "Biochemistry",
+      "icon": "science",
+      "color": "secondary",
+      "number": 1,
+      "title": "Introduction to Biochemistry",
+      "subtitle": "Understanding the Chemistry of Life",
+      "description": "Every heartbeat, every breath, every lab value on a patient's chart is the readout of chemical reactions happening inside cells. This lesson builds the vocabulary you need: metabolism, the cell, reactions, functional groups, biomolecules, and water.",
+      "path": "chm104a/1-intro-biochem.html",
+      "readTime": "~45 min",
+      "sections": 8,
+      "checkpoints": 4,
+      "reviewItems": 10
+    },
+    {
+      "id": "ncm110-1",
+      "course": "NCM110",
+      "courseTitle": "Nursing Informatics",
+      "icon": "local_hospital",
+      "color": "tertiary",
+      "number": 1,
+      "title": "Introduction to Nursing Informatics",
+      "subtitle": "Data, Information, Knowledge & Wisdom in Nursing Practice",
+      "description": "Nursing Informatics integrates nursing science, computer science, and information science to manage and communicate data, knowledge, and wisdom. Learn the DIKW framework, nurses as knowledge workers, and emerging tech shaping healthcare.",
+      "path": "ncm110/1-introduction-to-nursing-informatics.html",
+      "readTime": "~15 min",
+      "sections": 6,
+      "checkpoints": 2,
+      "reviewItems": 8
+    }
+  ]
+}
