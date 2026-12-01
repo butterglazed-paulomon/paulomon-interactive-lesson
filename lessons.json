@@ -17,6 +17,22 @@
       "reviewItems": 10
     },
     {
+      "id": "mic101-2",
+      "course": "MIC101",
+      "courseTitle": "Microbiology",
+      "icon": "biotech",
+      "color": "primary",
+      "number": 2,
+      "title": "Seeing the Microbial World",
+      "subtitle": "Light Microscopy, Staining & Electron Microscopy",
+      "description": "Master the tools that reveal the invisible: bright-field, phase-contrast, dark-field, and fluorescence microscopy; differential staining (Gram stain); confocal 3D imaging; and electron microscopy (SEM/TEM) for nanoscale detail.",
+      "path": "mic101/2-microscopy.html",
+      "readTime": "~45 min",
+      "sections": 9,
+      "checkpoints": 4,
+      "reviewItems": 10
+    },
+    {
       "id": "chm104a-1",
       "course": "CHM104A",
       "courseTitle": "Biochemistry",
@@ -28,6 +44,22 @@
       "description": "Every heartbeat, every breath, every lab value on a patient's chart is the readout of chemical reactions happening inside cells. This lesson builds the vocabulary you need: metabolism, the cell, reactions, functional groups, biomolecules, and water.",
       "path": "chm104a/1-intro-biochem.html",
       "readTime": "~45 min",
+      "sections": 8,
+      "checkpoints": 4,
+      "reviewItems": 10
+    },
+    {
+      "id": "chm104a-2",
+      "course": "CHM104A",
+      "courseTitle": "Biochemistry",
+      "icon": "science",
+      "color": "secondary",
+      "number": 2,
+      "title": "Acids, Bases & Buffers",
+      "subtitle": "Water Polarity, Noncovalent Bonds, pH & Henderson–Hasselbalch",
+      "description": "Explore how water's polarity and hydrogen bonding govern biomolecular interactions, master pH, pKa, and the Henderson–Hasselbalch equation, and test how physiological and lab buffers resist pH stress.",
+      "path": "chm104a/2-acids-and-bases.html",
+      "readTime": "~50 min",
       "sections": 8,
       "checkpoints": 4,
       "reviewItems": 10

@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seeing the Microbial World · MIC101 · quizMeow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<link
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+  rel="stylesheet"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://3Dmol.org/build/3Dmol-min.js" defer></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "var(--primary)",
+          "on-primary": "var(--on-primary)",
+          "primary-container": "var(--primary-container)",
+          "on-primary-container": "var(--on-primary-container)",
+          "primary-fixed": "var(--primary-fixed)",
+          "primary-fixed-dim": "var(--primary-fixed-dim)",
+          secondary: "var(--secondary)",
+          "on-secondary": "var(--on-secondary)",
+          "secondary-container": "var(--secondary-container)",
+          "on-secondary-container": "var(--on-secondary-container)",
+          "secondary-fixed": "var(--secondary-fixed)",
+          tertiary: "var(--tertiary)",
+          "on-tertiary": "var(--on-tertiary)",
+          "tertiary-container": "var(--tertiary-container)",
+          "on-tertiary-container": "var(--on-tertiary-container)",
+          "tertiary-fixed": "var(--tertiary-fixed)",
+          surface: "var(--surface)",
+          "surface-dim": "var(--surface-dim)",
+          "surface-bright": "var(--surface-bright)",
+          "surface-variant": "var(--surface-variant)",
+          "surface-container": "var(--surface-container)",
+          "surface-container-lowest": "var(--surface-container-lowest)",
+          "surface-container-low": "var(--surface-container-low)",
+          "surface-container-high": "var(--surface-container-high)",
+          "surface-container-highest": "var(--surface-container-highest)",
+          "on-surface": "var(--on-surface)",
+          "on-surface-variant": "var(--on-surface-variant)",
+          "on-background": "var(--on-background)",
+          outline: "var(--outline)",
+          "outline-variant": "var(--outline-variant)",
+          "inverse-surface": "var(--inverse-surface)",
+          "inverse-on-surface": "var(--inverse-on-surface)",
+          error: "var(--error)",
+          "on-error": "var(--on-error)",
+          "error-container": "var(--error-container)",
+          "on-error-container": "var(--on-error-container)",
+        },
+        fontFamily: {
+          quicksand: ["Quicksand", "sans-serif"],
+          fredoka: ["Fredoka", "sans-serif"],
+        },
+      }
+    }
+  };
+</script>
+<style>
+/* ==== Feline Academic Theme CSS (All 11 Palettes) ==== */
+:root,
+[data-theme="light"] {
+  --primary: #944a00;
+  --on-primary: #ffffff;
+  --primary-container: #f48c36;
+  --on-primary-container: #602e00;
+  --primary-fixed: #ffdcc5;
+  --primary-fixed-dim: #ffb784;
+  --secondary: #196b50;
+  --on-secondary: #ffffff;
+  --secondary-container: #a2efcd;
+  --on-secondary-container: #1f6f54;
+  --secondary-fixed: #a5f2d0;
+  --tertiary: #755a2c;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #c3a16d;
+  --on-tertiary-container: #4f380d;
+  --tertiary-fixed: #ffdead;
+  --surface: #fcf9f4;
+  --surface-dim: #dcdad5;
+  --surface-bright: #fcf9f4;
+  --surface-variant: #e5e2dd;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3ee;
+  --surface-container: #f0ede9;
+  --surface-container-high: #ebe8e3;
+  --surface-container-highest: #e5e2dd;
+  --on-surface: #1c1c19;
+  --on-surface-variant: #554337;
+  --on-background: #1c1c19;
+  --outline: #887365;
+  --outline-variant: #dbc1b2;
+  --inverse-surface: #31302d;
+  --inverse-on-surface: #f3f0eb;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --font-quicksand: 'Quicksand', sans-serif;
+  --font-fredoka: 'Fredoka', sans-serif;
+}
+
+.dark,
+[data-theme="dark"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #713700;
+  --on-primary-container: #ffdcc5;
+  --secondary: #a2efcd;
+  --on-secondary: #003826;
+  --secondary-container: #196b50;
+  --on-secondary-container: #a2efcd;
+  --tertiary: #e5c18a;
+  --on-tertiary: #3b2705;
+  --tertiary-container: #5c4318;
+  --on-tertiary-container: #ffdead;
+  --surface: #1a1a1a;
+  --surface-dim: #141413;
+  --surface-bright: #31302d;
+  --surface-variant: #31302d;
+  --surface-container-lowest: #242424;
+  --surface-container-low: #1c1c19;
+  --surface-container: #21201e;
+  --surface-container-high: #2b2a28;
+  --surface-container-highest: #3a3835;
+  --on-surface: #f3f0eb;
+  --on-surface-variant: #dcdad5;
+  --on-background: #f3f0eb;
+  --outline: #887365;
+  --outline-variant: #554337;
+  --inverse-surface: #f3f0eb;
+  --inverse-on-surface: #1c1c19;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="matcha"] {
+  --primary: #2d6a4f;
+  --on-primary: #ffffff;
+  --primary-container: #95d5b2;
+  --on-primary-container: #1b4332;
+  --secondary: #52796f;
+  --on-secondary: #ffffff;
+  --secondary-container: #cce3d9;
+  --on-secondary-container: #2f4a44;
+  --tertiary: #7d9d76;
+  --tertiary-container: #c1ddb8;
+  --on-tertiary-container: #2c4428;
+  --surface: #f0f4ed;
+  --surface-dim: #d4d8d2;
+  --surface-bright: #f0f4ed;
+  --surface-variant: #d8e0d5;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eaf0e7;
+  --surface-container: #e4ebe1;
+  --surface-container-high: #dee5db;
+  --surface-container-highest: #d8e0d5;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #3d5c45;
+  --on-background: #1a2b1e;
+  --outline: #5a7a62;
+  --outline-variant: #b8d4c0;
+  --inverse-surface: #2f3e34;
+  --inverse-on-surface: #e8f0eb;
+}
+
+[data-theme="strawberry"] {
+  --primary: #c9184a;
+  --on-primary: #ffffff;
+  --primary-container: #ff8fa3;
+  --on-primary-container: #80002a;
+  --secondary: #b5464f;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffdce0;
+  --on-secondary-container: #7c2d35;
+  --tertiary: #d47d8a;
+  --tertiary-container: #ffd8de;
+  --on-tertiary-container: #8f3944;
+  --surface: #fff8f8;
+  --surface-dim: #e8d8da;
+  --surface-bright: #fff8f8;
+  --surface-variant: #fbe0e3;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fef2f3;
+  --surface-container: #fdeced;
+  --surface-container-high: #fce6e8;
+  --surface-container-highest: #fbe0e3;
+  --on-surface: #2b0a12;
+  --on-surface-variant: #7a3a42;
+  --on-background: #2b0a12;
+  --outline: #a06070;
+  --outline-variant: #f0c8d0;
+  --inverse-surface: #4a1a22;
+  --inverse-on-surface: #fce8ec;
+}
+
+[data-theme="pure-black"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #4a2800;
+  --on-primary-container: #ffdcc5;
+  --secondary: #86d5b2;
+  --on-secondary: #003826;
+  --secondary-container: #003d28;
+  --on-secondary-container: #86d5b2;
+  --tertiary: #d4b580;
+  --tertiary-container: #3a2a08;
+  --on-tertiary-container: #d4b580;
+  --surface: #000000;
+  --surface-dim: #000000;
+  --surface-bright: #1a1a1a;
+  --surface-variant: #1c1c1c;
+  --surface-container-lowest: #0a0a0a;
+  --surface-container-low: #0e0e0e;
+  --surface-container: #141414;
+  --surface-container-high: #1b1b1b;
+  --surface-container-highest: #262626;
+  --on-surface: #eeeeee;
+  --on-surface-variant: #b4b4b4;
+  --on-background: #eeeeee;
+  --outline: #555555;
+  --outline-variant: #333333;
+  --inverse-surface: #eeeeee;
+  --inverse-on-surface: #111111;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="chocolate"] {
+  --primary: #e8a87c;
+  --on-primary: #2e1505;
+  --primary-container: #6b3818;
+  --on-primary-container: #ffddc5;
+  --secondary: #d4a882;
+  --on-secondary: #2b1808;
+  --secondary-container: #4a2c10;
+  --on-secondary-container: #f0d0b0;
+  --tertiary: #c8b090;
+  --tertiary-container: #3a2808;
+  --on-tertiary-container: #e8d0a8;
+  --surface: #1c1008;
+  --surface-dim: #120a04;
+  --surface-bright: #2e1c10;
+  --surface-variant: #342014;
+  --surface-container-lowest: #150c06;
+  --surface-container-low: #1a1008;
+  --surface-container: #20140a;
+  --surface-container-high: #2a1a0e;
+  --surface-container-highest: #342014;
+  --on-surface: #f0dcc8;
+  --on-surface-variant: #c8a882;
+  --on-background: #f0dcc8;
+  --outline: #8a6848;
+  --outline-variant: #5a3c24;
+  --inverse-surface: #f0dcc8;
+  --inverse-on-surface: #1c1008;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #5a1c14;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="vanilla-strawberry"] {
+  --primary: #e05478;
+  --on-primary: #ffffff;
+  --primary-container: #ffdce6;
+  --on-primary-container: #8c1c40;
+  --secondary: #d4809c;
+  --secondary-container: #fff0f4;
+  --on-secondary-container: #7a2c48;
+  --tertiary: #e8b4c4;
+  --tertiary-container: #fff0f4;
+  --on-tertiary-container: #6a3048;
+  --surface: #fffaf0;
+  --surface-dim: #e8dcd4;
+  --surface-bright: #fffaf0;
+  --surface-variant: #ffe8d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff8f0;
+  --surface-container: #fff4e8;
+  --surface-container-high: #ffeede;
+  --surface-container-highest: #ffe8d4;
+  --on-surface: #2c1018;
+  --on-surface-variant: #7c3850;
+  --on-background: #2c1018;
+  --outline: #b06080;
+  --outline-variant: #f0ccd8;
+  --inverse-surface: #4a2030;
+  --inverse-on-surface: #ffe8f0;
+}
+
+[data-theme="butterscotch-cream"] {
+  --primary: #c07800;
+  --on-primary: #ffffff;
+  --primary-container: #ffd080;
+  --on-primary-container: #5a3800;
+  --secondary: #8c6820;
+  --secondary-container: #ffe8a0;
+  --on-secondary-container: #4a3800;
+  --tertiary: #a0885c;
+  --tertiary-container: #f8e0b8;
+  --on-tertiary-container: #483008;
+  --surface: #fffdf0;
+  --surface-dim: #e8e4d0;
+  --surface-bright: #fffdf0;
+  --surface-variant: #f4ecc8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fefaec;
+  --surface-container: #fcf6e0;
+  --surface-container-high: #f8f0d4;
+  --surface-container-highest: #f4ecc8;
+  --on-surface: #281c00;
+  --on-surface-variant: #6a4c18;
+  --on-background: #281c00;
+  --outline: #9a7a38;
+  --outline-variant: #e8d0a0;
+  --inverse-surface: #3c2c08;
+  --inverse-on-surface: #fcf4d8;
+}
+
+[data-theme="matcha-strawberry"] {
+  --primary: #2d6a4f;
+  --on-primary: #ffffff;
+  --primary-container: #a8d5b5;
+  --on-primary-container: #1b4332;
+  --secondary: #c9184a;
+  --secondary-container: #ffd6e0;
+  --on-secondary-container: #80002a;
+  --tertiary: #9b6e50;
+  --tertiary-container: #f0d0b8;
+  --on-tertiary-container: #4a2c10;
+  --surface: #f6fbf0;
+  --surface-dim: #d4dcd0;
+  --surface-bright: #f6fbf0;
+  --surface-variant: #d6e0d0;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eef7e8;
+  --surface-container: #e6f0e0;
+  --surface-container-high: #dee8d8;
+  --surface-container-highest: #d6e0d0;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #4a6050;
+  --on-background: #1a2b1e;
+  --outline: #6a9070;
+  --outline-variant: #b8d8c0;
+  --inverse-surface: #2c3e30;
+  --inverse-on-surface: #e8f4ec;
+}
+
+[data-theme="toffee"] {
+  --primary: #8b5e3c;
+  --on-primary: #ffffff;
+  --primary-container: #e8c4a0;
+  --on-primary-container: #4a2c10;
+  --secondary: #a07848;
+  --secondary-container: #f0dcc0;
+  --on-secondary-container: #5a3c18;
+  --tertiary: #b89060;
+  --tertiary-container: #f8e8d0;
+  --on-tertiary-container: #5c3c18;
+  --surface: #fdf6ee;
+  --surface-dim: #e0d4c8;
+  --surface-bright: #fdf6ee;
+  --surface-variant: #e4d4bc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8f0e4;
+  --surface-container: #f2e8d8;
+  --surface-container-high: #ece0cc;
+  --surface-container-highest: #e4d4bc;
+  --on-surface: #2a1808;
+  --on-surface-variant: #7a5030;
+  --on-background: #2a1808;
+  --outline: #a07850;
+  --outline-variant: #e8d0b0;
+  --inverse-surface: #3c2410;
+  --inverse-on-surface: #fdf0e0;
+}
+
+[data-theme="orange-cream"] {
+  --primary: #d45a00;
+  --on-primary: #ffffff;
+  --primary-container: #ffb87a;
+  --on-primary-container: #6a2c00;
+  --secondary: #c87040;
+  --secondary-container: #ffeacc;
+  --on-secondary-container: #5c3018;
+  --tertiary: #d49060;
+  --tertiary-container: #ffe8d8;
+  --on-tertiary-container: #5a2c10;
+  --surface: #fff8f4;
+  --surface-dim: #e8dcd5;
+  --surface-bright: #fff8f4;
+  --surface-variant: #ffe4d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff4ec;
+  --surface-container: #fff0e4;
+  --surface-container-high: #ffeadc;
+  --surface-container-highest: #ffe4d4;
+  --on-surface: #2a1400;
+  --on-surface-variant: #6e3820;
+  --on-background: #2a1400;
+  --outline: #a06040;
+  --outline-variant: #f0d0b8;
+  --inverse-surface: #402008;
+  --inverse-on-surface: #fff0e8;
+}
+
+/* ==== Feline Academic Motifs & Component Styles ==== */
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  min-height: 100vh;
+}
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.material-symbols-fill,
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+/* Signature Material 'pets' Pawprint Background (Hero / Accent Frame - Light) */
+.paw-pattern {
+  background-color: #fdf1da;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.22'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+/* Signature Material 'pets' Pawprint Background (Hero / Accent Frame - Dark Modes) */
+.dark .paw-pattern,
+[data-theme="dark"] .paw-pattern,
+[data-theme="pure-black"] .paw-pattern,
+[data-theme="chocolate"] .paw-pattern {
+  background-color: #1f1a16;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.14'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+/* Subtle Material 'pets' Pawprint Page Canvas Texture */
+.paw-pattern-subtle {
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23887365' fill-opacity='0.07'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.1)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.1)'/%3E%3C/svg%3E");
+}
+/* Orientation-responsive lesson navigation */
+.qm-top-nav { display: block; }
+.qm-side-nav { display: none; }
+.qm-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (orientation: landscape) and (min-width: 768px) {
+  .qm-top-nav { display: none !important; }
+  .qm-side-nav { display: block !important; max-height: calc(100vh - 6.5rem); overflow-y: auto; }
+  .qm-shell { grid-template-columns: clamp(210px, 22vw, 260px) minmax(0, 1fr); }
+}
+@media (orientation: portrait), (max-width: 767px) {
+  .qm-top-nav { display: block !important; }
+  .qm-side-nav { display: none !important; }
+  .qm-shell { grid-template-columns: minmax(0, 1fr); }
+}
+.squish-btn {
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+.squish-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.squish-btn:active:not(:disabled) { transform: scale(0.96); }
+.squish-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.answer-chip-shadow {
+  box-shadow: 0 3px 0 0 var(--outline-variant);
+  transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.answer-chip-shadow:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+}
+.answer-chip-shadow:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 0 var(--outline-variant);
+}
+
+/* Matte Glass Sticky Header & Top Strip + Unified TOC */
+.matte-glass {
+  background-color: color-mix(in srgb, var(--surface-container-lowest) 52%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+.toc-item { color: var(--on-surface-variant); transition: background-color 0.15s ease, color 0.15s ease; }
+#side-toc .toc-item { display: block; line-height: 1.35; }
+#mobile-toc .toc-item { white-space: nowrap; flex-shrink: 0; }
+.toc-item:hover { background: var(--surface-container); color: var(--on-surface); }
+.toc-item.toc-cp { font-size: 0.78rem; color: var(--primary); }
+.toc-item.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
+
+/* Section cards & typography */
+.lesson-card {
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--surface-variant);
+  border-radius: 1.75rem;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem 1.5rem 2rem;
+  scroll-margin-top: 8.5rem;
+}
+@media (min-width: 768px) {
+  .lesson-card { padding: 2rem 2.25rem 2.25rem; }
+}
+.sec-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+.sec-num {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  border-radius: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  min-width: 3rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+.sec-title { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.65rem; line-height: 1.2; color: var(--on-surface); }
+.sub-title { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.125rem; color: var(--on-surface); margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.bullets { list-style: disc; padding-left: 1.35rem; color: var(--on-surface-variant); line-height: 1.75; }
+.bullets li { margin-bottom: 0.35rem; }
+
+/* Callouts & Drawers */
+.callout {
+  display: flex;
+  gap: 0.75rem;
+  background-color: var(--surface-container);
+  border-radius: 1.15rem;
+  padding: 1rem 1.15rem;
+  margin-top: 1.15rem;
+  border: 1px solid var(--outline-variant);
+}
+.callout-key { border-left: 4px solid var(--primary); }
+.callout-pitfall { border-left: 4px solid var(--error); }
+.callout-memo { border-left: 4px solid var(--secondary); }
+.callout .material-symbols-outlined { font-size: 1.45rem; flex-shrink: 0; margin-top: 0.1rem; }
+.callout-key .material-symbols-outlined { color: var(--primary); }
+.callout-pitfall .material-symbols-outlined { color: var(--error); }
+.callout-memo .material-symbols-outlined { color: var(--secondary); }
+.callout-title { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; color: var(--on-surface); }
+.callout p { color: var(--on-surface-variant); margin: 0; font-size: 0.92rem; line-height: 1.6; }
+
+.drawer { background: var(--surface-container); border: 1.5px solid var(--tertiary-container); border-radius: 1.25rem; overflow: hidden; }
+.drawer summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  padding: 0.9rem 1.15rem;
+  background: color-mix(in srgb, var(--tertiary-container) 45%, var(--surface-container));
+  color: var(--on-surface);
+  list-style: none;
+}
+.drawer summary::-webkit-details-marker { display: none; }
+.drawer summary::after { content: "expand_more"; font-family: "Material Symbols Outlined"; margin-left: auto; transition: transform 0.2s; }
+.drawer[open] summary::after { transform: rotate(180deg); }
+.drawer-body { padding: 0.9rem 1.15rem 1.15rem; color: var(--on-surface-variant); font-size: 0.92rem; line-height: 1.65; }
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.meta-chip .material-symbols-outlined { color: var(--primary); }
+
+.widget { background: var(--surface-container); border-radius: 1.35rem; padding: 1.25rem; border: 1px solid var(--outline-variant); }
+.widget-title { font-family: "Fredoka", sans-serif; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; color: var(--on-surface); }
+.seg-btn {
+  background: transparent;
+  border: none;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.seg-btn.bg-primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16); }
+
+/* Slide figures — crisp white plate ensures textbook diagrams & micrographs stay readable across all 11 themes */
+.slide-fig { background: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius: 1.25rem; padding: 0.75rem; overflow: hidden; }
+.slide-fig-plate { background: #ffffff; border-radius: 0.85rem; padding: 0.5rem; display: flex; align-items: center; justify-content: center; cursor: zoom-in; position: relative; overflow: hidden; }
+.slide-fig-plate img { max-width: 100%; height: auto; border-radius: 0.45rem; transition: transform 0.2s ease; }
+.slide-fig-plate:hover img { transform: scale(1.015); }
+.slide-fig figcaption { font-size: 0.78rem; color: var(--on-surface-variant); margin-top: 0.6rem; padding: 0 0.25rem; line-height: 1.45; }
+
+/* Tables */
+.qm-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.qm-table th, .qm-table td { padding: 0.7rem 0.9rem; text-align: left; border-bottom: 1px solid var(--outline-variant); }
+.qm-table th { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--on-surface); background: var(--surface-container); }
+.qm-table tbody tr:hover td { background: var(--surface-container-low); }
+
+/* Compound Microscope & Gram Stain SVG Theme Palettes */
+:root {
+  --scope-frame: #e8dfd5;
+  --scope-frame-stroke: #6e5949;
+  --scope-metal: #d8e2e8;
+  --scope-metal-stroke: #496578;
+  --scope-stage: #4f4640;
+  --scope-glass: #bce8f7;
+  --scope-glass-stroke: #2c6f8a;
+  --scope-beam: #f5b942;
+  --scope-knob: #f48c36;
+  --scope-knob-inner: #ffdcc5;
+  --scope-lbl-bg: rgba(255, 252, 247, 0.95);
+  --scope-lbl-stroke: rgba(136, 115, 101, 0.48);
+  --scope-lbl-text: #1c1c19;
+
+  --gram-bg: #fffaf2;
+  --gram-wall-thick: #d8ecc4;
+  --gram-wall-thin: #f0d7b8;
+  --gram-om: #e39f7b;
+  --gram-purple: #6b3fa0;
+  --gram-purple-stroke: #472573;
+  --gram-pink: #d9526b;
+  --gram-pink-stroke: #94263b;
+  --gram-clear: #e9e4dc;
+  --gram-clear-stroke: #8a7c70;
+}
+.dark,
+[data-theme="dark"],
+[data-theme="pure-black"],
+[data-theme="chocolate"] {
+  --scope-frame: #3a322c;
+  --scope-frame-stroke: #c8b29c;
+  --scope-metal: #2c3c47;
+  --scope-metal-stroke: #8cc0de;
+  --scope-stage: #574d46;
+  --scope-glass: #1e4b5c;
+  --scope-glass-stroke: #7ad3f0;
+  --scope-beam: #ffd166;
+  --scope-knob: #f48c36;
+  --scope-knob-inner: #5a2b06;
+  --scope-lbl-bg: rgba(28, 28, 25, 0.94);
+  --scope-lbl-stroke: rgba(219, 193, 178, 0.4);
+  --scope-lbl-text: #f3f0eb;
+
+  --gram-bg: #201c18;
+  --gram-wall-thick: #2f4d28;
+  --gram-wall-thin: #4c3a28;
+  --gram-om: #8c4c34;
+  --gram-purple: #9b6be0;
+  --gram-purple-stroke: #d2baff;
+  --gram-pink: #ef748b;
+  --gram-pink-stroke: #ffc2ce;
+  --gram-clear: #38332e;
+  --gram-clear-stroke: #a6988a;
+}
+
+.scope-svg { display: block; width: 100%; height: auto; user-select: none; }
+.scope-svg .part { cursor: pointer; transition: opacity 0.2s ease, filter 0.2s ease; }
+.scope-svg .part:hover { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--primary) 65%, transparent)); }
+.scope-svg.has-sel .part:not(.part-active) { opacity: 0.45; }
+.scope-svg .part.part-active { opacity: 1 !important; filter: drop-shadow(0 0 7px var(--primary)); }
+.scope-svg .hit-area { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; }
+.scope-svg .scope-labels { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.scope-svg.show-labels .scope-labels { opacity: 1; }
+.scope-svg .lbl-line { stroke: var(--scope-lbl-stroke); stroke-width: 1.1; stroke-dasharray: 2.5 2; fill: none; }
+.scope-svg .lbl-pill { fill: var(--scope-lbl-bg); stroke: var(--scope-lbl-stroke); stroke-width: 0.9; }
+.scope-svg .lbl-txt { font-family: "Fredoka", sans-serif; font-size: 9.5px; font-weight: 600; fill: var(--scope-lbl-text); }
+
+.chip { cursor: pointer; transition: all 0.15s; }
+.chip.chip-active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
+.checkpoint-card { scroll-margin-top: 8.5rem; }
+.feedback { animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body class="paw-pattern-subtle text-on-surface font-quicksand antialiased">
+
+<!-- ===== Sticky Header ===== -->
+<header class="matte-glass sticky top-0 z-40 h-16 border-b border-surface-variant">
+  <div class="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="../index.html" class="squish-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-fredoka text-xs font-semibold shrink-0" title="Back to Lesson Library">
+        <span class="material-symbols-outlined text-base">arrow_back</span><span class="hidden sm:inline">Library</span>
+      </a>
+      <a href="#top" class="flex items-center gap-2 min-w-0">
+        <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
+        <span class="font-fredoka font-bold text-xl text-on-surface hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
+        <span class="hidden md:inline text-on-surface-variant">·</span>
+        <span class="font-fredoka font-semibold text-on-surface-variant truncate text-sm md:text-base">MIC101 · Seeing the Microbial World</span>
+      </a>
+    </div>
+    <div class="relative">
+      <button type="button" id="theme-btn" class="squish-btn flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5 font-fredoka text-sm font-semibold text-on-surface" aria-haspopup="true" aria-expanded="false">
+        <span class="material-symbols-outlined text-lg text-primary">palette</span>
+        <span id="theme-emoji">☀️</span>
+      </button>
+      <div id="theme-pop" class="hidden absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-variant rounded-2xl shadow-[0px_8px_32px_rgba(0,0,0,0.14)] p-2 grid grid-cols-2 gap-1.5 z-50"></div>
+    </div>
+  </div>
+  <div class="absolute left-0 bottom-0 h-1 w-full bg-surface-container-highest">
+    <div id="read-progress" class="h-full bg-primary-container transition-all duration-100" style="width:0%"></div>
+  </div>
+</header>
+
+<!-- Portrait sticky top jump strip -->
+<nav aria-label="Lesson sections (portrait)" class="qm-top-nav matte-glass sticky top-16 z-30 border-b border-surface-variant">
+  <div id="mobile-toc" class="max-w-7xl mx-auto flex gap-1.5 overflow-x-auto px-4 md:px-8 py-2.5 no-scrollbar"></div>
+</nav>
+
+<div id="top" class="qm-shell max-w-7xl mx-auto px-4 md:px-8 py-8">
+  <!-- ===== Landscape sticky sidebar TOC ===== -->
+  <aside class="qm-side-nav sticky top-24 self-start no-scrollbar">
+    <div class="matte-glass rounded-3xl border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-4">
+      <p class="font-fredoka text-xs font-bold uppercase tracking-wider text-on-surface-variant px-2 mb-2">Lesson Map</p>
+      <nav id="side-toc" aria-label="Lesson sections (landscape)" class="flex flex-col gap-1 text-sm"></nav>
+    </div>
+  </aside>
+
+  <main class="max-w-4xl w-full mx-auto space-y-10">
+
+  <!-- ===== Hero Banner ===== -->
+  <section class="paw-pattern rounded-[2rem] p-3 md:p-5 shadow-sm">
+    <div class="bg-surface-container-lowest rounded-[1.75rem] border-t-8 border-primary-container shadow-[0px_8px_32px_rgba(0,0,0,0.10)] p-6 md:p-10 relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-primary-container blur-2xl opacity-15 pointer-events-none"></div>
+      <div class="absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-secondary-container blur-2xl opacity-20 pointer-events-none"></div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+          <span class="material-symbols-outlined text-base">biotech</span>MIC101 · Lesson 2
+        </span>
+        <span class="font-fredoka text-xs font-semibold text-on-surface-variant"></span>
+      </div>
+
+      <h1 class="font-fredoka font-bold text-4xl md:text-5xl leading-tight mt-4 text-on-surface" style="letter-spacing:-0.02em">
+        Seeing the Microbial World
+      </h1>
+      <p class="font-fredoka text-xl text-primary mt-1">
+        Light Optics, Differential Staining &amp; Electron Microscopy
+      </p>
+      <p class="text-base md:text-lg mt-4 text-on-surface-variant leading-relaxed max-w-3xl">
+        Because individual microbial cells are far smaller than the human eye can resolve, every discovery in microbiology begins with how we bend light or focus electrons. From 100&times; oil-immersion objectives and the Gram stain to live-cell phase contrast, confocal 3D biofilms, and nanometer-scale electron beams, each modality reveals a different layer of microbial life.
+      </p>
+
+      <blockquote class="mt-5 pl-4 border-l-4 border-primary-container italic text-sm md:text-base text-on-surface-variant">
+        &ldquo;In microbiology, what you can discover depends directly on what you can resolve.&rdquo;
+      </blockquote>
+
+      <div class="flex flex-wrap gap-2 mt-6">
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">schedule</span>~45 min read</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">menu_book</span>7 sections (2.1–2.7)</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">pets</span>4 checkpoints</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">quiz</span>10-item final review</span>
+      </div>
+
+      <div class="mt-6 bg-surface-container rounded-2xl p-5 border border-outline-variant">
+        <p class="font-fredoka font-semibold text-on-surface mb-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">flag</span>By the end of this lesson, you should be able to:
+        </p>
+        <ul class="list-disc pl-6 space-y-1 text-sm md:text-base text-on-surface-variant">
+          <li>Distinguish magnification from resolution, and explain how wavelength and numerical aperture (with immersion oil) govern the ~0.2 &mu;m light-microscopy limit.</li>
+          <li>Explain how basic dyes, simple stains, and the 4-step Gram stain create contrast and separate Gram-positive from Gram-negative bacteria.</li>
+          <li>Compare live-cell optical contrast methods (phase-contrast, dark-field, and differential interference contrast) and fluorescence / confocal 3D imaging.</li>
+          <li>Contrast Transmission Electron Microscopy (TEM) and Scanning Electron Microscopy (SEM) in specimen preparation, beam path, and biological applications.</li>
+        </ul>
+      </div>
+
+      <p class="mt-5 text-xs md:text-sm text-on-surface-variant italic flex items-center gap-2">
+        <span class="material-symbols-outlined text-base text-primary">pets</span>
+        Paulomon-sensei · Purr-fessor's tip: inspect the interactive microscope, test oil immersion in the optics calculator, and click any micrograph to zoom in.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 01 · Principles of Light Microscopy & Resolution ===== -->
+  <section id="s1" data-toc="01 · Light Microscopy" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 2.1</p>
+        <h2 class="sec-title">Principles of Light Microscopy &amp; Resolution</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      A <strong>compound light microscope</strong> illuminates a specimen with visible light and passes that light through two magnifying lens systems—the <strong>objective lens</strong> (near the specimen) and the <strong>ocular lens</strong> (eyepiece). Yet enlarging an image is useless unless fine details remain distinct.
+    </p>
+
+    <!-- Bento Metric Islands -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-primary text-2xl">zoom_in</span>
+        <p class="font-fredoka font-bold mt-1">Magnification</p>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Total = Objective &times; Ocular. Useful light microscopy caps near <strong>~2,000&times;</strong>.</p>
+      </div>
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-secondary text-2xl">grain</span>
+        <p class="font-fredoka font-bold mt-1">Resolution (d)</p>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Ability to distinguish two adjacent points as separate. Light limit is <strong>~0.2 &mu;m</strong>.</p>
+      </div>
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-primary text-2xl">lens_blur</span>
+        <p class="font-fredoka font-bold mt-1">Numerical Aperture</p>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Light-gathering cone: <strong>NA = n sin &theta;</strong>. Immersion oil raises <em>n</em> from 1.00 to 1.515.</p>
+      </div>
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-secondary text-2xl">contrast</span>
+        <p class="font-fredoka font-bold mt-1">Contrast</p>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Unstained cells are ~70–80% water and nearly invisible in bright-field without dyes or special optics.</p>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-4 mt-4 flex flex-wrap items-center justify-around gap-3 text-center">
+      <div>
+        <p class="font-fredoka text-xs uppercase tracking-wider text-on-surface-variant">Total Magnification</p>
+        <p class="font-fredoka font-bold text-base text-primary">M<sub>total</sub> = M<sub>objective</sub> &times; M<sub>ocular</sub></p>
+      </div>
+      <div class="h-8 w-px bg-outline-variant hidden sm:block"></div>
+      <div>
+        <p class="font-fredoka text-xs uppercase tracking-wider text-on-surface-variant">Abbe Resolution Limit</p>
+        <p class="font-fredoka font-bold text-base text-secondary">d = 0.5&lambda; / NA</p>
+      </div>
+    </div>
+
+    <div class="callout callout-pitfall">
+      <span class="material-symbols-outlined">warning</span>
+      <div>
+        <p class="callout-title">Common Pitfall: Empty Magnification</p>
+        <p>Magnifying a specimen beyond the ~0.2 &mu;m resolution limit of visible light (e.g., 5,000&times; on a light microscope) creates <strong>empty magnification</strong>—the image gets bigger, but no new structural detail appears, just blur.</p>
+      </div>
+    </div>
+
+    <!-- Widget 1: Interactive Compound Microscope Parts Explorer -->
+    <div class="widget mt-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">touch_app</span>Interactive Compound Microscope Explorer</p>
+        <button type="button" id="scope-label-btn" class="squish-btn inline-flex items-center gap-1 bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1 text-xs font-fredoka font-semibold text-on-surface-variant" aria-pressed="false">
+          <span class="material-symbols-outlined text-sm">label</span><span>Show labels</span>
+        </button>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3">
+        <div class="flex items-center justify-between px-1 pb-1">
+          <span class="font-fredoka text-[11px] font-bold uppercase tracking-wider text-secondary">Compound Light Microscope</span>
+          <span id="scope-hover" class="font-fredoka text-[11px] text-on-surface-variant">Click any part to inspect</span>
+        </div>
+        <svg id="scope-svg" viewBox="0 0 440 360" class="scope-svg" role="img" aria-label="Interactive compound light microscope schematic">
+          <!-- Light path beam (decorative) -->
+          <polygon points="186,282 222,282 212,208 196,208" fill="var(--scope-beam)" opacity="0.32"/>
+          <polygon points="196,192 212,192 208,136 200,136" fill="var(--scope-beam)" opacity="0.22"/>
+
+          <!-- Base -->
+          <g class="part" data-part="base" tabindex="0" aria-label="Base">
+            <title>Base</title>
+            <path d="M 105 318 L 322 318 C 330 318 336 324 336 332 L 336 338 C 336 342 332 345 328 345 L 98 345 C 93 345 90 342 90 338 L 90 332 C 90 324 97 318 105 318 Z" fill="var(--scope-frame)" stroke="var(--scope-frame-stroke)" stroke-width="2.5"/>
+          </g>
+
+          <!-- Arm & Body Tube -->
+          <g class="part" data-part="arm" tabindex="0" aria-label="Arm and body tube">
+            <title>Arm &amp; body tube</title>
+            <path d="M 272 318 L 306 318 L 306 150 C 306 95 270 68 214 68 L 194 68 L 194 114 L 222 114 C 254 114 272 132 272 168 Z" fill="var(--scope-frame)" stroke="var(--scope-frame-stroke)" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="184" y="62" width="40" height="58" rx="6" fill="var(--scope-metal)" stroke="var(--scope-metal-stroke)" stroke-width="2.2"/>
+          </g>
+
+          <!-- Ocular Lenses (Eyepiece) -->
+          <g class="part" data-part="ocular" tabindex="0" aria-label="Ocular lenses">
+            <title>Ocular lenses (eyepiece)</title>
+            <path class="hit-area" d="M 176 58 L 146 22"/>
+            <path d="M 188 66 L 160 28 L 176 16 L 204 54 Z" fill="var(--scope-metal)" stroke="var(--scope-metal-stroke)" stroke-width="2.2"/>
+            <rect x="148" y="16" width="28" height="12" rx="4" transform="rotate(-38 162 22)" fill="var(--scope-knob)" stroke="var(--scope-frame-stroke)" stroke-width="1.8"/>
+          </g>
+
+          <!-- Revolving Nosepiece & Objective Lenses -->
+          <g class="part" data-part="objectives" tabindex="0" aria-label="Objective lenses">
+            <title>Revolving nosepiece &amp; objective lenses</title>
+            <ellipse cx="204" cy="126" rx="34" ry="10" fill="var(--scope-metal)" stroke="var(--scope-metal-stroke)" stroke-width="2.2"/>
+            <!-- 40x angled -->
+            <rect x="172" y="132" width="14" height="32" rx="3" transform="rotate(24 179 132)" fill="var(--scope-metal)" stroke="var(--scope-metal-stroke)" stroke-width="2"/>
+            <!-- 100x active straight -->
+            <rect x="197" y="135" width="14" height="44" rx="3" fill="var(--scope-metal)" stroke="var(--scope-metal-stroke)" stroke-width="2.2"/>
+            <rect x="197" y="169" width="14" height="5" fill="var(--scope-knob)"/>
+            <!-- 10x angled -->
+            <rect x="220" y="132" width="14" height="28" rx="3" transform="rotate(-24 227 132)" fill="var(--scope-metal)" stroke="var(--scope-metal-stroke)" stroke-width="2"/>
+          </g>
+
+          <!-- Mechanical Stage & Slide -->
+          <g class="part" data-part="stage" tabindex="0" aria-label="Mechanical stage and slide">
+            <title>Mechanical stage &amp; specimen slide</title>
+            <rect class="hit-area" x="130" y="192" width="150" height="24"/>
+            <rect x="136" y="198" width="136" height="12" rx="3" fill="var(--scope-stage)" stroke="var(--scope-frame-stroke)" stroke-width="2"/>
+            <!-- Glass slide on stage -->
+            <rect x="166" y="192" width="76" height="6" rx="2" fill="var(--scope-glass)" stroke="var(--scope-glass-stroke)" stroke-width="1.5"/>
+          </g>
+
+          <!-- Condenser & Iris Diaphragm -->
+          <g class="part" data-part="condenser" tabindex="0" aria-label="Condenser and iris diaphragm">
+            <title>Condenser &amp; iris diaphragm</title>
+            <circle cx="204" cy="230" r="22" fill="transparent"/>
+            <rect x="184" y="214" width="40" height="16" rx="4" fill="var(--scope-metal)" stroke="var(--scope-metal-stroke)" stroke-width="2"/>
+            <ellipse cx="204" cy="236" rx="16" ry="7" fill="var(--scope-glass)" stroke="var(--scope-glass-stroke)" stroke-width="2"/>
+            <line x1="224" y1="222" x2="236" y2="222" stroke="var(--scope-knob)" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- Illuminator (Light Source) -->
+          <g class="part" data-part="illuminator" tabindex="0" aria-label="Illuminator light source">
+            <title>Illuminator (light source)</title>
+            <rect x="180" y="294" width="48" height="24" rx="5" fill="var(--scope-metal)" stroke="var(--scope-metal-stroke)" stroke-width="2"/>
+            <ellipse cx="204" cy="294" rx="18" ry="6" fill="var(--scope-beam)" stroke="var(--scope-frame-stroke)" stroke-width="1.5"/>
+          </g>
+
+          <!-- Coarse & Fine Focusing Knobs -->
+          <g class="part" data-part="focus" tabindex="0" aria-label="Coarse and fine focusing knobs">
+            <title>Coarse &amp; fine focusing knobs</title>
+            <circle cx="288" cy="256" r="22" fill="var(--scope-knob)" stroke="var(--scope-frame-stroke)" stroke-width="2.2"/>
+            <circle cx="288" cy="256" r="10" fill="var(--scope-knob-inner)" stroke="var(--scope-frame-stroke)" stroke-width="1.8"/>
+          </g>
+
+          <!-- Non-overlapping optional study labels -->
+          <g class="scope-labels" aria-hidden="true">
+            <line class="lbl-line" x1="158" y1="24" x2="108" y2="24"/>
+            <rect class="lbl-pill" x="14" y="15" width="94" height="18" rx="9"/>
+            <text class="lbl-txt" x="61" y="27" text-anchor="middle">Ocular lenses</text>
+
+            <line class="lbl-line" x1="184" y1="148" x2="112" y2="148"/>
+            <rect class="lbl-pill" x="12" y="139" width="100" height="18" rx="9"/>
+            <text class="lbl-txt" x="62" y="151" text-anchor="middle">Objective lenses</text>
+
+            <line class="lbl-line" x1="136" y1="204" x2="108" y2="204"/>
+            <rect class="lbl-pill" x="10" y="195" width="98" height="18" rx="9"/>
+            <text class="lbl-txt" x="59" y="207" text-anchor="middle">Stage &amp; slide</text>
+
+            <line class="lbl-line" x1="184" y1="226" x2="114" y2="246"/>
+            <rect class="lbl-pill" x="14" y="238" width="100" height="18" rx="9"/>
+            <text class="lbl-txt" x="64" y="250" text-anchor="middle">Condenser / iris</text>
+
+            <line class="lbl-line" x1="180" y1="306" x2="112" y2="296"/>
+            <rect class="lbl-pill" x="18" y="287" width="94" height="18" rx="9"/>
+            <text class="lbl-txt" x="65" y="299" text-anchor="middle">Light source</text>
+
+            <line class="lbl-line" x1="302" y1="138" x2="342" y2="122"/>
+            <rect class="lbl-pill" x="342" y="113" width="84" height="18" rx="9"/>
+            <text class="lbl-txt" x="384" y="125" text-anchor="middle">Arm &amp; tube</text>
+
+            <line class="lbl-line" x1="310" y1="256" x2="340" y2="256"/>
+            <rect class="lbl-pill" x="340" y="247" width="90" height="18" rx="9"/>
+            <text class="lbl-txt" x="385" y="259" text-anchor="middle">Focus knobs</text>
+
+            <line class="lbl-line" x1="336" y1="332" x2="352" y2="332"/>
+            <rect class="lbl-pill" x="352" y="323" width="60" height="18" rx="9"/>
+            <text class="lbl-txt" x="382" y="335" text-anchor="middle">Base</text>
+          </g>
+        </svg>
+      </div>
+      <div id="scope-info" class="mt-3 bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 text-sm"></div>
+      <div id="scope-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+    </div>
+
+    <!-- Widget 2: Live Optics, Oil Immersion & Resolution Calculator -->
+    <div class="widget mt-5">
+      <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">calculate</span>Interactive Optics &amp; Oil-Immersion Resolution Explorer</p>
+      <p class="text-xs text-on-surface-variant mt-1">Adjust the lenses, immersion medium, and wavelength (&lambda;) to see how Numerical Aperture (NA) changes the Abbe limit of resolution (<em>d</em> = 0.5&lambda; / NA).</p>
+      <div class="grid md:grid-cols-3 gap-4 mt-3">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5 space-y-2.5">
+          <div>
+            <p class="font-fredoka text-xs font-semibold text-on-surface-variant mb-1">Objective Lens</p>
+            <div class="flex flex-wrap gap-1" id="opt-obj-btns">
+              <button type="button" class="opt-obj squish-btn px-2.5 py-1 rounded-lg border border-outline-variant font-fredoka text-xs font-semibold" data-mag="4" data-na="0.10">4&times;</button>
+              <button type="button" class="opt-obj squish-btn px-2.5 py-1 rounded-lg border border-outline-variant font-fredoka text-xs font-semibold" data-mag="10" data-na="0.25">10&times;</button>
+              <button type="button" class="opt-obj squish-btn px-2.5 py-1 rounded-lg border border-outline-variant font-fredoka text-xs font-semibold" data-mag="40" data-na="0.65">40&times;</button>
+              <button type="button" class="opt-obj squish-btn px-2.5 py-1 rounded-lg border border-outline-variant font-fredoka text-xs font-semibold" data-mag="100" data-na="1.25">100&times;</button>
+            </div>
+          </div>
+          <div>
+            <p class="font-fredoka text-xs font-semibold text-on-surface-variant mb-1">Ocular &amp; Medium</p>
+            <div class="flex flex-wrap gap-1">
+              <button type="button" class="opt-oc squish-btn px-2.5 py-1 rounded-lg border border-outline-variant font-fredoka text-xs font-semibold" data-oc="10">10&times; Ocular</button>
+              <button type="button" class="opt-oc squish-btn px-2.5 py-1 rounded-lg border border-outline-variant font-fredoka text-xs font-semibold" data-oc="15">15&times; Ocular</button>
+              <button type="button" id="opt-oil-btn" class="squish-btn px-2.5 py-1 rounded-lg border border-outline-variant font-fredoka text-xs font-semibold">Oil: On (n=1.515)</button>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-fredoka font-semibold text-on-surface-variant">
+              <span>Light Wavelength (&lambda;)</span>
+              <span id="opt-wave-val" class="text-primary">550 nm</span>
+            </div>
+            <input id="opt-wave" type="range" min="400" max="700" step="10" value="550" class="w-full accent-[var(--primary)] mt-1">
+          </div>
+        </div>
+
+        <div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 flex flex-col justify-between gap-3" id="opt-readout"></div>
+      </div>
+    </div>
+
+    <!-- Ground-Truth Figures for Section 01 -->
+    <div class="grid md:grid-cols-3 gap-4 mt-5">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-2-1-light-microscope.png" data-caption="Lecture Overview: Six major types of light microscopy—Brightfield, Darkfield, Phase contrast, Differential Interference Contrast (Nomarski), Fluorescence, and Confocal Laser Scanning.">
+          <img src="assets/fig-2-1-light-microscope.png" alt="Lecture overview comparing six types of light microscopes">
+        </div>
+        <figcaption><strong>Overview:</strong> Six major light microscopy modalities compared.</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-2-2-brightfield.png" data-caption="Figure 2.1a: Compound light microscope showing ocular lenses, objective lens, stage, specimen on glass slide, condenser, focusing knobs, and light source. (Carl Zeiss, Inc.)">
+          <img src="assets/fig-2-2-brightfield.png" alt="Labeled photograph of a compound light microscope by Carl Zeiss, Inc.">
+        </div>
+        <figcaption><strong>Figure 2.1a:</strong> Compound light microscope anatomy. <em>(Carl Zeiss, Inc.)</em></figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-2-3-resolution.png" data-caption="Figure 2.2: Bright-field photomicrographs of naturally pigmented microorganisms—(a) green algal cells (T. D. Brock) and (b) purple phototrophic bacteria (Norbert Pfennig).">
+          <img src="assets/fig-2-3-resolution.png" alt="Bright-field micrographs of green algae and purple phototrophic bacteria">
+        </div>
+        <figcaption><strong>Figure 2.2:</strong> Bright-field views of pigmented algae (a) and purple bacteria (b).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 1 ===== -->
+  <div id="cp1" data-toc="Checkpoint 1" data-cp="cp-1"></div>
+
+  <!-- ===== 02 · Improving Contrast & Simple Staining ===== -->
+  <section id="s2" data-toc="02 · Contrast & Staining" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 2.2</p>
+        <h2 class="sec-title">Improving Contrast &amp; Simple Staining</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      Because microbial cytoplasm has nearly the same refractive index as water, unstained cells appear faint and washed out under bright-field illumination. <strong>Staining</strong> uses organic dyes to add color contrast and reveal cell shape (cocci, rods, spirilla) and arrangement.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-4">
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-primary text-2xl">water_drop</span>
+        <h3 class="font-fredoka font-bold text-base text-on-surface mt-1">Basic (Cationic) Dyes</h3>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Carry a <strong>positive (+) charge</strong> (e.g., methylene blue, crystal violet, safranin). They bind tightly to negatively charged bacterial cell surfaces and nucleic acids.</p>
+      </div>
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-secondary text-2xl">filter_b_and_w</span>
+        <h3 class="font-fredoka font-bold text-base text-on-surface mt-1">Simple Stains</h3>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Apply a single basic dye to color all cells uniformly—ideal for rapidly observing basic morphology and cell arrangement.</p>
+      </div>
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-tertiary text-2xl">compare</span>
+        <h3 class="font-fredoka font-bold text-base text-on-surface mt-1">Differential Stains</h3>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Use multiple dyes and reagents so different cell types stain different colors based on cell-wall chemistry (e.g., Gram stain).</p>
+      </div>
+    </div>
+
+    <!-- Guided Staining Workflow + Fig 2.3 -->
+    <div class="grid md:grid-cols-12 gap-6 items-start mt-5">
+      <div class="md:col-span-6 space-y-3">
+        <h3 class="sub-title !mt-0">Simple Staining &amp; Oil Immersion Workflow</h3>
+        <div class="border-l-4 border-primary-container pl-4 space-y-4">
+          <div class="bg-surface-container-low rounded-2xl p-3.5 border border-outline-variant">
+            <p class="font-fredoka font-bold text-sm text-primary">I. Preparing a Smear</p>
+            <p class="text-xs text-on-surface-variant mt-1">Spread a thin film of liquid culture across a clean glass slide and allow it to <strong>air dry</strong> completely.</p>
+          </div>
+          <div class="bg-surface-container-low rounded-2xl p-3.5 border border-outline-variant">
+            <p class="font-fredoka font-bold text-sm text-primary">II. Heat Fixing &amp; Staining</p>
+            <p class="text-xs text-on-surface-variant mt-1">Pass the dried slide briefly through a flame to <strong>heat fix</strong> (adheres cells to glass and kills them), flood with basic dye, rinse, and blot dry.</p>
+          </div>
+          <div class="bg-surface-container-low rounded-2xl p-3.5 border border-outline-variant">
+            <p class="font-fredoka font-bold text-sm text-primary">III. Oil-Immersion Microscopy</p>
+            <p class="text-xs text-on-surface-variant mt-1">Place a drop of immersion oil directly on the slide and focus with the <strong>100&times; objective lens</strong> to maximize light collection (NA &gt; 1.0).</p>
+          </div>
+        </div>
+
+        <div class="callout callout-key !mt-3">
+          <span class="material-symbols-outlined">lightbulb</span>
+          <div>
+            <p class="callout-title">Key Concept: Why Immersion Oil Works</p>
+            <p>Immersion oil has the same refractive index as glass (<em>n</em> &asymp; 1.515), preventing light rays from bending away at the glass–air interface and raising numerical aperture to capture fine bacterial details.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-6">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-2-4-staining.png" data-caption="Figure 2.3: Steps in preparing a smear, heat fixing, staining with a basic dye, and viewing with a 100x oil-immersion objective.">
+            <img src="assets/fig-2-4-staining.png" alt="Three-part diagram of smear preparation, heat fixing and staining, and 100x oil immersion microscopy">
+          </div>
+          <figcaption><strong>Figure 2.3:</strong> Standard smear preparation, heat fixation, basic staining, and 100&times; oil immersion.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 · Differential Staining: The Gram Stain ===== -->
+  <section id="s3" data-toc="03 · Gram Stain" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 2.3</p>
+        <h2 class="sec-title">Differential Staining: The Gram Stain</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      Developed by Hans Christian Gram in 1884, the <strong>Gram stain</strong> separates nearly all Bacteria into two fundamental structural groups—<strong>Gram-positive</strong> and <strong>Gram-negative</strong>—based on how their cell walls respond to alcohol decolorization.
+    </p>
+
+    <!-- Widget 3: Interactive 4-Step Gram Stain Simulator -->
+    <div class="widget mt-4">
+      <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">science</span>Interactive 4-Step Gram Stain Simulator</p>
+      <div id="gram-pills" class="flex flex-wrap gap-1.5 mt-3"></div>
+      <div class="grid md:grid-cols-12 gap-4 items-center mt-3">
+        <div class="md:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-2xl p-3">
+          <svg id="gram-svg" viewBox="0 0 260 155" class="w-full h-auto block" role="img" aria-label="Gram-positive cocci and Gram-negative rods during Gram staining">
+            <rect x="0" y="0" width="260" height="155" rx="14" fill="var(--gram-bg)"/>
+            <text x="68" y="20" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10.5" font-weight="700" fill="var(--on-surface)">Gram+ Cocci</text>
+            <text x="192" y="20" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10.5" font-weight="700" fill="var(--on-surface)">Gram&minus; Rods</text>
+            <!-- Gram+ Cocci chain -->
+            <g id="gram-pos-cells">
+              <circle cx="42" cy="76" r="14" stroke-width="4.5"/>
+              <circle cx="68" cy="64" r="14" stroke-width="4.5"/>
+              <circle cx="92" cy="78" r="14" stroke-width="4.5"/>
+              <circle cx="68" cy="92" r="14" stroke-width="4.5"/>
+            </g>
+            <!-- Gram- Rods -->
+            <g id="gram-neg-cells">
+              <rect x="150" y="48" width="52" height="22" rx="11" stroke-width="2.2"/>
+              <rect x="174" y="84" width="52" height="22" rx="11" stroke-width="2.2"/>
+            </g>
+            <text id="gram-pos-lbl" x="68" y="134" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)"></text>
+            <text id="gram-neg-lbl" x="192" y="134" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)"></text>
+          </svg>
+        </div>
+        <div id="gram-detail" class="md:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-2xl p-4"></div>
+      </div>
+    </div>
+
+    <!-- Gram+ vs Gram- Comparison Bento -->
+    <div class="grid md:grid-cols-2 gap-4 mt-5">
+      <div class="bg-surface-container rounded-2xl p-5 border-2 border-primary">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="font-fredoka font-bold text-lg text-on-surface">Gram-Positive Bacteria</h3>
+          <span class="bg-primary-container text-on-primary-container font-fredoka text-xs font-bold px-2.5 py-0.5 rounded-full">Purple / Violet</span>
+        </div>
+        <ul class="bullets text-sm">
+          <li><strong>Thick peptidoglycan</strong> cell wall retains the crystal violet&ndash;iodine (CV&ndash;I) complex.</li>
+          <li>Alcohol dehydrates peptidoglycan pores, trapping the large purple dye complex inside.</li>
+          <li>Examples: <em>Staphylococcus aureus</em> (cocci), <em>Bacillus subtilis</em> (rods).</li>
+        </ul>
+      </div>
+      <div class="bg-surface-container rounded-2xl p-5 border-2 border-secondary">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="font-fredoka font-bold text-lg text-on-surface">Gram-Negative Bacteria</h3>
+          <span class="bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold px-2.5 py-0.5 rounded-full">Pink / Red</span>
+        </div>
+        <ul class="bullets text-sm">
+          <li><strong>Thin peptidoglycan</strong> layer beneath a lipid-rich <strong>outer membrane</strong>.</li>
+          <li>Alcohol disrupts the outer membrane and washes out CV&ndash;I, leaving cells colorless until counterstained with <strong>safranin</strong>.</li>
+          <li>Examples: <em>Escherichia coli</em>, <em>Pseudomonas aeruginosa</em>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-5">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-2-5-gram-stain.png" data-caption="Figure 2.4a: The four-step Gram stain procedure—(1) crystal violet for 1 min, (2) iodine mordant for 1 min, (3) alcohol decolorizer for ~20 sec, and (4) safranin counterstain for 1–2 min.">
+          <img src="assets/fig-2-5-gram-stain.png" alt="Four-step Gram stain procedure showing crystal violet, iodine, alcohol, and safranin">
+        </div>
+        <figcaption><strong>Figure 2.4a:</strong> Four-step Gram stain sequence &amp; timing.</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-2-6-gram-details.png" data-caption="Figure 2.4b: Gram-stained micrograph showing purple Gram-positive cocci and pink-red Gram-negative rod-shaped bacteria. (Leon J. Lebeau)">
+          <img src="assets/fig-2-6-gram-details.png" alt="Micrograph of purple Gram-positive cocci and pink Gram-negative rods">
+        </div>
+        <figcaption><strong>Figure 2.4b:</strong> Mixed Gram-positive cocci (purple) and Gram-negative rods (pink). <em>(Leon J. Lebeau)</em></figcaption>
+      </figure>
+    </div>
+
+    <details class="drawer mt-5">
+      <summary><span class="material-symbols-outlined text-tertiary">clinical_notes</span>Clinical &amp; Lab Correlation: Decolorization Timing &amp; Antibiotic Selection</summary>
+      <div class="drawer-body space-y-2">
+        <p><strong>1. The 20-second rule:</strong> Over-decolorizing with ethanol/acetone can strip CV&ndash;I even from Gram-positive cells (false Gram-negative), whereas under-decolorizing leaves Gram-negative cells purple (false Gram-positive). Old Gram-positive cultures also lose wall integrity and appear "Gram-variable."</p>
+        <p><strong>2. Guiding empiric therapy:</strong> Knowing Gram status within minutes helps clinicians choose antibiotics—for instance, the Gram-negative outer membrane blocks large hydrophilic drugs like vancomycin, whereas narrow-spectrum beta-lactams target exposed Gram-positive peptidoglycan.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== Checkpoint 2 ===== -->
+  <div id="cp2" data-toc="Checkpoint 2" data-cp="cp-2"></div>
+
+  <!-- ===== 04 · Live-Cell Microscopy: Phase-Contrast, Dark-Field & DIC ===== -->
+  <section id="s4" data-toc="04 · Phase & Dark-Field" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 2.4</p>
+        <h2 class="sec-title">Live-Cell Microscopy: Phase-Contrast, Dark-Field &amp; DIC</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      Heat-fixing and staining kill microbial cells, making it impossible to observe <strong>motility</strong> or real-time division. Specialized optical techniques convert invisible differences in refractive index or scattered light into sharp contrast on <strong>living, unstained</strong> cells.
+    </p>
+
+    <!-- Widget 4: Live-Cell Optical Contrast Switcher -->
+    <div class="widget mt-4">
+      <div class="inline-flex flex-wrap bg-surface-container-high rounded-full p-1" role="tablist" aria-label="Light microscopy contrast modes">
+        <button type="button" class="seg-btn" data-mode="bright" role="tab">Bright-Field</button>
+        <button type="button" class="seg-btn" data-mode="phase" role="tab">Phase-Contrast</button>
+        <button type="button" class="seg-btn" data-mode="dark" role="tab">Dark-Field</button>
+        <button type="button" class="seg-btn" data-mode="dic" role="tab">DIC (Nomarski)</button>
+      </div>
+      <div id="mode-panel" class="mt-4"></div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6 items-center mt-5">
+      <div class="md:col-span-6">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-2-7-phase-contrast.png" data-caption="Figure 2.5: The same field of baker's yeast (Saccharomyces cerevisiae, 8–10 µm wide) viewed by (a) bright-field, (b) phase-contrast, and (c) dark-field microscopy. (M.T. Madigan)">
+            <img src="assets/fig-2-7-phase-contrast.png" alt="Saccharomyces cerevisiae yeast cells under bright-field, phase-contrast, and dark-field microscopy">
+          </div>
+          <figcaption><strong>Figure 2.5:</strong> Live <em>Saccharomyces cerevisiae</em> (8–10 &mu;m) under (a) bright-field, (b) phase-contrast, and (c) dark-field. <em>(M.T. Madigan)</em></figcaption>
+        </figure>
+      </div>
+      <div class="md:col-span-6 space-y-3">
+        <div class="callout callout-memo !mt-0">
+          <span class="material-symbols-outlined">psychology</span>
+          <div>
+            <p class="callout-title">Mnemonic: Which Live-Cell Method?</p>
+            <p><strong>Phase-Contrast</strong> = internal organelles &amp; endospores (dark cells, bright halos).<br><strong>Dark-Field</strong> = ultra-thin motile spirochetes like <em>Treponema pallidum</em> (glowing cells on black).<br><strong>DIC (Nomarski)</strong> = 3D-like relief of unstained live eukaryotes without phase halos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 · Fluorescence Microscopy ===== -->
+  <section id="s5" data-toc="05 · Fluorescence" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 2.5</p>
+        <h2 class="sec-title">Fluorescence Microscopy</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      <strong>Fluorescence microscopy</strong> visualizes specimens that absorb short-wavelength light (such as UV or blue excitation) and emit longer-wavelength visible light against a dark background—delivering extraordinary sensitivity and molecular specificity.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-4">
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-secondary text-2xl">eco</span>
+        <h3 class="font-fredoka font-bold text-base text-on-surface mt-1">Autofluorescence</h3>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Some microbes fluoresce naturally without dyes—for example, cyanobacteria and algae glow red due to <strong>chlorophyll <em>a</em></strong>.</p>
+      </div>
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-primary text-2xl">genetics</span>
+        <h3 class="font-fredoka font-bold text-base text-on-surface mt-1">Fluorescent Dyes (DAPI)</h3>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed"><strong>DAPI</strong> binds specifically to DNA and glows bright blue, allowing ecologists to count total bacteria in soil or water samples.</p>
+      </div>
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-tertiary text-2xl">vaccines</span>
+        <h3 class="font-fredoka font-bold text-base text-on-surface mt-1">Immunofluorescence &amp; Viability</h3>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Dye-tagged antibodies pinpoint specific pathogens clinically, while LIVE/DEAD kits distinguish intact live cells from dead cells.</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6 items-start mt-5">
+      <div class="md:col-span-5">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-2-8-resolution.png" data-caption="Figure 2.6: Fluorescence microscopy—(a) bright-field vs. (b) red chlorophyll a autofluorescence (R. W. Castenholz), and (c) Escherichia coli cells stained blue with the DNA-binding dye DAPI (Nancy J. Trun).">
+            <img src="assets/fig-2-8-resolution.png" alt="Fluorescence microscopy showing chlorophyll autofluorescence and DAPI-stained Escherichia coli">
+          </div>
+          <figcaption><strong>Figure 2.6:</strong> (a–b) Chlorophyll <em>a</em> autofluorescence <em>(R. W. Castenholz)</em>; (c) DAPI-stained <em>Escherichia coli</em> <em>(Nancy J. Trun)</em>.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Widget 5: Interactive 3D Specimen & Fluorophore Viewer -->
+      <div class="md:col-span-7 widget">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="widget-title !mb-0 text-sm"><span class="material-symbols-outlined text-primary">view_in_ar</span>Interactive 3D Microscopy &amp; Fluorophore Viewer</p>
+          <span class="text-xs font-fredoka text-on-surface-variant">Drag to rotate in 3D</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-3" id="micro-3d-tabs" role="tablist" aria-label="3D microscopy models">
+          <button type="button" class="m3d-tab squish-btn bg-primary text-on-primary border border-primary rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold" data-m3d="spirochete">3D Spirochete (Dark-Field)</button>
+          <button type="button" class="m3d-tab squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold" data-m3d="biofilm">3D Biofilm Z-Stack (CSLM)</button>
+          <button type="button" class="m3d-tab squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold" data-m3d="1EMA">3D GFP Fluorophore (PDB: 1EMA)</button>
+        </div>
+        <div id="micro-3d-stage" class="h-64 w-full rounded-2xl bg-surface-container-lowest border border-outline-variant relative overflow-hidden mt-3">
+          <canvas id="micro-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+          <div id="micro-3d-mol" class="hidden absolute inset-0"></div>
+          <div id="micro-3d-status" class="hidden absolute inset-0 items-center justify-center text-sm font-fredoka text-on-surface-variant p-4 text-center pointer-events-none">Loading 3D molecular structure…</div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+          <div id="micro-3d-mol-controls" class="hidden flex-wrap gap-1.5">
+            <button type="button" class="mstyle-btn squish-btn bg-primary-container text-on-primary-container border border-outline-variant rounded-xl px-2.5 py-1 text-xs font-fredoka font-semibold" data-style="cartoon">Cartoon</button>
+            <button type="button" class="mstyle-btn squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-2.5 py-1 text-xs font-fredoka font-semibold" data-style="stick">Stick</button>
+            <button type="button" class="mstyle-btn squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-2.5 py-1 text-xs font-fredoka font-semibold" data-style="sphere">Sphere</button>
+            <button type="button" id="micro-3d-spin" class="squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-2.5 py-1 text-xs font-fredoka font-semibold">Spin: Off</button>
+            <button type="button" id="micro-3d-reset" class="squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-2.5 py-1 text-xs font-fredoka font-semibold">Reset</button>
+          </div>
+          <p id="micro-3d-caption" class="text-xs text-on-surface-variant flex-1 min-w-[200px]"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 3 ===== -->
+  <div id="cp3" data-toc="Checkpoint 3" data-cp="cp-3"></div>
+
+  <!-- ===== 06 · Imaging Cells in 3D: Confocal Scanning Laser Microscopy ===== -->
+  <section id="s6" data-toc="06 · Confocal 3D" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 2.6</p>
+        <h2 class="sec-title">Imaging Cells in 3D: Confocal Scanning Laser Microscopy</h2>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-6 space-y-3">
+        <p class="text-on-surface-variant leading-relaxed">
+          In thick specimens such as microbial mats or biofilms, standard wide-field fluorescence captures blurry light from cells above and below the focal plane. <strong>Confocal Scanning Laser Microscopy (CSLM)</strong> couples a fluorescence microscope with a laser and a <strong>confocal pinhole</strong>.
+        </p>
+        <ul class="bullets">
+          <li><strong>Optical sectioning:</strong> The pinhole physically blocks out-of-focus light, isolating a razor-thin focal plane inside an intact specimen.</li>
+          <li><strong>3D Z-stack reconstruction:</strong> By stepping the focal plane through multiple depths, computer software stacks the optical slices into a crisp 3D volume.</li>
+        </ul>
+
+        <details class="drawer mt-4">
+          <summary><span class="material-symbols-outlined text-tertiary">biotech</span>Lab Correlation: Studying Intact Biofilms In Situ</summary>
+          <div class="drawer-body">
+            Because CSLM images thick, hydrated communities without physically slicing or dehydrating them, researchers can track where specific species (such as fluorescently tagged <em>Pseudomonas aeruginosa</em>) sit at different depths inside an antibiotic-resistant biofilm.
+          </div>
+        </details>
+      </div>
+
+      <div class="md:col-span-6">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-2-9-fluorescence.png" data-caption="Figure 2.9: Confocal scanning laser micrographs—(a) laboratory biofilm with green rod-shaped Pseudomonas aeruginosa at different depths (Subramanian Karthikeyan) and (b) filamentous cyanobacterium (~5 µm wide) from a soda lake (Gernot Arp and Christian Boeker, Carl Zeiss, Jena).">
+            <img src="assets/fig-2-9-fluorescence.png" alt="Confocal micrographs of a Pseudomonas aeruginosa biofilm and a filamentous cyanobacterium">
+          </div>
+          <figcaption><strong>Figure 2.9:</strong> Confocal optical sections of (a) a <em>Pseudomonas aeruginosa</em> biofilm and (b) a soda-lake filamentous cyanobacterium.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 · Electron Microscopy: TEM & SEM ===== -->
+  <section id="s7" data-toc="07 · Electron Microscopy" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 2.7</p>
+        <h2 class="sec-title">Electron Microscopy: TEM &amp; SEM</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      To resolve structures smaller than ~0.2 &mu;m—such as ribosomes, cytoplasmic membranes, peptidoglycan layers, and viruses—<strong>electron microscopes</strong> replace visible light with a beam of <strong>electrons</strong> focused by electromagnetic lenses inside an evacuated (vacuum) column. Because accelerated electrons have wavelengths orders of magnitude shorter than visible light, resolution reaches <strong>~0.2 nm</strong> (roughly 1,000&times; finer than light microscopy).
+    </p>
+
+    <!-- Widget 6: TEM vs. SEM Comparison Switcher -->
+    <div class="widget mt-4">
+      <div class="inline-flex flex-wrap bg-surface-container-high rounded-full p-1" role="tablist" aria-label="Electron microscopy modes">
+        <button type="button" class="seg-btn" data-em="tem" role="tab">TEM (Internal)</button>
+        <button type="button" class="seg-btn" data-em="sem" role="tab">SEM (3D Surface)</button>
+        <button type="button" class="seg-btn" data-em="both" role="tab">Compare Both</button>
+      </div>
+      <div id="em-panel" class="mt-4"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-5">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-2-10-confocal.png" data-caption="Figure 2.10: Electron microscope column showing the top electron source, evacuated chamber, sample port, and bottom viewing screen / digital monitors.">
+          <img src="assets/fig-2-10-confocal.png" alt="Electron microscope instrument with labeled electron source, evacuated chamber, sample port, and viewing screen">
+        </div>
+        <figcaption><strong>Figure 2.10:</strong> Electron microscope column &amp; evacuated chamber.</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-2-11-electron.png" data-caption="Figure 2.11a: Transmission electron micrograph (TEM) thin section of a dividing bacterium showing the cytoplasmic membrane, septum, cell wall, and DNA (nucleoid). (Stanley C. Holt)">
+          <img src="assets/fig-2-11-electron.png" alt="TEM thin section of a dividing bacterial cell showing cell wall, cytoplasmic membrane, septum, and nucleoid">
+        </div>
+        <figcaption><strong>Figure 2.11a (TEM):</strong> Internal septum, membrane, wall &amp; nucleoid. <em>(Stanley C. Holt)</em></figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-2-12-sem-vs-tem.png" data-caption="Figure 2.11c: Scanning electron micrograph (SEM) of intact rod-shaped bacteria revealing 3D surface topography. (F.R. Turner)">
+          <img src="assets/fig-2-12-sem-vs-tem.png" alt="Scanning electron micrograph showing 3D surface topography of rod-shaped bacteria">
+        </div>
+        <figcaption><strong>Figure 2.11c (SEM):</strong> 3D surface topography of rod-shaped bacteria. <em>(F.R. Turner)</em></figcaption>
+      </figure>
+    </div>
+
+    <div class="callout callout-key mt-5">
+      <span class="material-symbols-outlined">straighten</span>
+      <div>
+        <p class="callout-title">Key Concept: Why Conventional EM Cannot Image Live Cells</p>
+        <p>Air molecules scatter electrons, so specimens must be placed inside a high <strong>vacuum</strong>, dehydrated, and either ultra-thin sectioned with heavy-metal stains (TEM) or sputter-coated with gold/palladium (SEM).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 4 ===== -->
+  <div id="cp4" data-toc="Checkpoint 4" data-cp="cp-4"></div>
+
+  <!-- ===== Summary & Quick Reference ===== -->
+  <section id="summary" data-toc="Summary" class="lesson-card border-t-8 border-secondary-container">
+    <div class="sec-head">
+      <span class="sec-num"><span class="material-symbols-outlined">summarize</span></span>
+      <h2 class="sec-title">Summary &amp; Quick Reference</h2>
+    </div>
+
+    <h3 class="sub-title !mt-2">Microscopy Modalities at a Glance</h3>
+    <div class="overflow-x-auto">
+      <table class="qm-table">
+        <thead>
+          <tr><th>Modality</th><th>Source / Mechanism</th><th>Specimen State</th><th>Signature Strength</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-semibold text-on-surface">Bright-Field</td><td>Visible light transmitted through sample</td><td>Usually fixed &amp; stained</td><td>Simple, standard lab morphology &amp; Gram stain</td></tr>
+          <tr><td class="font-semibold text-on-surface">Phase-Contrast</td><td>Phase ring amplifies refractive-index shifts</td><td>Live, unstained</td><td>Internal structures, endospores &amp; motility</td></tr>
+          <tr><td class="font-semibold text-on-surface">Dark-Field</td><td>Side illumination; only scattered light enters lens</td><td>Live, unstained</td><td>Ultra-thin motile spirochetes on dark field</td></tr>
+          <tr><td class="font-semibold text-on-surface">DIC (Nomarski)</td><td>Polarized light interference patterns</td><td>Live, unstained</td><td>3D-like relief without phase halos</td></tr>
+          <tr><td class="font-semibold text-on-surface">Fluorescence</td><td>Short-wavelength excitation &rarr; longer emission</td><td>Live or fixed (dyed/auto)</td><td>DAPI DNA counts, immunofluorescence, viability</td></tr>
+          <tr><td class="font-semibold text-on-surface">Confocal (CSLM)</td><td>Laser + pinhole optical sectioning</td><td>Live or fixed thick samples</td><td>3D Z-stack reconstructions of intact biofilms</td></tr>
+          <tr><td class="font-semibold text-on-surface">TEM</td><td>Electron beam transmitted through thin section</td><td>Dead, vacuum, heavy-metal stained</td><td>~0.2 nm internal ultrastructure (septa, membranes, viruses)</td></tr>
+          <tr><td class="font-semibold text-on-surface">SEM</td><td>Electron beam scans gold-coated surface</td><td>Dead, vacuum, metal-coated</td><td>High-depth 3D surface topography</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">High-Yield Exam Takeaways</h3>
+    <ul class="bullets text-sm">
+      <li><strong>Resolution vs. Magnification:</strong> Useful light microscopy stops near <strong>~0.2 &mu;m</strong> resolution (~2,000&times; max). Immersion oil (<em>n</em> = 1.515) raises Numerical Aperture (NA = <em>n</em> sin &theta;) so the 100&times; lens resolves bacteria cleanly.</li>
+      <li><strong>Gram Stain Sequence:</strong> Crystal violet (1 min) &rarr; Iodine mordant (1 min) &rarr; Alcohol decolorizer (~20 s) &rarr; Safranin counterstain (1–2 min). <strong>Gram+ = purple</strong> (thick peptidoglycan); <strong>Gram&minus; = pink/red</strong> (thin peptidoglycan + outer membrane).</li>
+      <li><strong>Live vs. Vacuum:</strong> Phase-contrast, dark-field, DIC, fluorescence, and confocal can image <strong>live</strong> cells; conventional TEM and SEM require a <strong>vacuum</strong> and cannot image living cells.</li>
+    </ul>
+  </section>
+
+  <!-- ===== Final Review ("Check Your Understanding") ===== -->
+  <section id="final" data-toc="Final Review" class="space-y-4" style="scroll-margin-top:8.5rem">
+    <div class="bg-surface-container-lowest rounded-3xl border border-surface-variant border-t-8 border-t-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            <span class="material-symbols-outlined text-base">quiz</span>Final Review
+          </span>
+          <h2 class="font-fredoka font-bold text-3xl mt-2 text-on-surface">Check Your Understanding</h2>
+        </div>
+        <span id="fr-score" class="font-fredoka font-bold bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5">Score: 0/10</span>
+      </div>
+
+      <!-- Yarn-Ball Progress Indicator -->
+      <div class="bg-surface-container rounded-2xl p-4 flex items-center gap-4 border border-outline-variant mt-5">
+        <span class="material-symbols-outlined text-primary text-3xl">cruelty_free</span>
+        <div class="flex-grow h-3 bg-surface-container-highest rounded-full relative">
+          <div id="yarn-fill" class="absolute top-0 left-0 h-full bg-secondary-container rounded-full transition-all duration-300" style="width:0%"></div>
+          <div id="yarn-thumb" class="absolute top-1/2 -translate-y-1/2 -ml-3 w-6 h-6 bg-primary rounded-full border-2 border-surface flex items-center justify-center shadow-sm transition-all duration-300" style="left:0%">
+            <span class="material-symbols-outlined filled text-[14px] text-on-primary">pets</span>
+          </div>
+        </div>
+        <span id="yarn-count" class="font-fredoka font-bold text-sm text-on-surface-variant shrink-0">0 / 10</span>
+      </div>
+
+      <!-- Numbered jump pills -->
+      <div id="fr-dots" class="flex flex-wrap gap-1.5 mt-4"></div>
+    </div>
+
+    <div id="fr-stage"></div>
+    <div id="fr-complete" class="hidden"></div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="text-center text-sm text-on-surface-variant py-10 space-y-3">
+    <p class="flex items-center justify-center gap-1.5 font-fredoka">
+      <span class="material-symbols-outlined filled text-primary">pets</span>
+      quizMeow · MIC101 Seeing the Microbial World
+    </p>
+    <p class="text-xs">Created for my students &lt;3 by <a href="https://github.com/butterglazed-paulomon" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">@tinkeringwithPaulomon</a></p>
+    <p class="text-xs">Lecture figures adapted from <em>Brock Biology of Microorganisms</em> (16th ed., Madigan et al., Pearson, 2021). Interactive schematics &amp; assessments built for self-paced study.</p>
+    <button type="button" id="reset-all" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2 text-on-surface">
+      Reset All Progress
+    </button>
+  </footer>
+</main>
+</div>
+
+<!-- ===== Image Zoom Lightbox Modal ===== -->
+<div id="img-modal" class="hidden fixed inset-0 z-50 bg-black/80 p-4 md:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Zoomed figure view">
+  <div class="bg-surface-container-lowest border border-outline-variant rounded-3xl max-w-4xl w-full p-4 md:p-6 shadow-2xl relative">
+    <button type="button" id="img-modal-close" class="squish-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface" aria-label="Close figure">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <div class="bg-white rounded-2xl p-3 flex items-center justify-center max-h-[72vh] overflow-auto">
+      <img id="img-modal-src" src="" alt="" class="max-w-full max-h-[68vh] object-contain">
+    </div>
+    <p id="img-modal-cap" class="text-xs md:text-sm text-on-surface-variant mt-3 leading-relaxed"></p>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const LESSON_KEY = "paulomon_inlesson_mic101-microscopy_v1";
+const THEME_KEY = "paulomon_theme";
+
+const QM_THEMES = [
+  { id: "light", label: "Light", emoji: "☀️" },
+  { id: "dark", label: "Dark", emoji: "🌙", isDark: true },
+  { id: "matcha", label: "Matcha", emoji: "🍵" },
+  { id: "strawberry", label: "Strawberry", emoji: "🍓" },
+  { id: "pure-black", label: "Pure Black", emoji: "⬛", isDark: true },
+  { id: "chocolate", label: "Chocolate", emoji: "🍫", isDark: true },
+  { id: "vanilla-strawberry", label: "Vanilla Strawberry", emoji: "🌸" },
+  { id: "butterscotch-cream", label: "Butterscotch", emoji: "🧈" },
+  { id: "toffee", label: "Toffee", emoji: "🍬" },
+  { id: "matcha-strawberry", label: "Matcha Strawberry", emoji: "🍓🍵" },
+  { id: "orange-cream", label: "Orange Cream", emoji: "🍊" }
+];
+
+const SCOPE_PARTS = {
+  ocular: {
+    name: "Ocular lenses (eyepiece)",
+    swatch: "var(--scope-knob)",
+    desc: "Re-magnifies the real image formed by the objective lens (typically <strong>10&times;</strong> or 15&times;). Total magnification = Objective &times; Ocular."
+  },
+  arm: {
+    name: "Arm & body tube",
+    swatch: "var(--scope-frame)",
+    desc: "Supports the upper optical assembly at the fixed mechanical tube length and provides a rigid handle for carrying the microscope."
+  },
+  objectives: {
+    name: "Objective lenses (4&times;, 10&times;, 40&times;, 100&times;)",
+    swatch: "var(--scope-metal)",
+    desc: "Primary magnifying lenses mounted on the revolving nosepiece. The <strong>100&times; oil-immersion</strong> objective has the highest Numerical Aperture (NA &asymp; 1.25–1.40) for viewing bacteria."
+  },
+  stage: {
+    name: "Mechanical stage & glass slide",
+    swatch: "var(--scope-stage)",
+    desc: "Holds the specimen slide firmly in place and translates it smoothly along X–Y axes using coaxial stage knobs."
+  },
+  condenser: {
+    name: "Condenser & iris diaphragm",
+    swatch: "var(--scope-glass)",
+    desc: "Focuses the cone of light from the illuminator onto the specimen. Adjusting the iris diaphragm balances contrast, depth of field, and effective NA."
+  },
+  illuminator: {
+    name: "Light source (illuminator)",
+    swatch: "var(--scope-beam)",
+    desc: "Built-in lamp or LED emitting visible light (&lambda; &asymp; 400–700 nm) upward through the condenser and specimen."
+  },
+  focus: {
+    name: "Coarse & fine focusing knobs",
+    swatch: "var(--scope-knob)",
+    desc: "Moves the stage vertically to bring the specimen into focus. Use <strong>coarse focus</strong> only at low power (4&times;/10&times;) and <strong>fine focus</strong> at 40&times;/100&times;."
+  },
+  base: {
+    name: "Base",
+    swatch: "var(--scope-frame-stroke)",
+    desc: "Heavy, vibration-damping foundation that houses the illuminator electronics and stabilizes the microscope."
+  }
+};
+
+const GRAM_STEPS = [
+  {
+    step: "Step 1 · Crystal Violet (1 min)",
+    reagent: "Primary stain: Crystal violet (basic dye)",
+    posColor: "var(--gram-purple)", posStroke: "var(--gram-purple-stroke)", posLabel: "Purple",
+    negColor: "var(--gram-purple)", negStroke: "var(--gram-purple-stroke)", negLabel: "Purple",
+    body: "<strong>All cells stain purple.</strong> Positively charged crystal violet binds negatively charged cell-wall and cytoplasmic components in both Gram-positive and Gram-negative bacteria."
+  },
+  {
+    step: "Step 2 · Iodine (1 min)",
+    reagent: "Mordant: Gram's iodine solution",
+    posColor: "var(--gram-purple)", posStroke: "var(--gram-purple-stroke)", posLabel: "Purple (CV-I)",
+    negColor: "var(--gram-purple)", negStroke: "var(--gram-purple-stroke)", negLabel: "Purple (CV-I)",
+    body: "<strong>All cells remain purple.</strong> Iodine complexes with crystal violet to form a bulky, insoluble <strong>crystal violet&ndash;iodine (CV&ndash;I)</strong> complex inside the cell."
+  },
+  {
+    step: "Step 3 · Alcohol (~20 sec)",
+    reagent: "Decolorizer: Ethanol or acetone-alcohol",
+    posColor: "var(--gram-purple)", posStroke: "var(--gram-purple-stroke)", posLabel: "Purple (retained)",
+    negColor: "var(--gram-clear)", negStroke: "var(--gram-clear-stroke)", negLabel: "Colorless",
+    body: "<strong>The differential step!</strong> Alcohol dehydrates thick Gram-positive peptidoglycan, trapping CV&ndash;I inside. In Gram-negative cells, alcohol extracts outer-membrane lipids and washes CV&ndash;I out of the thin peptidoglycan."
+  },
+  {
+    step: "Step 4 · Safranin (1–2 min)",
+    reagent: "Counterstain: Safranin (basic red dye)",
+    posColor: "var(--gram-purple)", posStroke: "var(--gram-purple-stroke)", posLabel: "Purple (G+)",
+    negColor: "var(--gram-pink)", negStroke: "var(--gram-pink-stroke)", negLabel: "Pink / Red (G−)",
+    body: "<strong>Final contrast:</strong> Safranin enters all cells, but purple CV&ndash;I masks it in Gram-positive cells. Colorless Gram-negative cells take up safranin and appear <strong>pink to red</strong>."
+  }
+];
+
+const CONTRAST_MODES = {
+  bright: {
+    title: "Bright-Field Microscopy",
+    badge: "Best for stained cells",
+    principle: "Light passes directly through the specimen; light absorption by pigments or dyes makes cells appear dark against a bright background.",
+    bestFor: "Heat-fixed stained smears (Gram stain, simple stains) and naturally pigmented algae or purple bacteria.",
+    tradeoff: "Very poor contrast on living, unstained bacterial cells because cytoplasm is mostly water."
+  },
+  phase: {
+    title: "Phase-Contrast Microscopy",
+    badge: "Live-cell workhorse",
+    principle: "A condenser annulus and objective phase ring convert subtle phase shifts (caused by refractive-index differences) into brightness differences.",
+    bestFor: "Observing <strong>live, unstained cells</strong>, bacterial motility, intracellular inclusions, and <strong>endospores</strong>.",
+    tradeoff: "Produces characteristic bright diffraction halos around cell edges."
+  },
+  dark: {
+    title: "Dark-Field Microscopy",
+    badge: "Thin spirochetes",
+    principle: "An opaque stop blocks direct light so the specimen is illuminated only from the sides; only light <strong>scattered by cells</strong> enters the objective.",
+    bestFor: "Extremely thin, motile bacteria near the light-resolution limit, such as the syphilis spirochete <em>Treponema pallidum</em>.",
+    tradeoff: "Internal cellular structures are less distinct than in phase-contrast or DIC."
+  },
+  dic: {
+    title: "Differential Interference Contrast (DIC / Nomarski)",
+    badge: "Halo-free 3D relief",
+    principle: "Two beams of polarized light pass through adjacent regions of the specimen and recombine via a prism, creating optical interference contrast.",
+    bestFor: "Unstained live eukaryotic microbes, yeast, nuclei, vacuoles, and endospores with crisp 3D-like shadow relief.",
+    tradeoff: "More expensive optical prisms; unsuitable with birefringent plastic Petri dishes."
+  }
+};
+
+const EM_MODES = {
+  tem: {
+    title: "Transmission Electron Microscopy (TEM)",
+    badge: "Internal Ultrastructure",
+    prep: "Specimens are chemically fixed, dehydrated, embedded in resin, sliced into <strong>ultra-thin sections</strong>, and stained with heavy-metal salts (uranyl acetate, lead citrate).",
+    beam: "Electrons <strong>pass straight through</strong> the thin section; dense regions scatter electrons and appear dark.",
+    reveals: "Cytoplasmic membrane bilayers, cell wall layers, division septa, nucleoid DNA, ribosomes, and viral capsids at ~0.2 nm resolution."
+  },
+  sem: {
+    title: "Scanning Electron Microscopy (SEM)",
+    badge: "3D Surface Topography",
+    prep: "Intact cells or biofilms are fixed, dried (critical-point drying), and sputter-coated with a thin film of heavy metal such as <strong>gold</strong>.",
+    beam: "A focused electron beam <strong>scans back and forth</strong> across the surface; secondary electrons knocked off the metal coating are collected by a detector.",
+    reveals: "Striking 3D surface morphology, flagella, pili, biofilm matrices, and cell-to-cell spatial arrangement."
+  }
+};
+
+/* ================= QUESTIONS ================= */
+const CHECKPOINTS = {
+  "cp-1": [
+    {
+      id: "cp1-q1", type: "mcq",
+      prompt: "Why does placing a drop of <strong>immersion oil</strong> between the slide and a 100&times; objective improve resolution?",
+      options: [
+        "It increases the wavelength of visible light",
+        "It matches the refractive index of glass (n ≈ 1.515), increasing Numerical Aperture (NA)",
+        "It magnifies the specimen an extra 10× on its own",
+        "It stains bacterial DNA purple"
+      ],
+      answer: 1,
+      optionFeedback: [
+        "Shorter—not longer—wavelengths improve resolution (d = 0.5λ / NA).",
+        "Correct! Immersion oil prevents light from refracting away at the glass–air boundary, raising NA above 1.0 and improving resolution.",
+        "Immersion oil does not change magnification; it improves light collection and resolution.",
+        "Immersion oil is an optical medium, not a biological dye."
+      ]
+    },
+    {
+      id: "cp1-q2", type: "fitb",
+      prompt: "What is the approximate limit of resolution (in micrometers, &mu;m) for a standard compound light microscope?",
+      placeholder: "Type a number (e.g., 0.2)...",
+      hint: "In micrometers (&mu;m), it is two-tenths of a micrometer.",
+      acceptedAnswers: ["0.2", "0.2 um", "0.2 µm", "0.2 micrometers", "0.2 micrometer"],
+      explanation: "A standard compound light microscope using visible light has a resolution limit of approximately <strong>0.2 &mu;m</strong> (200 nm)."
+    }
+  ],
+  "cp-2": [
+    {
+      id: "cp2-q1", type: "tf",
+      prompt: "In the Gram stain, alcohol decolorizer washes the crystal violet&ndash;iodine complex out of <strong>Gram-positive</strong> bacteria because their peptidoglycan layer is thin.",
+      answer: false,
+      explanation: "False! <strong>Gram-negative</strong> bacteria have the thin peptidoglycan layer and outer membrane, so alcohol washes CV&ndash;I out of them. Gram-positive bacteria have thick peptidoglycan and stay purple."
+    },
+    {
+      id: "cp2-q2", type: "multi",
+      prompt: "Select ALL true statements about microbial staining and the Gram stain.",
+      options: [
+        "Basic dyes (like crystal violet and safranin) carry a positive charge that binds negatively charged cell components",
+        "Gram's iodine acts as a mordant that forms an insoluble complex with crystal violet",
+        "Safranin is used as the counterstain so decolorized Gram-negative cells appear pink/red",
+        "Heat-fixing keeps bacterial cells alive so you can measure their swimming speed"
+      ],
+      answers: [0, 1, 2],
+      explanation: "Basic dyes are cationic, iodine is the mordant, and safranin is the counterstain. Heat-fixing <em>kills</em> cells, so motility must be observed on live unstained wet mounts."
+    }
+  ],
+  "cp-3": [
+    {
+      id: "cp3-q1", type: "mcq",
+      prompt: "Which microscopy technique illuminates cells strictly from the side so that thin, live spirochetes (such as <em>Treponema pallidum</em>) glow brightly against a black background?",
+      options: ["Bright-field microscopy", "Phase-contrast microscopy", "Dark-field microscopy", "Transmission electron microscopy"],
+      answer: 2,
+      optionFeedback: [
+        "Bright-field transmits direct light through the field, yielding a bright background and poor contrast for thin unstained spirochetes.",
+        "Phase-contrast yields dark cells with bright halos on a gray/bright background, rather than glowing cells on black.",
+        "Correct! Dark-field blocks direct light so only scattered light enters the objective, making thin motile spirochetes shine against a dark field.",
+        "TEM requires a vacuum and dead, ultra-thin sectioned samples."
+      ]
+    },
+    {
+      id: "cp3-q2", type: "fitb",
+      prompt: "Name the common blue-glowing fluorescent stain (4-letter abbreviation) shown in Figure 2.6c that binds specifically to <strong>DNA</strong> in bacterial cells.",
+      placeholder: "Type the 4-letter stain...",
+      hint: "Stands for 4',6-diamidino-2-phenylindole.",
+      acceptedAnswers: ["dapi", "dapi stain"],
+      explanation: "<strong>DAPI</strong> binds strongly to DNA and emits bright blue fluorescence, making it ideal for enumerating bacteria in environmental samples."
+    }
+  ],
+  "cp-4": [
+    {
+      id: "cp4-q1", type: "tf",
+      prompt: "Conventional Transmission Electron Microscopy (TEM) can be used to record real-time swimming motility of living bacteria.",
+      answer: false,
+      explanation: "False! Electron beams require an evacuated (vacuum) column and dehydrated, fixed/sectioned or metal-coated specimens—so living cells cannot survive conventional TEM or SEM."
+    },
+    {
+      id: "cp4-q2", type: "multi",
+      prompt: "Select ALL statements that accurately describe <strong>Confocal (CSLM)</strong>, <strong>TEM</strong>, or <strong>SEM</strong>.",
+      options: [
+        "Confocal microscopy uses a pinhole to block out-of-focus light and reconstruct 3D biofilms",
+        "TEM passes electrons through ultra-thin sections to reveal internal structures like septa and membranes",
+        "SEM coats intact specimens with heavy metal (e.g., gold) to capture 3D surface topography",
+        "SEM has lower resolution than a standard bright-field light microscope"
+      ],
+      answers: [0, 1, 2],
+      explanation: "CSLM builds 3D optical Z-stacks, TEM reveals internal ultrastructure in thin sections, and SEM images gold-coated surfaces in 3D. Both TEM and SEM achieve far higher resolution than light microscopy."
+    }
+  ]
+};
+
+const FINAL_REVIEW = [
+  {
+    id: "fr-1", type: "mcq",
+    prompt: "If a microscope has a 100&times; oil-immersion objective and a 15&times; ocular lens, what is the <strong>total magnification</strong>?",
+    options: ["115×", "1,000×", "1,500×", "15,000×"],
+    answer: 2,
+    optionFeedback: [
+      "Total magnification is calculated by multiplying—not adding—objective and ocular magnifications.",
+      "1,000× would require a 10× ocular lens (100 × 10).",
+      "Correct! 100 × 15 = 1,500× total magnification (still within the ~2,000× useful limit of light microscopy).",
+      "15,000× is far beyond the useful magnification of a compound light microscope."
+    ]
+  },
+  {
+    id: "fr-2", type: "fitb",
+    prompt: "In the Abbe equation <em>d</em> = 0.5&lambda; / NA, what optical property does <strong>NA</strong> stand for?",
+    placeholder: "Type two words...",
+    hint: "Defined as n sin θ; measures the light-gathering ability of a lens.",
+    acceptedAnswers: ["numerical aperture", "the numerical aperture"],
+    explanation: "<strong>Numerical aperture</strong> (NA = <em>n</em> sin &theta;) measures a lens's light-gathering cone; higher NA reduces <em>d</em> and improves resolution."
+  },
+  {
+    id: "fr-3", type: "tf",
+    prompt: "Increasing magnification beyond the ~0.2 &mu;m diffraction limit of visible light continues to reveal finer subcellular structures on a light microscope.",
+    answer: false,
+    explanation: "False! Beyond the ~0.2 &mu;m limit of resolution, further magnification produces only <strong>empty magnification</strong> (a larger, blurrier image with no new detail)."
+  },
+  {
+    id: "fr-4", type: "mcq",
+    prompt: "Why do basic dyes such as methylene blue and crystal violet bind readily to bacterial cells?",
+    options: [
+      "They are negatively charged and repel the cell wall",
+      "They are positively charged (cationic) and bind negatively charged nucleic acids and cell surfaces",
+      "They dissolve the outer membrane of Gram-negative bacteria",
+      "They emit UV light when heated"
+    ],
+    answer: 1,
+    optionFeedback: [
+      "Negatively charged (acidic) dyes are repelled by negative bacterial surfaces and stain the background instead.",
+      "Correct! Basic dyes carry a positive charge that attracts them to negatively charged bacterial cell surfaces and DNA/RNA.",
+      "Alcohol/acetone—not basic dyes—disrupts the Gram-negative outer membrane.",
+      "Basic dyes absorb visible light rather than emitting UV light."
+    ]
+  },
+  {
+    id: "fr-5", type: "multi",
+    prompt: "Select ALL reagents used in the standard <strong>4-step Gram stain</strong> in order of application.",
+    options: [
+      "Crystal violet (primary stain)",
+      "Iodine solution (mordant)",
+      "Alcohol (decolorizer)",
+      "Safranin (counterstain)",
+      "DAPI (fluorescent DNA stain)"
+    ],
+    answers: [0, 1, 2, 3],
+    explanation: "The four Gram stain reagents are crystal violet &rarr; iodine &rarr; alcohol &rarr; safranin. DAPI is a fluorescent nucleic acid stain, not part of the Gram stain."
+  },
+  {
+    id: "fr-6", type: "mcq",
+    prompt: "A student forgets to apply the <strong>alcohol decolorization</strong> step during a Gram stain. How will both <em>Staphylococcus aureus</em> (G+) and <em>Escherichia coli</em> (G&minus;) appear at the end?",
+    options: [
+      "Both will appear pink/red",
+      "Both will appear purple/violet",
+      "Both will appear colorless",
+      "S. aureus will be pink and E. coli will be purple"
+    ],
+    answer: 1,
+    optionFeedback: [
+      "Without decolorization, neither organism loses the dark purple crystal violet–iodine complex.",
+      "Correct! Without alcohol decolorization, Gram-negative cells retain CV–I and mask the lighter safranin counterstain, so both appear purple.",
+      "Crystal violet was already applied in Step 1, so cells are not colorless.",
+      "This is reversed and cannot happen when decolorization is skipped."
+    ]
+  },
+  {
+    id: "fr-7", type: "tf",
+    prompt: "Phase-contrast microscopy is well suited for observing living, unstained bacterial cells and endospores.",
+    answer: true,
+    explanation: "True! Phase-contrast amplifies refractive-index differences between cytoplasm/endospores and water, producing high contrast without killing or staining the cells."
+  },
+  {
+    id: "fr-8", type: "fitb",
+    prompt: "Which microscopy technique couples a laser light source with a <strong>pinhole</strong> to block out-of-focus light and build 3D images of thick biofilms?",
+    placeholder: "Type the microscopy name or abbreviation...",
+    hint: "Starts with 'Confocal' (or 4-letter acronym CSLM).",
+    acceptedAnswers: ["confocal", "confocal microscopy", "confocal scanning laser microscopy", "confocal laser scanning microscopy", "cslm"],
+    explanation: "<strong>Confocal Scanning Laser Microscopy (CSLM)</strong> uses a laser and pinhole to capture sharp optical sections for 3D biofilm reconstruction."
+  },
+  {
+    id: "fr-9", type: "mcq",
+    prompt: "You want to inspect the <strong>internal septum</strong> and <strong>cytoplasmic membrane</strong> of a dividing bacterium at nanometer resolution (like Figure 2.11a). Which instrument should you choose?",
+    options: [
+      "Dark-field light microscope",
+      "Scanning Electron Microscope (SEM)",
+      "Transmission Electron Microscope (TEM)",
+      "Differential Interference Contrast (DIC) microscope"
+    ],
+    answer: 2,
+    optionFeedback: [
+      "Dark-field is a light microscope limited to ~0.2 µm and highlights edges of intact cells rather than internal ultrastructure.",
+      "SEM scans a metal-coated surface to show 3D external topography, not internal cross-sections.",
+      "Correct! TEM passes electrons through ultra-thin stained sections to resolve internal membranes, walls, septa, and nucleoids at ~0.2 nm.",
+      "DIC is a light microscope limited by visible-light diffraction (~0.2 µm)."
+    ]
+  },
+  {
+    id: "fr-10", type: "multi",
+    prompt: "Select ALL microscopy techniques capable of imaging <strong>living, hydrated microbial cells</strong>.",
+    options: [
+      "Phase-contrast microscopy",
+      "Dark-field microscopy",
+      "Confocal scanning laser microscopy (CSLM)",
+      "Transmission electron microscopy (TEM)"
+    ],
+    answers: [0, 1, 2],
+    explanation: "Phase-contrast, dark-field, and confocal microscopy all operate at atmospheric pressure and can image live cells. Conventional TEM requires a vacuum and dried, ultra-thin sections."
+  }
+];
+</script>
+
+<script>
+/* ================= ENGINE ================= */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const state = JSON.parse(localStorage.getItem(LESSON_KEY) || "{}");
+
+/* ---- Theme Switcher ---- */
+function applyTheme(id) {
+  document.documentElement.setAttribute("data-theme", id);
+  const meta = QM_THEMES.find(t => t.id === id);
+  document.documentElement.classList.toggle("dark", Boolean(meta && meta.isDark));
+  localStorage.setItem(THEME_KEY, id);
+  $("#theme-emoji").textContent = meta?.emoji || "☀️";
+}
+applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
+$("#theme-pop").innerHTML = QM_THEMES.map(t =>
+  `<button type="button" data-t="${t.id}" class="flex items-center gap-2 w-full text-left px-3 py-2 rounded-xl font-fredoka text-xs font-semibold text-on-surface hover:bg-surface-container transition-colors">${t.emoji} ${t.label}</button>`
+).join("");
+$("#theme-btn").addEventListener("click", e => {
+  e.stopPropagation();
+  const pop = $("#theme-pop");
+  const open = pop.classList.toggle("hidden") === false;
+  $("#theme-btn").setAttribute("aria-expanded", open ? "true" : "false");
+});
+$$("#theme-pop button").forEach(b => b.addEventListener("click", () => {
+  applyTheme(b.dataset.t);
+  $("#theme-pop").classList.add("hidden");
+  $("#theme-btn").setAttribute("aria-expanded", "false");
+}));
+document.addEventListener("click", () => {
+  $("#theme-pop").classList.add("hidden");
+  $("#theme-btn").setAttribute("aria-expanded", "false");
+});
+
+/* ---- Orientation-Aware Navigation (Side TOC + Portrait Top Strip) ---- */
+const sections = $$("main section[id^=s], #summary, #final, [id^=cp]");
+const tocHtml = Array.from(sections).map((s, i) => {
+  const label = s.dataset.toc || `Section ${i + 1}`;
+  const isCp = s.id.startsWith("cp");
+  return `<a href="#${s.id}" class="toc-item ${isCp ? "toc-cp" : ""} ${i === 0 ? "active" : ""} px-3 py-2 rounded-xl text-xs md:text-sm font-fredoka font-medium transition-colors">${label}</a>`;
+}).join("");
+$("#side-toc").innerHTML = tocHtml;
+$("#mobile-toc").innerHTML = tocHtml;
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      $$("#side-toc .toc-item, #mobile-toc .toc-item").forEach(l => l.classList.remove("active"));
+      const sideLink = $(`#side-toc a[href="#${e.target.id}"]`);
+      if (sideLink) sideLink.classList.add("active");
+      const topLink = $(`#mobile-toc a[href="#${e.target.id}"]`);
+      if (topLink) {
+        topLink.classList.add("active");
+        topLink.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+      }
+    }
+  });
+}, { rootMargin: "-130px 0px -60% 0px", threshold: 0.08 });
+sections.forEach(s => observer.observe(s));
+
+/* ---- Reading Progress ---- */
+window.addEventListener("scroll", () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+  $("#read-progress").style.width = p + "%";
+});
+
+/* ---- Image Lightbox ---- */
+const imgModal = $("#img-modal");
+const imgModalSrc = $("#img-modal-src");
+const imgModalCap = $("#img-modal-cap");
+document.addEventListener("click", e => {
+  const plate = e.target.closest(".slide-fig-plate[data-zoom]");
+  if (plate) {
+    imgModalSrc.src = plate.dataset.zoom;
+    imgModalSrc.alt = plate.dataset.caption || "Slide figure";
+    imgModalCap.textContent = plate.dataset.caption || "";
+    imgModal.classList.remove("hidden");
+  }
+});
+function closeModal() { imgModal.classList.add("hidden"); }
+$("#img-modal-close").addEventListener("click", closeModal);
+imgModal.addEventListener("click", e => { if (e.target === imgModal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+/* ---- Widget 1: Interactive Compound Microscope SVG Explorer ---- */
+const scopeSvg = $("#scope-svg");
+const scopeInfo = $("#scope-info");
+const scopeChips = $("#scope-chips");
+const scopeHover = $("#scope-hover");
+const scopeLabelBtn = $("#scope-label-btn");
+let scopeLabelsOn = false;
+
+Object.entries(SCOPE_PARTS).forEach(([key, p]) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "chip inline-flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded-full px-2.5 py-1 text-xs font-fredoka font-medium text-on-surface";
+  btn.dataset.part = key;
+  btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:${p.swatch}"></span>${p.name}`;
+  scopeChips.appendChild(btn);
+});
+
+function selectScopePart(key) {
+  const p = SCOPE_PARTS[key];
+  if (!p) return;
+  scopeInfo.innerHTML = `<div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background:${p.swatch}"></span><p class="font-fredoka font-bold text-on-surface">${p.name}</p></div><p class="text-xs md:text-sm text-on-surface-variant mt-1.5 leading-relaxed">${p.desc}</p>`;
+  scopeSvg.classList.add("has-sel");
+  scopeSvg.querySelectorAll(".part").forEach(el => el.classList.toggle("part-active", el.dataset.part === key));
+  scopeChips.querySelectorAll(".chip").forEach(ch => ch.classList.toggle("chip-active", ch.dataset.part === key));
+}
+
+scopeSvg.addEventListener("click", e => {
+  const part = e.target.closest(".part");
+  if (part) selectScopePart(part.dataset.part);
+});
+scopeSvg.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    const part = e.target.closest(".part");
+    if (part) { e.preventDefault(); selectScopePart(part.dataset.part); }
+  }
+});
+scopeSvg.addEventListener("mouseover", e => {
+  const part = e.target.closest(".part");
+  if (part && SCOPE_PARTS[part.dataset.part]) scopeHover.textContent = `Inspect: ${SCOPE_PARTS[part.dataset.part].name}`;
+});
+scopeSvg.addEventListener("mouseleave", () => { scopeHover.textContent = "Click any part to inspect"; });
+scopeChips.addEventListener("click", e => {
+  const ch = e.target.closest(".chip");
+  if (ch) selectScopePart(ch.dataset.part);
+});
+scopeLabelBtn.addEventListener("click", () => {
+  scopeLabelsOn = !scopeLabelsOn;
+  scopeSvg.classList.toggle("show-labels", scopeLabelsOn);
+  scopeLabelBtn.setAttribute("aria-pressed", scopeLabelsOn ? "true" : "false");
+  scopeLabelBtn.classList.toggle("bg-primary-container", scopeLabelsOn);
+  scopeLabelBtn.classList.toggle("text-on-primary-container", scopeLabelsOn);
+  scopeLabelBtn.querySelector("span:last-child").textContent = scopeLabelsOn ? "Hide labels" : "Show labels";
+});
+selectScopePart("objectives");
+
+/* ---- Widget 2: Optics & Oil-Immersion Resolution Calculator ---- */
+let optObjMag = 100, optObjNa = 1.25, optOcMag = 10, optOilOn = true, optWaveNm = 550;
+
+function renderOptics() {
+  const totalMag = optObjMag * optOcMag;
+  const effectiveNa = optObjMag === 100 ? (optOilOn ? 1.25 : 0.90) : optObjNa;
+  const dNm = (0.5 * optWaveNm) / effectiveNa;
+  const dUm = dNm / 1000;
+
+  $("#opt-wave-val").textContent = `${optWaveNm} nm`;
+  const oilBtn = $("#opt-oil-btn");
+  oilBtn.textContent = optOilOn ? "Oil: On (n=1.515)" : "Air: Dry (n=1.00)";
+  oilBtn.classList.toggle("bg-primary", optOilOn);
+  oilBtn.classList.toggle("text-on-primary", optOilOn);
+  oilBtn.classList.toggle("bg-surface-container", !optOilOn);
+  oilBtn.classList.toggle("text-on-surface", !optOilOn);
+
+  $$(".opt-obj").forEach(b => {
+    const on = parseInt(b.dataset.mag, 10) === optObjMag;
+    b.classList.toggle("bg-primary", on);
+    b.classList.toggle("text-on-primary", on);
+    b.classList.toggle("bg-surface-container", !on);
+    b.classList.toggle("text-on-surface", !on);
+  });
+  $$(".opt-oc").forEach(b => {
+    const on = parseInt(b.dataset.oc, 10) === optOcMag;
+    b.classList.toggle("bg-primary", on);
+    b.classList.toggle("text-on-primary", on);
+    b.classList.toggle("bg-surface-container", !on);
+    b.classList.toggle("text-on-surface", !on);
+  });
+
+  const targets = [
+    { name: "Yeast (~8 µm)", ok: dUm <= 4 },
+    { name: "E. coli (~1.5 µm)", ok: dUm <= 0.75 },
+    { name: "Small cocci (~0.5 µm)", ok: dUm <= 0.30 },
+    { name: "Virus (~0.08 µm)", ok: dUm <= 0.08 }
+  ];
+
+  $("#opt-readout").innerHTML = `
+    <div class="grid grid-cols-3 gap-2 text-center">
+      <div class="bg-surface-container rounded-xl p-2.5">
+        <p class="font-fredoka text-[11px] uppercase text-on-surface-variant">Total Mag</p>
+        <p class="font-fredoka font-bold text-xl text-primary">${totalMag.toLocaleString()}&times;</p>
+      </div>
+      <div class="bg-surface-container rounded-xl p-2.5">
+        <p class="font-fredoka text-[11px] uppercase text-on-surface-variant">Effective NA</p>
+        <p class="font-fredoka font-bold text-xl text-secondary">${effectiveNa.toFixed(2)}</p>
+      </div>
+      <div class="bg-surface-container rounded-xl p-2.5">
+        <p class="font-fredoka text-[11px] uppercase text-on-surface-variant">Resolution (d)</p>
+        <p class="font-fredoka font-bold text-xl text-on-surface">${dUm.toFixed(2)} &mu;m</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-1.5">
+      ${targets.map(t => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-fredoka font-semibold ${t.ok ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container"}"><span class="material-symbols-outlined text-sm">${t.ok ? "check_circle" : "cancel"}</span>${t.name}</span>`).join("")}
+    </div>
+    <p class="text-xs text-on-surface-variant">${optObjMag === 100 && !optOilOn ? "<strong>Notice:</strong> Without immersion oil on the 100&times; lens, light rays refract away at the glass–air boundary, dropping NA and blurring small bacteria." : "Shorter blue wavelengths (~450 nm) + oil immersion (n=1.515) push resolution to its physical light limit (~0.18–0.22 &mu;m)."}</p>`;
+}
+
+$("#opt-obj-btns").addEventListener("click", e => {
+  const b = e.target.closest(".opt-obj");
+  if (!b) return;
+  optObjMag = parseInt(b.dataset.mag, 10);
+  optObjNa = parseFloat(b.dataset.na);
+  renderOptics();
+});
+$$(".opt-oc").forEach(b => b.addEventListener("click", () => { optOcMag = parseInt(b.dataset.oc, 10); renderOptics(); }));
+$("#opt-oil-btn").addEventListener("click", () => { optOilOn = !optOilOn; renderOptics(); });
+$("#opt-wave").addEventListener("input", e => { optWaveNm = parseInt(e.target.value, 10); renderOptics(); });
+renderOptics();
+
+/* ---- Widget 3: 4-Step Gram Stain Simulator ---- */
+$("#gram-pills").innerHTML = GRAM_STEPS.map((g, i) =>
+  `<button type="button" class="gram-pill squish-btn bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold text-on-surface" data-idx="${i}">${g.step}</button>`
+).join("");
+
+function renderGram(idx) {
+  const g = GRAM_STEPS[idx];
+  $("#gram-pos-cells").querySelectorAll("circle").forEach(c => {
+    c.setAttribute("fill", g.posColor);
+    c.setAttribute("stroke", g.posStroke);
+  });
+  $("#gram-neg-cells").querySelectorAll("rect").forEach(r => {
+    r.setAttribute("fill", g.negColor);
+    r.setAttribute("stroke", g.negStroke);
+  });
+  $("#gram-pos-lbl").textContent = g.posLabel;
+  $("#gram-neg-lbl").textContent = g.negLabel;
+
+  $("#gram-detail").innerHTML = `
+    <span class="inline-block bg-primary-container text-on-primary-container font-fredoka text-[11px] font-bold px-2.5 py-0.5 rounded-full">${g.reagent}</span>
+    <p class="font-fredoka font-bold text-lg text-on-surface mt-2">${g.step}</p>
+    <p class="text-sm text-on-surface-variant mt-1.5 leading-relaxed">${g.body}</p>`;
+
+  $$(".gram-pill").forEach((b, j) => {
+    const on = j === idx;
+    b.classList.toggle("bg-primary", on);
+    b.classList.toggle("text-on-primary", on);
+    b.classList.toggle("border-primary", on);
+  });
+}
+$("#gram-pills").addEventListener("click", e => {
+  const b = e.target.closest(".gram-pill");
+  if (b) renderGram(parseInt(b.dataset.idx, 10));
+});
+renderGram(0);
+
+/* ---- Widget 4: Live-Cell Optical Contrast Switcher ---- */
+function renderContrastMode(key) {
+  const m = CONTRAST_MODES[key];
+  if (!m) return;
+  $("#mode-panel").innerHTML = `
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="font-fredoka font-bold text-lg text-on-surface">${m.title}</p>
+        <span class="bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold px-3 py-0.5 rounded-full">${m.badge}</span>
+      </div>
+      <p class="text-sm text-on-surface-variant leading-relaxed"><strong>Optical principle:</strong> ${m.principle}</p>
+      <p class="text-sm text-on-surface-variant leading-relaxed"><strong>Best for:</strong> ${m.bestFor}</p>
+      <p class="text-xs text-on-surface-variant bg-surface-container rounded-xl p-2.5 border border-outline-variant"><strong>Limitation:</strong> ${m.tradeoff}</p>
+    </div>`;
+  $$("#s4 .seg-btn[data-mode]").forEach(b => {
+    const active = b.dataset.mode === key;
+    b.classList.toggle("bg-primary", active);
+    b.classList.toggle("text-on-primary", active);
+    b.classList.toggle("shadow-sm", active);
+    b.setAttribute("aria-selected", active ? "true" : "false");
+  });
+}
+$$("#s4 .seg-btn[data-mode]").forEach(b => b.addEventListener("click", () => renderContrastMode(b.dataset.mode)));
+renderContrastMode("phase");
+
+/* ---- Widget 5: Interactive 3D Specimen & Fluorophore Viewer ---- */
+(function initMicro3D() {
+  const canvas = $("#micro-3d-canvas");
+  const molHost = $("#micro-3d-mol");
+  const statusEl = $("#micro-3d-status");
+  const controls = $("#micro-3d-mol-controls");
+  const captionEl = $("#micro-3d-caption");
+  const spinBtn = $("#micro-3d-spin");
+  const resetBtn = $("#micro-3d-reset");
+  if (!canvas || !molHost) return;
+
+  const ctx = canvas.getContext("2d");
+  let mode = "spirochete";
+  let rotX = 0.3, rotY = -0.5;
+  let dragging = false, lastX = 0, lastY = 0;
+  let viewer = null, spinning = false;
+
+  const CAPTIONS = {
+    spirochete: "<strong>3D Spirochete (Dark-Field):</strong> Ultra-thin corkscrew bacterium (~0.2 &mu;m wide) that scatters side-illuminated light brightly against a dark background.",
+    biofilm: "<strong>3D Biofilm Z-Stack (Confocal CSLM):</strong> Multi-layered microbial community reconstructed from optical slices at progressive focal depths.",
+    "1EMA": "<strong>3D Green Fluorescent Protein (PDB: 1EMA):</strong> Beta-barrel fluorophore widely fused to microbial proteins for fluorescence and confocal tracking."
+  };
+
+  function project(x, y, z, w, h) {
+    const cy = Math.cos(rotY), sy = Math.sin(rotY);
+    const cx = Math.cos(rotX), sx = Math.sin(rotX);
+    const x1 = x * cy - z * sy;
+    const z1 = x * sy + z * cy;
+    const y2 = y * cx - z1 * sx;
+    const z2 = y * sx + z1 * cx;
+    const scale = 320 / (320 + z2);
+    return { x: w / 2 + x1 * scale, y: h / 2 + y2 * scale, z: z2, s: scale };
+  }
+
+  function buildScene(type) {
+    const pts = [];
+    if (type === "spirochete") {
+      for (let t = -Math.PI * 4.5; t <= Math.PI * 4.5; t += 0.14) {
+        pts.push({ x: t * 8.5, y: Math.sin(t * 1.4) * 20, z: Math.cos(t * 1.4) * 20, r: 5.5, c: "#f48c36", o: 0.9 });
+      }
+    } else if (type === "biofilm") {
+      const palette = ["#2d6a4f", "#f48c36", "#52b788", "#e05478"];
+      for (let layer = -2; layer <= 2; layer++) {
+        for (let i = 0; i < 16; i++) {
+          const ang = (i / 16) * Math.PI * 2 + layer * 0.4;
+          const rad = 18 + (i % 3) * 22;
+          pts.push({ x: Math.cos(ang) * rad, y: layer * 16, z: Math.sin(ang) * rad, r: 7.5, c: palette[(i + layer + 4) % 4], o: 0.85 });
+        }
+      }
+    }
+    return pts;
+  }
+
+  function drawCanvas() {
+    if (mode === "1EMA") return;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.max(280, rect.width || 500);
+    const h = Math.max(200, rect.height || 256);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const projected = buildScene(mode).map(p => ({ ...project(p.x, p.y, p.z, w, h), rad: p.r, c: p.c, o: p.o }));
+    projected.sort((a, b) => b.z - a.z);
+    for (const p of projected) {
+      ctx.globalAlpha = p.o * Math.max(0.35, Math.min(1, p.s));
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.rad * p.s, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function animate() {
+    if (!dragging && mode !== "1EMA") {
+      rotY += 0.008;
+      drawCanvas();
+    }
+    requestAnimationFrame(animate);
+  }
+
+  canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    rotY += (e.clientX - lastX) * 0.01;
+    rotX += (e.clientY - lastY) * 0.01;
+    lastX = e.clientX; lastY = e.clientY;
+    drawCanvas();
+  });
+  canvas.addEventListener("pointerup", () => { dragging = false; });
+  canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+  function applyMolStyle(styleName) {
+    if (!viewer) return;
+    viewer.setStyle({}, {});
+    if (styleName === "cartoon") viewer.setStyle({}, { cartoon: { color: "spectrum" } });
+    else if (styleName === "stick") viewer.setStyle({}, { stick: { colorscheme: "Jmol" } });
+    else if (styleName === "sphere") viewer.setStyle({}, { sphere: { colorscheme: "Jmol", scale: 0.78 } });
+    viewer.render();
+    $$(".mstyle-btn").forEach(b => {
+      const on = b.dataset.style === styleName;
+      b.classList.toggle("bg-primary-container", on);
+      b.classList.toggle("text-on-primary-container", on);
+      b.classList.toggle("bg-surface-container-lowest", !on);
+      b.classList.toggle("text-on-surface", !on);
+    });
+  }
+
+  function setMode(next) {
+    mode = next;
+    captionEl.innerHTML = CAPTIONS[next] || "";
+    $$(".m3d-tab").forEach(b => {
+      const on = b.dataset.m3d === next;
+      b.classList.toggle("bg-primary", on);
+      b.classList.toggle("text-on-primary", on);
+      b.classList.toggle("border-primary", on);
+      b.classList.toggle("bg-surface-container-lowest", !on);
+      b.classList.toggle("text-on-surface", !on);
+    });
+
+    const isMol = next === "1EMA";
+    canvas.classList.toggle("hidden", isMol);
+    molHost.classList.toggle("hidden", !isMol);
+    controls.classList.toggle("hidden", !isMol);
+    controls.classList.toggle("flex", isMol);
+
+    if (!isMol) { statusEl.style.display = "none"; drawCanvas(); return; }
+    if (!window.$3Dmol) {
+      statusEl.textContent = "3Dmol.js requires an internet connection to fetch live PDB structures.";
+      statusEl.style.display = "flex";
+      return;
+    }
+    if (!viewer) viewer = $3Dmol.createViewer(molHost, { backgroundColor: "0x00000000" });
+    statusEl.textContent = "Loading 3D structure…";
+    statusEl.style.display = "flex";
+    viewer.clear();
+    $3Dmol.download(`pdb:${next}`, viewer, {}, () => {
+      statusEl.style.display = "none";
+      applyMolStyle("cartoon");
+      viewer.zoomTo();
+      viewer.render();
+    });
+  }
+
+  $("#micro-3d-tabs").addEventListener("click", e => { const b = e.target.closest(".m3d-tab"); if (b) setMode(b.dataset.m3d); });
+  $$(".mstyle-btn").forEach(b => b.addEventListener("click", () => applyMolStyle(b.dataset.style)));
+  spinBtn.addEventListener("click", () => {
+    if (!viewer) return;
+    spinning = !spinning;
+    viewer.spin(spinning ? "y" : false, 0.8);
+    spinBtn.textContent = spinning ? "Spin: On" : "Spin: Off";
+  });
+  resetBtn.addEventListener("click", () => { if (viewer) { viewer.zoomTo(); viewer.render(); } });
+
+  setMode("spirochete");
+  requestAnimationFrame(animate);
+})();
+
+/* ---- Widget 6: TEM vs. SEM Comparison Switcher ---- */
+function emCard(key) {
+  const m = EM_MODES[key];
+  return `
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="font-fredoka font-bold text-base text-on-surface">${m.title}</p>
+        <span class="bg-primary-container text-on-primary-container font-fredoka text-[11px] font-bold px-2.5 py-0.5 rounded-full">${m.badge}</span>
+      </div>
+      <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed"><strong>Specimen prep:</strong> ${m.prep}</p>
+      <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed"><strong>Electron path:</strong> ${m.beam}</p>
+      <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed"><strong>Reveals:</strong> ${m.reveals}</p>
+    </div>`;
+}
+function renderEm(key) {
+  $("#em-panel").innerHTML = key === "both"
+    ? `<div class="grid md:grid-cols-2 gap-4">${emCard("tem")}${emCard("sem")}</div>`
+    : emCard(key);
+  $$("#s7 .seg-btn[data-em]").forEach(b => {
+    const active = b.dataset.em === key;
+    b.classList.toggle("bg-primary", active);
+    b.classList.toggle("text-on-primary", active);
+    b.classList.toggle("shadow-sm", active);
+    b.setAttribute("aria-selected", active ? "true" : "false");
+  });
+}
+$$("#s7 .seg-btn[data-em]").forEach(b => b.addEventListener("click", () => renderEm(b.dataset.em)));
+renderEm("both");
+
+/* ================= CHECKPOINT & FINAL REVIEW ENGINE ================= */
+function norm(s) { return (s || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, ""); }
+function gradeFitb(ans, accepted) { return accepted.map(norm).includes(norm(ans)); }
+
+function optionStateClasses(done, isCorrectOpt, isSelected) {
+  if (!done) return "border-outline-variant bg-surface-container-lowest hover:border-primary text-on-surface";
+  if (isCorrectOpt) return "border-secondary bg-secondary-container text-on-secondary-container font-semibold";
+  if (isSelected) return "border-error bg-error-container text-on-error-container";
+  return "border-outline-variant bg-surface-container-low text-on-surface-variant opacity-70";
+}
+
+function renderCheckpoint(id) {
+  const qs = CHECKPOINTS[id];
+  const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
+  if (!container || !qs) return;
+  container.className = "checkpoint-card bg-surface-container rounded-3xl p-6 border-2 border-outline-variant relative shadow-sm";
+  let out = `<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined filled text-primary">pets</span><span class="font-fredoka font-bold text-sm uppercase tracking-wider text-primary">Checkpoint · Quick Paw-se</span></div>`;
+  qs.forEach((q, qi) => {
+    const qid = `${id}-${q.id}`;
+    const done = state[qid]?.done;
+    const sel = state[qid]?.sel;
+    const correct = state[qid]?.correct;
+    out += `<div class="q-item ${qi < qs.length - 1 ? "mb-6 pb-6 border-b border-outline-variant" : ""}" data-qid="${qid}" data-qi="${qi}">`;
+    out += `<p class="q-prompt font-fredoka font-semibold text-on-surface mb-3">${q.prompt}</p>`;
+    if (q.type === "mcq") {
+      out += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
+    } else if (q.type === "tf") {
+      out += `<div class="grid sm:grid-cols-2 gap-2" role="radiogroup">${[true, false].map(val => `<button type="button" class="tf-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm font-semibold ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
+    } else if (q.type === "fitb") {
+      const safeVal = (sel || "").replace(/"/g, "&quot;");
+      out += `<div class="flex gap-2 flex-wrap"><input type="text" class="fitb-in flex-1 min-w-[200px] bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2.5 font-quicksand text-sm text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka text-sm font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-2.5 font-fredoka text-xs font-semibold">Show hint</button>` : ""}</div>`;
+      if (q.hint) out += `<p class="fitb-hint-text text-xs text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+    } else if (q.type === "multi") {
+      out += `<div class="space-y-2">${q.options.map((o, oi) => {
+        const isTarget = q.answers.includes(oi);
+        const isChecked = sel?.includes(oi);
+        const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
+        return `<label class="multi-opt flex items-center gap-3 cursor-pointer bg-surface-container-lowest border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm"><input type="checkbox" class="multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`;
+      }).join("")}</div>`;
+      if (!done) out += `<button type="button" class="multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka text-sm font-semibold">Check Selection</button>`;
+    }
+    if (done) {
+      const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+      const fbIcon = correct ? "check_circle" : "cancel";
+      const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+      out += `<div class="feedback ${fbClass} rounded-xl p-3.5 mt-3 flex items-start gap-2.5 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
+      out += `<button type="button" class="reset-cp squish-btn mt-3 text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-1.5 text-on-surface">Try Again</button>`;
+    }
+    out += `</div>`;
+  });
+  container.innerHTML = out;
+}
+
+function bindCheckpoint(id) {
+  const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
+  if (!container || container.dataset.bound) return;
+  container.dataset.bound = "1";
+  container.addEventListener("click", e => {
+    const item = e.target.closest(".q-item");
+    if (!item) return;
+    const qid = item.dataset.qid;
+    const qi = parseInt(item.dataset.qi, 10);
+    const q = CHECKPOINTS[id]?.[qi];
+    if (!q) return;
+
+    const mcqBtn = e.target.closest(".mcq-opt");
+    if (mcqBtn && !mcqBtn.disabled) {
+      const oi = parseInt(mcqBtn.dataset.oi, 10);
+      state[qid] = { done: true, sel: oi, correct: oi === q.answer };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderCheckpoint(id);
+      return;
+    }
+    const tfBtn = e.target.closest(".tf-opt");
+    if (tfBtn && !tfBtn.disabled) {
+      const val = tfBtn.dataset.val === "true";
+      state[qid] = { done: true, sel: val, correct: val === q.answer };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderCheckpoint(id);
+      return;
+    }
+    if (e.target.closest(".fitb-submit")) {
+      const val = item.querySelector(".fitb-in").value;
+      if (!val.trim()) return;
+      state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderCheckpoint(id);
+      return;
+    }
+    const hintBtn = e.target.closest(".fitb-hint");
+    if (hintBtn) {
+      const h = item.querySelector(".fitb-hint-text");
+      h.classList.toggle("hidden");
+      hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint";
+      return;
+    }
+    if (e.target.closest(".multi-submit")) {
+      const checks = Array.from(item.querySelectorAll(".multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
+      const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
+      state[qid] = { done: true, sel: checks, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderCheckpoint(id);
+      return;
+    }
+    if (e.target.closest(".reset-cp")) {
+      delete state[qid];
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      renderCheckpoint(id);
+    }
+  });
+  container.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches(".fitb-in")) {
+      e.preventDefault();
+      e.target.closest(".q-item")?.querySelector(".fitb-submit")?.click();
+    }
+  });
+}
+
+Object.keys(CHECKPOINTS).forEach(id => { renderCheckpoint(id); bindCheckpoint(id); });
+
+/* ---- Final Review Stepper ---- */
+const frStage = $("#fr-stage");
+const frScore = $("#fr-score");
+const yarnFill = $("#yarn-fill");
+const yarnThumb = $("#yarn-thumb");
+const yarnCount = $("#yarn-count");
+const frDots = $("#fr-dots");
+const frComplete = $("#fr-complete");
+let frIndex = 0;
+
+function renderFr() {
+  const q = FINAL_REVIEW[frIndex];
+  const qid = `fr-${q.id}`;
+  const done = state[qid]?.done;
+  const sel = state[qid]?.sel;
+  const correct = state[qid]?.correct;
+  const typeLabel = { mcq: "MCQ", tf: "True / False", fitb: "Fill in the Blank", multi: "Select All" }[q.type] || q.type;
+
+  let html = `<div class="fr-item bg-surface-container-lowest rounded-3xl border border-surface-variant border-t-8 border-t-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8" data-qid="${qid}">`;
+  html += `<div class="flex items-center justify-between mb-4"><span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">${typeLabel}</span><span class="text-sm font-fredoka text-on-surface-variant">Question ${frIndex + 1} of ${FINAL_REVIEW.length}</span></div>`;
+  html += `<p class="fr-prompt font-fredoka font-semibold text-lg md:text-xl text-on-surface mb-4">${q.prompt}</p>`;
+
+  if (q.type === "mcq") {
+    html += `<div class="space-y-2.5" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm md:text-base ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
+  } else if (q.type === "tf") {
+    html += `<div class="grid sm:grid-cols-2 gap-2.5" role="radiogroup">${[true, false].map(val => `<button type="button" class="fr-tf-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand font-semibold ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
+  } else if (q.type === "fitb") {
+    const safeVal = (sel || "").replace(/"/g, "&quot;");
+    html += `<div class="flex gap-2 flex-wrap"><input type="text" class="fr-fitb-in flex-1 min-w-[200px] bg-surface-container border border-outline-variant rounded-xl px-4 py-3 font-quicksand text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fr-fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fr-fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-fredoka text-sm font-semibold">Show hint</button>` : ""}</div>`;
+    if (q.hint) html += `<p class="fr-fitb-hint-text text-sm text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+  } else if (q.type === "multi") {
+    html += `<div class="space-y-2">${q.options.map((o, oi) => {
+      const isTarget = q.answers.includes(oi);
+      const isChecked = sel?.includes(oi);
+      const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
+      return `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer bg-surface-container border border-outline-variant rounded-xl px-4 py-3"><input type="checkbox" class="fr-multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand text-sm md:text-base ${lblCls}">${o}</span></label>`;
+    }).join("")}</div>`;
+    if (!done) html += `<button type="button" class="fr-multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka font-semibold">Check Selection</button>`;
+  }
+
+  if (done) {
+    const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+    const fbIcon = correct ? "check_circle" : "cancel";
+    const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+    html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-4 flex items-start gap-3 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
+  }
+
+  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant">
+    <button type="button" class="fr-prev squish-btn text-sm font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-4 py-2 text-on-surface" ${frIndex === 0 ? "disabled" : ""}>&larr; Back</button>
+    <span class="text-xs font-fredoka text-on-surface-variant">${frIndex + 1} / ${FINAL_REVIEW.length}</span>
+    <button type="button" class="fr-next squish-btn text-sm font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-4 py-2" ${frIndex === FINAL_REVIEW.length - 1 ? "disabled" : ""}>Next &rarr;</button>
+  </div></div>`;
+
+  frStage.innerHTML = html;
+  updateFrBar();
+}
+
+function updateFrBar() {
+  let doneCount = 0, correctCount = 0;
+  const missed = [];
+  FINAL_REVIEW.forEach((q, idx) => {
+    const s = state[`fr-${q.id}`];
+    if (s?.done) {
+      doneCount++;
+      if (s.correct) correctCount++;
+      else missed.push(idx);
+    }
+  });
+  const pct = FINAL_REVIEW.length ? (doneCount / FINAL_REVIEW.length) * 100 : 0;
+  yarnFill.style.width = pct + "%";
+  yarnThumb.style.left = pct + "%";
+  yarnCount.textContent = `${doneCount} / ${FINAL_REVIEW.length}`;
+  frScore.textContent = `Score: ${correctCount}/${FINAL_REVIEW.length}`;
+
+  frDots.innerHTML = FINAL_REVIEW.map((q, i) => {
+    const s = state[`fr-${q.id}`];
+    const isCur = i === frIndex;
+    const cls = s?.done
+      ? (s.correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error")
+      : "bg-surface-container text-on-surface-variant border-outline-variant";
+    return `<button type="button" class="fr-jump squish-btn w-8 h-8 rounded-xl border font-fredoka text-xs font-bold ${cls} ${isCur ? "ring-2 ring-primary ring-offset-1" : ""}" data-fr="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`;
+  }).join("");
+
+  if (doneCount === FINAL_REVIEW.length) {
+    const scorePct = Math.round((correctCount / FINAL_REVIEW.length) * 100);
+    const tier = scorePct >= 90 ? "Purr-fect Mastery! You're ready for the MIC101 microscopy lab."
+      : scorePct >= 70 ? "Paws-itively solid work! Review any missed items below."
+      : "Good warm-up! Revisit the summary table and retry the missed items.";
+    frComplete.className = "paw-pattern rounded-3xl p-3";
+    frComplete.innerHTML = `
+      <div class="bg-surface-container-lowest rounded-2xl p-6 text-center space-y-3 border border-outline-variant">
+        <span class="material-symbols-outlined filled text-primary text-4xl">emoji_events</span>
+        <p class="font-fredoka font-bold text-2xl text-on-surface">Final Review Complete · ${scorePct}% (${correctCount}/${FINAL_REVIEW.length})</p>
+        <p class="text-sm text-on-surface-variant">${tier}</p>
+        <div class="flex flex-wrap justify-center gap-2 pt-2">
+          ${missed.length ? `<button type="button" id="fr-retry-missed" class="squish-btn bg-primary text-on-primary font-fredoka font-semibold text-sm rounded-xl px-4 py-2">Retry Missed (${missed.length})</button>` : ""}
+          <button type="button" id="fr-retry-all" class="squish-btn bg-surface-container border border-outline-variant font-fredoka font-semibold text-sm rounded-xl px-4 py-2 text-on-surface">Restart Final Review</button>
+        </div>
+      </div>`;
+    const retryMissed = $("#fr-retry-missed");
+    if (retryMissed) {
+      retryMissed.addEventListener("click", () => {
+        missed.forEach(i => delete state[`fr-${FINAL_REVIEW[i].id}`]);
+        localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+        frIndex = missed[0];
+        renderFr();
+      });
+    }
+    $("#fr-retry-all").addEventListener("click", () => {
+      FINAL_REVIEW.forEach(q => delete state[`fr-${q.id}`]);
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+      frIndex = 0;
+      renderFr();
+    });
+  } else {
+    frComplete.className = "hidden";
+    frComplete.innerHTML = "";
+  }
+}
+
+frDots.addEventListener("click", e => {
+  const b = e.target.closest(".fr-jump");
+  if (b) { frIndex = parseInt(b.dataset.fr, 10); renderFr(); }
+});
+
+frStage.addEventListener("click", e => {
+  const item = frStage.querySelector(".fr-item");
+  if (!item) return;
+  const q = FINAL_REVIEW[frIndex];
+  const qid = `fr-${q.id}`;
+
+  const mcqBtn = e.target.closest(".fr-opt");
+  if (mcqBtn && !mcqBtn.disabled) {
+    const oi = parseInt(mcqBtn.dataset.oi, 10);
+    state[qid] = { done: true, sel: oi, correct: oi === q.answer };
+    localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+    renderFr();
+    return;
+  }
+  const tfBtn = e.target.closest(".fr-tf-opt");
+  if (tfBtn && !tfBtn.disabled) {
+    const val = tfBtn.dataset.val === "true";
+    state[qid] = { done: true, sel: val, correct: val === q.answer };
+    localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+    renderFr();
+    return;
+  }
+  if (e.target.closest(".fr-fitb-submit")) {
+    const val = item.querySelector(".fr-fitb-in").value;
+    if (!val.trim()) return;
+    state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) };
+    localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+    renderFr();
+    return;
+  }
+  const hintBtn = e.target.closest(".fr-fitb-hint");
+  if (hintBtn) {
+    const h = item.querySelector(".fr-fitb-hint-text");
+    h.classList.toggle("hidden");
+    hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint";
+    return;
+  }
+  if (e.target.closest(".fr-multi-submit")) {
+    const checks = Array.from(item.querySelectorAll(".fr-multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
+    const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
+    state[qid] = { done: true, sel: checks, correct };
+    localStorage.setItem(LESSON_KEY, JSON.stringify(state));
+    renderFr();
+    return;
+  }
+  if (e.target.closest(".fr-prev")) { frIndex = Math.max(0, frIndex - 1); renderFr(); return; }
+  if (e.target.closest(".fr-next")) { frIndex = Math.min(FINAL_REVIEW.length - 1, frIndex + 1); renderFr(); }
+});
+
+frStage.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.matches(".fr-fitb-in")) {
+    e.preventDefault();
+    frStage.querySelector(".fr-fitb-submit")?.click();
+  }
+});
+
+renderFr();
+
+/* ---- Reset All Progress ---- */
+$("#reset-all").addEventListener("click", () => {
+  if (confirm("This will erase all your checkpoint answers and final review progress for this lesson. Continue?")) {
+    localStorage.removeItem(LESSON_KEY);
+    location.reload();
+  }
+});
+</script>
+</body>
+</html>
