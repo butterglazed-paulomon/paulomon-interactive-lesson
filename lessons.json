@@ -79,6 +79,22 @@
       "sections": 6,
       "checkpoints": 2,
       "reviewItems": 8
+    },
+    {
+      "id": "ncm110-2",
+      "course": "NCM110",
+      "courseTitle": "Nursing Informatics",
+      "icon": "local_hospital",
+      "color": "tertiary",
+      "number": 2,
+      "title": "Information Science & Computer Science in Nursing",
+      "subtitle": "Data vs. Information, Variable Types, Clinical Systems & Computing Foundations",
+      "description": "Learn how raw clinical data like '67' becomes actionable nursing information, classify qualitative and quantitative variables, and explore the hardware, software, networks, EHR/CDSS workflows, and data privacy safeguards powering modern care.",
+      "path": "ncm110/2-information-science-and-computer-science-in-nursing.html",
+      "readTime": "~35 min",
+      "sections": 7,
+      "checkpoints": 3,
+      "reviewItems": 10
     }
   ]
 }
