@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MIC101 · Lesson 4: Asepsis, Sterility &amp; Control Methods — quizMeow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+  rel="stylesheet"
+/>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "var(--primary)",
+          "on-primary": "var(--on-primary)",
+          "primary-container": "var(--primary-container)",
+          "on-primary-container": "var(--on-primary-container)",
+          "primary-fixed": "var(--primary-fixed)",
+          "primary-fixed-dim": "var(--primary-fixed-dim)",
+          secondary: "var(--secondary)",
+          "on-secondary": "var(--on-secondary)",
+          "secondary-container": "var(--secondary-container)",
+          "on-secondary-container": "var(--on-secondary-container)",
+          "secondary-fixed": "var(--secondary-fixed)",
+          tertiary: "var(--tertiary)",
+          "on-tertiary": "var(--on-tertiary)",
+          "tertiary-container": "var(--tertiary-container)",
+          "on-tertiary-container": "var(--on-tertiary-container)",
+          "tertiary-fixed": "var(--tertiary-fixed)",
+          surface: "var(--surface)",
+          "surface-dim": "var(--surface-dim)",
+          "surface-bright": "var(--surface-bright)",
+          "surface-variant": "var(--surface-variant)",
+          "surface-container": "var(--surface-container)",
+          "surface-container-low": "var(--surface-container-low)",
+          "surface-container-lowest": "var(--surface-container-lowest)",
+          "surface-container-high": "var(--surface-container-high)",
+          "surface-container-highest": "var(--surface-container-highest)",
+          "on-surface": "var(--on-surface)",
+          "on-surface-variant": "var(--on-surface-variant)",
+          "on-background": "var(--on-background)",
+          outline: "var(--outline)",
+          "outline-variant": "var(--outline-variant)",
+          "inverse-surface": "var(--inverse-surface)",
+          "inverse-on-surface": "var(--inverse-on-surface)",
+          error: "var(--error)",
+          "on-error": "var(--on-error)",
+          "error-container": "var(--error-container)",
+          "on-error-container": "var(--on-error-container)",
+        },
+        fontFamily: {
+          quicksand: ["Quicksand", "sans-serif"],
+          fredoka: ["Fredoka", "sans-serif"],
+          mono: ["JetBrains Mono", "monospace"],
+        },
+      }
+    }
+  };
+</script>
+<style>
+/* ==== Feline Academic Theme CSS (All 11 Palettes) ==== */
+:root,
+[data-theme="light"] {
+  --primary: #944a00; --on-primary: #ffffff;
+  --primary-container: #f48c36; --on-primary-container: #602e00;
+  --primary-fixed: #ffdcc5; --primary-fixed-dim: #ffb784;
+  --secondary: #196b50; --on-secondary: #ffffff;
+  --secondary-container: #a2efcd; --on-secondary-container: #1f6f54;
+  --secondary-fixed: #a5f2d0;
+  --tertiary: #755a2c; --on-tertiary: #ffffff;
+  --tertiary-container: #c3a16d; --on-tertiary-container: #4f380d;
+  --tertiary-fixed: #ffdead;
+  --surface: #fcf9f4; --surface-dim: #dcdad5; --surface-bright: #fcf9f4;
+  --surface-variant: #e5e2dd;
+  --surface-container-lowest: #ffffff; --surface-container-low: #f6f3ee;
+  --surface-container: #f0ede9; --surface-container-high: #ebe8e3;
+  --surface-container-highest: #e5e2dd;
+  --on-surface: #1c1c19; --on-surface-variant: #554337; --on-background: #1c1c19;
+  --outline: #887365; --outline-variant: #dbc1b2;
+  --inverse-surface: #31302d; --inverse-on-surface: #f3f0eb;
+  --error: #ba1a1a; --on-error: #ffffff;
+  --error-container: #ffdad6; --on-error-container: #410002;
+  --svg-bg: #f6f3ee; --svg-stroke: #554337; --svg-accent: #944a00; --svg-muted: #dbc1b2;
+  --svg-sterile: #a2efcd; --svg-sterile-stroke: #196b50;
+  --svg-nonsterile: #ffdad6; --svg-nonsterile-stroke: #ba1a1a;
+}
+.dark, [data-theme="dark"] {
+  --primary: #f48c36; --on-primary: #301400;
+  --primary-container: #713700; --on-primary-container: #ffdcc5;
+  --primary-fixed: #ffdcc5; --primary-fixed-dim: #ffb784;
+  --secondary: #a2efcd; --on-secondary: #003826;
+  --secondary-container: #196b50; --on-secondary-container: #a2efcd;
+  --secondary-fixed: #a5f2d0;
+  --tertiary: #e5c18a; --on-tertiary: #3b2705;
+  --tertiary-container: #5c4318; --on-tertiary-container: #ffdead;
+  --tertiary-fixed: #ffdead;
+  --surface: #1a1a1a; --surface-dim: #141413; --surface-bright: #31302d;
+  --surface-variant: #31302d;
+  --surface-container-lowest: #242424; --surface-container-low: #1c1c19;
+  --surface-container: #21201e; --surface-container-high: #2b2a28;
+  --surface-container-highest: #3a3835;
+  --on-surface: #f3f0eb; --on-surface-variant: #dcdad5; --on-background: #f3f0eb;
+  --outline: #887365; --outline-variant: #554337;
+  --inverse-surface: #f3f0eb; --inverse-on-surface: #1c1c19;
+  --error: #ffb4ab; --on-error: #690005;
+  --error-container: #93000a; --on-error-container: #ffdad6;
+  --svg-bg: #21201e; --svg-stroke: #dcdad5; --svg-accent: #f48c36; --svg-muted: #554337;
+  --svg-sterile: #196b50; --svg-sterile-stroke: #a2efcd;
+  --svg-nonsterile: #93000a; --svg-nonsterile-stroke: #ffb4ab;
+}
+[data-theme="matcha"] {
+  --primary: #2d6a4f; --on-primary: #ffffff; --primary-container: #95d5b2; --on-primary-container: #1b4332;
+  --primary-fixed: #b7e4c7; --primary-fixed-dim: #74c69d;
+  --secondary: #52796f; --on-secondary: #ffffff; --secondary-container: #cce3d9; --on-secondary-container: #2f4a44;
+  --secondary-fixed: #cce3d9;
+  --tertiary: #7d9d76; --on-tertiary: #ffffff; --tertiary-container: #c1ddb8; --on-tertiary-container: #2c4428;
+  --tertiary-fixed: #c1ddb8;
+  --surface: #f0f4ed; --surface-dim: #d4d8d2; --surface-bright: #f0f4ed; --surface-variant: #d8e0d5;
+  --surface-container-lowest: #ffffff; --surface-container-low: #eaf0e7; --surface-container: #e4ebe1;
+  --surface-container-high: #dee5db; --surface-container-highest: #d8e0d5;
+  --on-surface: #1a2b1e; --on-surface-variant: #3d5c45; --on-background: #1a2b1e;
+  --outline: #5a7a62; --outline-variant: #b8d4c0; --inverse-surface: #2f3e34; --inverse-on-surface: #e8f0eb;
+  --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #410002;
+  --svg-bg: #eaf0e7; --svg-stroke: #1a2b1e; --svg-accent: #2d6a4f; --svg-muted: #b8d4c0;
+  --svg-sterile: #cce3d9; --svg-sterile-stroke: #1b4332;
+  --svg-nonsterile: #ffdad6; --svg-nonsterile-stroke: #ba1a1a;
+}
+[data-theme="strawberry"] {
+  --primary: #c9184a; --on-primary: #ffffff; --primary-container: #ff8fa3; --on-primary-container: #80002a;
+  --primary-fixed: #ffdce0; --primary-fixed-dim: #ff8fa3;
+  --secondary: #b5464f; --on-secondary: #ffffff; --secondary-container: #ffdce0; --on-secondary-container: #7c2d35;
+  --secondary-fixed: #ffdce0;
+  --tertiary: #d47d8a; --on-tertiary: #ffffff; --tertiary-container: #ffd8de; --on-tertiary-container: #8f3944;
+  --tertiary-fixed: #ffd8de;
+  --surface: #fff8f8; --surface-dim: #e8d8da; --surface-bright: #fff8f8; --surface-variant: #fbe0e3;
+  --surface-container-lowest: #ffffff; --surface-container-low: #fef2f3; --surface-container: #fdeced;
+  --surface-container-high: #fce6e8; --surface-container-highest: #fbe0e3;
+  --on-surface: #2b0a12; --on-surface-variant: #7a3a42; --on-background: #2b0a12;
+  --outline: #a06070; --outline-variant: #f0c8d0; --inverse-surface: #4a1a22; --inverse-on-surface: #fce8ec;
+  --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #410002;
+  --svg-bg: #fef2f3; --svg-stroke: #2b0a12; --svg-accent: #c9184a; --svg-muted: #f0c8d0;
+  --svg-sterile: #cfead6; --svg-sterile-stroke: #1b4332;
+  --svg-nonsterile: #ffdad6; --svg-nonsterile-stroke: #ba1a1a;
+}
+[data-theme="pure-black"] {
+  --primary: #f48c36; --on-primary: #301400; --primary-container: #4a2800; --on-primary-container: #ffdcc5;
+  --primary-fixed: #ffdcc5; --primary-fixed-dim: #ffb784;
+  --secondary: #86d5b2; --on-secondary: #003826; --secondary-container: #003d28; --on-secondary-container: #86d5b2;
+  --secondary-fixed: #a5f2d0;
+  --tertiary: #d4b580; --on-tertiary: #3b2705; --tertiary-container: #3a2a08; --on-tertiary-container: #d4b580;
+  --tertiary-fixed: #ffdead;
+  --surface: #000000; --surface-dim: #000000; --surface-bright: #1a1a1a; --surface-variant: #1c1c1c;
+  --surface-container-lowest: #0a0a0a; --surface-container-low: #0e0e0e; --surface-container: #141414;
+  --surface-container-high: #1b1b1b; --surface-container-highest: #262626;
+  --on-surface: #eeeeee; --on-surface-variant: #b4b4b4; --on-background: #eeeeee;
+  --outline: #555555; --outline-variant: #333333; --inverse-surface: #eeeeee; --inverse-on-surface: #111111;
+  --error: #ffb4ab; --on-error: #690005; --error-container: #93000a; --on-error-container: #ffdad6;
+  --svg-bg: #141414; --svg-stroke: #eeeeee; --svg-accent: #f48c36; --svg-muted: #333333;
+  --svg-sterile: #003d28; --svg-sterile-stroke: #86d5b2;
+  --svg-nonsterile: #93000a; --svg-nonsterile-stroke: #ffb4ab;
+}
+[data-theme="chocolate"] {
+  --primary: #e8a87c; --on-primary: #2e1505; --primary-container: #6b3818; --on-primary-container: #ffddc5;
+  --primary-fixed: #ffddc5; --primary-fixed-dim: #e8a87c;
+  --secondary: #d4a882; --on-secondary: #2b1808; --secondary-container: #4a2c10; --on-secondary-container: #f0d0b0;
+  --secondary-fixed: #f0d0b0;
+  --tertiary: #c8b090; --on-tertiary: #2b1808; --tertiary-container: #3a2808; --on-tertiary-container: #e8d0a8;
+  --tertiary-fixed: #e8d0a8;
+  --surface: #1c1008; --surface-dim: #120a04; --surface-bright: #2e1c10; --surface-variant: #342014;
+  --surface-container-lowest: #150c06; --surface-container-low: #1a1008; --surface-container: #20140a;
+  --surface-container-high: #2a1a0e; --surface-container-highest: #342014;
+  --on-surface: #f0dcc8; --on-surface-variant: #c8a882; --on-background: #f0dcc8;
+  --outline: #8a6848; --outline-variant: #5a3c24; --inverse-surface: #f0dcc8; --inverse-on-surface: #1c1008;
+  --error: #ffb4ab; --on-error: #690005; --error-container: #5a1c14; --on-error-container: #ffdad6;
+  --svg-bg: #20140a; --svg-stroke: #f0dcc8; --svg-accent: #e8a87c; --svg-muted: #5a3c24;
+  --svg-sterile: #2e4d24; --svg-sterile-stroke: #a2efcd;
+  --svg-nonsterile: #5a1c14; --svg-nonsterile-stroke: #ffb4ab;
+}
+[data-theme="vanilla-strawberry"] {
+  --primary: #e05478; --on-primary: #ffffff; --primary-container: #ffdce6; --on-primary-container: #8c1c40;
+  --primary-fixed: #ffdce6; --primary-fixed-dim: #ff9eb5;
+  --secondary: #d4809c; --on-secondary: #ffffff; --secondary-container: #fff0f4; --on-secondary-container: #7a2c48;
+  --secondary-fixed: #fff0f4;
+  --tertiary: #e8b4c4; --on-tertiary: #ffffff; --tertiary-container: #fff0f4; --on-tertiary-container: #6a3048;
+  --tertiary-fixed: #fff0f4;
+  --surface: #fffaf0; --surface-dim: #e8dcd4; --surface-bright: #fffaf0; --surface-variant: #ffe8d4;
+  --surface-container-lowest: #ffffff; --surface-container-low: #fff8f0; --surface-container: #fff4e8;
+  --surface-container-high: #ffeede; --surface-container-highest: #ffe8d4;
+  --on-surface: #2c1018; --on-surface-variant: #7c3850; --on-background: #2c1018;
+  --outline: #b06080; --outline-variant: #f0ccd8; --inverse-surface: #4a2030; --inverse-on-surface: #ffe8f0;
+  --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #410002;
+  --svg-bg: #fff8f0; --svg-stroke: #2c1018; --svg-accent: #e05478; --svg-muted: #f0ccd8;
+  --svg-sterile: #cfead6; --svg-sterile-stroke: #1b4332;
+  --svg-nonsterile: #ffdad6; --svg-nonsterile-stroke: #ba1a1a;
+}
+[data-theme="butterscotch-cream"] {
+  --primary: #c07800; --on-primary: #ffffff; --primary-container: #ffd080; --on-primary-container: #5a3800;
+  --primary-fixed: #ffd080; --primary-fixed-dim: #f4b850;
+  --secondary: #8c6820; --on-secondary: #ffffff; --secondary-container: #ffe8a0; --on-secondary-container: #4a3800;
+  --secondary-fixed: #ffe8a0;
+  --tertiary: #a0885c; --on-tertiary: #ffffff; --tertiary-container: #f8e0b8; --on-tertiary-container: #483008;
+  --tertiary-fixed: #f8e0b8;
+  --surface: #fffdf0; --surface-dim: #e8e4d0; --surface-bright: #fffdf0; --surface-variant: #f4ecc8;
+  --surface-container-lowest: #ffffff; --surface-container-low: #fefaec; --surface-container: #fcf6e0;
+  --surface-container-high: #f8f0d4; --surface-container-highest: #f4ecc8;
+  --on-surface: #281c00; --on-surface-variant: #6a4c18; --on-background: #281c00;
+  --outline: #9a7a38; --outline-variant: #e8d0a0; --inverse-surface: #3c2c08; --inverse-on-surface: #fcf4d8;
+  --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #410002;
+  --svg-bg: #fefaec; --svg-stroke: #281c00; --svg-accent: #c07800; --svg-muted: #e8d0a0;
+  --svg-sterile: #cce3d9; --svg-sterile-stroke: #1b4332;
+  --svg-nonsterile: #ffdad6; --svg-nonsterile-stroke: #ba1a1a;
+}
+[data-theme="matcha-strawberry"] {
+  --primary: #2d6a4f; --on-primary: #ffffff; --primary-container: #a8d5b5; --on-primary-container: #1b4332;
+  --primary-fixed: #a8d5b5; --primary-fixed-dim: #74c69d;
+  --secondary: #c9184a; --on-secondary: #ffffff; --secondary-container: #ffd6e0; --on-secondary-container: #80002a;
+  --secondary-fixed: #ffd6e0;
+  --tertiary: #9b6e50; --on-tertiary: #ffffff; --tertiary-container: #f0d0b8; --on-tertiary-container: #4a2c10;
+  --tertiary-fixed: #f0d0b8;
+  --surface: #f6fbf0; --surface-dim: #d4dcd0; --surface-bright: #f6fbf0; --surface-variant: #d6e0d0;
+  --surface-container-lowest: #ffffff; --surface-container-low: #eef7e8; --surface-container: #e6f0e0;
+  --surface-container-high: #dee8d8; --surface-container-highest: #d6e0d0;
+  --on-surface: #1a2b1e; --on-surface-variant: #4a6050; --on-background: #1a2b1e;
+  --outline: #6a9070; --outline-variant: #b8d8c0; --inverse-surface: #2c3e30; --inverse-on-surface: #e8f4ec;
+  --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #410002;
+  --svg-bg: #eef7e8; --svg-stroke: #1a2b1e; --svg-accent: #2d6a4f; --svg-muted: #b8d8c0;
+  --svg-sterile: #a8d5b5; --svg-sterile-stroke: #1b4332;
+  --svg-nonsterile: #ffdad6; --svg-nonsterile-stroke: #ba1a1a;
+}
+[data-theme="toffee"] {
+  --primary: #8b5e3c; --on-primary: #ffffff; --primary-container: #e8c4a0; --on-primary-container: #4a2c10;
+  --primary-fixed: #e8c4a0; --primary-fixed-dim: #d4a373;
+  --secondary: #a07848; --on-secondary: #ffffff; --secondary-container: #f0dcc0; --on-secondary-container: #5a3c18;
+  --secondary-fixed: #f0dcc0;
+  --tertiary: #b89060; --on-tertiary: #ffffff; --tertiary-container: #f8e8d0; --on-tertiary-container: #5c3c18;
+  --tertiary-fixed: #f8e8d0;
+  --surface: #fdf6ee; --surface-dim: #e0d4c8; --surface-bright: #fdf6ee; --surface-variant: #e4d4bc;
+  --surface-container-lowest: #ffffff; --surface-container-low: #f8f0e4; --surface-container: #f2e8d8;
+  --surface-container-high: #ece0cc; --surface-container-highest: #e4d4bc;
+  --on-surface: #2a1808; --on-surface-variant: #7a5030; --on-background: #2a1808;
+  --outline: #a07850; --outline-variant: #e8d0b0; --inverse-surface: #3c2410; --inverse-on-surface: #fdf0e0;
+  --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #410002;
+  --svg-bg: #f8f0e4; --svg-stroke: #2a1808; --svg-accent: #8b5e3c; --svg-muted: #e8d0b0;
+  --svg-sterile: #cce3d9; --svg-sterile-stroke: #1b4332;
+  --svg-nonsterile: #ffdad6; --svg-nonsterile-stroke: #ba1a1a;
+}
+[data-theme="orange-cream"] {
+  --primary: #d45a00; --on-primary: #ffffff; --primary-container: #ffb87a; --on-primary-container: #6a2c00;
+  --primary-fixed: #ffb87a; --primary-fixed-dim: #f48c36;
+  --secondary: #c87040; --on-secondary: #ffffff; --secondary-container: #ffeacc; --on-secondary-container: #5c3018;
+  --secondary-fixed: #ffeacc;
+  --tertiary: #d49060; --on-tertiary: #ffffff; --tertiary-container: #ffe8d8; --on-tertiary-container: #5a2c10;
+  --tertiary-fixed: #ffe8d8;
+  --surface: #fff8f4; --surface-dim: #e8dcd5; --surface-bright: #fff8f4; --surface-variant: #ffe4d4;
+  --surface-container-lowest: #ffffff; --surface-container-low: #fff4ec; --surface-container: #fff0e4;
+  --surface-container-high: #ffeadc; --surface-container-highest: #ffe4d4;
+  --on-surface: #2a1400; --on-surface-variant: #6e3820; --on-background: #2a1400;
+  --outline: #a06040; --outline-variant: #f0d0b8; --inverse-surface: #402008; --inverse-on-surface: #fff0e8;
+  --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #410002;
+  --svg-bg: #fff4ec; --svg-stroke: #2a1400; --svg-accent: #d45a00; --svg-muted: #f0d0b8;
+  --svg-sterile: #cce3d9; --svg-sterile-stroke: #1b4332;
+  --svg-nonsterile: #ffdad6; --svg-nonsterile-stroke: #ba1a1a;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-family: "Quicksand", sans-serif; }
+body {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  margin: 0;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+h1, h2, h3, h4, .font-fredoka { font-family: "Fredoka", sans-serif; }
+.material-symbols-outlined { font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24; vertical-align: middle; }
+.material-symbols-outlined.filled { font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24; }
+
+.matte-glass {
+  background: color-mix(in srgb, var(--surface-container-lowest) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Orientation-responsive navigation shell */
+.nav-rail-desktop { display: none; }
+.nav-bottom-mobile { display: flex; }
+@media (orientation: landscape) and (min-width: 900px), (min-width: 1080px) {
+  .nav-rail-desktop { display: flex; }
+  .nav-bottom-mobile { display: none; }
+  .main-content-shell { padding-left: 17rem; padding-bottom: 3rem; }
+}
+@media (max-width: 899px), (orientation: portrait) and (max-width: 1079px) {
+  .main-content-shell { padding-bottom: 5.5rem; }
+}
+
+/* Yarn-ball progress bar */
+.yarn-progress-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-container-highest);
+  overflow: visible;
+}
+.yarn-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.yarn-cat-runner {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Cards & interactive states */
+.lesson-card {
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+.checkpoint-card {
+  background: var(--surface-container-low);
+  border: 2px solid var(--primary-fixed-dim);
+  border-radius: 1.5rem;
+}
+.cp-option, .fr-option {
+  background: var(--surface-container-lowest);
+  border: 1.5px solid var(--outline-variant);
+  color: var(--on-surface);
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+.cp-option:hover:not(:disabled), .fr-option:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--surface-container);
+}
+.cp-option.selected, .fr-option.selected {
+  border-color: var(--primary);
+  background: var(--primary-fixed);
+  color: var(--on-primary-container);
+}
+.cp-option.correct, .fr-option.correct {
+  border-color: var(--secondary);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.cp-option.incorrect, .fr-option.incorrect {
+  border-color: var(--error);
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.nav-pill-active {
+  background: var(--primary-fixed);
+  color: var(--on-primary-container);
+  font-weight: 700;
+}
+.figure-thumb {
+  cursor: zoom-in;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.figure-thumb:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+.mono-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+}
+</style>
+</head>
+<body class="antialiased selection:bg-primary-fixed selection:text-on-primary-container">
+
+<!-- Top Mobile / Compact Header -->
+<header class="sticky top-0 z-30 matte-glass border-b border-outline-variant px-4 py-2.5 flex items-center justify-between gap-3">
+  <div class="flex items-center gap-2.5 min-w-0">
+    <a href="../index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-bold transition-colors shrink-0">
+      <span class="material-symbols-outlined text-base">arrow_back</span>
+      <span class="hidden sm:inline">Library</span>
+    </a>
+    <div class="min-w-0">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-primary truncate">MIC101 · Lesson 4</p>
+      <h1 class="font-fredoka font-bold text-sm sm:text-base text-on-surface truncate">Asepsis, Sterility &amp; Control Methods</h1>
+    </div>
+  </div>
+
+  <!-- Yarn-Ball Progress -->
+  <div class="hidden md:flex items-center gap-3 flex-1 max-w-xs mx-4">
+    <div class="yarn-progress-track flex-1">
+      <div id="yarn-fill-top" class="yarn-progress-fill" style="width: 0%;"></div>
+      <div id="yarn-cat-top" class="yarn-cat-runner" style="left: 0%;">
+        <span class="material-symbols-outlined filled text-[14px]">pets</span>
+      </div>
+    </div>
+    <span id="progress-label-top" class="font-fredoka font-bold text-xs text-primary shrink-0">0%</span>
+  </div>
+
+  <!-- Theme Switcher + Reset -->
+  <div class="flex items-center gap-2 shrink-0">
+    <label for="theme-select" class="sr-only">Theme</label>
+    <select id="theme-select" class="px-2.5 py-1.5 rounded-xl bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface cursor-pointer">
+      <option value="light">Warm Sunlit</option>
+      <option value="dark">Obsidian Dusk</option>
+      <option value="matcha">Matcha Cream</option>
+      <option value="strawberry">Strawberry Milk</option>
+      <option value="pure-black">Pure Black</option>
+      <option value="chocolate">Chocolate</option>
+      <option value="vanilla-strawberry">Vanilla Strawberry</option>
+      <option value="butterscotch-cream">Butterscotch Cream</option>
+      <option value="matcha-strawberry">Matcha Strawberry</option>
+      <option value="toffee">Toffee</option>
+      <option value="orange-cream">Orange Cream</option>
+    </select>
+    <button id="reset-progress-btn" type="button" title="Reset lesson progress" class="p-1.5 rounded-xl bg-surface-container hover:bg-error-container hover:text-on-error-container text-on-surface-variant transition-colors">
+      <span class="material-symbols-outlined text-lg">restart_alt</span>
+    </button>
+  </div>
+</header>
+
+<!-- Desktop Left Navigation Rail (Landscape / Wide) -->
+<aside class="nav-rail-desktop fixed top-14 left-0 bottom-0 w-64 z-20 matte-glass border-r border-outline-variant flex-col justify-between p-4 overflow-y-auto">
+  <div class="space-y-4">
+    <div class="p-3 rounded-2xl bg-surface-container border border-outline-variant">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-xs font-bold text-on-surface-variant">Yarn-Ball Progress</span>
+        <span id="progress-label-rail" class="font-fredoka font-bold text-xs text-primary">0%</span>
+      </div>
+      <div class="yarn-progress-track">
+        <div id="yarn-fill-rail" class="yarn-progress-fill" style="width: 0%;"></div>
+        <div id="yarn-cat-rail" class="yarn-cat-runner" style="left: 0%;">
+          <span class="material-symbols-outlined filled text-[14px]">pets</span>
+        </div>
+      </div>
+      <p id="rail-mastery-text" class="text-[11px] text-on-surface-variant mt-2">0 / 4 checkpoints · 0 / 10 review</p>
+    </div>
+
+    <nav aria-label="Lesson Sections" class="space-y-1 text-xs">
+      <a href="#sec-01" class="rail-link flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-container transition-colors"><span class="mono-badge font-bold text-primary">01</span><span>Asepsis &amp; HAIs</span></a>
+      <a href="#sec-02" class="rail-link flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-container transition-colors"><span class="mono-badge font-bold text-primary">02</span><span>Medical vs. Surgical</span></a>
+      <a href="#sec-03" class="rail-link flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-container transition-colors"><span class="mono-badge font-bold text-primary">03</span><span>PPE &amp; Gown Zones</span></a>
+      <a href="#sec-04" class="rail-link flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-container transition-colors"><span class="mono-badge font-bold text-primary">04</span><span>Isolation &amp; OR Field</span></a>
+      <a href="#sec-05" class="rail-link flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-container transition-colors"><span class="mono-badge font-bold text-primary">05</span><span>Physical: Heat</span></a>
+      <a href="#sec-06" class="rail-link flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-container transition-colors"><span class="mono-badge font-bold text-primary">06</span><span>Filtration &amp; Radiation</span></a>
+      <a href="#sec-07" class="rail-link flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-container transition-colors"><span class="mono-badge font-bold text-primary">07</span><span>Chemicals I</span></a>
+      <a href="#sec-08" class="rail-link flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-container transition-colors"><span class="mono-badge font-bold text-primary">08</span><span>Chemicals II</span></a>
+      <a href="#sec-09" class="rail-link flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-container transition-colors"><span class="mono-badge font-bold text-primary">09</span><span>Selection Matrix</span></a>
+      <a href="#final-review" class="rail-link flex items-center gap-2 px-3 py-2 rounded-xl bg-primary-fixed text-on-primary-container font-bold mt-2"><span class="material-symbols-outlined text-base">quiz</span><span>Final Review (10)</span></a>
+    </nav>
+  </div>
+
+  <div class="pt-4 border-t border-outline-variant text-[11px] text-on-surface-variant">
+    <p class="font-bold text-on-surface">PNC · MIC101 Microbiology</p>
+    <p>Deck 4 · Asepsis, Sterility &amp; Control Methods</p>
+  </div>
+</aside>
+
+<!-- Mobile Bottom Navigation Bar (Portrait / Narrow) -->
+<nav aria-label="Mobile Lesson Navigation" class="nav-bottom-mobile fixed bottom-0 left-0 right-0 z-30 matte-glass border-t border-outline-variant px-2 py-1.5 items-center justify-around text-[11px] font-bold">
+  <a href="#sec-01" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-on-surface-variant hover:text-primary">
+    <span class="material-symbols-outlined text-lg">local_hospital</span><span>Asepsis</span>
+  </a>
+  <a href="#sec-03" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-on-surface-variant hover:text-primary">
+    <span class="material-symbols-outlined text-lg">checkroom</span><span>PPE</span>
+  </a>
+  <a href="#sec-05" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-on-surface-variant hover:text-primary">
+    <span class="material-symbols-outlined text-lg">thermostat</span><span>Physical</span>
+  </a>
+  <a href="#sec-07" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-on-surface-variant hover:text-primary">
+    <span class="material-symbols-outlined text-lg">science</span><span>Chemical</span>
+  </a>
+  <a href="#final-review" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-primary">
+    <span class="material-symbols-outlined filled text-lg">quiz</span><span>Review</span>
+  </a>
+</nav>
+
+<!-- Main Content Shell -->
+<main class="main-content-shell px-4 sm:px-6 lg:px-10 pt-6 max-w-6xl mx-auto space-y-8">
+
+  <!-- Hero Banner (Preset A + D Hybrid) -->
+  <section class="lesson-card p-6 sm:p-8 relative overflow-hidden">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-3 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-container text-xs font-bold">
+          <span class="material-symbols-outlined filled text-sm">sanitizer</span>
+          <span>MIC101 · Microbiology · Lesson 4</span>
+        </div>
+        <h2 class="font-fredoka font-bold text-2xl sm:text-4xl text-on-surface leading-tight">
+          Asepsis, Sterility &amp; Microbial Control Methods
+        </h2>
+        <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+          Learn how clinical teams prevent healthcare-associated infections through medical and surgical asepsis, isolation precautions, physical sterilization (heat, filtration, radiation), and chemical disinfectants and cold sterilants.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1 text-xs font-semibold">
+          <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface">9 Core Sections</span>
+          <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface">4 Interactive Simulators</span>
+          <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface">4 Checkpoints</span>
+          <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container">10-Item Final Review</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 shrink-0 lg:w-72">
+        <div class="p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant">
+          <p class="text-[11px] font-bold uppercase text-primary">Autoclave Gold Standard</p>
+          <p class="font-fredoka font-bold text-lg text-on-surface mt-0.5">121 °C · 15 psi</p>
+          <p class="text-xs text-on-surface-variant">15–20 min · Sporicidal</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant">
+          <p class="text-[11px] font-bold uppercase text-secondary">CDC Handwash</p>
+          <p class="font-fredoka font-bold text-lg text-on-surface mt-0.5">&ge;15 s + 10 s</p>
+          <p class="text-xs text-on-surface-variant">Soap friction + rinse</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant">
+          <p class="text-[11px] font-bold uppercase text-tertiary">Membrane Filter</p>
+          <p class="font-fredoka font-bold text-lg text-on-surface mt-0.5">0.22–0.45 µm</p>
+          <p class="text-xs text-on-surface-variant">Heat-labile fluids</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant">
+          <p class="text-[11px] font-bold uppercase text-primary">Optimal Alcohol</p>
+          <p class="font-fredoka font-bold text-lg text-on-surface mt-0.5">70% Aqueous</p>
+          <p class="text-xs text-on-surface-variant">Water aids penetration</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01 -->
+  <section id="sec-01" class="lesson-card p-6 sm:p-8 space-y-5">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-xl bg-primary text-on-primary font-fredoka font-bold text-sm">01</span>
+      <div>
+        <h3 class="font-fredoka font-bold text-xl sm:text-2xl text-on-surface">Asepsis vs. Sepsis &amp; Nosocomial Infections (HAIs)</h3>
+        <p class="text-xs text-on-surface-variant">Why infection control starts before a single instrument touches the patient</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="p-4 rounded-2xl bg-secondary-container text-on-secondary-container space-y-1.5">
+        <p class="font-fredoka font-bold text-base flex items-center gap-1.5">
+          <span class="material-symbols-outlined filled text-lg">verified_user</span> Asepsis ("Without Infection")
+        </p>
+        <p class="text-sm leading-relaxed">
+          The state of being free from disease-causing microorganisms and all practices used to prevent contamination and infection.
+        </p>
+      </div>
+      <div class="p-4 rounded-2xl bg-error-container text-on-error-container space-y-1.5">
+        <p class="font-fredoka font-bold text-base flex items-center gap-1.5">
+          <span class="material-symbols-outlined filled text-lg">warning</span> Sepsis
+        </p>
+        <p class="text-sm leading-relaxed">
+          A life-threatening systemic inflammatory response caused by the presence of pathogenic microorganisms or their toxins in blood or tissues.
+        </p>
+      </div>
+    </div>
+
+    <div class="p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-4">
+      <h4 class="font-fredoka font-bold text-lg text-on-surface">Nosocomial Infections (Healthcare-Associated Infections / HAIs)</h4>
+      <p class="text-sm text-on-surface-variant leading-relaxed">
+        An infection acquired during hospitalization or healthcare delivery that was neither present nor incubating at admission. Transmission occurs through <strong>healthcare personnel</strong> (unwashed hands), the <strong>hospital environment</strong> (surfaces, air), and <strong>contaminated equipment</strong>.
+      </p>
+      <div class="grid sm:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant space-y-1.5">
+          <p class="font-bold text-primary uppercase">Major Risk Factors</p>
+          <ul class="list-disc pl-4 space-y-1 text-on-surface-variant">
+            <li>Weakened immune system &amp; prolonged illness</li>
+            <li>Indwelling urinary catheters &amp; IV lines</li>
+            <li>Endotracheal (ET) tubes bypassing defenses</li>
+            <li>Broad-spectrum antibiotic overuse</li>
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant space-y-1.5">
+          <p class="font-bold text-secondary uppercase">Top HAI Pathogens</p>
+          <ul class="list-disc pl-4 space-y-1 text-on-surface-variant">
+            <li><em>Escherichia coli</em> (leading UTI cause)</li>
+            <li><em>Staphylococcus aureus</em> (wounds, MRSA)</li>
+            <li><em>Pseudomonas aeruginosa</em> (respiratory, burns)</li>
+            <li><em>Candida albicans</em> &amp; <em>Enterococcus</em> spp.</li>
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant space-y-1.5">
+          <p class="font-bold text-tertiary uppercase">Common HAI Sites</p>
+          <ul class="list-disc pl-4 space-y-1 text-on-surface-variant">
+            <li>Urinary tract infections (UTIs)</li>
+            <li>Surgical site / wound infections</li>
+            <li>Lower respiratory tract (ventilator pneumonia)</li>
+            <li>Bloodstream infections (catheter-related)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02 -->
+  <section id="sec-02" class="lesson-card p-6 sm:p-8 space-y-5">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-xl bg-primary text-on-primary font-fredoka font-bold text-sm">02</span>
+      <div>
+        <h3 class="font-fredoka font-bold text-xl sm:text-2xl text-on-surface">Medical Asepsis vs. Surgical Asepsis &amp; Hand Hygiene</h3>
+        <p class="text-xs text-on-surface-variant">Clean technique vs. sterile technique — plus the CDC handwashing benchmark</p>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-outline-variant">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-surface-container-high font-fredoka text-on-surface">
+          <tr>
+            <th class="p-3.5">Feature</th>
+            <th class="p-3.5">Medical Asepsis (Clean Technique)</th>
+            <th class="p-3.5">Surgical Asepsis (Sterile Technique)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant bg-surface-container-lowest">
+          <tr>
+            <td class="p-3.5 font-bold">Core Goal</td>
+            <td class="p-3.5">Reduces number of organisms and prevents their spread from person to person.</td>
+            <td class="p-3.5">Eliminates <strong>all</strong> microorganisms (including spores) from an object or area.</td>
+          </tr>
+          <tr>
+            <td class="p-3.5 font-bold">Clinical Examples</td>
+            <td class="p-3.5">Hand hygiene, administering oral medications, subcutaneous (SC) skin prep, bed linen changes.</td>
+            <td class="p-3.5">Surgical procedures, sterile wound dressing changes, endoscopy, IV medication prep, urinary catheterization.</td>
+          </tr>
+          <tr>
+            <td class="p-3.5 font-bold">Gloves &amp; Barriers</td>
+            <td class="p-3.5">Clean examination gloves; barrier precautions.</td>
+            <td class="p-3.5">Sterile surgical gloves, sterile gown, sterile drapes, sterile instruments.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="p-5 rounded-2xl bg-primary-fixed text-on-primary-container space-y-2">
+      <h4 class="font-fredoka font-bold text-base flex items-center gap-2">
+        <span class="material-symbols-outlined filled">wash</span> CDC Handwashing Standard
+      </h4>
+      <ul class="list-disc pl-5 text-sm space-y-1">
+        <li>Wash with soap and water using vigorous friction for <strong>at least 15 seconds</strong>, followed by a <strong>10-second rinse</strong> under running water.</li>
+        <li>Pay special attention to <strong>nail beds</strong> and <strong>between fingers</strong>, which harbor transient pathogens like MRSA and VRE (vancomycin-resistant <em>Enterococcus</em>).</li>
+        <li><strong>Critical Rule:</strong> Alcohol-based hand sanitizers are <strong>NOT</strong> a substitute when hands are visibly soiled with blood, body fluids, or dirt (or when spore-forming <em>Clostridioides difficile</em> is suspected).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CHECKPOINT 1 -->
+  <section id="cp-1" class="checkpoint-card p-6 space-y-4" data-cp="cp-1">
+    <div class="flex items-center justify-between gap-2">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-on-primary text-xs font-bold">
+        <span class="material-symbols-outlined filled text-sm">pets</span> Checkpoint 1 · Asepsis &amp; Hand Hygiene
+      </span>
+      <span class="cp-status text-xs font-bold text-on-surface-variant">Unanswered</span>
+    </div>
+    <p class="cp-question font-fredoka font-bold text-lg text-on-surface"></p>
+    <div class="cp-options space-y-2"></div>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="button" class="cp-submit px-4 py-2 rounded-xl bg-primary text-on-primary font-bold text-sm hover:opacity-90 transition-opacity">Check Answer</button>
+    </div>
+    <div class="cp-feedback hidden p-4 rounded-xl text-sm"></div>
+  </section>
+
+  <!-- SECTION 03 -->
+  <section id="sec-03" class="lesson-card p-6 sm:p-8 space-y-6">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-xl bg-primary text-on-primary font-fredoka font-bold text-sm">03</span>
+      <div>
+        <h3 class="font-fredoka font-bold text-xl sm:text-2xl text-on-surface">PPE &amp; Surgical Gown Sterility Zones</h3>
+        <p class="text-xs text-on-surface-variant">Gloves, masks, and the exact boundaries of what counts as sterile</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 text-sm">
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-1.5">
+        <p class="font-fredoka font-bold text-primary">Gloves (WHO Rules)</p>
+        <p class="text-on-surface-variant text-xs leading-relaxed">
+          Clean exam gloves protect against body fluids; sterile surgical gloves protect sterile tissues. <strong>Never</strong> substitute gloves for hand hygiene, and change gloves between dirty and clean tasks on the same patient.
+        </p>
+      </div>
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-1.5">
+        <p class="font-fredoka font-bold text-secondary">Masks &amp; Eye Protection</p>
+        <p class="text-on-surface-variant text-xs leading-relaxed">
+          Cover both <strong>nose and mouth</strong> snugly. Change immediately if damp or soiled, because moisture wicks bacteria through the filter layer.
+        </p>
+      </div>
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-1.5">
+        <p class="font-fredoka font-bold text-tertiary">Gowns</p>
+        <p class="text-on-surface-variant text-xs leading-relaxed">
+          Fluid-resistant isolation gowns protect clothing from splashes. Sterile surgical gowns create a barrier—but only specific zones remain sterile once donned!
+        </p>
+      </div>
+    </div>
+
+    <!-- Embedded Slide Figure + Interactive SVG Gown Explorer -->
+    <div class="grid lg:grid-cols-2 gap-6 items-start">
+      <figure class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3">
+        <img
+          src="assets/fig-4-1-surgical-gown.jpg"
+          alt="Surgical team member in sterile gown, cap, mask, and gloves with hands clasped in the sterile front chest zone"
+          class="figure-thumb w-full h-72 object-cover rounded-xl border border-outline-variant"
+          data-caption="Figure 4.1 · Proper surgical attire: cap, mask, sterile gown, and sterile gloves with hands held above the waist in the sterile front zone."
+        />
+        <figcaption class="text-xs text-on-surface-variant">
+          <strong>Figure 4.1</strong> · Click image to zoom. Notice how gloved hands stay clasped in front of the chest, above waist/table level.
+        </figcaption>
+      </figure>
+
+      <!-- Interactive Surgical Gown Zone Explorer -->
+      <div class="p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-4">
+        <div class="flex items-center justify-between">
+          <h4 class="font-fredoka font-bold text-base text-on-surface">Interactive Surgical Gown Zone Explorer</h4>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-container">Tap a zone</span>
+        </div>
+
+        <svg viewBox="0 0 320 230" class="w-full max-w-sm mx-auto block rounded-xl border border-outline-variant" style="background: var(--svg-bg);">
+          <!-- Neck / Collar (Non-sterile) -->
+          <rect x="130" y="14" width="60" height="22" rx="6" fill="var(--svg-nonsterile)" stroke="var(--svg-nonsterile-stroke)" stroke-width="2" class="gown-zone cursor-pointer" data-zone="neck" />
+          <text x="160" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-stroke)" pointer-events="none">Neckline</text>
+
+          <!-- Front Chest to Table Level (Sterile) -->
+          <rect x="105" y="42" width="110" height="92" rx="8" fill="var(--svg-sterile)" stroke="var(--svg-sterile-stroke)" stroke-width="2.5" class="gown-zone cursor-pointer" data-zone="front" />
+          <text x="160" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-stroke)" pointer-events="none">Front Chest to</text>
+          <text x="160" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-stroke)" pointer-events="none">Sterile Field Level</text>
+
+          <!-- Sleeves 2" above elbow to cuff (Sterile) -->
+          <rect x="34" y="54" width="65" height="36" rx="8" fill="var(--svg-sterile)" stroke="var(--svg-sterile-stroke)" stroke-width="2.5" class="gown-zone cursor-pointer" data-zone="sleeves" />
+          <text x="66" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-stroke)" pointer-events="none">Left Sleeve</text>
+          <rect x="221" y="54" width="65" height="36" rx="8" fill="var(--svg-sterile)" stroke="var(--svg-sterile-stroke)" stroke-width="2.5" class="gown-zone cursor-pointer" data-zone="sleeves" />
+          <text x="254" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-stroke)" pointer-events="none">Right Sleeve</text>
+
+          <!-- Underarms (Non-sterile) -->
+          <circle cx="98" cy="108" r="14" fill="var(--svg-nonsterile)" stroke="var(--svg-nonsterile-stroke)" stroke-width="2" class="gown-zone cursor-pointer" data-zone="underarms" />
+          <circle cx="222" cy="108" r="14" fill="var(--svg-nonsterile)" stroke="var(--svg-nonsterile-stroke)" stroke-width="2" class="gown-zone cursor-pointer" data-zone="underarms" />
+          <text x="98" y="134" text-anchor="middle" font-size="9" font-weight="700" fill="var(--svg-stroke)" pointer-events="none">Axilla</text>
+          <text x="222" y="134" text-anchor="middle" font-size="9" font-weight="700" fill="var(--svg-stroke)" pointer-events="none">Axilla</text>
+
+          <!-- Below Waist & Back (Non-sterile) -->
+          <rect x="105" y="142" width="110" height="44" rx="8" fill="var(--svg-nonsterile)" stroke="var(--svg-nonsterile-stroke)" stroke-width="2" class="gown-zone cursor-pointer" data-zone="below" />
+          <text x="160" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-stroke)" pointer-events="none">Below Waist / Back</text>
+
+          <!-- Cuffs (Non-sterile) -->
+          <rect x="14" y="58" width="18" height="28" rx="4" fill="var(--svg-nonsterile)" stroke="var(--svg-nonsterile-stroke)" stroke-width="2" class="gown-zone cursor-pointer" data-zone="cuffs" />
+          <rect x="288" y="58" width="18" height="28" rx="4" fill="var(--svg-nonsterile)" stroke="var(--svg-nonsterile-stroke)" stroke-width="2" class="gown-zone cursor-pointer" data-zone="cuffs" />
+          <text x="160" y="212" text-anchor="middle" font-size="10" font-weight="600" fill="var(--svg-stroke)">Green = Sterile · Red = Non-Sterile</text>
+        </svg>
+
+        <div id="gown-zone-info" class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs text-on-surface-variant">
+          Click any colored region on the surgical gown diagram above to inspect its sterility rule.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04 -->
+  <section id="sec-04" class="lesson-card p-6 sm:p-8 space-y-6">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-xl bg-primary text-on-primary font-fredoka font-bold text-sm">04</span>
+      <div>
+        <h3 class="font-fredoka font-bold text-xl sm:text-2xl text-on-surface">Isolation Precautions, OR Sterile Field &amp; Community Prevention</h3>
+        <p class="text-xs text-on-surface-variant">Matching transmission routes to PPE and maintaining an unbroken sterile field</p>
+      </div>
+    </div>
+
+    <!-- Interactive Isolation Triage Simulator -->
+    <div class="p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h4 class="font-fredoka font-bold text-base text-on-surface">Interactive Isolation Triage Simulator</h4>
+          <p class="text-xs text-on-surface-variant">Select a clinical scenario to verify the required precaution category, room setup, and PPE.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2" id="iso-buttons">
+        <button type="button" data-iso="universal" class="iso-btn px-3 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-bold">Universal Precautions</button>
+        <button type="button" data-iso="contact" class="iso-btn px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs font-bold">MRSA Wound / RSV</button>
+        <button type="button" data-iso="droplet" class="iso-btn px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs font-bold">Influenza / Pertussis</button>
+        <button type="button" data-iso="airborne" class="iso-btn px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs font-bold">TB / Measles / Varicella</button>
+      </div>
+      <div id="iso-detail" class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm space-y-1.5">
+        <p class="font-fredoka font-bold text-primary">Universal (Standard) Precautions</p>
+        <p class="text-on-surface-variant">Treat <strong>all blood and body fluids (except sweat)</strong> from every patient as potentially infectious. Use gloves, hand hygiene, and splash barriers whenever contact is anticipated.</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 text-sm">
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-2">
+        <h4 class="font-fredoka font-bold text-base text-primary">OR Sterile Field Rules</h4>
+        <ul class="list-disc pl-5 text-xs text-on-surface-variant space-y-1">
+          <li><strong>Surgical scrub:</strong> 2–5 minutes up to above the elbows; rinse with hands held higher than elbows.</li>
+          <li><strong>Patient skin prep:</strong> Iodine-based antiseptic applied in concentric outward circles.</li>
+          <li><strong>Drape rule:</strong> Only the <strong>top surface</strong> of a draped table is sterile; edges hanging below table level are non-sterile.</li>
+          <li><strong>Behavior:</strong> Never turn your back on a sterile field, never reach over it, and never cough or sneeze near it.</li>
+        </ul>
+      </div>
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-2">
+        <h4 class="font-fredoka font-bold text-base text-secondary">Community Prevention Pillars</h4>
+        <ul class="list-disc pl-5 text-xs text-on-surface-variant space-y-1">
+          <li><strong>Water &amp; sewage sanitation:</strong> Chlorination, filtration, and safe waste disposal break fecal-oral cycles.</li>
+          <li><strong>Food safety:</strong> Pasteurization, proper refrigeration, and thorough cooking prevent foodborne outbreaks.</li>
+          <li><strong>Immunization programs:</strong> Herd immunity interrupts transmission of vaccine-preventable pathogens.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKPOINT 2 -->
+  <section id="cp-2" class="checkpoint-card p-6 space-y-4" data-cp="cp-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-on-primary text-xs font-bold">
+        <span class="material-symbols-outlined filled text-sm">pets</span> Checkpoint 2 · PPE, Gown Zones &amp; Isolation
+      </span>
+      <span class="cp-status text-xs font-bold text-on-surface-variant">Unanswered</span>
+    </div>
+    <p class="cp-question font-fredoka font-bold text-lg text-on-surface"></p>
+    <div class="cp-options space-y-2"></div>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="button" class="cp-submit px-4 py-2 rounded-xl bg-primary text-on-primary font-bold text-sm hover:opacity-90 transition-opacity">Check Answer</button>
+    </div>
+    <div class="cp-feedback hidden p-4 rounded-xl text-sm"></div>
+  </section>
+
+  <!-- SECTION 05 -->
+  <section id="sec-05" class="lesson-card p-6 sm:p-8 space-y-6">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-xl bg-primary text-on-primary font-fredoka font-bold text-sm">05</span>
+      <div>
+        <h3 class="font-fredoka font-bold text-xl sm:text-2xl text-on-surface">Physical Sterilization I: Moist Heat &amp; Dry Heat</h3>
+        <p class="text-xs text-on-surface-variant">Thermal Death Time (TDT), temperature tiers, and why moist heat beats dry heat</p>
+      </div>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant text-sm space-y-2">
+      <p><strong>Thermal Death Time (TDT):</strong> The shortest time required to kill all organisms in a microbial suspension at a given temperature.</p>
+      <p class="text-xs text-on-surface-variant"><strong>How heat kills:</strong> Protein coagulation and denaturation, single-strand DNA breaks, toxic electrolyte accumulation, and cytoplasmic membrane alteration.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-5">
+      <!-- Moist Heat Tiers -->
+      <div class="p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3">
+        <h4 class="font-fredoka font-bold text-lg text-primary">Moist Heat (Protein Coagulation)</h4>
+        <div class="space-y-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+            <p class="font-bold text-on-surface">Below 100 °C (Non-Sporicidal)</p>
+            <ul class="list-disc pl-4 mt-1 space-y-1 text-on-surface-variant">
+              <li><strong>Pasteurization:</strong> Conventional (60–65 °C, 30 min), Flash (72 °C, 15 s), UHT (140 °C, 15 s or 149 °C, 0.5 s).</li>
+              <li><strong>Vaccine bath:</strong> 60 °C for 1 hour (inactivates bacteria without destroying antigens).</li>
+              <li><strong>Serum bath:</strong> 56 °C for several days.</li>
+              <li><strong>Inspissation:</strong> 80–85 °C for 30 min × 3 consecutive days (egg/serum media like Lowenstein-Jensen).</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+            <p class="font-bold text-on-surface">At 100 °C</p>
+            <ul class="list-disc pl-4 mt-1 space-y-1 text-on-surface-variant">
+              <li><strong>Boiling:</strong> 100 °C for 10–20 min (+2% NaHCO<sub>3</sub> boosts killing); does not reliably kill endospores.</li>
+              <li><strong>Tyndallization (Fractional Sterilization):</strong> Steam at 100 °C for 30–90 min × 3 days with incubation between cycles so spores germinate and die (used for TCBS, selenite broth).</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl bg-secondary-container text-on-secondary-container">
+            <p class="font-bold">Above 100 °C — Autoclave (Sporicidal)</p>
+            <p class="mt-1">Saturated steam under pressure: <strong>121 °C at 15 psi for 15–20 minutes</strong>. Destroys vegetative cells and bacterial endospores.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dry Heat Tiers -->
+      <div class="p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3">
+        <h4 class="font-fredoka font-bold text-lg text-tertiary">Dry Heat (Oxidation &amp; Denaturation)</h4>
+        <div class="space-y-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+            <p class="font-bold text-on-surface">Red Heat / Flaming</p>
+            <p class="text-on-surface-variant mt-1">Inoculating loops and wires heated in a Bunsen burner until glowing red.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+            <p class="font-bold text-on-surface">Open Flame &amp; Incineration</p>
+            <p class="text-on-surface-variant mt-1">Quick flaming of tube mouths/glass slides; incineration reduces contaminated dressings and carcasses to ash.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+            <p class="font-bold text-on-surface">Hot Air Oven</p>
+            <p class="text-on-surface-variant mt-1"><strong>160 °C for 1 hour</strong> (or 170 °C for 2 h) for glassware, metal instruments, oils, and powders that steam would ruin.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+            <p class="font-bold text-on-surface">Infrared Radiation Oven</p>
+            <p class="text-on-surface-variant mt-1"><strong>180 °C for 7.5 minutes</strong> — rapid dry-heat sterilization of packaged metal syringes and instruments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06 -->
+  <section id="sec-06" class="lesson-card p-6 sm:p-8 space-y-6">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-xl bg-primary text-on-primary font-fredoka font-bold text-sm">06</span>
+      <div>
+        <h3 class="font-fredoka font-bold text-xl sm:text-2xl text-on-surface">Physical Control II: Filtration, Radiation, Cold &amp; Osmotic Pressure</h3>
+        <p class="text-xs text-on-surface-variant">Sterilizing heat-sensitive solutions and surfaces without thermal damage</p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <figure class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3">
+        <img
+          src="assets/fig-4-2-vacuum-filtration.png"
+          alt="Vacuum filtration setup showing Buchner funnel, filter paper, and side-arm vacuum flask"
+          class="figure-thumb w-full h-56 object-contain rounded-xl bg-white p-2 border border-outline-variant"
+          data-caption="Figure 4.2 · Vacuum membrane filtration apparatus (0.22–0.45 µm) for heat-labile sera, antibiotics, sugars, and urea."
+        />
+        <figcaption class="text-xs text-on-surface-variant space-y-1">
+          <p><strong>Figure 4.2 · Membrane Filtration (0.22–0.45 µm):</strong> Physically traps bacteria from heat-labile serum, antibiotics, sugars, and urea.</p>
+          <p class="text-error font-semibold">Limitation: Does NOT remove viruses, <em>Mycoplasma</em>, <em>Rickettsia</em>, or <em>Chlamydia</em>.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3">
+        <img
+          src="assets/fig-4-3-uv-disinfection.jpg"
+          alt="UV water disinfection chamber showing ultraviolet lamp sterilizing flowing water"
+          class="figure-thumb w-full h-56 object-contain rounded-xl bg-white p-2 border border-outline-variant"
+          data-caption="Figure 4.3 · Non-ionizing UV radiation (200–280 nm, peak 260 nm) forms thymine dimers; low penetration, non-sporicidal."
+        />
+        <figcaption class="text-xs text-on-surface-variant space-y-1">
+          <p><strong>Figure 4.3 · Radiation:</strong></p>
+          <ul class="list-disc pl-4 space-y-0.5">
+            <li><strong>Non-ionizing (UV 200–280 nm; 260 nm optimal):</strong> Forms thymine dimers; low penetration; <strong>non-sporicidal</strong>.</li>
+            <li><strong>Ionizing (Gamma rays, Electron beams):</strong> Generates lethal free radicals; high penetration; <strong>sporicidal</strong> for prepackaged syringes, Petri dishes, antibiotics, and hormones.</li>
+          </ul>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-4 text-xs">
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-1">
+        <p class="font-fredoka font-bold text-sm text-primary">Desiccation &amp; Lyophilization</p>
+        <p class="text-on-surface-variant">Drying halts growth (food preservation), though spores survive. Freezing and freeze-drying (lyophilization) <strong>preserve</strong> microbes rather than sterilizing them.</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-1">
+        <p class="font-fredoka font-bold text-sm text-secondary">Sonic &amp; Ultrasonic Waves</p>
+        <p class="text-on-surface-variant">High-frequency vibrations (~20,000 cycles/sec) cavitate and disrupt cell walls, mainly used for instrument cleaning before sterilization.</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-1">
+        <p class="font-fredoka font-bold text-sm text-tertiary">Osmotic Pressure</p>
+        <p class="text-on-surface-variant">High sugar (syrups) or salt (brines) draws water out of microbes by plasmolysis, inhibiting spoilage organisms.</p>
+      </div>
+    </div>
+
+    <!-- Interactive Physical Method Matcher -->
+    <div class="p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3">
+      <h4 class="font-fredoka font-bold text-base text-on-surface">Interactive Physical Sterilization Matcher</h4>
+      <p class="text-xs text-on-surface-variant">Pick a lab or hospital item to see the best physical sterilization method and why:</p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-phys="media" class="phys-btn px-3 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-bold">Nutrient Agar &amp; Surgical Linen</button>
+        <button type="button" data-phys="serum" class="phys-btn px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs font-bold">Heat-Labile Antibiotic Serum</button>
+        <button type="button" data-phys="glass" class="phys-btn px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs font-bold">Dry Glassware &amp; Mineral Oil</button>
+        <button type="button" data-phys="plastic" class="phys-btn px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs font-bold">Prepackaged Plastic Syringes</button>
+      </div>
+      <div id="phys-detail" class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm">
+        <p class="font-fredoka font-bold text-primary">Autoclave (121 °C, 15 psi, 15–20 min)</p>
+        <p class="text-on-surface-variant text-xs mt-1">Pressurized saturated steam penetrates porous linens and culture media rapidly, coagulating proteins and destroying even heat-resistant endospores.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKPOINT 3 -->
+  <section id="cp-3" class="checkpoint-card p-6 space-y-4" data-cp="cp-3">
+    <div class="flex items-center justify-between gap-2">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-on-primary text-xs font-bold">
+        <span class="material-symbols-outlined filled text-sm">pets</span> Checkpoint 3 · Physical Sterilization
+      </span>
+      <span class="cp-status text-xs font-bold text-on-surface-variant">Unanswered</span>
+    </div>
+    <p class="cp-question font-fredoka font-bold text-lg text-on-surface"></p>
+    <div class="cp-options space-y-2"></div>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="button" class="cp-submit px-4 py-2 rounded-xl bg-primary text-on-primary font-bold text-sm hover:opacity-90 transition-opacity">Check Answer</button>
+    </div>
+    <div class="cp-feedback hidden p-4 rounded-xl text-sm"></div>
+  </section>
+
+  <!-- SECTION 07 -->
+  <section id="sec-07" class="lesson-card p-6 sm:p-8 space-y-6">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-xl bg-primary text-on-primary font-fredoka font-bold text-sm">07</span>
+      <div>
+        <h3 class="font-fredoka font-bold text-xl sm:text-2xl text-on-surface">Chemical Control I: Efficacy Factors, Surfactants, Phenolics &amp; Alcohols</h3>
+        <p class="text-xs text-on-surface-variant">Why concentration, organic debris, and water content dictate whether a disinfectant works</p>
+      </div>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-2 text-sm">
+      <h4 class="font-fredoka font-bold text-base text-primary">Six Factors Governing Chemical Efficacy</h4>
+      <div class="grid sm:grid-cols-3 gap-2 text-xs text-on-surface-variant">
+        <p><strong>1. Concentration:</strong> Usually stronger = faster (alcohols are the classic 50–80% exception).</p>
+        <p><strong>2. Contact Time:</strong> Adequate wet-contact duration is mandatory.</p>
+        <p><strong>3. Temperature:</strong> Warmer solutions generally accelerate killing.</p>
+        <p><strong>4. pH &amp; Organic Matter:</strong> Pus, blood, and feces neutralize many agents (e.g., chlorine, quats).</p>
+        <p><strong>5. Organism Resistance:</strong> Spores &amp; mycobacteria resist far more than enveloped viruses.</p>
+        <p><strong>6. Inoculum Size:</strong> Higher bioburden requires pre-cleaning before disinfection.</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 text-xs">
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-1.5">
+        <p class="font-fredoka font-bold text-sm text-primary">Surfactants (Surface-Active)</p>
+        <p class="text-on-surface-variant"><strong>Cationic (Quats):</strong> Cetrimide, benzalkonium chloride; work best at <strong>alkaline pH</strong>, inactivated by soaps.</p>
+        <p class="text-on-surface-variant"><strong>Anionic:</strong> Soaps &amp; bile salts; work best at <strong>acidic pH</strong>, mechanically emulsify oils and lift microbes.</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-1.5">
+        <p class="font-fredoka font-bold text-sm text-secondary">Phenolics</p>
+        <p class="text-on-surface-variant">Phenol (benchmark for the <strong>phenol coefficient</strong>), Cresols (Lysol), Chlorhexidine (surgical scrub), Chloroxylenols, Hexachlorophene, Triclosan. Disrupt membranes and denature proteins even in organic matter.</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-1.5">
+        <p class="font-fredoka font-bold text-sm text-tertiary">Alcohols</p>
+        <p class="text-on-surface-variant">Ethyl, Isopropyl, Benzyl, and Methyl alcohol. Denature proteins and dissolve lipid membranes; bactericidal and fungicidal, but <strong>NOT sporicidal</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Interactive 70% vs 100% Alcohol Explorer -->
+    <div class="p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h4 class="font-fredoka font-bold text-base text-on-surface">Interactive 70% vs. 100% Alcohol Explorer</h4>
+        <div class="flex items-center gap-2">
+          <button type="button" data-alc="70" class="alc-btn px-3 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-bold">70% Aqueous Alcohol</button>
+          <button type="button" data-alc="100" class="alc-btn px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs font-bold">100% Absolute Alcohol</button>
+        </div>
+      </div>
+      <div id="alc-detail" class="p-4 rounded-xl bg-secondary-container text-on-secondary-container text-xs space-y-1">
+        <p class="font-fredoka font-bold text-sm">70% Aqueous Alcohol — Optimal Bactericidal Activity</p>
+        <p>Water slows evaporation and is required for <strong>hydrolytic protein denaturation</strong>. It allows alcohol to penetrate deep into the bacterial cytoplasm and coagulate intracellular proteins completely.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 08 -->
+  <section id="sec-08" class="lesson-card p-6 sm:p-8 space-y-6">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-xl bg-primary text-on-primary font-fredoka font-bold text-sm">08</span>
+      <div>
+        <h3 class="font-fredoka font-bold text-xl sm:text-2xl text-on-surface">Chemical Control II: Heavy Metals, Halogens &amp; Alkylating Agents</h3>
+        <p class="text-xs text-on-surface-variant">From oligodynamic sulfhydryl binding to sporicidal cold sterilants</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 text-sm">
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-2">
+        <h4 class="font-fredoka font-bold text-base text-primary">Heavy Metals</h4>
+        <p class="text-xs text-on-surface-variant leading-relaxed">
+          Bind and oxidize sulfhydryl (<strong>-SH</strong>) groups on enzymes.
+        </p>
+        <ul class="list-disc pl-4 text-xs text-on-surface-variant space-y-1">
+          <li><strong>Mercurials:</strong> Mercurochrome, merthiolate (antiseptics/preservatives).</li>
+          <li><strong>Silver nitrate (1%):</strong> Prevents gonococcal <em>ophthalmia neonatorum</em>.</li>
+          <li><strong>Silver sulfadiazine:</strong> Topical cream for burn wound infections.</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-2">
+        <h4 class="font-fredoka font-bold text-base text-secondary">Halogens &amp; Peroxides</h4>
+        <ul class="list-disc pl-4 text-xs text-on-surface-variant space-y-1">
+          <li><strong>Iodine / Povidone-iodine:</strong> Broad-spectrum skin prep; <strong>sporicidal</strong> with sufficient exposure.</li>
+          <li><strong>Chlorine / Hypochlorites:</strong> Bleach (NaOCl) for water and surfaces; inactivated by organic debris.</li>
+          <li><strong>Hydrogen peroxide (H<sub>2</sub>O<sub>2</sub>):</strong> Oxidizing agent; catalase in tissues bubbles it rapidly.</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant space-y-2">
+        <h4 class="font-fredoka font-bold text-base text-tertiary">Alkylating Agents (Sporicidal)</h4>
+        <ul class="list-disc pl-4 text-xs text-on-surface-variant space-y-1">
+          <li><strong>Formaldehyde / Formalin:</strong> Kills <em>Mycobacterium tuberculosis</em> in sputum; tissue fixative.</li>
+          <li><strong>Glutaraldehyde (2% alkaline):</strong> Cold sterilant for heat-sensitive respiratory/endoscopy gear.</li>
+          <li><strong>Ethylene oxide (EtO) gas:</strong> Mixed with CO<sub>2</sub> for heart-lung machines &amp; dental gear; <strong>mutagenic/carcinogenic</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 09 -->
+  <section id="sec-09" class="lesson-card p-6 sm:p-8 space-y-5">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-xl bg-primary text-on-primary font-fredoka font-bold text-sm">09</span>
+      <div>
+        <h3 class="font-fredoka font-bold text-xl sm:text-2xl text-on-surface">Sporicidal vs. Non-Sporicidal Selection Matrix</h3>
+        <p class="text-xs text-on-surface-variant">High-yield exam comparison of which methods actually destroy bacterial endospores</p>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-outline-variant">
+      <table class="w-full text-left text-xs sm:text-sm">
+        <thead class="bg-surface-container-high font-fredoka text-on-surface">
+          <tr>
+            <th class="p-3">Agent / Method</th>
+            <th class="p-3">Category</th>
+            <th class="p-3">Kills Endospores?</th>
+            <th class="p-3">Signature Use</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant bg-surface-container-lowest">
+          <tr>
+            <td class="p-3 font-bold">Autoclave (121 °C, 15 psi)</td>
+            <td class="p-3">Physical (Moist Heat)</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold">Yes (Sporicidal)</span></td>
+            <td class="p-3">Surgical packs, media, heat-stable glassware</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-bold">Hot Air Oven (160 °C, 1 h)</td>
+            <td class="p-3">Physical (Dry Heat)</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold">Yes (Sporicidal)</span></td>
+            <td class="p-3">Anhydrous oils, powders, metal instruments</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-bold">Gamma / Electron Beam</td>
+            <td class="p-3">Physical (Ionizing)</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold">Yes (Sporicidal)</span></td>
+            <td class="p-3">Prepackaged syringes, Petri dishes, hormones</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-bold">Glutaraldehyde / EtO / Formalin</td>
+            <td class="p-3">Chemical (Alkylating)</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold">Yes (Sporicidal)</span></td>
+            <td class="p-3">Endoscopes, respiratory gear, heart-lung machines</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-bold">Boiling (100 °C) / Pasteurization</td>
+            <td class="p-3">Physical (Moist Heat)</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-bold">No</span></td>
+            <td class="p-3">Milk/beverages; basic disinfection</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-bold">UV Light (260 nm)</td>
+            <td class="p-3">Physical (Non-Ionizing)</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-bold">No</span></td>
+            <td class="p-3">Surface &amp; air disinfection (biosafety cabinets)</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-bold">70% Alcohol / Quats / Phenolics</td>
+            <td class="p-3">Chemical</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-bold">No</span></td>
+            <td class="p-3">Skin antisepsis, benchtop disinfection</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CHECKPOINT 4 -->
+  <section id="cp-4" class="checkpoint-card p-6 space-y-4" data-cp="cp-4">
+    <div class="flex items-center justify-between gap-2">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-on-primary text-xs font-bold">
+        <span class="material-symbols-outlined filled text-sm">pets</span> Checkpoint 4 · Chemical Disinfectants &amp; Sterilants
+      </span>
+      <span class="cp-status text-xs font-bold text-on-surface-variant">Unanswered</span>
+    </div>
+    <p class="cp-question font-fredoka font-bold text-lg text-on-surface"></p>
+    <div class="cp-options space-y-2"></div>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="button" class="cp-submit px-4 py-2 rounded-xl bg-primary text-on-primary font-bold text-sm hover:opacity-90 transition-opacity">Check Answer</button>
+    </div>
+    <div class="cp-feedback hidden p-4 rounded-xl text-sm"></div>
+  </section>
+
+  <!-- FINAL REVIEW (10-Item Graded Assessment) -->
+  <section id="final-review" class="lesson-card p-6 sm:p-8 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant pb-4">
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold mb-2">
+          <span class="material-symbols-outlined filled text-sm">school</span> Mastery Assessment
+        </div>
+        <h3 class="font-fredoka font-bold text-2xl text-on-surface">Final Review · 10 Questions</h3>
+        <p class="text-xs text-on-surface-variant">Covers asepsis, PPE &amp; gown zones, isolation precautions, physical sterilization, and chemical control.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="px-4 py-2 rounded-2xl bg-surface-container text-center">
+          <p class="text-[11px] font-bold uppercase text-on-surface-variant">Score</p>
+          <p id="fr-score-display" class="font-fredoka font-bold text-xl text-primary">0 / 10</p>
+        </div>
+        <button id="fr-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-bold text-on-surface transition-colors">
+          Clear Review
+        </button>
+      </div>
+    </div>
+
+    <div id="fr-container" class="space-y-5"></div>
+  </section>
+
+</main>
+
+<!-- Image Lightbox Modal -->
+<div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Image Preview">
+  <div class="relative max-w-4xl w-full bg-surface-container-lowest rounded-3xl p-4 sm:p-6 border border-outline-variant space-y-3">
+    <button id="lightbox-close" type="button" class="absolute top-3 right-3 p-2 rounded-full bg-surface-container hover:bg-error-container hover:text-on-error-container text-on-surface transition-colors" aria-label="Close image preview">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-2xl bg-white" />
+    <p id="lightbox-caption" class="text-xs sm:text-sm text-on-surface-variant font-medium text-center"></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const LESSON_KEY = "paulomon_inlesson_mic101-asepsis_v1";
+  const THEME_KEY = "paulomon_theme";
+  const DARK_THEMES = new Set(["dark", "pure-black", "chocolate"]);
+
+  const DEFAULT_STATE = {
+    checkpoints: {},
+    finalReview: {}
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(LESSON_KEY);
+      if (!raw) return structuredClone(DEFAULT_STATE);
+      const parsed = JSON.parse(raw);
+      return {
+        checkpoints: parsed.checkpoints || {},
+        finalReview: parsed.finalReview || {}
+      };
+    } catch {
+      return structuredClone(DEFAULT_STATE);
+    }
+  }
+
+  let state = loadState();
+  function saveState() {
+    try { localStorage.setItem(LESSON_KEY, JSON.stringify(state)); } catch {}
+    updateProgressUI();
+  }
+
+  /* ---- Theme Management (11 Themes) ---- */
+  const themeSelect = document.getElementById("theme-select");
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.classList.toggle("dark", DARK_THEMES.has(theme));
+    if (themeSelect) themeSelect.value = theme;
+    try { localStorage.setItem(THEME_KEY, theme); } catch {}
+  }
+  const savedTheme = (() => {
+    try { return localStorage.getItem(THEME_KEY) || "light"; } catch { return "light"; }
+  })();
+  applyTheme(savedTheme);
+  themeSelect?.addEventListener("change", (e) => applyTheme(e.target.value));
+
+  /* ---- Lightbox ---- */
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.getElementById("lightbox-close");
+
+  document.querySelectorAll(".figure-thumb").forEach((img) => {
+    img.addEventListener("click", () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = img.dataset.caption || img.alt;
+      lightbox.classList.remove("hidden");
+      lightbox.classList.add("flex");
+    });
+  });
+  function closeLightbox() {
+    lightbox.classList.add("hidden");
+    lightbox.classList.remove("flex");
+  }
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightbox.classList.contains("hidden")) closeLightbox();
+  });
+
+  /* ---- Interactive Widgets ---- */
+  const GOWN_ZONES = {
+    front: { title: "Sterile Zone: Front Chest to Sterile Field Level", text: "Sterile! Keep gloved hands within this zone (above waist/table level and below the shoulders)." },
+    sleeves: { title: "Sterile Zone: Sleeves (2 in above elbow to cuff)", text: "Sterile! Arms must remain bent above the waist; never drop hands below table level." },
+    neck: { title: "Non-Sterile Zone: Neckline & Collar", text: "Non-sterile! Never touch your mask, cap, or collar with sterile gloves." },
+    underarms: { title: "Non-Sterile Zone: Axillae (Underarms)", text: "Non-sterile! Perspiration and friction compromise the barrier—never tuck gloved hands under your arms." },
+    below: { title: "Non-Sterile Zone: Below Waist & Entire Back", text: "Non-sterile! Anything below waist/table level or behind your line of sight is considered contaminated." },
+    cuffs: { title: "Non-Sterile Zone: Stockinette Cuffs", text: "Non-sterile! The porous cuffs collect moisture and must stay completely covered by sterile gloves." }
+  };
+  document.querySelectorAll(".gown-zone").forEach((el) => {
+    el.addEventListener("click", () => {
+      const z = GOWN_ZONES[el.dataset.zone];
+      if (!z) return;
+      const box = document.getElementById("gown-zone-info");
+      box.innerHTML = `<p class="font-fredoka font-bold text-on-surface mb-1">${z.title}</p><p>${z.text}</p>`;
+    });
+  });
+
+  const ISO_DATA = {
+    universal: {
+      title: "Universal (Standard) Precautions",
+      body: "Applied to <strong>all patients</strong>. Treat all blood and body fluids (except sweat) as potentially infectious. Use gloves, hand hygiene, and splash barriers."
+    },
+    contact: {
+      title: "Contact Precautions (MRSA, RSV, Infectious Diarrhea, Draining Wounds)",
+      body: "<strong>PPE:</strong> Gown and gloves upon room entry. Dedicate non-critical equipment (stethoscope, BP cuff) to the patient."
+    },
+    droplet: {
+      title: "Droplet Precautions (Influenza, Mumps, Pertussis)",
+      body: "Large respiratory droplets travel ~<strong>3 feet</strong>. <strong>PPE:</strong> Surgical mask upon entry; maintain spatial separation."
+    },
+    airborne: {
+      title: "Airborne Precautions (Tuberculosis, Measles, Chickenpox/Varicella)",
+      body: "<strong>Room:</strong> Negative-pressure airborne isolation room with door kept closed. <strong>PPE:</strong> Fit-tested N95/particulate respirator."
+    }
+  };
+  document.querySelectorAll(".iso-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".iso-btn").forEach((b) => {
+        b.className = "iso-btn px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs font-bold";
+      });
+      btn.className = "iso-btn px-3 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-bold";
+      const d = ISO_DATA[btn.dataset.iso];
+      document.getElementById("iso-detail").innerHTML = `<p class="font-fredoka font-bold text-primary">${d.title}</p><p class="text-on-surface-variant mt-1">${d.body}</p>`;
+    });
+  });
+
+  const PHYS_DATA = {
+    media: { title: "Autoclave (121 °C, 15 psi, 15–20 min)", body: "Pressurized saturated steam penetrates porous linens and culture media rapidly, coagulating proteins and destroying even heat-resistant endospores." },
+    serum: { title: "Membrane Filtration (0.22–0.45 µm)", body: "Heat would denature serum proteins and antibiotics. Filtration traps bacteria physically without heating (though viruses and <em>Mycoplasma</em> pass through)." },
+    glass: { title: "Hot Air Oven (160 °C for 1 hour)", body: "Steam cannot penetrate anhydrous oils/powders and dulls fine edges. Dry heat oxidizes microbes safely on dry glassware and metal." },
+    plastic: { title: "Ionizing Radiation (Gamma Rays / Electron Beams)", body: "Deep penetration sterilizes sealed, prepackaged disposable plastics (syringes, Petri dishes) without melting them, and is fully sporicidal." }
+  };
+  document.querySelectorAll(".phys-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".phys-btn").forEach((b) => {
+        b.className = "phys-btn px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs font-bold";
+      });
+      btn.className = "phys-btn px-3 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-bold";
+      const d = PHYS_DATA[btn.dataset.phys];
+      document.getElementById("phys-detail").innerHTML = `<p class="font-fredoka font-bold text-primary">${d.title}</p><p class="text-on-surface-variant text-xs mt-1">${d.body}</p>`;
+    });
+  });
+
+  const ALC_DATA = {
+    "70": {
+      cls: "p-4 rounded-xl bg-secondary-container text-on-secondary-container text-xs space-y-1",
+      title: "70% Aqueous Alcohol — Optimal Bactericidal Activity",
+      body: "Water slows evaporation and is required for <strong>hydrolytic protein denaturation</strong>. It allows alcohol to penetrate deep into the bacterial cytoplasm and coagulate intracellular proteins completely."
+    },
+    "100": {
+      cls: "p-4 rounded-xl bg-error-container text-on-error-container text-xs space-y-1",
+      title: "100% Absolute Alcohol — Less Effective Disinfectant",
+      body: "Rapidly dehydrates and coagulates surface proteins on the outer wall, forming a protective crust that blocks alcohol from entering the cell—and evaporates too quickly."
+    }
+  };
+  document.querySelectorAll(".alc-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".alc-btn").forEach((b) => {
+        b.className = "alc-btn px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs font-bold";
+      });
+      btn.className = "alc-btn px-3 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-bold";
+      const d = ALC_DATA[btn.dataset.alc];
+      const box = document.getElementById("alc-detail");
+      box.className = d.cls;
+      box.innerHTML = `<p class="font-fredoka font-bold text-sm">${d.title}</p><p>${d.body}</p>`;
+    });
+  });
+
+  /* ---- Checkpoints (4 Items covering all 4 types) ---- */
+  const CHECKPOINTS = {
+    "cp-1": {
+      type: "mcq",
+      prompt: "Which statement accurately distinguishes Medical Asepsis from Surgical Asepsis?",
+      options: [
+        "Medical asepsis eliminates all endospores, whereas surgical asepsis only reduces transient flora.",
+        "Medical asepsis reduces organism counts and spread (clean technique), whereas surgical asepsis eliminates all organisms including spores (sterile technique).",
+        "Alcohol hand sanitizer can always replace soap-and-water handwashing in both techniques, even on visibly bloody hands.",
+        "Surgical asepsis is used for oral medication administration, whereas medical asepsis is used for urinary catheterization."
+      ],
+      answer: 1,
+      optionFeedback: [
+        "Reversed: surgical asepsis (sterile technique) is the one that eliminates all organisms including spores.",
+        "Correct! Medical asepsis is clean technique (reducing spread), while surgical asepsis is sterile technique (eliminating all microbes).",
+        "Incorrect: CDC rules state alcohol sanitizers are NOT a substitute when hands are visibly soiled.",
+        "Incorrect: oral medication uses medical asepsis, whereas urinary catheterization requires surgical asepsis."
+      ]
+    },
+    "cp-2": {
+      type: "multi",
+      prompt: "Select ALL zones of a sterile surgical gown that are considered NON-STERILE once donned:",
+      options: [
+        "Front chest down to sterile field/table level",
+        "Back of the gown",
+        "Underarms (axillae)",
+        "Stockinette cuffs",
+        "Sleeves 2 inches above the elbow to the cuff"
+      ],
+      answer: [1, 2, 3],
+      feedbackCorrect: "Spot on! The back, underarms, neckline, cuffs, and anything below waist/table level are non-sterile.",
+      feedbackWrong: "Review the gown explorer: only the front chest-to-table level and sleeves (2 in above elbow to cuff) are sterile. The back, axillae, and cuffs are non-sterile."
+    },
+    "cp-3": {
+      type: "fitb",
+      prompt: "What is the standard autoclave temperature (in °C) and pressure (in psi) for 15–20 minutes of sporicidal sterilization? (Format: 121 C, 15 psi)",
+      accepted: ["121 c, 15 psi", "121°c, 15 psi", "121, 15", "121c 15psi", "121 c 15 psi"],
+      placeholder: "e.g., 121 C, 15 psi",
+      feedbackCorrect: "Correct! Saturated steam at 121 °C and 15 psi for 15–20 minutes is the gold-standard sporicidal autoclave cycle.",
+      feedbackWrong: "Not quite — the standard autoclave setting is 121 °C at 15 psi for 15–20 minutes."
+    },
+    "cp-4": {
+      type: "tf",
+      prompt: "True or False: 100% absolute alcohol is more effective at killing bacteria on surfaces than 70% aqueous alcohol.",
+      options: ["True", "False"],
+      answer: 1,
+      feedbackCorrect: "Correct (False)! 70% aqueous alcohol is superior because water slows evaporation and enables hydrolytic protein denaturation inside the cell.",
+      feedbackWrong: "Incorrect — 100% alcohol dehydrates outer proteins too fast, blocking penetration. 70% aqueous alcohol is optimal."
+    }
+  };
+
+  function renderCheckpoints() {
+    document.querySelectorAll(".checkpoint-card").forEach((card) => {
+      const id = card.dataset.cp;
+      const item = CHECKPOINTS[id];
+      if (!item) return;
+
+      const qEl = card.querySelector(".cp-question");
+      const optsEl = card.querySelector(".cp-options");
+      const btn = card.querySelector(".cp-submit");
+      const fbEl = card.querySelector(".cp-feedback");
+      const statusEl = card.querySelector(".cp-status");
+
+      qEl.textContent = item.prompt;
+      optsEl.innerHTML = "";
+
+      if (item.type === "mcq" || item.type === "tf") {
+        item.options.forEach((opt, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "cp-option w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3";
+          b.dataset.idx = idx;
+          b.innerHTML = `<span class="w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+          b.addEventListener("click", () => {
+            optsEl.querySelectorAll(".cp-option").forEach((x) => x.classList.remove("selected"));
+            b.classList.add("selected");
+          });
+          optsEl.appendChild(b);
+        });
+      } else if (item.type === "multi") {
+        item.options.forEach((opt, idx) => {
+          const label = document.createElement("label");
+          label.className = "cp-option w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 cursor-pointer";
+          label.innerHTML = `<input type="checkbox" value="${idx}" class="accent-primary w-4 h-4 shrink-0" /><span>${opt}</span>`;
+          optsEl.appendChild(label);
+        });
+      } else if (item.type === "fitb") {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = item.placeholder || "Type your answer...";
+        input.className = "cp-fitb-input w-full px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm font-semibold text-on-surface focus:outline-none focus:border-primary";
+        optsEl.appendChild(input);
+      }
+
+      // Restore saved state
+      const saved = state.checkpoints[id];
+      if (saved) {
+        statusEl.textContent = saved.correct ? "Mastered" : "Try Again";
+        statusEl.className = `cp-status text-xs font-bold ${saved.correct ? "text-secondary" : "text-error"}`;
+        if (item.type === "fitb" && saved.value) {
+          const inp = optsEl.querySelector(".cp-fitb-input");
+          if (inp) inp.value = saved.value;
+        } else if ((item.type === "mcq" || item.type === "tf") && typeof saved.selected === "number") {
+          const selBtn = optsEl.querySelector(`.cp-option[data-idx="${saved.selected}"]`);
+          selBtn?.classList.add(saved.correct ? "correct" : "incorrect");
+        } else if (item.type === "multi" && Array.isArray(saved.selected)) {
+          optsEl.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+            cb.checked = saved.selected.includes(Number(cb.value));
+          });
+        }
+        if (saved.feedback) {
+          fbEl.textContent = saved.feedback;
+          fbEl.className = `cp-feedback p-4 rounded-xl text-sm font-medium ${saved.correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container"}`;
+          fbEl.classList.remove("hidden");
+        }
+      }
+
+      btn.addEventListener("click", () => {
+        let correct = false;
+        let feedback = "";
+        let payload = {};
+
+        if (item.type === "mcq" || item.type === "tf") {
+          const selBtn = optsEl.querySelector(".cp-option.selected");
+          if (!selBtn) {
+            fbEl.textContent = "Please select an option first.";
+            fbEl.className = "cp-feedback p-4 rounded-xl text-sm font-medium bg-error-container text-on-error-container";
+            fbEl.classList.remove("hidden");
+            return;
+          }
+          const sel = Number(selBtn.dataset.idx);
+          correct = sel === item.answer;
+          optsEl.querySelectorAll(".cp-option").forEach((x) => x.classList.remove("correct", "incorrect"));
+          selBtn.classList.add(correct ? "correct" : "incorrect");
+          feedback = item.optionFeedback ? item.optionFeedback[sel] : (correct ? item.feedbackCorrect : item.feedbackWrong);
+          payload = { selected: sel, correct, feedback };
+        } else if (item.type === "multi") {
+          const checked = Array.from(optsEl.querySelectorAll('input[type="checkbox"]:checked')).map((c) => Number(c.value)).sort((a,b) => a-b);
+          if (checked.length === 0) {
+            fbEl.textContent = "Please check at least one option.";
+            fbEl.className = "cp-feedback p-4 rounded-xl text-sm font-medium bg-error-container text-on-error-container";
+            fbEl.classList.remove("hidden");
+            return;
+          }
+          const ans = [...item.answer].sort((a,b) => a-b);
+          correct = checked.length === ans.length && checked.every((v, i) => v === ans[i]);
+          feedback = correct ? item.feedbackCorrect : item.feedbackWrong;
+          payload = { selected: checked, correct, feedback };
+        } else if (item.type === "fitb") {
+          const rawVal = (optsEl.querySelector(".cp-fitb-input")?.value || "").trim();
+          if (!rawVal) {
+            fbEl.textContent = "Please type an answer first.";
+            fbEl.className = "cp-feedback p-4 rounded-xl text-sm font-medium bg-error-container text-on-error-container";
+            fbEl.classList.remove("hidden");
+            return;
+          }
+          const norm = rawVal.toLowerCase().replace(/\s+/g, " ");
+          correct = item.accepted.includes(norm);
+          feedback = correct ? item.feedbackCorrect : item.feedbackWrong;
+          payload = { value: rawVal, correct, feedback };
+        }
+
+        state.checkpoints[id] = payload;
+        statusEl.textContent = correct ? "Mastered" : "Try Again";
+        statusEl.className = `cp-status text-xs font-bold ${correct ? "text-secondary" : "text-error"}`;
+        fbEl.textContent = feedback;
+        fbEl.className = `cp-feedback p-4 rounded-xl text-sm font-medium ${correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container"}`;
+        fbEl.classList.remove("hidden");
+        saveState();
+      });
+    });
+  }
+
+  /* ---- Final Review (10 Items) ---- */
+  const FINAL_REVIEW = [
+    {
+      id: "fr-1",
+      type: "mcq",
+      prompt: "1. Which pathogen is a leading cause of catheter-associated healthcare-associated urinary tract infections (HAIs)?",
+      options: ["Escherichia coli", "Corynebacterium diphtheriae", "Lactobacillus acidophilus", "Streptococcus mutans"],
+      answer: 0,
+      optionFeedback: [
+        "Correct! Escherichia coli is the most frequent cause of nosocomial UTIs, especially with indwelling urinary catheters.",
+        "Incorrect — C. diphtheriae causes respiratory diphtheria, not routine catheter UTIs.",
+        "Incorrect — Lactobacillus is beneficial normal vaginal/GI flora.",
+        "Incorrect — S. mutans is associated with dental caries."
+      ]
+    },
+    {
+      id: "fr-2",
+      type: "tf",
+      prompt: "2. True or False: Under CDC handwashing guidelines, alcohol-based hand rubs are an acceptable substitute when hands are visibly soiled with blood or dirt.",
+      options: ["True", "False"],
+      answer: 1,
+      feedbackCorrect: "Correct (False)! Visibly soiled hands require soap and running water (>=15 s friction + 10 s rinse).",
+      feedbackWrong: "Incorrect — organic soil blocks alcohol penetration; soap and water are mandatory for visibly soiled hands."
+    },
+    {
+      id: "fr-3",
+      type: "mcq",
+      prompt: "3. A patient is admitted with active pulmonary tuberculosis (TB). Which isolation setup and PPE are required?",
+      options: [
+        "Contact precautions with gown and gloves only",
+        "Droplet precautions with surgical mask within 3 feet",
+        "Airborne precautions in a negative-pressure room with closed door and N95 respirator",
+        "No isolation needed beyond universal precautions"
+      ],
+      answer: 2,
+      optionFeedback: [
+        "Incorrect — TB spreads via tiny airborne droplet nuclei, not solely surface contact.",
+        "Incorrect — surgical masks do not seal tightly enough for airborne droplet nuclei.",
+        "Correct! TB, measles, and varicella require negative-pressure rooms, closed doors, and fit-tested respirators (N95).",
+        "Incorrect — active TB poses high airborne transmission risk."
+      ]
+    },
+    {
+      id: "fr-4",
+      type: "fitb",
+      prompt: "4. What is the process of fractional sterilization at 100 °C for 30–90 minutes on 3 consecutive days (used for TCBS or selenite media) called?",
+      accepted: ["tyndallization", "fractional sterilization"],
+      hint: "Named after John Tyndall (starts with T).",
+      feedbackCorrect: "Correct! Tyndallization uses 3 daily steaming cycles with incubation intervals so spores germinate and are killed.",
+      feedbackWrong: "Incorrect — the correct term is Tyndallization (fractional sterilization)."
+    },
+    {
+      id: "fr-5",
+      type: "mcq",
+      prompt: "5. Which microbial agents are NOT removed by standard 0.22–0.45 µm membrane filtration?",
+      options: [
+        "Staphylococcus aureus and Escherichia coli",
+        "Viruses, Mycoplasma, Rickettsia, and Chlamydia",
+        "Candida albicans yeast cells",
+        "Bacillus endospores"
+      ],
+      answer: 1,
+      optionFeedback: [
+        "Incorrect — typical bacteria (0.5–5 µm) are trapped by 0.22 µm filters.",
+        "Correct! Viruses and wall-less/tiny intracellular bacteria (Mycoplasma, Rickettsia, Chlamydia) pass through 0.22–0.45 µm pores.",
+        "Incorrect — yeasts are much larger than bacteria and are easily filtered out.",
+        "Incorrect — bacterial endospores are trapped by 0.22 µm membrane filters."
+      ]
+    },
+    {
+      id: "fr-6",
+      type: "multi",
+      prompt: "6. Select ALL methods below that are SPORICIDAL (capable of destroying bacterial endospores):",
+      options: [
+        "Autoclave (121 °C, 15 psi, 15–20 min)",
+        "2% alkaline glutaraldehyde cold sterilant",
+        "Boiling at 100 °C for 10 minutes",
+        "Ionizing gamma radiation",
+        "UV light at 260 nm"
+      ],
+      answer: [0, 1, 3],
+      feedbackCorrect: "Excellent! Autoclaving, glutaraldehyde, and gamma radiation are sporicidal; boiling and UV light are not.",
+      feedbackWrong: "Check again: boiling (100 °C) and UV light (260 nm) do NOT reliably kill endospores. Autoclave, glutaraldehyde, and gamma radiation do."
+    },
+    {
+      id: "fr-7",
+      type: "mcq",
+      prompt: "7. How does non-ionizing UV radiation (optimal at 260 nm) damage microorganisms?",
+      options: [
+        "It oxidizes sulfhydryl (-SH) groups on enzymes",
+        "It induces thymine dimers in microbial DNA",
+        "It dissolves phospholipid bilayers like a detergent",
+        "It generates deep-penetrating gamma free radicals"
+      ],
+      answer: 1,
+      optionFeedback: [
+        "Incorrect — heavy metals oxidize -SH groups.",
+        "Correct! 260 nm UV light causes adjacent thymine bases to dimerize, blocking DNA replication and transcription.",
+        "Incorrect — surfactants and alcohols disrupt lipid membranes.",
+        "Incorrect — ionizing radiation (gamma/electron beams) creates deep-penetrating free radicals."
+      ]
+    },
+    {
+      id: "fr-8",
+      type: "fitb",
+      prompt: "8. Which chemical group do heavy metals (mercury, silver) bind and oxidize on microbial enzymes? (Write the 3-character symbol, e.g., -OH)",
+      accepted: ["-sh", "sh", "sulfhydryl"],
+      hint: "Sulfhydryl group symbol: -S_",
+      feedbackCorrect: "Correct! Heavy metals bind sulfhydryl (-SH) groups, denaturing essential microbial enzymes.",
+      feedbackWrong: "Incorrect — heavy metals target sulfhydryl (-SH) groups."
+    },
+    {
+      id: "fr-9",
+      type: "mcq",
+      prompt: "9. Which alkylating gas (mixed with CO2) sterilizes heat-sensitive heart-lung machines and dental equipment, though it is mutagenic and carcinogenic?",
+      options: ["Ethylene oxide (EtO)", "Benzalkonium chloride", "Povidone-iodine", "Isopropyl alcohol"],
+      answer: 0,
+      optionFeedback: [
+        "Correct! Ethylene oxide (EtO) is a sporicidal gaseous cold sterilant mixed with CO2 to reduce explosiveness.",
+        "Incorrect — benzalkonium chloride is a cationic quaternary ammonium surfactant.",
+        "Incorrect — povidone-iodine is an iodophor halogen antiseptic.",
+        "Incorrect — isopropyl alcohol is a liquid non-sporicidal disinfectant."
+      ]
+    },
+    {
+      id: "fr-10",
+      type: "tf",
+      prompt: "10. True or False: Freezing and lyophilization (freeze-drying) are reliable sterilization methods that kill all bacteria in a sample.",
+      options: ["True", "False"],
+      answer: 1,
+      feedbackCorrect: "Correct (False)! Freezing and lyophilization preserve microorganisms for storage rather than sterilizing them.",
+      feedbackWrong: "Incorrect — cold and freeze-drying preserve microbes; they do not sterilize."
+    }
+  ];
+
+  function renderFinalReview() {
+    const container = document.getElementById("fr-container");
+    container.innerHTML = "";
+
+    FINAL_REVIEW.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "fr-question-card p-5 rounded-2xl bg-surface-container-low border border-outline-variant space-y-3";
+      card.dataset.fr = item.id;
+
+      const header = document.createElement("div");
+      header.className = "flex items-start justify-between gap-2";
+      header.innerHTML = `<p class="font-fredoka font-bold text-base text-on-surface">${item.prompt}</p><span class="fr-badge text-xs font-bold shrink-0 text-on-surface-variant">Unanswered</span>`;
+      card.appendChild(header);
+
+      const optsEl = document.createElement("div");
+      optsEl.className = "space-y-2";
+
+      if (item.type === "mcq" || item.type === "tf") {
+        item.options.forEach((opt, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "fr-option w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3";
+          b.dataset.idx = idx;
+          b.innerHTML = `<span class="w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+          b.addEventListener("click", () => {
+            optsEl.querySelectorAll(".fr-option").forEach((x) => x.classList.remove("selected"));
+            b.classList.add("selected");
+          });
+          optsEl.appendChild(b);
+        });
+      } else if (item.type === "multi") {
+        item.options.forEach((opt, idx) => {
+          const label = document.createElement("label");
+          label.className = "fr-option w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 cursor-pointer";
+          label.innerHTML = `<input type="checkbox" value="${idx}" class="accent-primary w-4 h-4 shrink-0" /><span>${opt}</span>`;
+          optsEl.appendChild(label);
+        });
+      } else if (item.type === "fitb") {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = "Type your answer...";
+        input.className = "fr-fitb-input w-full px-4 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm font-semibold text-on-surface focus:outline-none focus:border-primary";
+        optsEl.appendChild(input);
+        if (item.hint) {
+          const hintWrap = document.createElement("div");
+          hintWrap.className = "fr-fitb-hint text-xs text-on-surface-variant";
+          hintWrap.innerHTML = `<button type="button" class="underline font-semibold text-primary">Show hint</button> <span class="fr-fitb-hint-text hidden">${item.hint}</span>`;
+          hintWrap.querySelector("button").addEventListener("click", () => {
+            hintWrap.querySelector(".fr-fitb-hint-text").classList.remove("hidden");
+          });
+          optsEl.appendChild(hintWrap);
+        }
+      }
+
+      card.appendChild(optsEl);
+
+      const actions = document.createElement("div");
+      actions.className = "flex items-center gap-3";
+      const submitBtn = document.createElement("button");
+      submitBtn.type = "button";
+      submitBtn.className = "px-4 py-2 rounded-xl bg-primary text-on-primary font-bold text-xs hover:opacity-90 transition-opacity";
+      submitBtn.textContent = "Check Answer";
+      actions.appendChild(submitBtn);
+      card.appendChild(actions);
+
+      const fbEl = document.createElement("div");
+      fbEl.className = "fr-feedback hidden p-3.5 rounded-xl text-xs font-medium";
+      card.appendChild(fbEl);
+
+      const badge = header.querySelector(".fr-badge");
+
+      // Restore saved state
+      const saved = state.finalReview[item.id];
+      if (saved) {
+        badge.textContent = saved.correct ? "Correct" : "Incorrect";
+        badge.className = `fr-badge text-xs font-bold shrink-0 ${saved.correct ? "text-secondary" : "text-error"}`;
+        if (item.type === "fitb" && saved.value) {
+          const inp = optsEl.querySelector(".fr-fitb-input");
+          if (inp) inp.value = saved.value;
+        } else if ((item.type === "mcq" || item.type === "tf") && typeof saved.selected === "number") {
+          optsEl.querySelector(`.fr-option[data-idx="${saved.selected}"]`)?.classList.add(saved.correct ? "correct" : "incorrect");
+        } else if (item.type === "multi" && Array.isArray(saved.selected)) {
+          optsEl.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+            cb.checked = saved.selected.includes(Number(cb.value));
+          });
+        }
+        if (saved.feedback) {
+          fbEl.textContent = saved.feedback;
+          fbEl.className = `fr-feedback p-3.5 rounded-xl text-xs font-medium ${saved.correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container"}`;
+          fbEl.classList.remove("hidden");
+        }
+      }
+
+      submitBtn.addEventListener("click", () => {
+        let correct = false;
+        let feedback = "";
+        let payload = {};
+
+        if (item.type === "mcq" || item.type === "tf") {
+          const selBtn = optsEl.querySelector(".fr-option.selected");
+          if (!selBtn) {
+            fbEl.textContent = "Please select an option first.";
+            fbEl.className = "fr-feedback p-3.5 rounded-xl text-xs font-medium bg-error-container text-on-error-container";
+            fbEl.classList.remove("hidden");
+            return;
+          }
+          const sel = Number(selBtn.dataset.idx);
+          correct = sel === item.answer;
+          optsEl.querySelectorAll(".fr-option").forEach((x) => x.classList.remove("correct", "incorrect"));
+          selBtn.classList.add(correct ? "correct" : "incorrect");
+          feedback = item.optionFeedback ? item.optionFeedback[sel] : (correct ? item.feedbackCorrect : item.feedbackWrong);
+          payload = { selected: sel, correct, feedback };
+        } else if (item.type === "multi") {
+          const checked = Array.from(optsEl.querySelectorAll('input[type="checkbox"]:checked')).map((c) => Number(c.value)).sort((a,b) => a-b);
+          if (checked.length === 0) {
+            fbEl.textContent = "Please select at least one option.";
+            fbEl.className = "fr-feedback p-3.5 rounded-xl text-xs font-medium bg-error-container text-on-error-container";
+            fbEl.classList.remove("hidden");
+            return;
+          }
+          const ans = [...item.answer].sort((a,b) => a-b);
+          correct = checked.length === ans.length && checked.every((v, i) => v === ans[i]);
+          feedback = correct ? item.feedbackCorrect : item.feedbackWrong;
+          payload = { selected: checked, correct, feedback };
+        } else if (item.type === "fitb") {
+          const rawVal = (optsEl.querySelector(".fr-fitb-input")?.value || "").trim();
+          if (!rawVal) {
+            fbEl.textContent = "Please type an answer first.";
+            fbEl.className = "fr-feedback p-3.5 rounded-xl text-xs font-medium bg-error-container text-on-error-container";
+            fbEl.classList.remove("hidden");
+            return;
+          }
+          const norm = rawVal.toLowerCase().replace(/\s+/g, " ");
+          correct = item.accepted.includes(norm);
+          feedback = correct ? item.feedbackCorrect : item.feedbackWrong;
+          payload = { value: rawVal, correct, feedback };
+        }
+
+        state.finalReview[item.id] = payload;
+        badge.textContent = correct ? "Correct" : "Incorrect";
+        badge.className = `fr-badge text-xs font-bold shrink-0 ${correct ? "text-secondary" : "text-error"}`;
+        fbEl.textContent = feedback;
+        fbEl.className = `fr-feedback p-3.5 rounded-xl text-xs font-medium ${correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container"}`;
+        fbEl.classList.remove("hidden");
+        saveState();
+      });
+
+      container.appendChild(card);
+    });
+  }
+
+  /* ---- Progress & Yarn-Ball UI ---- */
+  function updateProgressUI() {
+    const cpTotal = Object.keys(CHECKPOINTS).length;
+    const cpDone = Object.values(state.checkpoints).filter((c) => c && c.correct).length;
+    const frTotal = FINAL_REVIEW.length;
+    const frDone = Object.values(state.finalReview).filter((f) => f && f.correct).length;
+    const pct = Math.round(((cpDone + frDone) / (cpTotal + frTotal)) * 100);
+
+    ["top", "rail"].forEach((k) => {
+      const fill = document.getElementById(`yarn-fill-${k}`);
+      const cat = document.getElementById(`yarn-cat-${k}`);
+      const lbl = document.getElementById(`progress-label-${k}`);
+      if (fill) fill.style.width = `${pct}%`;
+      if (cat) cat.style.left = `${pct}%`;
+      if (lbl) lbl.textContent = `${pct}%`;
+    });
+
+    const railMeta = document.getElementById("rail-mastery-text");
+    if (railMeta) railMeta.textContent = `${cpDone} / ${cpTotal} checkpoints · ${frDone} / ${frTotal} review`;
+
+    const frScore = document.getElementById("fr-score-display");
+    if (frScore) frScore.textContent = `${frDone} / ${frTotal}`;
+  }
+
+  /* ---- Reset Handlers ---- */
+  document.getElementById("reset-progress-btn")?.addEventListener("click", () => {
+    state = structuredClone(DEFAULT_STATE);
+    saveState();
+    renderCheckpoints();
+    renderFinalReview();
+  });
+  document.getElementById("fr-reset-btn")?.addEventListener("click", () => {
+    state.finalReview = {};
+    saveState();
+    renderFinalReview();
+  });
+
+  renderCheckpoints();
+  renderFinalReview();
+  updateProgressUI();
+})();
+</script>
+</body>
+</html>
