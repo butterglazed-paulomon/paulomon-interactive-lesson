@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Microscope · MIC101L · quizMeow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<link
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+  rel="stylesheet"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "var(--primary)",
+          "on-primary": "var(--on-primary)",
+          "primary-container": "var(--primary-container)",
+          "on-primary-container": "var(--on-primary-container)",
+          "primary-fixed": "var(--primary-fixed)",
+          "primary-fixed-dim": "var(--primary-fixed-dim)",
+          secondary: "var(--secondary)",
+          "on-secondary": "var(--on-secondary)",
+          "secondary-container": "var(--secondary-container)",
+          "on-secondary-container": "var(--on-secondary-container)",
+          "secondary-fixed": "var(--secondary-fixed)",
+          tertiary: "var(--tertiary)",
+          "on-tertiary": "var(--on-tertiary)",
+          "tertiary-container": "var(--tertiary-container)",
+          "on-tertiary-container": "var(--on-tertiary-container)",
+          "tertiary-fixed": "var(--tertiary-fixed)",
+          surface: "var(--surface)",
+          "surface-dim": "var(--surface-dim)",
+          "surface-bright": "var(--surface-bright)",
+          "surface-variant": "var(--surface-variant)",
+          "surface-container": "var(--surface-container)",
+          "surface-container-low": "var(--surface-container-low)",
+          "surface-container-lowest": "var(--surface-container-lowest)",
+          "surface-container-high": "var(--surface-container-high)",
+          "surface-container-highest": "var(--surface-container-highest)",
+          "on-surface": "var(--on-surface)",
+          "on-surface-variant": "var(--on-surface-variant)",
+          "on-background": "var(--on-background)",
+          outline: "var(--outline)",
+          "outline-variant": "var(--outline-variant)",
+          "inverse-surface": "var(--inverse-surface)",
+          "inverse-on-surface": "var(--inverse-on-surface)",
+          error: "var(--error)",
+          "on-error": "var(--on-error)",
+          "error-container": "var(--error-container)",
+          "on-error-container": "var(--on-error-container)",
+        },
+        fontFamily: {
+          quicksand: ["Quicksand", "sans-serif"],
+          fredoka: ["Fredoka", "sans-serif"],
+        },
+      }
+    }
+  };
+</script>
+<style>
+/* ==== Feline Academic Theme CSS (All 11 Palettes) ==== */
+:root,
+[data-theme="light"] {
+  --primary: #944a00;
+  --on-primary: #ffffff;
+  --primary-container: #f48c36;
+  --on-primary-container: #602e00;
+  --primary-fixed: #ffdcc5;
+  --primary-fixed-dim: #ffb784;
+  --secondary: #196b50;
+  --on-secondary: #ffffff;
+  --secondary-container: #a2efcd;
+  --on-secondary-container: #1f6f54;
+  --secondary-fixed: #a5f2d0;
+  --tertiary: #755a2c;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #c3a16d;
+  --on-tertiary-container: #4f380d;
+  --tertiary-fixed: #ffdead;
+  --surface: #fcf9f4;
+  --surface-dim: #dcdad5;
+  --surface-bright: #fcf9f4;
+  --surface-variant: #e5e2dd;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3ee;
+  --surface-container: #f0ede9;
+  --surface-container-high: #ebe8e3;
+  --surface-container-highest: #e5e2dd;
+  --on-surface: #1c1c19;
+  --on-surface-variant: #554337;
+  --on-background: #1c1c19;
+  --outline: #887365;
+  --outline-variant: #dbc1b2;
+  --inverse-surface: #31302d;
+  --inverse-on-surface: #f3f0eb;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --font-quicksand: 'Quicksand', sans-serif;
+  --font-fredoka: 'Fredoka', sans-serif;
+}
+
+.dark,
+[data-theme="dark"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #713700;
+  --on-primary-container: #ffdcc5;
+  --secondary: #a2efcd;
+  --on-secondary: #003826;
+  --secondary-container: #196b50;
+  --on-secondary-container: #a2efcd;
+  --tertiary: #e5c18a;
+  --on-tertiary: #3b2705;
+  --tertiary-container: #5c4318;
+  --on-tertiary-container: #ffdead;
+  --surface: #1a1a1a;
+  --surface-dim: #141413;
+  --surface-bright: #31302d;
+  --surface-variant: #31302d;
+  --surface-container-lowest: #242424;
+  --surface-container-low: #1c1c19;
+  --surface-container: #21201e;
+  --surface-container-high: #2b2a28;
+  --surface-container-highest: #3a3835;
+  --on-surface: #f3f0eb;
+  --on-surface-variant: #dcdad5;
+  --on-background: #f3f0eb;
+  --outline: #887365;
+  --outline-variant: #554337;
+  --inverse-surface: #f3f0eb;
+  --inverse-on-surface: #1c1c19;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="matcha"] {
+  --primary: #2d6a4f;
+  --on-primary: #ffffff;
+  --primary-container: #95d5b2;
+  --on-primary-container: #1b4332;
+  --secondary: #52796f;
+  --on-secondary: #ffffff;
+  --secondary-container: #cce3d9;
+  --on-secondary-container: #2f4a44;
+  --tertiary: #7d9d76;
+  --tertiary-container: #c1ddb8;
+  --on-tertiary-container: #2c4428;
+  --surface: #f0f4ed;
+  --surface-dim: #d4d8d2;
+  --surface-bright: #f0f4ed;
+  --surface-variant: #d8e0d5;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eaf0e7;
+  --surface-container: #e4ebe1;
+  --surface-container-high: #dee5db;
+  --surface-container-highest: #d8e0d5;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #3d5c45;
+  --on-background: #1a2b1e;
+  --outline: #5a7a62;
+  --outline-variant: #b8d4c0;
+  --inverse-surface: #2f3e34;
+  --inverse-on-surface: #e8f0eb;
+}
+
+[data-theme="strawberry"] {
+  --primary: #c9184a;
+  --on-primary: #ffffff;
+  --primary-container: #ff8fa3;
+  --on-primary-container: #80002a;
+  --secondary: #b5464f;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffdce0;
+  --on-secondary-container: #7c2d35;
+  --tertiary: #d47d8a;
+  --tertiary-container: #ffd8de;
+  --on-tertiary-container: #8f3944;
+  --surface: #fff8f8;
+  --surface-dim: #e8d8da;
+  --surface-bright: #fff8f8;
+  --surface-variant: #fbe0e3;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fef2f3;
+  --surface-container: #fdeced;
+  --surface-container-high: #fce6e8;
+  --surface-container-highest: #fbe0e3;
+  --on-surface: #2b0a12;
+  --on-surface-variant: #7a3a42;
+  --on-background: #2b0a12;
+  --outline: #a06070;
+  --outline-variant: #f0c8d0;
+  --inverse-surface: #4a1a22;
+  --inverse-on-surface: #fce8ec;
+}
+
+[data-theme="pure-black"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #4a2800;
+  --on-primary-container: #ffdcc5;
+  --secondary: #86d5b2;
+  --on-secondary: #003826;
+  --secondary-container: #003d28;
+  --on-secondary-container: #86d5b2;
+  --tertiary: #d4b580;
+  --on-tertiary: #3b2705;
+  --tertiary-container: #3a2a08;
+  --on-tertiary-container: #d4b580;
+  --surface: #000000;
+  --surface-dim: #000000;
+  --surface-bright: #1a1a1a;
+  --surface-variant: #1c1c1c;
+  --surface-container-lowest: #0a0a0a;
+  --surface-container-low: #0e0e0e;
+  --surface-container: #141414;
+  --surface-container-high: #1b1b1b;
+  --surface-container-highest: #262626;
+  --on-surface: #eeeeee;
+  --on-surface-variant: #b4b4b4;
+  --on-background: #eeeeee;
+  --outline: #555555;
+  --outline-variant: #333333;
+  --inverse-surface: #eeeeee;
+  --inverse-on-surface: #111111;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="chocolate"] {
+  --primary: #e8a87c;
+  --on-primary: #2e1505;
+  --primary-container: #6b3818;
+  --on-primary-container: #ffddc5;
+  --secondary: #d4a882;
+  --on-secondary: #2b1808;
+  --secondary-container: #4a2c10;
+  --on-secondary-container: #f0d0b0;
+  --tertiary: #c8b090;
+  --on-tertiary: #2b1808;
+  --tertiary-container: #3a2808;
+  --on-tertiary-container: #e8d0a8;
+  --surface: #1c1008;
+  --surface-dim: #120a04;
+  --surface-bright: #2e1c10;
+  --surface-variant: #342014;
+  --surface-container-lowest: #150c06;
+  --surface-container-low: #1a1008;
+  --surface-container: #20140a;
+  --surface-container-high: #2a1a0e;
+  --surface-container-highest: #342014;
+  --on-surface: #f0dcc8;
+  --on-surface-variant: #c8a882;
+  --on-background: #f0dcc8;
+  --outline: #8a6848;
+  --outline-variant: #5a3c24;
+  --inverse-surface: #f0dcc8;
+  --inverse-on-surface: #1c1008;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #5a1c14;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="vanilla-strawberry"] {
+  --primary: #e05478;
+  --on-primary: #ffffff;
+  --primary-container: #ffdce6;
+  --on-primary-container: #8c1c40;
+  --secondary: #d4809c;
+  --secondary-container: #fff0f4;
+  --on-secondary-container: #7a2c48;
+  --tertiary: #e8b4c4;
+  --tertiary-container: #fff0f4;
+  --on-tertiary-container: #6a3048;
+  --surface: #fffaf0;
+  --surface-dim: #e8dcd4;
+  --surface-bright: #fffaf0;
+  --surface-variant: #ffe8d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff8f0;
+  --surface-container: #fff4e8;
+  --surface-container-high: #ffeede;
+  --surface-container-highest: #ffe8d4;
+  --on-surface: #2c1018;
+  --on-surface-variant: #7c3850;
+  --on-background: #2c1018;
+  --outline: #b06080;
+  --outline-variant: #f0ccd8;
+  --inverse-surface: #4a2030;
+  --inverse-on-surface: #ffe8f0;
+}
+
+[data-theme="butterscotch-cream"] {
+  --primary: #c07800;
+  --on-primary: #ffffff;
+  --primary-container: #ffd080;
+  --on-primary-container: #5a3800;
+  --secondary: #8c6820;
+  --secondary-container: #ffe8a0;
+  --on-secondary-container: #4a3800;
+  --tertiary: #a0885c;
+  --tertiary-container: #f8e0b8;
+  --on-tertiary-container: #483008;
+  --surface: #fffdf0;
+  --surface-dim: #e8e4d0;
+  --surface-bright: #fffdf0;
+  --surface-variant: #f4ecc8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fefaec;
+  --surface-container: #fcf6e0;
+  --surface-container-high: #f8f0d4;
+  --surface-container-highest: #f4ecc8;
+  --on-surface: #281c00;
+  --on-surface-variant: #6a4c18;
+  --on-background: #281c00;
+  --outline: #9a7a38;
+  --outline-variant: #e8d0a0;
+  --inverse-surface: #3c2c08;
+  --inverse-on-surface: #fcf4d8;
+}
+
+[data-theme="matcha-strawberry"] {
+  --primary: #2d6a4f;
+  --on-primary: #ffffff;
+  --primary-container: #a8d5b5;
+  --on-primary-container: #1b4332;
+  --secondary: #c9184a;
+  --secondary-container: #ffd6e0;
+  --on-secondary-container: #80002a;
+  --tertiary: #9b6e50;
+  --tertiary-container: #f0d0b8;
+  --on-tertiary-container: #4a2c10;
+  --surface: #f6fbf0;
+  --surface-dim: #d4dcd0;
+  --surface-bright: #f6fbf0;
+  --surface-variant: #d6e0d0;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eef7e8;
+  --surface-container: #e6f0e0;
+  --surface-container-high: #dee8d8;
+  --surface-container-highest: #d6e0d0;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #4a6050;
+  --on-background: #1a2b1e;
+  --outline: #6a9070;
+  --outline-variant: #b8d8c0;
+  --inverse-surface: #2c3e30;
+  --inverse-on-surface: #e8f4ec;
+}
+
+[data-theme="toffee"] {
+  --primary: #8b5e3c;
+  --on-primary: #ffffff;
+  --primary-container: #e8c4a0;
+  --on-primary-container: #4a2c10;
+  --secondary: #a07848;
+  --secondary-container: #f0dcc0;
+  --on-secondary-container: #5a3c18;
+  --tertiary: #b89060;
+  --tertiary-container: #f8e8d0;
+  --on-tertiary-container: #5c3c18;
+  --surface: #fdf6ee;
+  --surface-dim: #e0d4c8;
+  --surface-bright: #fdf6ee;
+  --surface-variant: #e4d4bc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8f0e4;
+  --surface-container: #f2e8d8;
+  --surface-container-high: #ece0cc;
+  --surface-container-highest: #e4d4bc;
+  --on-surface: #2a1808;
+  --on-surface-variant: #7a5030;
+  --on-background: #2a1808;
+  --outline: #a07850;
+  --outline-variant: #e8d0b0;
+  --inverse-surface: #3c2410;
+  --inverse-on-surface: #fdf0e0;
+}
+
+[data-theme="orange-cream"] {
+  --primary: #d45a00;
+  --on-primary: #ffffff;
+  --primary-container: #ffb87a;
+  --on-primary-container: #6a2c00;
+  --secondary: #c87040;
+  --secondary-container: #ffeacc;
+  --on-secondary-container: #5c3018;
+  --tertiary: #d49060;
+  --tertiary-container: #ffe8d8;
+  --on-tertiary-container: #5a2c10;
+  --surface: #fff8f4;
+  --surface-dim: #e8dcd5;
+  --surface-bright: #fff8f4;
+  --surface-variant: #ffe4d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff4ec;
+  --surface-container: #fff0e4;
+  --surface-container-high: #ffeadc;
+  --surface-container-highest: #ffe4d4;
+  --on-surface: #2a1400;
+  --on-surface-variant: #6e3820;
+  --on-background: #2a1400;
+  --outline: #a06040;
+  --outline-variant: #f0d0b8;
+  --inverse-surface: #402008;
+  --inverse-on-surface: #fff0e8;
+}
+
+/* ==== Feline Academic Motifs & Component Styles ==== */
+html { scroll-behavior: smooth; }
+body { background-color: var(--surface); color: var(--on-surface); min-height: 100vh; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.material-symbols-fill,
+.material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+
+.paw-pattern {
+  background-color: #fdf1da;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.22'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.dark .paw-pattern,
+[data-theme="dark"] .paw-pattern,
+[data-theme="pure-black"] .paw-pattern,
+[data-theme="chocolate"] .paw-pattern {
+  background-color: #1f1a16;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.14'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.paw-pattern-subtle {
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23887365' fill-opacity='0.07'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.1)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.1)'/%3E%3C/svg%3E");
+}
+
+/* Orientation-responsive lesson navigation */
+.qm-top-nav { display: block; }
+.qm-side-nav { display: none; }
+.qm-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (orientation: landscape) and (min-width: 768px) {
+  .qm-top-nav { display: none !important; }
+  .qm-side-nav { display: block !important; max-height: calc(100vh - 6.5rem); overflow-y: auto; }
+  .qm-shell { grid-template-columns: clamp(210px, 22vw, 260px) minmax(0, 1fr); }
+}
+@media (orientation: portrait), (max-width: 767px) {
+  .qm-top-nav { display: block !important; }
+  .qm-side-nav { display: none !important; }
+  .qm-shell { grid-template-columns: minmax(0, 1fr); }
+}
+
+.squish-btn { transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.18s ease; cursor: pointer; }
+.squish-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.squish-btn:active:not(:disabled) { transform: scale(0.96); }
+.squish-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.answer-chip-shadow { box-shadow: 0 3px 0 0 var(--outline-variant); transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease; }
+.answer-chip-shadow:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--primary); }
+.answer-chip-shadow:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 0 var(--outline-variant); }
+
+.matte-glass {
+  background-color: color-mix(in srgb, var(--surface-container-lowest) 52%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+.toc-item { color: var(--on-surface-variant); transition: background-color 0.15s ease, color 0.15s ease; }
+#side-toc .toc-item { display: block; line-height: 1.35; }
+#mobile-toc .toc-item { white-space: nowrap; flex-shrink: 0; }
+.toc-item:hover { background: var(--surface-container); color: var(--on-surface); }
+.toc-item.toc-cp { font-size: 0.78rem; color: var(--primary); }
+.toc-item.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
+
+/* Preset D: Guided Pathway Timeline */
+.lesson-card {
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--surface-variant);
+  border-radius: 1.75rem;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem 1.5rem 2rem;
+  scroll-margin-top: 8.5rem;
+}
+@media (min-width: 768px) { .lesson-card { padding: 2rem 2.25rem 2.25rem; } }
+.pathway-spine {
+  border-left: 4px solid var(--primary-container);
+  padding-left: 1.25rem;
+  margin-left: 0.75rem;
+}
+.station-card {
+  position: relative;
+  background-color: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.35rem;
+  padding: 1.15rem 1.25rem;
+  margin-top: 1.15rem;
+}
+.station-badge {
+  position: absolute;
+  left: -2.25rem;
+  top: 1rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+}
+
+.sec-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+.sec-num {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  border-radius: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  min-width: 3rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+.sec-title { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.65rem; line-height: 1.2; color: var(--on-surface); }
+.sub-title { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.125rem; color: var(--on-surface); margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.bullets { list-style: disc; padding-left: 1.35rem; color: var(--on-surface-variant); line-height: 1.75; }
+.bullets li { margin-bottom: 0.35rem; }
+
+.callout { display: flex; gap: 0.75rem; background-color: var(--surface-container); border-radius: 1.15rem; padding: 1rem 1.15rem; margin-top: 1.15rem; border: 1px solid var(--outline-variant); }
+.callout-key { border-left: 4px solid var(--primary); }
+.callout-pitfall { border-left: 4px solid var(--error); }
+.callout-memo { border-left: 4px solid var(--secondary); }
+.callout .material-symbols-outlined { font-size: 1.45rem; flex-shrink: 0; margin-top: 0.1rem; }
+.callout-key .material-symbols-outlined { color: var(--primary); }
+.callout-pitfall .material-symbols-outlined { color: var(--error); }
+.callout-memo .material-symbols-outlined { color: var(--secondary); }
+.callout-title { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; color: var(--on-surface); }
+.callout p { color: var(--on-surface-variant); margin: 0; font-size: 0.92rem; line-height: 1.6; }
+
+.drawer { background: var(--surface-container); border: 1.5px solid var(--tertiary-container); border-radius: 1.25rem; overflow: hidden; }
+.drawer summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  padding: 0.9rem 1.15rem;
+  background: color-mix(in srgb, var(--tertiary-container) 45%, var(--surface-container));
+  color: var(--on-surface);
+  list-style: none;
+}
+.drawer summary::-webkit-details-marker { display: none; }
+.drawer summary::after { content: "expand_more"; font-family: "Material Symbols Outlined"; margin-left: auto; transition: transform 0.2s; }
+.drawer[open] summary::after { transform: rotate(180deg); }
+.drawer-body { padding: 0.9rem 1.15rem 1.15rem; color: var(--on-surface-variant); font-size: 0.92rem; line-height: 1.65; }
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.meta-chip .material-symbols-outlined { color: var(--primary); }
+
+.widget { background: var(--surface-container); border-radius: 1.35rem; padding: 1.25rem; border: 1px solid var(--outline-variant); }
+.widget-title { font-family: "Fredoka", sans-serif; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; color: var(--on-surface); }
+.seg-btn {
+  background: transparent;
+  border: none;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.seg-btn.bg-primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16); }
+
+/* Slide figures */
+.slide-fig { background: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius: 1.25rem; padding: 0.75rem; overflow: hidden; }
+.slide-fig-plate { background: #ffffff; border-radius: 0.85rem; padding: 0.5rem; display: flex; align-items: center; justify-content: center; cursor: zoom-in; position: relative; overflow: hidden; }
+.slide-fig-plate img { max-width: 100%; height: auto; border-radius: 0.45rem; transition: transform 0.2s ease; }
+.slide-fig-plate:hover img { transform: scale(1.015); }
+.slide-fig figcaption { font-size: 0.78rem; color: var(--on-surface-variant); margin-top: 0.6rem; padding: 0 0.25rem; line-height: 1.45; }
+
+.qm-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.qm-table th, .qm-table td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
+.qm-table th { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--on-surface); background: var(--surface-container); }
+.qm-table tbody tr:hover td { background: var(--surface-container-low); }
+
+/* Microscope SVG Theme Palettes */
+:root {
+  --scope-frame: #6b6158;
+  --scope-frame-stroke: #3d352f;
+  --scope-metal: #b5bcc7;
+  --scope-metal-stroke: #586270;
+  --scope-brass: #d4a64a;
+  --scope-brass-stroke: #7a5812;
+  --scope-optic: #7ac6e8;
+  --scope-optic-stroke: #246887;
+  --scope-beam: #f48c36;
+  --scope-oil: #ffd166;
+  --scope-glass: #e3f3fb;
+  --scope-glass-stroke: #3f6f8a;
+  --scope-lbl-bg: rgba(255, 252, 247, 0.96);
+  --scope-lbl-stroke: rgba(136, 115, 101, 0.55);
+  --scope-lbl-text: #1c1c19;
+}
+.dark,
+[data-theme="dark"],
+[data-theme="pure-black"],
+[data-theme="chocolate"] {
+  --scope-frame: #4c453e;
+  --scope-frame-stroke: #bdb2a8;
+  --scope-metal: #717b88;
+  --scope-metal-stroke: #c4cdd8;
+  --scope-brass: #e0b258;
+  --scope-brass-stroke: #ffdfa0;
+  --scope-optic: #52a2c7;
+  --scope-optic-stroke: #9ce0ff;
+  --scope-beam: #ff9f4d;
+  --scope-oil: #ffe08a;
+  --scope-glass: #253d4a;
+  --scope-glass-stroke: #85c2de;
+  --scope-lbl-bg: rgba(28, 28, 25, 0.94);
+  --scope-lbl-stroke: rgba(219, 193, 178, 0.45);
+  --scope-lbl-text: #f3f0eb;
+}
+
+.scope-svg { display: block; width: 100%; height: auto; user-select: none; }
+.scope-svg .part { cursor: pointer; transition: opacity 0.2s ease, filter 0.2s ease; }
+.scope-svg .part:hover { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--primary) 65%, transparent)); }
+.scope-svg.has-sel .part:not(.part-active) { opacity: 0.42; }
+.scope-svg .part.part-active { opacity: 1 !important; filter: drop-shadow(0 0 7px var(--primary)); }
+.scope-svg .scope-labels { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.scope-svg.show-labels .scope-labels { opacity: 1; }
+.scope-svg .lbl-line { stroke: var(--scope-lbl-stroke); stroke-width: 1.1; stroke-dasharray: 2.5 2; fill: none; }
+.scope-svg .lbl-pill { fill: var(--scope-lbl-bg); stroke: var(--scope-lbl-stroke); stroke-width: 0.9; }
+.scope-svg .lbl-txt { font-family: "Fredoka", sans-serif; font-size: 9.2px; font-weight: 600; fill: var(--scope-lbl-text); }
+
+.chip { cursor: pointer; transition: all 0.15s; }
+.chip.chip-active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
+.checkpoint-card { scroll-margin-top: 8.5rem; }
+.feedback { animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body class="paw-pattern-subtle text-on-surface font-quicksand antialiased">
+
+<!-- ===== Sticky Header ===== -->
+<header class="matte-glass sticky top-0 z-40 h-16 border-b border-surface-variant">
+  <div class="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="../index.html" class="squish-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-fredoka text-xs font-semibold shrink-0" title="Back to Lesson Library">
+        <span class="material-symbols-outlined text-base">arrow_back</span><span class="hidden sm:inline">Library</span>
+      </a>
+      <a href="#top" class="flex items-center gap-2 min-w-0">
+        <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
+        <span class="font-fredoka font-bold text-xl text-on-surface hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
+        <span class="hidden md:inline text-on-surface-variant">·</span>
+        <span class="font-fredoka font-semibold text-on-surface-variant truncate text-sm md:text-base">MIC101L · The Microscope</span>
+      </a>
+    </div>
+    <div class="relative">
+      <button type="button" id="theme-btn" class="squish-btn flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5 font-fredoka text-sm font-semibold text-on-surface" aria-haspopup="true" aria-expanded="false">
+        <span class="material-symbols-outlined text-lg text-primary">palette</span>
+        <span id="theme-emoji">☀️</span>
+      </button>
+      <div id="theme-pop" class="hidden absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-variant rounded-2xl shadow-[0px_8px_32px_rgba(0,0,0,0.14)] p-2 grid grid-cols-2 gap-1.5 z-50"></div>
+    </div>
+  </div>
+  <div class="absolute left-0 bottom-0 h-1 w-full bg-surface-container-highest">
+    <div id="read-progress" class="h-full bg-primary-container transition-all duration-100" style="width:0%"></div>
+  </div>
+</header>
+
+<!-- Portrait sticky top jump strip -->
+<nav aria-label="Lesson sections (portrait)" class="qm-top-nav matte-glass sticky top-16 z-30 border-b border-surface-variant">
+  <div id="mobile-toc" class="max-w-7xl mx-auto flex gap-1.5 overflow-x-auto px-4 md:px-8 py-2.5 no-scrollbar"></div>
+</nav>
+
+<div id="top" class="qm-shell max-w-7xl mx-auto px-4 md:px-8 py-8">
+  <!-- ===== Landscape sticky sidebar TOC ===== -->
+  <aside class="qm-side-nav sticky top-24 self-start no-scrollbar">
+    <div class="matte-glass rounded-3xl border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-4">
+      <p class="font-fredoka text-xs font-bold uppercase tracking-wider text-on-surface-variant px-2 mb-2">Lesson Map</p>
+      <nav id="side-toc" aria-label="Lesson sections (landscape)" class="flex flex-col gap-1 text-sm"></nav>
+    </div>
+  </aside>
+
+  <main class="max-w-4xl w-full mx-auto space-y-10">
+
+  <!-- ===== Hero Banner ===== -->
+  <section class="paw-pattern rounded-[2rem] p-3 md:p-5 shadow-sm">
+    <div class="bg-surface-container-lowest rounded-[1.75rem] border-t-8 border-primary-container shadow-[0px_8px_32px_rgba(0,0,0,0.10)] p-6 md:p-10 relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-primary-container blur-2xl opacity-15 pointer-events-none"></div>
+      <div class="absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-secondary-container blur-2xl opacity-20 pointer-events-none"></div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+          <span class="material-symbols-outlined text-base">coronavirus</span>MIC101L · Exercise 1
+        </span>
+      </div>
+
+      <h1 class="font-fredoka font-bold text-4xl md:text-5xl leading-tight mt-4 text-on-surface" style="letter-spacing:-0.02em">
+        The Microscope
+      </h1>
+      <p class="font-fredoka text-xl text-primary mt-1">
+        Compound Optics, Wet Mounts, Focusing, Care &amp; Nursing Diagnostics
+      </p>
+      <p class="text-base md:text-lg mt-4 text-on-surface-variant leading-relaxed max-w-3xl">
+        The compound light microscope is a frontline diagnostic instrument in microbiology and parasitology. For student nurses, mastering its parts, optical resolution, wet-mount preparation, and bench troubleshooting turns invisible pathogens—from <em>Plasmodium</em> spp. in blood smears to <em>Entamoeba histolytica</em> in stool—into clear clinical evidence.
+      </p>
+
+      <blockquote class="mt-5 pl-4 border-l-4 border-primary-container italic text-sm md:text-base text-on-surface-variant">
+        &ldquo;In clinical microbiology, what you can diagnose accurately begins with what you can resolve cleanly.&rdquo;
+      </blockquote>
+
+      <div class="flex flex-wrap gap-2 mt-6">
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">schedule</span>~40 min read</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">menu_book</span>7 sections (1.1–1.7)</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">pets</span>4 checkpoints</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">quiz</span>10-item final review</span>
+      </div>
+
+      <div class="mt-6 bg-surface-container rounded-2xl p-5 border border-outline-variant">
+        <p class="font-fredoka font-semibold text-on-surface mb-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">flag</span>By the end of this exercise, you should be able to:
+        </p>
+        <ul class="list-disc pl-6 space-y-1 text-sm md:text-base text-on-surface-variant">
+          <li>Identify and label all key components (A–K) of the compound light microscope and explain each part's function.</li>
+          <li>Demonstrate proper two-handed carrying, lens-paper cleaning, and dry storage practices.</li>
+          <li>Differentiate total magnification from resolution and explain why immersion oil (<em>n</em> = 1.515) is required at 100&times;.</li>
+          <li>Prepare stained wet mounts, focus systematically from lowest to highest power, troubleshoot common optical issues, and connect microscopy to nursing diagnostics and infection control.</li>
+        </ul>
+      </div>
+
+      <p class="mt-5 text-xs md:text-sm text-on-surface-variant italic flex items-center gap-2">
+        <span class="material-symbols-outlined text-base text-primary">pets</span>
+        Paulomon-sensei · Purr-fessor's tip: zoom the workbook A–K diagram, test oil immersion in the Virtual Scope, and clear all four Quick Paw-se checkpoints!
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 01 · Microscopy in Nursing Diagnostics, Magnification & Resolution ===== -->
+  <section id="s1" data-toc="01 · Clinical Role & Optics" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 1.1 · Pre-Lab Foundations</p>
+        <h2 class="sec-title">Microscopy in Nursing Diagnostics, Magnification &amp; Resolution</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      In clinical care, nurses frequently assist with specimen collection, slide preparation, and interpreting microscopy reports for <strong>sputum and stool examinations</strong>, <strong>urine microscopy</strong>, <strong>blood smears</strong> (e.g., malaria caused by <em>Plasmodium</em> spp.), and parasite detection (e.g., <em>Entamoeba histolytica</em>). Understanding both <strong>magnification</strong> and <strong>resolution</strong> ensures you select the right objective for each specimen.
+    </p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-4">
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-primary text-2xl">zoom_in</span>
+        <p class="font-fredoka font-bold mt-1">Total Magnification</p>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed"><strong>M<sub>total</sub> = M<sub>ocular</sub> &times; M<sub>objective</sub></strong>. With a 10&times; ocular: 4&times; = <strong>40&times;</strong>, 10&times; = <strong>100&times;</strong>, 40&times; = <strong>400&times;</strong>, and 100&times; oil = <strong>1,000&times;</strong>.</p>
+      </div>
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-secondary text-2xl">grain</span>
+        <p class="font-fredoka font-bold mt-1">Resolution (d &approx; 0.2 &mu;m)</p>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">The ability to distinguish two closely spaced structures as separate points (<strong>d = 0.5&lambda; / NA</strong>). Enlarging without resolving causes blurry <em>empty magnification</em>.</p>
+      </div>
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-primary text-2xl">water_drop</span>
+        <p class="font-fredoka font-bold mt-1">Immersion Oil (n = 1.515)</p>
+        <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Matches glass refractive index, preventing light rays exiting the slide from bending away from the tiny 100&times; objective lens.</p>
+      </div>
+    </div>
+
+    <details class="drawer mt-4">
+      <summary><span class="material-symbols-outlined text-primary">science</span>Materials Checklist: Standard Lab vs. Alternative Household Setup</summary>
+      <div class="drawer-body grid md:grid-cols-2 gap-4">
+        <div>
+          <p class="font-fredoka font-bold text-primary text-sm mb-1">Standard Laboratory Materials</p>
+          <ul class="bullets text-xs">
+            <li>Compound light microscope, lens paper &amp; cleaning solution, immersion oil</li>
+            <li>Prepared slides (onion skin, cheek cells, bacterial smear, blood smear), glass slides &amp; coverslips</li>
+            <li>Staining reagents (methylene blue, iodine, eosin), forceps, dropper/pipette, diagram handout</li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-fredoka font-bold text-secondary text-sm mb-1">Alternative Household Materials</p>
+          <ul class="bullets text-xs">
+            <li>Mobile phone microscope clip or magnifying glass; flashlight / phone light source</li>
+            <li>Onion skin &amp; cotton-swab cheek smear on repurposed clear glass/plastic slides</li>
+            <li>Transparent tape coverslip, water/clear nail polish mount, printable microscope diagram</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== 02 · Part 1: Structural Components & Functions ===== -->
+  <section id="s2" data-toc="02 · Parts & Functions" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 1.2 · Part 1: Microscope Anatomy</p>
+        <h2 class="sec-title">Structural Components &amp; Functions (Diagram A–K)</h2>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-5 items-start">
+      <div class="md:col-span-5">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-1-1-microscope.png" data-caption="Workbook Figure (Exercise 1, Part 1): Compound light microscope with lettered components A through K for part identification.">
+            <img src="assets/fig-1-1-microscope.png" alt="Labeled compound light microscope diagram from Exercise 1 with letters A through K pointing to major optical and mechanical parts." />
+          </div>
+          <figcaption class="flex items-start justify-between gap-2">
+            <span><strong>Workbook Diagram (A–K):</strong> Click to zoom and match each letter to the key below.</span>
+            <span class="material-symbols-outlined text-base text-primary shrink-0">zoom_in</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="md:col-span-7 overflow-x-auto">
+        <table class="qm-table">
+          <thead>
+            <tr><th>Key</th><th>Microscope Part</th><th>Function / Rationale</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-fredoka font-bold text-primary">A</td><td class="font-semibold text-on-surface">Coarse Adjustment Knob</td><td>Rapid vertical stage movement for initial focusing under 4&times;/10&times; only</td></tr>
+            <tr><td class="font-fredoka font-bold text-primary">B</td><td class="font-semibold text-on-surface">Fine Adjustment Knob</td><td>Micro-precision focusing; mandatory for 40&times; and 100&times; objectives</td></tr>
+            <tr><td class="font-fredoka font-bold text-primary">C</td><td class="font-semibold text-on-surface">Arm</td><td>Curved frame supporting optical tube; primary carrying grip</td></tr>
+            <tr><td class="font-fredoka font-bold text-primary">D</td><td class="font-semibold text-on-surface">Body Tube</td><td>Maintains exact optical distance between ocular and objectives</td></tr>
+            <tr><td class="font-fredoka font-bold text-primary">E</td><td class="font-semibold text-on-surface">Base</td><td>Heavy bottom support; cradle with second hand when carrying</td></tr>
+            <tr><td class="font-fredoka font-bold text-primary">F</td><td class="font-semibold text-on-surface">Ocular Lens (Eyepiece)</td><td>Top 10&times; magnifying lens you look through</td></tr>
+            <tr><td class="font-fredoka font-bold text-primary">G</td><td class="font-semibold text-on-surface">Objective Lenses &amp; Nosepiece</td><td>4&times;, 10&times;, 40&times;, 100&times; lenses mounted on rotating turret</td></tr>
+            <tr><td class="font-fredoka font-bold text-primary">H</td><td class="font-semibold text-on-surface">Stage &amp; Stage Clips</td><td>Flat platform holding the slide over the central light aperture</td></tr>
+            <tr><td class="font-fredoka font-bold text-primary">I / K</td><td class="font-semibold text-on-surface">Iris Diaphragm &amp; Condenser</td><td>Condenser (K) focuses light onto specimen; diaphragm (I) controls contrast/aperture</td></tr>
+            <tr><td class="font-fredoka font-bold text-primary">J</td><td class="font-semibold text-on-surface">Mirror / Illuminator</td><td>Directs or emits light upward through condenser and specimen</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Widget 1: Clickable Multi-Mode SVG Microscope & Oil Immersion Explorer -->
+    <div class="widget mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">touch_app</span>Interactive Microscope Anatomy, Oil Immersion &amp; Wet-Mount Explorer</p>
+        <button type="button" id="scope-label-btn" class="squish-btn inline-flex items-center gap-1 bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1 text-xs font-fredoka font-semibold text-on-surface-variant" aria-pressed="false">
+          <span class="material-symbols-outlined text-sm">label</span><span>Show labels</span>
+        </button>
+      </div>
+      <div class="inline-flex flex-wrap bg-surface-container-high rounded-full p-1 mb-3 gap-0.5" role="tablist" aria-label="Microscope explorer views">
+        <button type="button" class="seg-btn" data-sc="anatomy" role="tab">Compound Microscope</button>
+        <button type="button" class="seg-btn" data-sc="oil" role="tab">Air vs. Immersion Oil (Compare)</button>
+        <button type="button" class="seg-btn" data-sc="coverslip" role="tab">45&deg; Wet-Mount Technique</button>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3">
+        <svg id="scope-svg" viewBox="0 0 460 225" class="scope-svg" role="img" aria-label="Interactive microscope diagram"></svg>
+      </div>
+      <div id="scope-info" class="mt-3 bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 text-sm"></div>
+      <div id="scope-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 1 ===== -->
+  <div id="cp1" data-toc="Checkpoint 1" data-cp="cp-1"></div>
+
+  <!-- ===== 03 · Part 2: Handling, Care & Storage ===== -->
+  <section id="s3" data-toc="03 · Handling & Care" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 1.3 · Part 2: Instrument Stewardship</p>
+        <h2 class="sec-title">Proper Handling, Lens Cleaning &amp; Dry Storage</h2>
+      </div>
+    </div>
+
+    <div class="pathway-spine">
+      <div class="station-card">
+        <span class="station-badge">1</span>
+        <h3 class="font-fredoka font-bold text-base text-on-surface">Two-Handed Carrying</h3>
+        <p class="text-xs md:text-sm text-on-surface-variant mt-1">Always carry the microscope upright with <strong>one hand gripping the arm (C)</strong> and the <strong>other hand supporting beneath the base (E)</strong>. Never swing by the arm or carry with one hand.</p>
+      </div>
+      <div class="station-card">
+        <span class="station-badge">2</span>
+        <h3 class="font-fredoka font-bold text-base text-on-surface">Lens Paper Only</h3>
+        <p class="text-xs md:text-sm text-on-surface-variant mt-1">Wipe oculars, objectives, and condenser strictly with <strong>optical lens paper</strong> and approved lens cleaner. Paper towels, facial tissues, and lab coats contain wood/synthetic fibers that permanently scratch anti-reflective coatings.</p>
+      </div>
+      <div class="station-card">
+        <span class="station-badge">3</span>
+        <h3 class="font-fredoka font-bold text-base text-on-surface">Post-Lab Storage &amp; Humidity Protection</h3>
+        <p class="text-xs md:text-sm text-on-surface-variant mt-1">Lower the stage, rotate the <strong>4&times; scanning objective</strong> into position, remove the slide, clean off immersion oil, unplug &amp; loosely wrap the cord, cover with a dust jacket, and store in a <strong>dry cabinet</strong>. Humid storage promotes <strong>fungal/mold growth</strong> on glass lenses, etching optics and ruining clinical reliability.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 · Part 3: Wet Mounts, Staining & Stepwise Focusing ===== -->
+  <section id="s4" data-toc="04 · Wet Mount & Focusing" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 1.4 · Part 3: Slide Prep &amp; Focusing</p>
+        <h2 class="sec-title">Wet Mount Preparation, Staining &amp; Stepwise Focusing</h2>
+      </div>
+    </div>
+
+    <div class="pathway-spine">
+      <div class="station-card">
+        <span class="station-badge">A</span>
+        <h3 class="font-fredoka font-bold text-base text-on-surface">Preparing &amp; Staining the Wet Mount</h3>
+        <p class="text-xs md:text-sm text-on-surface-variant mt-1">Place a thin onion epidermal peel or gentle cotton-swab cheek smear in a drop of water on a clean slide. Add a drop of stain (<strong>methylene blue</strong> for cheek/bacterial nuclei, <strong>iodine</strong> for onion nuclei/starch, or <strong>eosin</strong> for cytoplasm) because unstained cells are nearly transparent. Lower the coverslip at a <strong>45&deg; angle</strong> using forceps to push out air bubbles.</p>
+      </div>
+      <div class="station-card">
+        <span class="station-badge">B</span>
+        <h3 class="font-fredoka font-bold text-base text-on-surface">Why You Always Start at Lowest Power (4&times; or 10&times;)</h3>
+        <p class="text-xs md:text-sm text-on-surface-variant mt-1">Starting at 4&times; gives the <strong>widest field of view</strong> (easy to locate the specimen) and the <strong>longest working distance</strong> (safe clearance for coarse focus). Once centered and focused, parfocal objectives keep the specimen nearly in focus as you step up to 10&times;, 40&times; (<strong>fine knob only!</strong>), and 100&times; with a drop of immersion oil.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 2 ===== -->
+  <div id="cp2" data-toc="Checkpoint 2" data-cp="cp-2"></div>
+
+  <!-- ===== 05 · Part 4: Virtual Microscope & Observation Recording ===== -->
+  <section id="s5" data-toc="05 · Virtual Scope & Recording" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 1.5 · Part 4: Observation &amp; Documentation</p>
+        <h2 class="sec-title">Multi-Magnification Observation &amp; Healthcare Documentation</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      In clinical practice, recording drawn observations alongside <strong>total magnification</strong> and <strong>stain used</strong> provides an auditable visual record of cell morphology, parasite stages, and stain quality. Test different specimens, objectives, oil immersion, and iris diaphragm settings in the Virtual Microscope below:
+    </p>
+
+    <!-- Widget 2: Virtual Microscope Viewport Simulator -->
+    <div class="widget mt-4">
+      <p class="widget-title text-sm mb-3"><span class="material-symbols-outlined text-primary">biotech</span>Virtual Compound Microscope Viewport</p>
+      <div class="grid md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-5 flex flex-col items-center">
+          <div class="bg-surface-container-lowest border-4 border-outline rounded-full p-2 w-56 h-56 flex items-center justify-center shadow-inner overflow-hidden">
+            <svg id="vscope-svg" viewBox="0 0 200 200" class="w-full h-full block" role="img" aria-label="Simulated microscope ocular field of view"></svg>
+          </div>
+          <p id="vscope-mag" class="font-fredoka font-bold text-xs text-primary mt-2"></p>
+        </div>
+        <div class="md:col-span-7 space-y-3">
+          <div>
+            <p class="font-fredoka text-xs font-bold uppercase text-on-surface-variant mb-1">1. Specimen &amp; Stain</p>
+            <div class="flex flex-wrap gap-1.5" id="vscope-spec">
+              <button type="button" class="seg-btn border border-outline-variant" data-sp="onion">Onion + Iodine</button>
+              <button type="button" class="seg-btn border border-outline-variant" data-sp="cheek">Cheek + Methylene Blue</button>
+              <button type="button" class="seg-btn border border-outline-variant" data-sp="malaria">Blood: <em>Plasmodium</em></button>
+              <button type="button" class="seg-btn border border-outline-variant" data-sp="amoeba">Stool: <em>E. histolytica</em></button>
+            </div>
+          </div>
+          <div>
+            <p class="font-fredoka text-xs font-bold uppercase text-on-surface-variant mb-1">2. Objective Lens (10&times; Ocular)</p>
+            <div class="flex flex-wrap gap-1.5" id="vscope-obj">
+              <button type="button" class="seg-btn border border-outline-variant" data-ob="4">4&times; (40&times;)</button>
+              <button type="button" class="seg-btn border border-outline-variant" data-ob="10">10&times; (100&times;)</button>
+              <button type="button" class="seg-btn border border-outline-variant" data-ob="40">40&times; (400&times;)</button>
+              <button type="button" class="seg-btn border border-outline-variant" data-ob="100">100&times; (1000&times;)</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="vscope-oil" class="squish-btn px-3 py-1.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-xs font-fredoka font-semibold text-on-surface">Immersion Oil: Off</button>
+            <button type="button" id="vscope-iris" class="squish-btn px-3 py-1.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-xs font-fredoka font-semibold text-on-surface">Iris Diaphragm: Optimal</button>
+          </div>
+          <div id="vscope-readout" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 text-xs text-on-surface-variant leading-relaxed"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 · Part 5: Bench Troubleshooting ===== -->
+  <section id="s6" data-toc="06 · Troubleshooting" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 1.6 · Part 5: Diagnostic Problem-Solving</p>
+        <h2 class="sec-title">Troubleshooting Common Microscopy Issues</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      Systematic troubleshooting saves critical time in clinical laboratories. Select any bench symptom below to view its cause, step-by-step fix, and prevention habit:
+    </p>
+
+    <!-- Widget 3: Troubleshooting Triage -->
+    <div class="widget mt-4">
+      <p class="widget-title text-sm mb-3"><span class="material-symbols-outlined text-primary">build</span>Interactive Microscope Troubleshooting Triage</p>
+      <div class="inline-flex flex-wrap bg-surface-container-high rounded-full p-1 mb-4 gap-0.5" role="tablist" aria-label="Troubleshooting symptoms">
+        <button type="button" class="seg-btn" data-tr="dark" role="tab">Dark Field</button>
+        <button type="button" class="seg-btn" data-tr="blurry" role="tab">Blurry Image</button>
+        <button type="button" class="seg-btn" data-tr="empty" role="tab">Nothing Visible</button>
+        <button type="button" class="seg-btn" data-tr="bubbles" role="tab">Dark Rings (Bubbles)</button>
+        <button type="button" class="seg-btn" data-tr="upside" role="tab">Won't Focus at 40&times;</button>
+      </div>
+      <div id="tr-stage" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5"></div>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 3 ===== -->
+  <div id="cp3" data-toc="Checkpoint 3" data-cp="cp-3"></div>
+
+  <!-- ===== 07 · Clinical Correlation: Nursing Diagnostics & Infection Control ===== -->
+  <section id="s7" data-toc="07 · Nursing Diagnostics" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 1.7 · Clinical Practice &amp; Infection Control</p>
+        <h2 class="sec-title">Microscopy in Nursing Diagnostics &amp; Patient Care</h2>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="qm-table">
+        <thead>
+          <tr><th>Specimen / Test</th><th>Target Pathogen / Clue</th><th>Recommended Objective</th><th>Nursing Care &amp; Infection Control Link</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-semibold text-on-surface">Blood Smear (Giemsa)</td>
+            <td><em>Plasmodium</em> spp. (malaria ring forms inside RBCs)</td>
+            <td>100&times; Oil Immersion (1,000&times;)</td>
+            <td>Supports rapid antimalarial initiation &amp; parasite density monitoring</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-on-surface">Sputum Smear (AFB)</td>
+            <td><em>Mycobacterium tuberculosis</em> (acid-fast bacilli)</td>
+            <td>100&times; Oil Immersion (1,000&times;)</td>
+            <td>Triggers immediate airborne isolation (N95, negative-pressure room)</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-on-surface">Stool Wet Mount (Iodine)</td>
+            <td><em>Entamoeba histolytica</em> cysts/trophozoites; helminth ova</td>
+            <td>10&times; &rarr; 40&times; High-Dry</td>
+            <td>Guides enteric/contact precautions, hand hygiene, and antiparasitic therapy</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-on-surface">Urine Sediment</td>
+            <td>WBCs (pyuria), RBCs, epithelial cells, bacteria</td>
+            <td>10&times; &rarr; 40&times; High-Dry</td>
+            <td>Distinguishes true UTI from contaminated midstream collection</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="drawer mt-5">
+      <summary><span class="material-symbols-outlined text-primary">menu_book</span>Workbook References &amp; Further Reading</summary>
+      <div class="drawer-body">
+        <ul class="bullets text-xs space-y-1">
+          <li>Alcamo, E. I. (2020). <em>Fundamentals of microbiology</em> (11th ed.). Jones &amp; Bartlett Learning.</li>
+          <li>Bauman, R. W. (2021). <em>Microbiology with diseases by body system</em> (6th ed.). Pearson.</li>
+          <li>Cheesbrough, M. (2006). <em>District laboratory practice in tropical countries</em> (Part 2). Cambridge University Press.</li>
+          <li>Delost, M. E. (2022). The role of microscopy in modern diagnostic microbiology. <em>Clinical Laboratory Science</em>, 35(1), 22–29.</li>
+          <li>Hudzicki, J. (2009). Teaching proper microscope use and care. <em>Journal of Microbiology &amp; Biology Education</em>, 10(1), 82–84.</li>
+          <li>Mahon, C. R., Lehman, D. C., &amp; Manuselis, G. (2018). <em>Textbook of diagnostic microbiology</em> (6th ed.). Elsevier.</li>
+          <li>Pommerville, J. (2021). <em>Fundamentals of microbiology: Body systems edition</em> (3rd ed.). Jones &amp; Bartlett Learning.</li>
+          <li>Tille, P. (2016). <em>Bailey &amp; Scott's diagnostic microbiology</em> (14th ed.). Elsevier.</li>
+          <li>Tortora, G. J., Funke, B. R., &amp; Case, C. L. (2020). <em>Microbiology: An introduction</em> (13th ed.). Pearson.</li>
+          <li>Willey, J. M., Sherwood, L. M., &amp; Woolverton, C. J. (2017). <em>Prescott's microbiology</em> (10th ed.). McGraw-Hill Education.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== Checkpoint 4 ===== -->
+  <div id="cp4" data-toc="Checkpoint 4" data-cp="cp-4"></div>
+
+  <!-- ===== Summary & Quick Reference ===== -->
+  <section id="summary" data-toc="Summary" class="lesson-card border-t-8 border-secondary-container">
+    <div class="sec-head">
+      <span class="sec-num"><span class="material-symbols-outlined">summarize</span></span>
+      <h2 class="sec-title">Summary &amp; Focusing Quick Reference</h2>
+    </div>
+    <ul class="bullets text-sm">
+      <li><strong>Carry &amp; Clean:</strong> Two hands (arm + base); clean optics strictly with <strong>lens paper</strong>; store covered in a <strong>dry</strong> cabinet with the <strong>4&times;</strong> lens clicked in place.</li>
+      <li><strong>Focus Order:</strong> Always begin at <strong>4&times; or 10&times;</strong> with coarse knob &rarr; center specimen &rarr; step up to 40&times; (<strong>fine knob only</strong>) &rarr; add immersion oil (<em>n</em> = 1.515) for 100&times; (1,000&times; total).</li>
+      <li><strong>Wet Mounts:</strong> Stain transparent cells (methylene blue / iodine) and lower coverslip at <strong>45&deg;</strong> to avoid air bubbles.</li>
+    </ul>
+  </section>
+
+  <!-- ===== Final Review ("Check Your Understanding") ===== -->
+  <section id="final" data-toc="Final Review" class="space-y-4" style="scroll-margin-top:8.5rem">
+    <div class="bg-surface-container-lowest rounded-3xl border border-surface-variant border-t-8 border-t-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            <span class="material-symbols-outlined text-base">quiz</span>Final Review
+          </span>
+          <h2 class="font-fredoka font-bold text-3xl mt-2 text-on-surface">Check Your Understanding</h2>
+        </div>
+        <span id="fr-score" class="font-fredoka font-bold bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5">Score: 0/10</span>
+      </div>
+
+      <!-- Yarn-Ball Progress Indicator -->
+      <div class="bg-surface-container rounded-2xl p-4 flex items-center gap-4 border border-outline-variant mt-5">
+        <span class="material-symbols-outlined text-primary text-3xl">cruelty_free</span>
+        <div class="flex-grow h-3 bg-surface-container-highest rounded-full relative">
+          <div id="yarn-fill" class="absolute top-0 left-0 h-full bg-secondary-container rounded-full transition-all duration-300" style="width:0%"></div>
+          <div id="yarn-thumb" class="absolute top-1/2 -translate-y-1/2 -ml-3 w-6 h-6 bg-primary rounded-full border-2 border-surface flex items-center justify-center shadow-sm transition-all duration-300" style="left:0%">
+            <span class="material-symbols-outlined filled text-[14px] text-on-primary">pets</span>
+          </div>
+        </div>
+        <span id="yarn-count" class="font-fredoka font-bold text-sm text-on-surface-variant shrink-0">0 / 10</span>
+      </div>
+
+      <div id="fr-dots" class="flex flex-wrap gap-1.5 mt-4"></div>
+    </div>
+
+    <div id="fr-stage"></div>
+    <div id="fr-complete" class="hidden"></div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="text-center text-sm text-on-surface-variant py-10 space-y-3">
+    <p class="flex items-center justify-center gap-1.5 font-fredoka">
+      <span class="material-symbols-outlined filled text-primary">pets</span>
+      quizMeow · MIC101L The Microscope
+    </p>
+    <p class="text-xs">Created for my students &lt;3 by <a href="https://github.com/butterglazed-paulomon" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">@tinkeringwithPaulomon</a></p>
+    <p class="text-xs">Adapted from MIC101 Exercise 1 Workbook (Edrozo). Interactive schematics &amp; assessments built for self-paced study.</p>
+    <button type="button" id="reset-all" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2 text-on-surface">
+      Reset All Progress
+    </button>
+  </footer>
+</main>
+</div>
+
+<!-- ===== Click-to-Zoom Lightbox Modal ===== -->
+<div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Zoomed workbook figure">
+  <div class="bg-surface-container-lowest border border-outline-variant rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-3 border-b border-outline-variant bg-surface-container">
+      <span class="font-fredoka font-semibold text-sm text-on-surface">Figure Preview</span>
+      <button type="button" id="lb-close" class="squish-btn w-8 h-8 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface" aria-label="Close preview">
+        <span class="material-symbols-outlined text-lg">close</span>
+      </button>
+    </div>
+    <div class="p-4 bg-white overflow-auto flex-1 flex items-center justify-center">
+      <img id="lb-img" src="" alt="" class="max-w-full max-h-[70vh] object-contain rounded-lg">
+    </div>
+    <p id="lb-cap" class="px-5 py-3 text-xs text-on-surface-variant bg-surface-container border-t border-outline-variant"></p>
+  </div>
+</div>
+
+<script>
+/* ================= CONSTANTS & THEME ================= */
+const LESSON_KEY = "paulomon_inlesson_mic101l-ex1-microscope_v1";
+const THEME_KEY = "paulomon_theme";
+
+const QM_THEMES = [
+  { id: "light", label: "Light", emoji: "☀️" },
+  { id: "dark", label: "Dark", emoji: "🌙", isDark: true },
+  { id: "matcha", label: "Matcha", emoji: "🍵" },
+  { id: "strawberry", label: "Strawberry", emoji: "🍓" },
+  { id: "pure-black", label: "Pure Black", emoji: "⬛", isDark: true },
+  { id: "chocolate", label: "Chocolate", emoji: "🍫", isDark: true },
+  { id: "vanilla-strawberry", label: "Vanilla Strawberry", emoji: "🌸" },
+  { id: "butterscotch-cream", label: "Butterscotch", emoji: "🧈" },
+  { id: "toffee", label: "Toffee", emoji: "🍬" },
+  { id: "matcha-strawberry", label: "Matcha Strawberry", emoji: "🍓🍵" },
+  { id: "orange-cream", label: "Orange Cream", emoji: "🍊" }
+];
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+let state = {};
+try { state = JSON.parse(localStorage.getItem(LESSON_KEY) || "{}"); } catch (e) { state = {}; }
+
+(function initTheme() {
+  const btn = $("#theme-btn"), pop = $("#theme-pop"), emojiEl = $("#theme-emoji");
+  function apply(id) {
+    const meta = QM_THEMES.find(t => t.id === id) || QM_THEMES[0];
+    document.documentElement.setAttribute("data-theme", meta.id);
+    document.documentElement.classList.toggle("dark", Boolean(meta.isDark));
+    emojiEl.textContent = meta.emoji;
+    localStorage.setItem(THEME_KEY, meta.id);
+    pop.innerHTML = QM_THEMES.map(t => `
+      <button type="button" data-theme-id="${t.id}" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-fredoka font-semibold transition-colors ${t.id === meta.id ? "bg-primary-container text-on-primary-container" : "bg-surface-container text-on-surface-variant hover:bg-surface-variant"}">
+        <span>${t.emoji}</span><span class="truncate">${t.label}</span>
+      </button>`).join("");
+  }
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = !pop.classList.contains("hidden");
+    pop.classList.toggle("hidden", open);
+    btn.setAttribute("aria-expanded", String(!open));
+  });
+  pop.addEventListener("click", e => {
+    const b = e.target.closest("[data-theme-id]");
+    if (b) { apply(b.dataset.themeId); pop.classList.add("hidden"); btn.setAttribute("aria-expanded", "false"); }
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#theme-pop") && !e.target.closest("#theme-btn")) {
+      pop.classList.add("hidden"); btn.setAttribute("aria-expanded", "false");
+    }
+  });
+  apply(localStorage.getItem(THEME_KEY) || "light");
+})();
+
+/* ================= TOC & PROGRESS ================= */
+(function initNav() {
+  const sections = $$("[data-toc]");
+  const sideToc = $("#side-toc"), mobileToc = $("#mobile-toc"), prog = $("#read-progress");
+  const linksHtml = sections.map(s => {
+    const isCp = s.dataset.cp ? "toc-cp" : "";
+    return `<a href="#${s.id}" data-target="${s.id}" class="toc-item ${isCp} px-3 py-1.5 rounded-xl font-fredoka text-xs font-semibold">${s.dataset.toc}</a>`;
+  }).join("");
+  sideToc.innerHTML = linksHtml;
+  mobileToc.innerHTML = linksHtml;
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const id = en.target.id;
+        $$(".toc-item").forEach(a => a.classList.toggle("active", a.dataset.target === id));
+        const activeMob = mobileToc.querySelector(`[data-target="${id}"]`);
+        if (activeMob) activeMob.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+  }, { rootMargin: "-25% 0px -60% 0px" });
+  sections.forEach(s => io.observe(s));
+
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+  }, { passive: true });
+})();
+
+/* ================= LIGHTBOX ================= */
+(function initLightbox() {
+  const lb = $("#lightbox"), img = $("#lb-img"), cap = $("#lb-cap"), closeBtn = $("#lb-close");
+  function open(src, caption, alt) {
+    img.src = src; img.alt = alt || caption || ""; cap.textContent = caption || "";
+    lb.classList.remove("hidden"); lb.classList.add("flex");
+  }
+  function close() { lb.classList.add("hidden"); lb.classList.remove("flex"); img.src = ""; }
+  document.addEventListener("click", e => {
+    const plate = e.target.closest(".slide-fig-plate[data-zoom]");
+    if (plate) { open(plate.dataset.zoom, plate.dataset.caption, plate.querySelector("img")?.alt); }
+  });
+  closeBtn.addEventListener("click", close);
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.classList.contains("hidden")) close(); });
+})();
+
+/* ================= WIDGET 1: MICROSCOPE & OPTICS EXPLORER ================= */
+(function initScopeExplorer() {
+  const svg = $("#scope-svg"), info = $("#scope-info"), chips = $("#scope-chips"), lblBtn = $("#scope-label-btn");
+  let mode = "anatomy", selPart = "objectives", showLabels = false;
+
+  const SCENES = {
+    anatomy: {
+      defaultPart: "objectives",
+      parts: {
+        ocular: { name: "Ocular Lens (F · 10×)", swatch: "var(--scope-optic)", desc: "Top eyepiece lens magnifying the objective's intermediate image 10×. Clean only with lens paper." },
+        objectives: { name: "Nosepiece & Objectives (G · 4×–100×)", swatch: "var(--scope-brass)", desc: "Rotating turret holding 4×, 10×, 40×, and 100× oil-immersion lenses. Rotate by the knurled nosepiece ring, never by pulling lens barrels." },
+        stage: { name: "Stage, Condenser & Diaphragm (H, I, K)", swatch: "var(--scope-metal)", desc: "Supports the glass slide while the condenser concentrates light and the iris diaphragm adjusts contrast." },
+        knobs: { name: "Coarse (A) & Fine (B) Focus Knobs", swatch: "var(--scope-beam)", desc: "Coarse knob moves the stage rapidly (4×/10× only); fine knob sharpens focus safely at 40× and 100×." },
+        frame: { name: "Arm (C), Base (E) & Illuminator (J)", swatch: "var(--scope-frame)", desc: "Carry with two hands (arm + base). Illuminator/mirror directs light upward along the optical axis." }
+      },
+      svg: `
+        <g class="part" data-part="frame" tabindex="0"><title>Arm, Base &amp; Illuminator</title>
+          <rect x="155" y="190" width="150" height="18" rx="6" fill="var(--scope-frame)" stroke="var(--scope-frame-stroke)" stroke-width="2"/>
+          <path d="M 272 190 L 272 78 Q 272 48 242 48 L 218 48 L 218 68 L 240 68 Q 252 68 252 80 L 252 190 Z" fill="var(--scope-metal)" stroke="var(--scope-metal-stroke)" stroke-width="2"/>
+          <ellipse cx="212" cy="184" rx="18" ry="8" fill="var(--scope-beam)" stroke="var(--scope-frame-stroke)" stroke-width="1.6"/>
+        </g>
+        <g class="part" data-part="knobs" tabindex="0"><title>Coarse and Fine Adjustment Knobs</title>
+          <circle cx="264" cy="154" r="15" fill="var(--scope-frame)" stroke="var(--scope-frame-stroke)" stroke-width="2"/>
+          <circle cx="264" cy="154" r="7" fill="var(--scope-brass)" stroke="var(--scope-brass-stroke)" stroke-width="1.5"/>
+        </g>
+        <g class="part" data-part="ocular" tabindex="0"><title>Ocular Lens (F)</title>
+          <path d="M 196 18 L 218 18 L 224 52 L 202 52 Z" fill="var(--scope-frame)" stroke="var(--scope-frame-stroke)" stroke-width="2"/>
+          <ellipse cx="207" cy="18" rx="11" ry="3.5" fill="var(--scope-optic)" stroke="var(--scope-optic-stroke)" stroke-width="1.5"/>
+        </g>
+        <g class="part" data-part="objectives" tabindex="0"><title>Revolving Nosepiece &amp; Objectives (G)</title>
+          <rect x="194" y="52" width="32" height="24" rx="4" fill="var(--scope-metal)" stroke="var(--scope-metal-stroke)" stroke-width="2"/>
+          <ellipse cx="210" cy="79" rx="22" ry="6" fill="var(--scope-brass)" stroke="var(--scope-brass-stroke)" stroke-width="1.8"/>
+          <rect x="192" y="84" width="10" height="20" rx="2" fill="var(--scope-optic)" stroke="var(--scope-optic-stroke)" stroke-width="1.5"/>
+          <rect x="206" y="85" width="10" height="24" rx="2" fill="var(--scope-brass)" stroke="var(--scope-brass-stroke)" stroke-width="1.5"/>
+          <rect x="220" y="84" width="9" height="17" rx="2" fill="var(--scope-metal)" stroke="var(--scope-metal-stroke)" stroke-width="1.5"/>
+        </g>
+        <g class="part" data-part="stage" tabindex="0"><title>Stage, Condenser &amp; Iris Diaphragm</title>
+          <rect x="166" y="128" width="88" height="8" rx="3" fill="var(--scope-frame)" stroke="var(--scope-frame-stroke)" stroke-width="2"/>
+          <rect x="192" y="123" width="38" height="5" rx="1" fill="var(--scope-glass)" stroke="var(--scope-glass-stroke)" stroke-width="1.2"/>
+          <rect x="196" y="136" width="30" height="12" rx="3" fill="var(--scope-optic)" stroke="var(--scope-optic-stroke)" stroke-width="1.5"/>
+        </g>
+        <g class="scope-labels" aria-hidden="true">
+          <line class="lbl-line" x1="196" y1="22" x2="150" y2="22"/><rect class="lbl-pill" x="34" y="12" width="116" height="19" rx="9.5"/><text class="lbl-txt" x="92" y="25" text-anchor="middle">Ocular 10× (F)</text>
+          <line class="lbl-line" x1="192" y1="92" x2="146" y2="86"/><rect class="lbl-pill" x="26" y="76" width="120" height="19" rx="9.5"/><text class="lbl-txt" x="86" y="89" text-anchor="middle">Objectives (G)</text>
+          <line class="lbl-line" x1="166" y1="132" x2="132" y2="136"/><rect class="lbl-pill" x="18" y="126" width="114" height="19" rx="9.5"/><text class="lbl-txt" x="75" y="139" text-anchor="middle">Stage &amp; Condenser</text>
+          <line class="lbl-line" x1="279" y1="154" x2="314" y2="150"/><rect class="lbl-pill" x="314" y="140" width="126" height="19" rx="9.5"/><text class="lbl-txt" x="377" y="153" text-anchor="middle">Coarse &amp; Fine (A/B)</text>
+        </g>`
+    },
+    oil: {
+      defaultPart: "oil",
+      parts: {
+        air: { name: "Air Gap (n = 1.00) — Rays Refracted Away", swatch: "var(--error)", desc: "Without oil, light exiting the glass slide (n = 1.52) into air (n = 1.00) bends sharply outward and misses the narrow 100× lens—reducing resolution and brightness." },
+        oil: { name: "Immersion Oil (n = 1.515) — Rays Captured", swatch: "var(--scope-oil)", desc: "Immersion oil matches the refractive index of glass so light rays travel straight into the 100× objective without bending, maximizing Numerical Aperture and ~0.2 µm resolution." }
+      },
+      svg: `
+        <text x="115" y="24" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="var(--error)">Dry Gap (Air n = 1.00)</text>
+        <g class="part" data-part="air" tabindex="0"><title>Air gap refraction loss</title>
+          <rect x="85" y="38" width="60" height="36" rx="4" fill="var(--scope-brass)" stroke="var(--scope-brass-stroke)" stroke-width="2"/>
+          <rect x="50" y="140" width="130" height="14" rx="2" fill="var(--scope-glass)" stroke="var(--scope-glass-stroke)" stroke-width="1.8"/>
+          <line x1="115" y1="140" x2="62" y2="92" stroke="var(--error)" stroke-width="2.5"/>
+          <line x1="115" y1="140" x2="168" y2="92" stroke="var(--error)" stroke-width="2.5"/>
+          <line x1="115" y1="140" x2="115" y2="74" stroke="var(--scope-beam)" stroke-width="2.5"/>
+        </g>
+        <line x1="230" y1="20" x2="230" y2="205" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="345" y="24" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="var(--secondary)">Immersion Oil (n = 1.515)</text>
+        <g class="part" data-part="oil" tabindex="0"><title>Immersion oil straight path</title>
+          <rect x="315" y="38" width="60" height="36" rx="4" fill="var(--scope-brass)" stroke="var(--scope-brass-stroke)" stroke-width="2"/>
+          <path d="M 300 140 Q 345 104 390 140 Z" fill="var(--scope-oil)" opacity="0.72"/>
+          <rect x="280" y="140" width="130" height="14" rx="2" fill="var(--scope-glass)" stroke="var(--scope-glass-stroke)" stroke-width="1.8"/>
+          <line x1="345" y1="140" x2="325" y2="74" stroke="var(--secondary)" stroke-width="2.5"/>
+          <line x1="345" y1="140" x2="365" y2="74" stroke="var(--secondary)" stroke-width="2.5"/>
+          <line x1="345" y1="140" x2="345" y2="74" stroke="var(--secondary)" stroke-width="2.5"/>
+        </g>
+        <g class="scope-labels" aria-hidden="true">
+          <rect class="lbl-pill" x="52" y="176" width="126" height="18" rx="9"/><text class="lbl-txt" x="115" y="188" text-anchor="middle">Outer rays miss lens</text>
+          <rect class="lbl-pill" x="282" y="176" width="126" height="18" rx="9"/><text class="lbl-txt" x="345" y="188" text-anchor="middle">All rays enter 100× lens</text>
+        </g>`
+    },
+    coverslip: {
+      defaultPart: "angle",
+      parts: {
+        angle: { name: "45° Angle Coverslip Lowering", swatch: "var(--secondary)", desc: "Touch one edge of the coverslip to the water drop at 45° and lower gently with forceps—pushing air out ahead of the contact line for a bubble-free wet mount." },
+        flat: { name: "Flat Drop Trap (Air Bubbles)", swatch: "var(--error)", desc: "Dropping a coverslip flat onto the water traps thick dark-ringed air bubbles that obscure cells and mimic cysts." }
+      },
+      svg: `
+        <g class="part" data-part="angle" tabindex="0"><title>45 degree lowering</title>
+          <rect x="35" y="148" width="170" height="14" rx="2" fill="var(--scope-glass)" stroke="var(--scope-glass-stroke)" stroke-width="1.8"/>
+          <ellipse cx="115" cy="144" rx="24" ry="8" fill="var(--scope-optic)" opacity="0.8"/>
+          <line x1="90" y1="146" x2="154" y2="90" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+          <text x="115" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="var(--secondary)">45° Lowering (Bubble-Free ✓)</text>
+        </g>
+        <line x1="230" y1="20" x2="230" y2="205" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <g class="part" data-part="flat" tabindex="0"><title>Flat drop air bubbles</title>
+          <rect x="255" y="148" width="170" height="14" rx="2" fill="var(--scope-glass)" stroke="var(--scope-glass-stroke)" stroke-width="1.8"/>
+          <rect x="295" y="136" width="90" height="8" rx="2" fill="var(--scope-optic)" opacity="0.75"/>
+          <line x1="292" y1="134" x2="388" y2="134" stroke="var(--error)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="322" cy="140" r="5" fill="var(--surface-container-lowest)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="356" cy="140" r="6" fill="var(--surface-container-lowest)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="340" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="var(--error)">Flat Drop (Traps Bubbles ✗)</text>
+        </g>
+        <g class="scope-labels" aria-hidden="true">
+          <rect class="lbl-pill" x="50" y="178" width="130" height="18" rx="9"/><text class="lbl-txt" x="115" y="190" text-anchor="middle">Air escapes cleanly</text>
+          <rect class="lbl-pill" x="275" y="178" width="130" height="18" rx="9"/><text class="lbl-txt" x="340" y="190" text-anchor="middle">Dark-ringed artifacts</text>
+        </g>`
+    }
+  };
+
+  function selectPart(pk) {
+    const sc = SCENES[mode], p = sc.parts[pk];
+    if (!p) return;
+    selPart = pk;
+    info.innerHTML = `<div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full border border-outline-variant shrink-0" style="background:${p.swatch}"></span><p class="font-fredoka font-bold text-on-surface">${p.name}</p></div><p class="text-xs md:text-sm text-on-surface-variant mt-1.5 leading-relaxed">${p.desc}</p>`;
+    svg.classList.add("has-sel");
+    svg.querySelectorAll(".part").forEach(el => el.classList.toggle("part-active", el.dataset.part === pk));
+    chips.querySelectorAll(".chip").forEach(ch => ch.classList.toggle("chip-active", ch.dataset.part === pk));
+  }
+
+  function renderMode(next) {
+    mode = next;
+    const sc = SCENES[mode];
+    svg.innerHTML = sc.svg;
+    chips.innerHTML = Object.entries(sc.parts).map(([pk, p]) =>
+      `<button type="button" class="chip inline-flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded-full px-2.5 py-1 text-xs font-fredoka font-medium text-on-surface" data-part="${pk}"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant" style="background:${p.swatch}"></span>${p.name}</button>`
+    ).join("");
+    $$("#s2 .seg-btn[data-sc]").forEach(b => {
+      const on = b.dataset.sc === mode;
+      b.classList.toggle("bg-primary", on); b.classList.toggle("text-on-primary", on); b.classList.toggle("shadow-sm", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+    selectPart(sc.defaultPart);
+  }
+
+  $$("#s2 .seg-btn[data-sc]").forEach(b => b.addEventListener("click", () => renderMode(b.dataset.sc)));
+  lblBtn.addEventListener("click", () => {
+    showLabels = !showLabels;
+    svg.classList.toggle("show-labels", showLabels);
+    lblBtn.setAttribute("aria-pressed", String(showLabels));
+    lblBtn.classList.toggle("bg-primary-container", showLabels);
+    lblBtn.classList.toggle("text-on-primary-container", showLabels);
+  });
+  svg.addEventListener("click", e => { const p = e.target.closest(".part"); if (p) selectPart(p.dataset.part); });
+  svg.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".part")) { e.preventDefault(); selectPart(e.target.dataset.part); } });
+  chips.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) selectPart(c.dataset.part); });
+  renderMode("anatomy");
+})();
+
+/* ================= WIDGET 2: VIRTUAL MICROSCOPE VIEWPORT ================= */
+(function initVirtualScope() {
+  const svg = $("#vscope-svg"), magEl = $("#vscope-mag"), readout = $("#vscope-readout"), oilBtn = $("#vscope-oil"), irisBtn = $("#vscope-iris");
+  let sp = "onion", ob = 10, oilOn = false, irisOptimal = true;
+
+  const SPECS = {
+    onion: { name: "Onion Epidermis + Iodine", note: "Rectangular plant cells with rigid cellulose cell walls and golden-brown iodine-stained nuclei." },
+    cheek: { name: "Human Cheek Epithelium + Methylene Blue", note: "Irregular squamous animal cells lacking cell walls, with dark-blue central nuclei and scattered oral bacteria." },
+    malaria: { name: "Blood Smear: Plasmodium falciparum", note: "Biconcave red blood cells containing tiny purple signet-ring trophozoites—best resolved at 100× oil immersion." },
+    amoeba: { name: "Stool Wet Mount: Entamoeba histolytica", note: "Round cysts/trophozoites with up to 4 nuclei and central karyosomes; best screened at 10× and confirmed at 40×." }
+  };
+
+  function render() {
+    const scale = ob === 4 ? 0.55 : ob === 10 ? 0.85 : ob === 40 ? 1.35 : 1.85;
+    const blurry = ob === 100 && !oilOn;
+    const glare = !irisOptimal;
+    let shapes = "";
+    if (sp === "onion") {
+      shapes = `<g transform="translate(100,100) scale(${scale}) translate(-100,-100)">
+        <rect x="40" y="50" width="58" height="36" fill="#f7e3b5" stroke="#8b5e3c" stroke-width="2.5"/><circle cx="70" cy="68" r="6" fill="#754c24"/>
+        <rect x="98" y="50" width="58" height="36" fill="#f7e3b5" stroke="#8b5e3c" stroke-width="2.5"/><circle cx="126" cy="68" r="6" fill="#754c24"/>
+        <rect x="40" y="86" width="58" height="36" fill="#f7e3b5" stroke="#8b5e3c" stroke-width="2.5"/><circle cx="68" cy="104" r="6" fill="#754c24"/>
+        <rect x="98" y="86" width="58" height="36" fill="#f7e3b5" stroke="#8b5e3c" stroke-width="2.5"/><circle cx="128" cy="104" r="6" fill="#754c24"/>
+      </g>`;
+    } else if (sp === "cheek") {
+      shapes = `<g transform="translate(100,100) scale(${scale}) translate(-100,-100)">
+        <path d="M 60 72 Q 88 52 122 68 Q 145 96 124 128 Q 84 142 58 118 Z" fill="#cde3fa" stroke="#3b78b8" stroke-width="2"/>
+        <circle cx="96" cy="96" r="10" fill="#1d4ed8"/>
+        <circle cx="82" cy="82" r="1.8" fill="#1e3a8a"/><circle cx="112" cy="108" r="1.8" fill="#1e3a8a"/>
+      </g>`;
+    } else if (sp === "malaria") {
+      shapes = `<g transform="translate(100,100) scale(${scale}) translate(-100,-100)">
+        <circle cx="76" cy="84" r="18" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+        <circle cx="124" cy="108" r="18" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+        <circle cx="124" cy="108" r="7" fill="none" stroke="#6d28d9" stroke-width="2"/><circle cx="131" cy="108" r="2.5" fill="#6d28d9"/>
+      </g>`;
+    } else {
+      shapes = `<g transform="translate(100,100) scale(${scale}) translate(-100,-100)">
+        <circle cx="100" cy="100" r="24" fill="#fde68a" stroke="#92400e" stroke-width="2.2"/>
+        <circle cx="92" cy="92" r="4.5" fill="#78350f"/><circle cx="108" cy="92" r="4.5" fill="#78350f"/>
+        <circle cx="92" cy="108" r="4.5" fill="#78350f"/><circle cx="108" cy="108" r="4.5" fill="#78350f"/>
+      </g>`;
+    }
+
+    svg.innerHTML = `
+      <rect width="200" height="200" fill="${glare ? "#ffffff" : "#f8fafc"}"/>
+      <g style="${blurry ? "filter:blur(3.5px);" : ""} opacity:${glare ? "0.42" : "1"}">${shapes}</g>`;
+
+    magEl.textContent = `Total Magnification: ${ob * 10}× (${ob}× objective × 10× ocular)`;
+    let status = SPECS[sp].note;
+    if (blurry) status += ` <span class="text-error font-bold">Warning: 100× objective requires Immersion Oil—without oil, refraction blurs the image!</span>`;
+    if (glare) status += ` <span class="text-primary font-bold">Tip: Iris diaphragm is wide open—close slightly to restore contrast.</span>`;
+    readout.innerHTML = status;
+
+    $$("#vscope-spec .seg-btn").forEach(b => {
+      const on = b.dataset.sp === sp;
+      b.classList.toggle("bg-primary", on); b.classList.toggle("text-on-primary", on);
+    });
+    $$("#vscope-obj .seg-btn").forEach(b => {
+      const on = Number(b.dataset.ob) === ob;
+      b.classList.toggle("bg-primary", on); b.classList.toggle("text-on-primary", on);
+    });
+    oilBtn.textContent = oilOn ? "Immersion Oil: On ✓" : "Immersion Oil: Off";
+    oilBtn.classList.toggle("bg-secondary-container", oilOn);
+    oilBtn.classList.toggle("text-on-secondary-container", oilOn);
+    irisBtn.textContent = irisOptimal ? "Iris Diaphragm: Optimal" : "Iris Diaphragm: Too Wide";
+  }
+
+  $("#vscope-spec").addEventListener("click", e => { const b = e.target.closest("[data-sp]"); if (b) { sp = b.dataset.sp; render(); } });
+  $("#vscope-obj").addEventListener("click", e => { const b = e.target.closest("[data-ob]"); if (b) { ob = Number(b.dataset.ob); render(); } });
+  oilBtn.addEventListener("click", () => { oilOn = !oilOn; render(); });
+  irisBtn.addEventListener("click", () => { irisOptimal = !irisOptimal; render(); });
+  render();
+})();
+
+/* ================= WIDGET 3: TROUBLESHOOTING TRIAGE ================= */
+(function initTroubleshoot() {
+  const stage = $("#tr-stage");
+  const CASES = {
+    dark: { title: "Field of View is Dark or Dim", cause: "Illuminator unplugged/turned down, iris diaphragm closed, or objective turret not clicked fully into detent.", fix: "Check power switch/rheostat, open iris diaphragm gradually, and click objective lens firmly into place." },
+    blurry: { title: "Image is Blurry or Hazy at 40× / 100×", cause: "Dirty lens (fingerprint/dried oil), missing immersion oil at 100×, or oil accidentally smeared on the 40× dry lens.", fix: "Clean lenses with lens paper only; apply immersion oil for 100× only; refocus slowly with the fine knob." },
+    empty: { title: "Nothing Visible in the Field of View", cause: "Specimen not centered over the stage light hole, or started at 40×/100× with narrow field.", fix: "Return to 4× lowest objective, center stained specimen over the light aperture, and focus up from 4×." },
+    bubbles: { title: "Thick Dark-Ringed Circles (Air Bubbles)", cause: "Coverslip dropped flat onto the water instead of lowered at 45°.", fix: "Gently tap coverslip edge or re-mount by lowering a fresh coverslip at a 45° angle with forceps." },
+    upside: { title: "Focuses at 10×, Won't Focus at 40× High Power", cause: "Glass slide placed upside down (coverslip facing downward) so 40× hits the thick slide glass.", fix: "Flip the slide right-side up (coverslip on top), return to 4×, and refocus sequentially." }
+  };
+  function render(key) {
+    const c = CASES[key];
+    stage.innerHTML = `<p class="font-fredoka font-bold text-base text-primary mb-2">${c.title}</p><p class="text-xs md:text-sm text-on-surface-variant mb-1.5"><strong>Likely Cause:</strong> ${c.cause}</p><p class="text-xs md:text-sm text-on-surface"><strong>Step-by-Step Fix:</strong> ${c.fix}</p>`;
+    $$("#s6 .seg-btn[data-tr]").forEach(b => {
+      const on = b.dataset.tr === key;
+      b.classList.toggle("bg-primary", on); b.classList.toggle("text-on-primary", on); b.classList.toggle("shadow-sm", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+  }
+  $$("#s6 .seg-btn[data-tr]").forEach(b => b.addEventListener("click", () => render(b.dataset.tr)));
+  render("dark");
+})();
+
+/* ================= QUESTIONS ================= */
+const CHECKPOINTS = {
+  "cp-1": [
+    {
+      id: "cp1-q1", type: "mcq",
+      prompt: "Which component (labeled <strong>I/K</strong> in the diagram) concentrates light onto the specimen and regulates beam contrast?",
+      options: [
+        "Coarse adjustment knob (A)",
+        "Condenser and iris diaphragm (I/K)",
+        "Ocular lens (F)",
+        "Arm (C)"
+      ],
+      answer: 1,
+      optionFeedback: [
+        "The coarse adjustment knob (A) moves the stage vertically for initial focusing.",
+        "Correct! The condenser concentrates light rays onto the specimen, while the iris diaphragm controls aperture contrast.",
+        "The ocular lens (F) magnifies the image 10× at the top of the body tube.",
+        "The arm (C) is the structural carrying frame."
+      ]
+    },
+    {
+      id: "cp1-q2", type: "fitb",
+      prompt: "Using a 10&times; ocular lens and a 100&times; oil-immersion objective, what is the <strong>total magnification</strong>?",
+      placeholder: "e.g., 1000x",
+      hint: "Multiply 10 × 100.",
+      acceptedAnswers: ["1000", "1000x", "1,000", "1,000x", "1000×", "1,000×"],
+      explanation: "Total magnification = 10&times; &times; 100&times; = <strong>1,000&times;</strong>."
+    }
+  ],
+  "cp-2": [
+    {
+      id: "cp2-q1", type: "tf",
+      prompt: "When beginning to focus a wet mount, you should start with the <strong>40&times; high-dry objective</strong> and use the coarse adjustment knob.",
+      answer: false,
+      explanation: "False! Always start with the <strong>lowest objective (4&times; or 10&times;)</strong> for the widest field of view and safe working distance, and never use the coarse knob under 40&times;."
+    },
+    {
+      id: "cp2-q2", type: "multi",
+      prompt: "Select ALL proper microscope handling, cleaning, and storage practices.",
+      options: [
+        "Carry with two hands—one on the arm and one supporting the base",
+        "Clean optical lenses exclusively with lens paper",
+        "Store covered in a dry cabinet with the 4× objective clicked in place",
+        "Wipe immersion oil off with a dry paper towel and store in a humid room"
+      ],
+      answers: [0, 1, 2],
+      explanation: "Two-handed carrying, lens paper, and dry storage protect optical coatings from scratches and fungal etching."
+    }
+  ],
+  "cp-3": [
+    {
+      id: "cp3-q1", type: "mcq",
+      prompt: "A student focuses a slide clearly at 10&times;, switches to 40&times;, and finds the objective cannot focus without hitting the slide. What is the most likely cause?",
+      options: [
+        "The slide was placed upside down with the coverslip facing downward",
+        "The ocular lens is 10× instead of 20×",
+        "Too much methylene blue was added",
+        "The microscope cord is unplugged"
+      ],
+      answer: 0,
+      optionFeedback: [
+        "Correct! An upside-down slide places the thick glass slide between the specimen and the 40× objective, exceeding its short working distance.",
+        "A 10× ocular is standard and does not affect working distance.",
+        "Excess stain darkens the field, not working distance.",
+        "An unplugged cord makes the field dark, not unfocusable at 40×."
+      ]
+    },
+    {
+      id: "cp3-q2", type: "fitb",
+      prompt: "At what angle (in degrees) should you lower a coverslip onto a wet mount to prevent trapping air bubbles?",
+      placeholder: "e.g., 45",
+      hint: "Halfway between flat (0°) and vertical (90°).",
+      acceptedAnswers: ["45", "45°", "45 degrees", "45 deg"],
+      explanation: "Lowering the coverslip at a <strong>45&deg;</strong> angle gently expels air ahead of the advancing liquid edge."
+    }
+  ],
+  "cp-4": [
+    {
+      id: "cp4-q1", type: "tf",
+      prompt: "Increasing magnification beyond the ~0.2 &mu;m resolution limit of light microscopy reveals sharper sub-nanometer viral details.",
+      answer: false,
+      explanation: "False! Magnifying past the ~0.2 &mu;m diffraction limit produces blurry <strong>empty magnification</strong>; viruses require electron microscopy."
+    },
+    {
+      id: "cp4-q2", type: "multi",
+      prompt: "Select ALL nursing diagnostic procedures where compound light microscopy directly guides infection control and patient care.",
+      options: [
+        "Blood smear examination for Plasmodium spp. (malaria)",
+        "Sputum AFB smear for Mycobacterium tuberculosis (airborne precautions)",
+        "Stool wet mount for Entamoeba histolytica and helminth ova",
+        "Urine sediment microscopy for pyuria and bacteriuria"
+      ],
+      answers: [0, 1, 2, 3],
+      explanation: "All four clinical specimens rely on compound light microscopy to guide isolation precautions and antimicrobial therapy."
+    }
+  ]
+};
+
+const FINAL_REVIEW = [
+  {
+    id: "fr-1", type: "mcq",
+    prompt: "In the workbook microscope diagram, which lettered knob (<strong>B</strong>) is safe to use for precision focusing under 40&times; and 100&times; objectives?",
+    options: ["Coarse adjustment knob (A)", "Fine adjustment knob (B)", "Iris diaphragm lever (I)", "Revolving nosepiece (G)"],
+    answer: 1,
+    optionFeedback: [
+      "The coarse knob (A) moves the stage too far per turn and can smash the slide at 40×/100×.",
+      "Correct! The fine adjustment knob (B) makes tiny vertical steps for safe, sharp focusing under high power.",
+      "The iris diaphragm adjusts light contrast, not focal distance.",
+      "The nosepiece rotates objectives into place."
+    ]
+  },
+  {
+    id: "fr-2", type: "fitb",
+    prompt: "What fluid (refractive index <em>n</em> = 1.515) must be placed between the slide and the 100&times; objective lens to prevent light refraction loss?",
+    placeholder: "Type two words...",
+    hint: "Used on the 100× objective: 'i___ o___'.",
+    acceptedAnswers: ["immersion oil", "oil"],
+    explanation: "<strong>Immersion oil</strong> matches glass refractive index, maximizing Numerical Aperture and resolution at 1,000&times;."
+  },
+  {
+    id: "fr-3", type: "tf",
+    prompt: "Storing a microscope in a humid room is harmless as long as a dust cover is placed over it.",
+    answer: false,
+    explanation: "False! Trapped humidity promotes <strong>fungal/mold growth</strong> on glass lenses, permanently etching optical coatings."
+  },
+  {
+    id: "fr-4", type: "mcq",
+    prompt: "Why do we stain cheek epithelial cells with <strong>methylene blue</strong> or onion epidermis with <strong>iodine</strong> before viewing?",
+    options: [
+      "To increase the total magnification of the ocular lens",
+      "To add contrast to otherwise transparent cells so nuclei and walls stand out clearly",
+      "To convert a light microscope into an electron microscope",
+      "To eliminate the need for a coverslip"
+    ],
+    answer: 1,
+    optionFeedback: [
+      "Stains do not alter lens magnification.",
+      "Correct! Unstained cells are mostly water; dyes bind cellular structures to create bright-field contrast.",
+      "Light microscopy optics remain unchanged.",
+      "Wet mounts still require a coverslip to flatten the fluid and protect objectives."
+    ]
+  },
+  {
+    id: "fr-5", type: "multi",
+    prompt: "Select ALL correct troubleshooting steps when the microscope field of view appears completely <strong>dark</strong>.",
+    options: [
+      "Verify the illuminator is plugged in and turned up",
+      "Check that the iris diaphragm is not closed completely",
+      "Confirm the objective nosepiece is clicked firmly into position",
+      "Rub the objective lens vigorously with a dry paper towel"
+    ],
+    answers: [0, 1, 2],
+    explanation: "Check the light source, diaphragm, and objective alignment; never rub lenses with paper towels."
+  },
+  {
+    id: "fr-6", type: "mcq",
+    prompt: "What is the practical resolution limit (<em>d</em>) of a standard compound light microscope using visible light and oil immersion?",
+    options: ["~2.0 mm", "~0.2 &mu;m (200 nm)", "~0.2 nm", "~100 &mu;m"],
+    answer: 1,
+    optionFeedback: [
+      "2.0 mm is visible to the naked eye.",
+      "Correct! Light microscopy resolves down to ~0.2 µm (200 nm), sufficient for bacteria, protozoa, and eukaryotic organelles.",
+      "0.2 nm is the domain of transmission electron microscopy.",
+      "100 µm is the size of a large eukaryotic cell, far coarser than the limit."
+    ]
+  },
+  {
+    id: "fr-7", type: "tf",
+    prompt: "Using facial tissue or a lab coat sleeve to wipe immersion oil off the 100&times; objective lens can scratch the glass coating.",
+    answer: true,
+    explanation: "True! Only soft <strong>optical lens paper</strong> should ever touch microscope lenses."
+  },
+  {
+    id: "fr-8", type: "fitb",
+    prompt: "What phenomenon occurs when you magnify an image larger than the microscope's resolution limit allows, producing a bigger but blurrier picture?",
+    placeholder: "Type two words...",
+    hint: "Two words: 'e___ magnification'.",
+    acceptedAnswers: ["empty magnification", "empty"],
+    explanation: "<strong>Empty magnification</strong> enlarges blur without adding resolvable detail."
+  },
+  {
+    id: "fr-9", type: "mcq",
+    prompt: "A nurse observes thick, dark-ringed circles scattered across a wet mount of cheek cells. What are these most likely to be, and how are they prevented?",
+    options: [
+      "Bacterial endospores; prevented by boiling the slide",
+      "Trapped air bubbles; prevented by lowering the coverslip slowly at a 45° angle",
+      "Malaria parasites; prevented by adding immersion oil to the 4× lens",
+      "Glass scratches; prevented by removing the condenser"
+    ],
+    answer: 1,
+    optionFeedback: [
+      "Endospores are tiny refractile bodies inside bacilli, not large dark-ringed circles.",
+      "Correct! Air bubbles form thick dark refractile rings and are avoided by 45° coverslip lowering.",
+      "Never put immersion oil on the 4× lens.",
+      "The condenser focuses light and does not cause dark-ringed circles."
+    ]
+  },
+  {
+    id: "fr-10", type: "multi",
+    prompt: "Select ALL true statements about <strong>healthcare documentation</strong> and <strong>clinical microscopy</strong>.",
+    options: [
+      "Drawing observed cells with total magnification and stain labels creates a reliable diagnostic record",
+      "Accurate microscopy of sputum AFB smears guides airborne isolation for tuberculosis",
+      "Stool wet-mount detection of Entamoeba histolytica informs enteric precautions and treatment",
+      "Microscopy results have no impact on antimicrobial selection"
+    ],
+    answers: [0, 1, 2],
+    explanation: "Accurate documentation, AFB airborne triage, and stool parasite detection all directly guide infection control and antimicrobial therapy."
+  }
+];
+</script>
+
+<script>
+/* ================= CHECKPOINT & FINAL REVIEW ENGINE ================= */
+function norm(s) { return (s || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, ""); }
+function gradeFitb(ans, accepted) { return accepted.map(norm).includes(norm(ans)); }
+function optionStateClasses(done, isCorrectOpt, isSelected) {
+  if (!done) return "border-outline-variant bg-surface-container-lowest hover:border-primary text-on-surface";
+  if (isCorrectOpt) return "border-secondary bg-secondary-container text-on-secondary-container font-semibold";
+  if (isSelected) return "border-error bg-error-container text-on-error-container";
+  return "border-outline-variant bg-surface-container-low text-on-surface-variant opacity-70";
+}
+
+function renderCheckpoint(id) {
+  const qs = CHECKPOINTS[id];
+  const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
+  if (!container || !qs) return;
+  container.className = "checkpoint-card bg-surface-container rounded-3xl p-6 border-2 border-outline-variant relative shadow-sm";
+  let out = `<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined filled text-primary">pets</span><span class="font-fredoka font-bold text-sm uppercase tracking-wider text-primary">Checkpoint · Quick Paw-se</span></div>`;
+  qs.forEach((q, qi) => {
+    const qid = `${id}-${q.id}`, done = state[qid]?.done, sel = state[qid]?.sel, correct = state[qid]?.correct;
+    out += `<div class="q-item ${qi < qs.length - 1 ? "mb-6 pb-6 border-b border-outline-variant" : ""}" data-qid="${qid}" data-qi="${qi}">`;
+    out += `<p class="q-prompt font-fredoka font-semibold text-on-surface mb-3">${q.prompt}</p>`;
+    if (q.type === "mcq") {
+      out += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
+    } else if (q.type === "tf") {
+      out += `<div class="grid sm:grid-cols-2 gap-2" role="radiogroup">${[true, false].map(val => `<button type="button" class="tf-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm font-semibold ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
+    } else if (q.type === "fitb") {
+      const safeVal = (sel || "").replace(/"/g, "&quot;");
+      out += `<div class="flex gap-2 flex-wrap"><input type="text" class="fitb-in flex-1 min-w-[200px] bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2.5 font-quicksand text-sm text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka text-sm font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-2.5 font-fredoka text-xs font-semibold">Show hint</button>` : ""}</div>`;
+      if (q.hint) out += `<p class="fitb-hint-text text-xs text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+    } else if (q.type === "multi") {
+      out += `<div class="space-y-2">${q.options.map((o, oi) => {
+        const isTarget = q.answers.includes(oi), isChecked = sel?.includes(oi);
+        const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
+        return `<label class="multi-opt flex items-center gap-3 cursor-pointer bg-surface-container-lowest border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm"><input type="checkbox" class="multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`;
+      }).join("")}</div>`;
+      if (!done) out += `<button type="button" class="multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka text-sm font-semibold">Check Selection</button>`;
+    }
+    if (done) {
+      const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+      const fbIcon = correct ? "check_circle" : "cancel";
+      const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+      out += `<div class="feedback ${fbClass} rounded-xl p-3.5 mt-3 flex items-start gap-2.5 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
+      out += `<button type="button" class="reset-cp squish-btn mt-3 text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-1.5 text-on-surface">Try Again</button>`;
+    }
+    out += `</div>`;
+  });
+  container.innerHTML = out;
+}
+
+function bindCheckpoint(id) {
+  const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
+  if (!container || container.dataset.bound) return;
+  container.dataset.bound = "1";
+  container.addEventListener("click", e => {
+    const item = e.target.closest(".q-item");
+    if (!item) return;
+    const qid = item.dataset.qid, qi = parseInt(item.dataset.qi, 10), q = CHECKPOINTS[id]?.[qi];
+    if (!q) return;
+
+    const mcqBtn = e.target.closest(".mcq-opt");
+    if (mcqBtn && !mcqBtn.disabled) {
+      const oi = parseInt(mcqBtn.dataset.oi, 10);
+      state[qid] = { done: true, sel: oi, correct: oi === q.answer };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    const tfBtn = e.target.closest(".tf-opt");
+    if (tfBtn && !tfBtn.disabled) {
+      const val = tfBtn.dataset.val === "true";
+      state[qid] = { done: true, sel: val, correct: val === q.answer };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    if (e.target.closest(".fitb-submit")) {
+      const val = item.querySelector(".fitb-in").value; if (!val.trim()) return;
+      state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    const hintBtn = e.target.closest(".fitb-hint");
+    if (hintBtn) {
+      const h = item.querySelector(".fitb-hint-text"); h.classList.toggle("hidden");
+      hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint"; return;
+    }
+    if (e.target.closest(".multi-submit")) {
+      const checks = Array.from(item.querySelectorAll(".multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
+      const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
+      state[qid] = { done: true, sel: checks, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    if (e.target.closest(".reset-cp")) {
+      delete state[qid]; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id);
+    }
+  });
+  container.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches(".fitb-in")) { e.preventDefault(); e.target.closest(".q-item")?.querySelector(".fitb-submit")?.click(); }
+  });
+}
+Object.keys(CHECKPOINTS).forEach(id => { renderCheckpoint(id); bindCheckpoint(id); });
+
+/* ---- Final Review Stepper ---- */
+const frStage = $("#fr-stage"), frScore = $("#fr-score"), yarnFill = $("#yarn-fill"), yarnThumb = $("#yarn-thumb"), yarnCount = $("#yarn-count"), frDots = $("#fr-dots"), frComplete = $("#fr-complete");
+let frIndex = 0;
+
+function renderFr() {
+  const q = FINAL_REVIEW[frIndex], qid = `fr-${q.id}`, done = state[qid]?.done, sel = state[qid]?.sel, correct = state[qid]?.correct;
+  const typeLabel = { mcq: "MCQ", tf: "True / False", fitb: "Fill in the Blank", multi: "Select All" }[q.type] || q.type;
+  let html = `<div class="fr-item bg-surface-container-lowest rounded-3xl border border-surface-variant border-t-8 border-t-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8" data-qid="${qid}">`;
+  html += `<div class="flex items-center justify-between mb-4"><span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">${typeLabel}</span><span class="text-sm font-fredoka text-on-surface-variant">Question ${frIndex + 1} of ${FINAL_REVIEW.length}</span></div>`;
+  html += `<p class="fr-prompt font-fredoka font-semibold text-lg md:text-xl text-on-surface mb-4">${q.prompt}</p>`;
+
+  if (q.type === "mcq") {
+    html += `<div class="space-y-2.5" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm md:text-base ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
+  } else if (q.type === "tf") {
+    html += `<div class="grid sm:grid-cols-2 gap-2.5" role="radiogroup">${[true, false].map(val => `<button type="button" class="fr-tf-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand font-semibold ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
+  } else if (q.type === "fitb") {
+    const safeVal = (sel || "").replace(/"/g, "&quot;");
+    html += `<div class="flex gap-2 flex-wrap"><input type="text" class="fr-fitb-in flex-1 min-w-[200px] bg-surface-container border border-outline-variant rounded-xl px-4 py-3 font-quicksand text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fr-fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fr-fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-fredoka text-sm font-semibold">Show hint</button>` : ""}</div>`;
+    if (q.hint) html += `<p class="fr-fitb-hint-text text-sm text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+  } else if (q.type === "multi") {
+    html += `<div class="space-y-2">${q.options.map((o, oi) => {
+      const isTarget = q.answers.includes(oi), isChecked = sel?.includes(oi);
+      const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
+      return `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer bg-surface-container border border-outline-variant rounded-xl px-4 py-3"><input type="checkbox" class="fr-multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand text-sm md:text-base ${lblCls}">${o}</span></label>`;
+    }).join("")}</div>`;
+    if (!done) html += `<button type="button" class="fr-multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka font-semibold">Check Selection</button>`;
+  }
+  if (done) {
+    const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+    const fbIcon = correct ? "check_circle" : "cancel";
+    const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+    html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-4 flex items-start gap-3 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
+  }
+  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant">
+    <button type="button" class="fr-prev squish-btn text-sm font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-4 py-2 text-on-surface" ${frIndex === 0 ? "disabled" : ""}>&larr; Back</button>
+    <span class="text-xs font-fredoka text-on-surface-variant">${frIndex + 1} / ${FINAL_REVIEW.length}</span>
+    <button type="button" class="fr-next squish-btn text-sm font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-4 py-2" ${frIndex === FINAL_REVIEW.length - 1 ? "disabled" : ""}>Next &rarr;</button>
+  </div></div>`;
+  frStage.innerHTML = html;
+  updateFrBar();
+}
+
+function updateFrBar() {
+  let doneCount = 0, correctCount = 0; const missed = [];
+  FINAL_REVIEW.forEach((q, idx) => { const s = state[`fr-${q.id}`]; if (s?.done) { doneCount++; if (s.correct) correctCount++; else missed.push(idx); } });
+  const pct = FINAL_REVIEW.length ? (doneCount / FINAL_REVIEW.length) * 100 : 0;
+  yarnFill.style.width = pct + "%"; yarnThumb.style.left = pct + "%";
+  yarnCount.textContent = `${doneCount} / ${FINAL_REVIEW.length}`;
+  frScore.textContent = `Score: ${correctCount}/${FINAL_REVIEW.length}`;
+
+  frDots.innerHTML = FINAL_REVIEW.map((q, i) => {
+    const s = state[`fr-${q.id}`], isCur = i === frIndex;
+    const cls = s?.done ? (s.correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : "bg-surface-container text-on-surface-variant border-outline-variant";
+    return `<button type="button" class="fr-jump squish-btn w-8 h-8 rounded-xl border font-fredoka text-xs font-bold ${cls} ${isCur ? "ring-2 ring-primary ring-offset-1" : ""}" data-fr="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`;
+  }).join("");
+
+  if (doneCount === FINAL_REVIEW.length) {
+    const scorePct = Math.round((correctCount / FINAL_REVIEW.length) * 100);
+    const tier = scorePct >= 90 ? "Purr-fect Mastery! You're ready for MIC101L microscopy."
+      : scorePct >= 70 ? "Paws-itively solid work! Review any missed items below."
+      : "Good warm-up! Revisit the A–K diagram and retry the missed items.";
+    frComplete.className = "paw-pattern rounded-3xl p-3";
+    frComplete.innerHTML = `
+      <div class="bg-surface-container-lowest rounded-2xl p-6 text-center space-y-3 border border-outline-variant">
+        <span class="material-symbols-outlined filled text-primary text-4xl">emoji_events</span>
+        <p class="font-fredoka font-bold text-2xl text-on-surface">Final Review Complete · ${scorePct}% (${correctCount}/${FINAL_REVIEW.length})</p>
+        <p class="text-sm text-on-surface-variant">${tier}</p>
+        <div class="flex flex-wrap justify-center gap-2 pt-2">
+          ${missed.length ? `<button type="button" id="fr-retry-missed" class="squish-btn bg-primary text-on-primary font-fredoka font-semibold text-sm rounded-xl px-4 py-2">Retry Missed (${missed.length})</button>` : ""}
+          <button type="button" id="fr-retry-all" class="squish-btn bg-surface-container border border-outline-variant font-fredoka font-semibold text-sm rounded-xl px-4 py-2 text-on-surface">Restart Final Review</button>
+        </div>
+      </div>`;
+    const retryMissed = $("#fr-retry-missed");
+    if (retryMissed) { retryMissed.addEventListener("click", () => { missed.forEach(i => delete state[`fr-${FINAL_REVIEW[i].id}`]); localStorage.setItem(LESSON_KEY, JSON.stringify(state)); frIndex = missed[0]; renderFr(); }); }
+    $("#fr-retry-all").addEventListener("click", () => { FINAL_REVIEW.forEach(q => delete state[`fr-${q.id}`]); localStorage.setItem(LESSON_KEY, JSON.stringify(state)); frIndex = 0; renderFr(); });
+  } else { frComplete.className = "hidden"; frComplete.innerHTML = ""; }
+}
+
+frDots.addEventListener("click", e => { const b = e.target.closest(".fr-jump"); if (b) { frIndex = parseInt(b.dataset.fr, 10); renderFr(); } });
+frStage.addEventListener("click", e => {
+  const item = frStage.querySelector(".fr-item"); if (!item) return;
+  const q = FINAL_REVIEW[frIndex], qid = `fr-${q.id}`;
+  const mcqBtn = e.target.closest(".fr-opt");
+  if (mcqBtn && !mcqBtn.disabled) { const oi = parseInt(mcqBtn.dataset.oi, 10); state[qid] = { done: true, sel: oi, correct: oi === q.answer }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return; }
+  const tfBtn = e.target.closest(".fr-tf-opt");
+  if (tfBtn && !tfBtn.disabled) { const val = tfBtn.dataset.val === "true"; state[qid] = { done: true, sel: val, correct: val === q.answer }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return; }
+  if (e.target.closest(".fr-fitb-submit")) { const val = item.querySelector(".fr-fitb-in").value; if (!val.trim()) return; state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return; }
+  const hintBtn = e.target.closest(".fr-fitb-hint");
+  if (hintBtn) { const h = item.querySelector(".fr-fitb-hint-text"); h.classList.toggle("hidden"); hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint"; return; }
+  if (e.target.closest(".fr-multi-submit")) {
+    const checks = Array.from(item.querySelectorAll(".fr-multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
+    const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
+    state[qid] = { done: true, sel: checks, correct }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return;
+  }
+  if (e.target.closest(".fr-prev")) { frIndex = Math.max(0, frIndex - 1); renderFr(); return; }
+  if (e.target.closest(".fr-next")) { frIndex = Math.min(FINAL_REVIEW.length - 1, frIndex + 1); renderFr(); }
+});
+frStage.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".fr-fitb-in")) { e.preventDefault(); frStage.querySelector(".fr-fitb-submit")?.click(); } });
+renderFr();
+
+$("#reset-all").addEventListener("click", () => {
+  if (confirm("This will erase all your checkpoint answers and final review progress for this lesson. Continue?")) {
+    localStorage.removeItem(LESSON_KEY); location.reload();
+  }
+});
+</script>
+</body>
+</html>
