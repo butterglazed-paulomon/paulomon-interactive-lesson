@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amino Acids &amp; Peptides · CHM104A · quizMeow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<link
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+  rel="stylesheet"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://3Dmol.org/build/3Dmol-min.js" defer></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "var(--primary)",
+          "on-primary": "var(--on-primary)",
+          "primary-container": "var(--primary-container)",
+          "on-primary-container": "var(--on-primary-container)",
+          "primary-fixed": "var(--primary-fixed)",
+          "primary-fixed-dim": "var(--primary-fixed-dim)",
+          secondary: "var(--secondary)",
+          "on-secondary": "var(--on-secondary)",
+          "secondary-container": "var(--secondary-container)",
+          "on-secondary-container": "var(--on-secondary-container)",
+          "secondary-fixed": "var(--secondary-fixed)",
+          tertiary: "var(--tertiary)",
+          "on-tertiary": "var(--on-tertiary)",
+          "tertiary-container": "var(--tertiary-container)",
+          "on-tertiary-container": "var(--on-tertiary-container)",
+          "tertiary-fixed": "var(--tertiary-fixed)",
+          surface: "var(--surface)",
+          "surface-dim": "var(--surface-dim)",
+          "surface-bright": "var(--surface-bright)",
+          "surface-variant": "var(--surface-variant)",
+          "surface-container": "var(--surface-container)",
+          "surface-container-low": "var(--surface-container-low)",
+          "surface-container-lowest": "var(--surface-container-lowest)",
+          "surface-container-high": "var(--surface-container-high)",
+          "surface-container-highest": "var(--surface-container-highest)",
+          "on-surface": "var(--on-surface)",
+          "on-surface-variant": "var(--on-surface-variant)",
+          "on-background": "var(--on-background)",
+          outline: "var(--outline)",
+          "outline-variant": "var(--outline-variant)",
+          "inverse-surface": "var(--inverse-surface)",
+          "inverse-on-surface": "var(--inverse-on-surface)",
+          error: "var(--error)",
+          "on-error": "var(--on-error)",
+          "error-container": "var(--error-container)",
+          "on-error-container": "var(--on-error-container)",
+        },
+        fontFamily: {
+          quicksand: ["Quicksand", "sans-serif"],
+          fredoka: ["Fredoka", "sans-serif"],
+        },
+      }
+    }
+  };
+</script>
+<style>
+/* ==== Feline Academic Theme CSS (All 11 Palettes) ==== */
+:root,
+[data-theme="light"] {
+  --primary: #944a00;
+  --on-primary: #ffffff;
+  --primary-container: #f48c36;
+  --on-primary-container: #602e00;
+  --primary-fixed: #ffdcc5;
+  --primary-fixed-dim: #ffb784;
+  --secondary: #196b50;
+  --on-secondary: #ffffff;
+  --secondary-container: #a2efcd;
+  --on-secondary-container: #1f6f54;
+  --secondary-fixed: #a5f2d0;
+  --tertiary: #755a2c;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #c3a16d;
+  --on-tertiary-container: #4f380d;
+  --tertiary-fixed: #ffdead;
+  --surface: #fcf9f4;
+  --surface-dim: #dcdad5;
+  --surface-bright: #fcf9f4;
+  --surface-variant: #e5e2dd;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3ee;
+  --surface-container: #f0ede9;
+  --surface-container-high: #ebe8e3;
+  --surface-container-highest: #e5e2dd;
+  --on-surface: #1c1c19;
+  --on-surface-variant: #554337;
+  --on-background: #1c1c19;
+  --outline: #887365;
+  --outline-variant: #dbc1b2;
+  --inverse-surface: #31302d;
+  --inverse-on-surface: #f3f0eb;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --font-quicksand: 'Quicksand', sans-serif;
+  --font-fredoka: 'Fredoka', sans-serif;
+}
+
+.dark,
+[data-theme="dark"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #713700;
+  --on-primary-container: #ffdcc5;
+  --secondary: #a2efcd;
+  --on-secondary: #003826;
+  --secondary-container: #196b50;
+  --on-secondary-container: #a2efcd;
+  --tertiary: #e5c18a;
+  --on-tertiary: #3b2705;
+  --tertiary-container: #5c4318;
+  --on-tertiary-container: #ffdead;
+  --surface: #1a1a1a;
+  --surface-dim: #141413;
+  --surface-bright: #31302d;
+  --surface-variant: #31302d;
+  --surface-container-lowest: #242424;
+  --surface-container-low: #1c1c19;
+  --surface-container: #21201e;
+  --surface-container-high: #2b2a28;
+  --surface-container-highest: #3a3835;
+  --on-surface: #f3f0eb;
+  --on-surface-variant: #dcdad5;
+  --on-background: #f3f0eb;
+  --outline: #887365;
+  --outline-variant: #554337;
+  --inverse-surface: #f3f0eb;
+  --inverse-on-surface: #1c1c19;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="matcha"] {
+  --primary: #2d6a4f;
+  --on-primary: #ffffff;
+  --primary-container: #95d5b2;
+  --on-primary-container: #1b4332;
+  --secondary: #52796f;
+  --on-secondary: #ffffff;
+  --secondary-container: #cce3d9;
+  --on-secondary-container: #2f4a44;
+  --tertiary: #7d9d76;
+  --tertiary-container: #c1ddb8;
+  --on-tertiary-container: #2c4428;
+  --surface: #f0f4ed;
+  --surface-dim: #d4d8d2;
+  --surface-bright: #f0f4ed;
+  --surface-variant: #d8e0d5;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eaf0e7;
+  --surface-container: #e4ebe1;
+  --surface-container-high: #dee5db;
+  --surface-container-highest: #d8e0d5;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #3d5c45;
+  --on-background: #1a2b1e;
+  --outline: #5a7a62;
+  --outline-variant: #b8d4c0;
+  --inverse-surface: #2f3e34;
+  --inverse-on-surface: #e8f0eb;
+}
+
+[data-theme="strawberry"] {
+  --primary: #c9184a;
+  --on-primary: #ffffff;
+  --primary-container: #ff8fa3;
+  --on-primary-container: #80002a;
+  --secondary: #b5464f;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffdce0;
+  --on-secondary-container: #7c2d35;
+  --tertiary: #d47d8a;
+  --tertiary-container: #ffd8de;
+  --on-tertiary-container: #8f3944;
+  --surface: #fff8f8;
+  --surface-dim: #e8d8da;
+  --surface-bright: #fff8f8;
+  --surface-variant: #fbe0e3;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fef2f3;
+  --surface-container: #fdeced;
+  --surface-container-high: #fce6e8;
+  --surface-container-highest: #fbe0e3;
+  --on-surface: #2b0a12;
+  --on-surface-variant: #7a3a42;
+  --on-background: #2b0a12;
+  --outline: #a06070;
+  --outline-variant: #f0c8d0;
+  --inverse-surface: #4a1a22;
+  --inverse-on-surface: #fce8ec;
+}
+
+[data-theme="pure-black"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #4a2800;
+  --on-primary-container: #ffdcc5;
+  --secondary: #86d5b2;
+  --on-secondary: #003826;
+  --secondary-container: #003d28;
+  --on-secondary-container: #86d5b2;
+  --tertiary: #d4b580;
+  --on-tertiary: #3b2705;
+  --tertiary-container: #3a2a08;
+  --on-tertiary-container: #d4b580;
+  --surface: #000000;
+  --surface-dim: #000000;
+  --surface-bright: #1a1a1a;
+  --surface-variant: #1c1c1c;
+  --surface-container-lowest: #0a0a0a;
+  --surface-container-low: #0e0e0e;
+  --surface-container: #141414;
+  --surface-container-high: #1b1b1b;
+  --surface-container-highest: #262626;
+  --on-surface: #eeeeee;
+  --on-surface-variant: #b4b4b4;
+  --on-background: #eeeeee;
+  --outline: #555555;
+  --outline-variant: #333333;
+  --inverse-surface: #eeeeee;
+  --inverse-on-surface: #111111;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="chocolate"] {
+  --primary: #e8a87c;
+  --on-primary: #2e1505;
+  --primary-container: #6b3818;
+  --on-primary-container: #ffddc5;
+  --secondary: #d4a882;
+  --on-secondary: #2b1808;
+  --secondary-container: #4a2c10;
+  --on-secondary-container: #f0d0b0;
+  --tertiary: #c8b090;
+  --on-tertiary: #2b1808;
+  --tertiary-container: #3a2808;
+  --on-tertiary-container: #e8d0a8;
+  --surface: #1c1008;
+  --surface-dim: #120a04;
+  --surface-bright: #2e1c10;
+  --surface-variant: #342014;
+  --surface-container-lowest: #150c06;
+  --surface-container-low: #1a1008;
+  --surface-container: #20140a;
+  --surface-container-high: #2a1a0e;
+  --surface-container-highest: #342014;
+  --on-surface: #f0dcc8;
+  --on-surface-variant: #c8a882;
+  --on-background: #f0dcc8;
+  --outline: #8a6848;
+  --outline-variant: #5a3c24;
+  --inverse-surface: #f0dcc8;
+  --inverse-on-surface: #1c1008;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #5a1c14;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="vanilla-strawberry"] {
+  --primary: #e05478;
+  --on-primary: #ffffff;
+  --primary-container: #ffdce6;
+  --on-primary-container: #8c1c40;
+  --secondary: #d4809c;
+  --on-secondary: #ffffff;
+  --secondary-container: #fff0f4;
+  --on-secondary-container: #7a2c48;
+  --tertiary: #e8b4c4;
+  --tertiary-container: #fff8fa;
+  --on-tertiary-container: #6a3048;
+  --surface: #fffaf0;
+  --surface-dim: #e8dcd4;
+  --surface-bright: #fffaf0;
+  --surface-variant: #ffe8d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff8f0;
+  --surface-container: #fff4e8;
+  --surface-container-high: #ffeede;
+  --surface-container-highest: #ffe8d4;
+  --on-surface: #2c1018;
+  --on-surface-variant: #7c3850;
+  --on-background: #2c1018;
+  --outline: #b06080;
+  --outline-variant: #f0ccd8;
+  --inverse-surface: #4a2030;
+  --inverse-on-surface: #ffe8f0;
+}
+
+[data-theme="butterscotch-cream"] {
+  --primary: #c07800;
+  --on-primary: #ffffff;
+  --primary-container: #ffd080;
+  --on-primary-container: #5a3800;
+  --secondary: #8c6820;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffe8a0;
+  --on-secondary-container: #4a3800;
+  --tertiary: #a0885c;
+  --tertiary-container: #f8e0b8;
+  --on-tertiary-container: #483008;
+  --surface: #fffdf0;
+  --surface-dim: #e8e4d0;
+  --surface-bright: #fffdf0;
+  --surface-variant: #f4ecc8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fefaec;
+  --surface-container: #fcf6e0;
+  --surface-container-high: #f8f0d4;
+  --surface-container-highest: #f4ecc8;
+  --on-surface: #281c00;
+  --on-surface-variant: #6a4c18;
+  --on-background: #281c00;
+  --outline: #9a7a38;
+  --outline-variant: #e8d0a0;
+  --inverse-surface: #3c2c08;
+  --inverse-on-surface: #fcf4d8;
+}
+
+[data-theme="matcha-strawberry"] {
+  --primary: #2d6a4f;
+  --on-primary: #ffffff;
+  --primary-container: #a8d5b5;
+  --on-primary-container: #1b4332;
+  --secondary: #c9184a;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffd6e0;
+  --on-secondary-container: #80002a;
+  --tertiary: #9b6e50;
+  --tertiary-container: #f0d0b8;
+  --on-tertiary-container: #4a2c10;
+  --surface: #f6fbf0;
+  --surface-dim: #d4dcd0;
+  --surface-bright: #f6fbf0;
+  --surface-variant: #d6e0d0;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eef7e8;
+  --surface-container: #e6f0e0;
+  --surface-container-high: #dee8d8;
+  --surface-container-highest: #d6e0d0;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #4a6050;
+  --on-background: #1a2b1e;
+  --outline: #6a9070;
+  --outline-variant: #b8d8c0;
+  --inverse-surface: #2c3e30;
+  --inverse-on-surface: #e8f4ec;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+[data-theme="toffee"] {
+  --primary: #8b5e3c;
+  --on-primary: #ffffff;
+  --primary-container: #e8c4a0;
+  --on-primary-container: #4a2c10;
+  --secondary: #a07848;
+  --on-secondary: #ffffff;
+  --secondary-container: #f0dcc0;
+  --on-secondary-container: #5a3c18;
+  --tertiary: #b89060;
+  --tertiary-container: #f8e8d0;
+  --on-tertiary-container: #5c3c18;
+  --surface: #fdf6ee;
+  --surface-dim: #e0d4c8;
+  --surface-bright: #fdf6ee;
+  --surface-variant: #e4d4bc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8f0e4;
+  --surface-container: #f2e8d8;
+  --surface-container-high: #ece0cc;
+  --surface-container-highest: #e4d4bc;
+  --on-surface: #2a1808;
+  --on-surface-variant: #7a5030;
+  --on-background: #2a1808;
+  --outline: #a07850;
+  --outline-variant: #e8d0b0;
+  --inverse-surface: #3c2410;
+  --inverse-on-surface: #fdf0e0;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+[data-theme="orange-cream"] {
+  --primary: #d45a00;
+  --on-primary: #ffffff;
+  --primary-container: #ffb87a;
+  --on-primary-container: #6a2c00;
+  --secondary: #c87040;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffeacc;
+  --on-secondary-container: #5c3018;
+  --tertiary: #d49060;
+  --tertiary-container: #ffe8d8;
+  --on-tertiary-container: #5a2c10;
+  --surface: #fff8f4;
+  --surface-dim: #e8dcd5;
+  --surface-bright: #fff8f4;
+  --surface-variant: #ffe4d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff4ec;
+  --surface-container: #fff0e4;
+  --surface-container-high: #ffeadc;
+  --surface-container-highest: #ffe4d4;
+  --on-surface: #2a1400;
+  --on-surface-variant: #6e3820;
+  --on-background: #2a1400;
+  --outline: #a06040;
+  --outline-variant: #f0d0b8;
+  --inverse-surface: #402008;
+  --inverse-on-surface: #fff0e8;
+}
+
+/* ==== Feline Academic Motifs & Component Styles ==== */
+html { scroll-behavior: smooth; }
+body { background-color: var(--surface); color: var(--on-surface); min-height: 100vh; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.material-symbols-fill,
+.material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+
+.paw-pattern {
+  background-color: #fdf1da;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.22'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.dark .paw-pattern,
+[data-theme="dark"] .paw-pattern,
+[data-theme="pure-black"] .paw-pattern,
+[data-theme="chocolate"] .paw-pattern {
+  background-color: #1f1a16;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.14'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.paw-pattern-subtle {
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23887365' fill-opacity='0.07'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.1)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.1)'/%3E%3C/svg%3E");
+}
+
+/* Orientation-responsive lesson navigation */
+.qm-top-nav { display: block; }
+.qm-side-nav { display: none; }
+.qm-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (orientation: landscape) and (min-width: 768px) {
+  .qm-top-nav { display: none !important; }
+  .qm-side-nav { display: block !important; max-height: calc(100vh - 6.5rem); overflow-y: auto; }
+  .qm-shell { grid-template-columns: clamp(210px, 22vw, 260px) minmax(0, 1fr); }
+}
+@media (orientation: portrait), (max-width: 767px) {
+  .qm-top-nav { display: block !important; }
+  .qm-side-nav { display: none !important; }
+  .qm-shell { grid-template-columns: minmax(0, 1fr); }
+}
+
+.squish-btn { transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.18s ease; cursor: pointer; }
+.squish-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.squish-btn:active:not(:disabled) { transform: scale(0.96); }
+.squish-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.answer-chip-shadow { box-shadow: 0 3px 0 0 var(--outline-variant); transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease; }
+.answer-chip-shadow:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--primary); }
+.answer-chip-shadow:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 0 var(--outline-variant); }
+
+.matte-glass {
+  background-color: color-mix(in srgb, var(--surface-container-lowest) 52%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+.toc-item { color: var(--on-surface-variant); transition: background-color 0.15s ease, color 0.15s ease; }
+#side-toc .toc-item { display: block; line-height: 1.35; }
+#mobile-toc .toc-item { white-space: nowrap; flex-shrink: 0; }
+.toc-item:hover { background: var(--surface-container); color: var(--on-surface); }
+.toc-item.toc-cp { font-size: 0.78rem; color: var(--primary); }
+.toc-item.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
+
+/* Preset C: Bento Module Islands */
+.lesson-card {
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--surface-variant);
+  border-radius: 1.75rem;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem 1.5rem 2rem;
+  scroll-margin-top: 8.5rem;
+}
+@media (min-width: 768px) { .lesson-card { padding: 2rem 2.25rem 2.25rem; } }
+.cat-ear-card {
+  clip-path: polygon(0 14px, 14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.bento-tile {
+  background-color: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.35rem;
+  padding: 1.1rem 1.15rem;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.bento-tile:hover { border-color: var(--primary); }
+
+.sec-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+.sec-num {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  border-radius: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  min-width: 3rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+.sec-title { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.65rem; line-height: 1.2; color: var(--on-surface); }
+.sub-title { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.125rem; color: var(--on-surface); margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.bullets { list-style: disc; padding-left: 1.35rem; color: var(--on-surface-variant); line-height: 1.75; }
+.bullets li { margin-bottom: 0.35rem; }
+
+.callout { display: flex; gap: 0.75rem; background-color: var(--surface-container); border-radius: 1.15rem; padding: 1rem 1.15rem; margin-top: 1.15rem; border: 1px solid var(--outline-variant); }
+.callout-key { border-left: 4px solid var(--primary); }
+.callout-pitfall { border-left: 4px solid var(--error); }
+.callout-memo { border-left: 4px solid var(--secondary); }
+.callout .material-symbols-outlined { font-size: 1.45rem; flex-shrink: 0; margin-top: 0.1rem; }
+.callout-key .material-symbols-outlined { color: var(--primary); }
+.callout-pitfall .material-symbols-outlined { color: var(--error); }
+.callout-memo .material-symbols-outlined { color: var(--secondary); }
+.callout-title { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; color: var(--on-surface); }
+.callout p { color: var(--on-surface-variant); margin: 0; font-size: 0.92rem; line-height: 1.6; }
+
+.drawer { background: var(--surface-container); border: 1.5px solid var(--tertiary-container); border-radius: 1.25rem; overflow: hidden; }
+.drawer summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  padding: 0.9rem 1.15rem;
+  background: color-mix(in srgb, var(--tertiary-container) 45%, var(--surface-container));
+  color: var(--on-surface);
+  list-style: none;
+}
+.drawer summary::-webkit-details-marker { display: none; }
+.drawer summary::after { content: "expand_more"; font-family: "Material Symbols Outlined"; margin-left: auto; transition: transform 0.2s; }
+.drawer[open] summary::after { transform: rotate(180deg); }
+.drawer-body { padding: 0.9rem 1.15rem 1.15rem; color: var(--on-surface-variant); font-size: 0.92rem; line-height: 1.65; }
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.meta-chip .material-symbols-outlined { color: var(--primary); }
+
+.widget { background: var(--surface-container); border-radius: 1.35rem; padding: 1.25rem; border: 1px solid var(--outline-variant); }
+.widget-title { font-family: "Fredoka", sans-serif; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; color: var(--on-surface); }
+.seg-btn {
+  background: transparent;
+  border: none;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.seg-btn.bg-primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16); }
+
+/* Slide figures — crisp white plate ensures textbook figures stay readable across all 11 themes */
+.slide-fig { background: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius: 1.25rem; padding: 0.75rem; overflow: hidden; }
+.slide-fig-plate { background: #ffffff; border-radius: 0.85rem; padding: 0.5rem; display: flex; align-items: center; justify-content: center; cursor: zoom-in; position: relative; overflow: hidden; }
+.slide-fig-plate img { max-width: 100%; height: auto; border-radius: 0.45rem; transition: transform 0.2s ease; }
+.slide-fig-plate:hover img { transform: scale(1.015); }
+.slide-fig figcaption { font-size: 0.78rem; color: var(--on-surface-variant); margin-top: 0.6rem; padding: 0 0.25rem; line-height: 1.45; }
+
+.qm-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.qm-table th, .qm-table td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid var(--outline-variant); }
+.qm-table th { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--on-surface); background: var(--surface-container); }
+.qm-table tbody tr:hover td { background: var(--surface-container-low); }
+
+.eq-box {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1rem;
+  padding: 0.85rem 1.1rem;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  color: var(--on-surface);
+  overflow-x: auto;
+}
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.25rem; font-size: 0.9em; line-height: 1.15; }
+.frac-num { border-bottom: 1.5px solid currentColor; padding: 0 0.25rem 0.1rem; }
+.frac-den { padding: 0.1rem 0.25rem 0; }
+
+/* Amino Acid & Peptide SVG Theme Palettes */
+:root {
+  --aa-ca: #3b4252;
+  --aa-ca-stroke: #1f242e;
+  --aa-n: #2b7bba;
+  --aa-n-stroke: #174b75;
+  --aa-o: #d94a4a;
+  --aa-o-stroke: #8a2121;
+  --aa-h: #e8edf2;
+  --aa-h-stroke: #5c6873;
+  --aa-r: #e5a93c;
+  --aa-r-stroke: #8a5e0e;
+  --aa-bond: #6b5e54;
+  --aa-plane: rgba(244, 140, 54, 0.18);
+  --aa-plane-stroke: #c46818;
+  --aa-ss: #c79a12;
+  --aa-ox: #196b50;
+  --aa-vp: #944a00;
+  --aa-grid: #d4cbc0;
+  --aa-lbl-bg: rgba(255, 252, 247, 0.95);
+  --aa-lbl-stroke: rgba(136, 115, 101, 0.48);
+  --aa-lbl-text: #1c1c19;
+}
+.dark,
+[data-theme="dark"],
+[data-theme="pure-black"],
+[data-theme="chocolate"] {
+  --aa-ca: #7a8699;
+  --aa-ca-stroke: #d6dee8;
+  --aa-n: #4fa3e3;
+  --aa-n-stroke: #bae0ff;
+  --aa-o: #f06e6e;
+  --aa-o-stroke: #ffb8b8;
+  --aa-h: #616b75;
+  --aa-h-stroke: #cfd8e0;
+  --aa-r: #f4b942;
+  --aa-r-stroke: #ffe5a3;
+  --aa-bond: #b5a395;
+  --aa-plane: rgba(244, 140, 54, 0.22);
+  --aa-plane-stroke: #f48c36;
+  --aa-ss: #ffd166;
+  --aa-ox: #78e0b8;
+  --aa-vp: #f48c36;
+  --aa-grid: #4a433c;
+  --aa-lbl-bg: rgba(28, 28, 25, 0.94);
+  --aa-lbl-stroke: rgba(219, 193, 178, 0.4);
+  --aa-lbl-text: #f3f0eb;
+}
+
+.aa-svg { display: block; width: 100%; height: auto; user-select: none; }
+.aa-svg .part { cursor: pointer; transition: opacity 0.2s ease, filter 0.2s ease; }
+.aa-svg .part:hover { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--primary) 65%, transparent)); }
+.aa-svg.has-sel .part:not(.part-active) { opacity: 0.42; }
+.aa-svg .part.part-active { opacity: 1 !important; filter: drop-shadow(0 0 7px var(--primary)); }
+.aa-svg .aa-labels { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.aa-svg.show-labels .aa-labels { opacity: 1; }
+.aa-svg .lbl-line { stroke: var(--aa-lbl-stroke); stroke-width: 1.1; stroke-dasharray: 2.5 2; fill: none; }
+.aa-svg .lbl-pill { fill: var(--aa-lbl-bg); stroke: var(--aa-lbl-stroke); stroke-width: 0.9; }
+.aa-svg .lbl-txt { font-family: "Fredoka", sans-serif; font-size: 9px; font-weight: 600; fill: var(--aa-lbl-text); }
+
+.chip { cursor: pointer; transition: all 0.15s; }
+.chip.chip-active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
+.checkpoint-card { scroll-margin-top: 8.5rem; }
+.feedback { animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body class="paw-pattern-subtle text-on-surface font-quicksand antialiased">
+
+<!-- ===== Sticky Header ===== -->
+<header class="matte-glass sticky top-0 z-40 h-16 border-b border-surface-variant">
+  <div class="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="../index.html" class="squish-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-fredoka text-xs font-semibold shrink-0" title="Back to Lesson Library">
+        <span class="material-symbols-outlined text-base">arrow_back</span><span class="hidden sm:inline">Library</span>
+      </a>
+      <a href="#top" class="flex items-center gap-2 min-w-0">
+        <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
+        <span class="font-fredoka font-bold text-xl text-on-surface hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
+        <span class="hidden md:inline text-on-surface-variant">·</span>
+        <span class="font-fredoka font-semibold text-on-surface-variant truncate text-sm md:text-base">CHM104A · Amino Acids &amp; Peptides</span>
+      </a>
+    </div>
+    <div class="relative">
+      <button type="button" id="theme-btn" class="squish-btn flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5 font-fredoka text-sm font-semibold text-on-surface" aria-haspopup="true" aria-expanded="false">
+        <span class="material-symbols-outlined text-lg text-primary">palette</span>
+        <span id="theme-emoji">☀️</span>
+      </button>
+      <div id="theme-pop" class="hidden absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-variant rounded-2xl shadow-[0px_8px_32px_rgba(0,0,0,0.14)] p-2 grid grid-cols-2 gap-1.5 z-50"></div>
+    </div>
+  </div>
+  <div class="absolute left-0 bottom-0 h-1 w-full bg-surface-container-highest">
+    <div id="read-progress" class="h-full bg-primary-container transition-all duration-100" style="width:0%"></div>
+  </div>
+</header>
+
+<!-- Portrait sticky top jump strip -->
+<nav aria-label="Lesson sections (portrait)" class="qm-top-nav matte-glass sticky top-16 z-30 border-b border-surface-variant">
+  <div id="mobile-toc" class="max-w-7xl mx-auto flex gap-1.5 overflow-x-auto px-4 md:px-8 py-2.5 no-scrollbar"></div>
+</nav>
+
+<div id="top" class="qm-shell max-w-7xl mx-auto px-4 md:px-8 py-8">
+  <!-- ===== Landscape sticky sidebar TOC ===== -->
+  <aside class="qm-side-nav sticky top-24 self-start no-scrollbar">
+    <div class="matte-glass rounded-3xl border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-4">
+      <p class="font-fredoka text-xs font-bold uppercase tracking-wider text-on-surface-variant px-2 mb-2">Lesson Map</p>
+      <nav id="side-toc" aria-label="Lesson sections (landscape)" class="flex flex-col gap-1 text-sm"></nav>
+    </div>
+  </aside>
+
+  <main class="max-w-4xl w-full mx-auto space-y-10">
+
+  <!-- ===== Hero Banner ===== -->
+  <section class="paw-pattern rounded-[2rem] p-3 md:p-5 shadow-sm">
+    <div class="bg-surface-container-lowest rounded-[1.75rem] border-t-8 border-primary-container shadow-[0px_8px_32px_rgba(0,0,0,0.10)] p-6 md:p-10 relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-primary-container blur-2xl opacity-15 pointer-events-none"></div>
+      <div class="absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-secondary-container blur-2xl opacity-20 pointer-events-none"></div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+          <span class="material-symbols-outlined text-base">science</span>CHM104A · Lesson 3
+        </span>
+      </div>
+
+      <h1 class="font-fredoka font-bold text-4xl md:text-5xl leading-tight mt-4 text-on-surface" style="letter-spacing:-0.02em">
+        Amino Acids &amp; Peptides
+      </h1>
+      <p class="font-fredoka text-xl text-primary mt-1">
+        3D Stereochemistry, Side-Chain Families, Titration Curves, Isoelectric Point (pI) &amp; the Peptide Bond
+      </p>
+      <p class="text-base md:text-lg mt-4 text-on-surface-variant leading-relaxed max-w-3xl">
+        Every protein in your body—from hemoglobin carrying oxygen to the digestive enzymes in your gut—is built from the same 20 standard &alpha;-amino acids. Their 3D handedness, side-chain polarity, acid&ndash;base ionization, and rigid planar peptide bonds dictate how proteins fold, bind targets, and catalyze life.
+      </p>
+
+      <blockquote class="mt-5 pl-4 border-l-4 border-primary-container italic text-sm md:text-base text-on-surface-variant">
+        &ldquo;Twenty modular side chains, one shared chiral backbone, and a resonant planar bond—that is the alphabet of proteins.&rdquo;
+      </blockquote>
+
+      <div class="flex flex-wrap gap-2 mt-6">
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">schedule</span>~50 min read</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">menu_book</span>8 sections (3.1–3.8)</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">pets</span>4 checkpoints</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">quiz</span>10-item final review</span>
+      </div>
+
+      <div class="mt-6 bg-surface-container rounded-2xl p-5 border border-outline-variant">
+        <p class="font-fredoka font-semibold text-on-surface mb-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">flag</span>By the end of this lesson, you should be able to:
+        </p>
+        <ul class="list-disc pl-6 space-y-1 text-sm md:text-base text-on-surface-variant">
+          <li>Describe the tetrahedral &alpha;-carbon architecture, L/D stereochemistry relative to glyceraldehyde, Greek carbon numbering, and 3-letter/1-letter abbreviations.</li>
+          <li>Classify all 20 common amino acids as nonpolar, polar-neutral, acidic, or basic, and recognize posttranslationally modified uncommon amino acids.</li>
+          <li>Explain how inductive and resonance effects shape &alpha;-COOH, &alpha;-NH<sub>3</sub><sup>+</sup>, guanidino, and imidazole p<em>K</em><sub>a</sub> values.</li>
+          <li>Interpret diprotic and triprotic titration curves, identify zwitterions, and calculate net charges and isoelectric points (pI).</li>
+          <li>Explain peptide bond condensation, N- to C-terminal directionality, amide resonance planarity, and the cyclic structures of oxytocin and vasopressin.</li>
+        </ul>
+      </div>
+
+      <p class="mt-5 text-xs md:text-sm text-on-surface-variant italic flex items-center gap-2">
+        <span class="material-symbols-outlined text-base text-primary">pets</span>
+        Paulomon-sensei · Purr-fessor's tip: click any textbook figure to zoom in, test yourself with the 20-amino-acid Self-Test Deck, and slide pH across the live titration simulator!
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 01 · 3D Architecture, Chirality & Codes ===== -->
+  <section id="s1" data-toc="01 · 3D & Codes" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 3.1</p>
+        <h2 class="sec-title">3D Architecture, Chirality &amp; Amino Acid Codes</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      An <strong>&alpha;-amino acid</strong> is built around a central tetrahedral <strong>&alpha;-carbon (C<sub>&alpha;</sub>)</strong> bonded to four distinct partners. At physiological neutral pH (~7), the acidic carboxyl group has donated a proton and the basic amino group has accepted one:
+    </p>
+
+    <!-- Bento Grid: 4 Attachments on C-alpha -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+      <div class="bento-tile cat-ear-card">
+        <span class="inline-block bg-primary-container text-on-primary-container font-fredoka text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">Group 1</span>
+        <p class="font-fredoka font-bold text-primary">Amino Group</p>
+        <p class="text-xs text-on-surface-variant mt-1">&mdash;NH<sub>2</sub> functional group; protonated to <strong>&mdash;NH<sub>3</sub><sup>+</sup></strong> at pH 7.</p>
+      </div>
+      <div class="bento-tile cat-ear-card">
+        <span class="inline-block bg-secondary-container text-on-secondary-container font-fredoka text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">Group 2</span>
+        <p class="font-fredoka font-bold text-secondary">Carboxyl Group</p>
+        <p class="text-xs text-on-surface-variant mt-1">&mdash;COOH dissociates into carboxylate anion (<strong>&mdash;COO<sup>&minus;</sup></strong>) + H<sup>+</sup>.</p>
+      </div>
+      <div class="bento-tile cat-ear-card">
+        <span class="inline-block bg-tertiary-container text-on-tertiary-container font-fredoka text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">Group 3</span>
+        <p class="font-fredoka font-bold text-on-surface">&alpha;-Hydrogen (&mdash;H)</p>
+        <p class="text-xs text-on-surface-variant mt-1">Single hydrogen atom bonded directly to C<sub>&alpha;</sub>.</p>
+      </div>
+      <div class="bento-tile cat-ear-card">
+        <span class="inline-block bg-primary text-on-primary font-fredoka text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">Group 4</span>
+        <p class="font-fredoka font-bold text-primary">Side Chain (&mdash;R)</p>
+        <p class="text-xs text-on-surface-variant mt-1">Variable group that determines each amino acid's unique identity and chemistry.</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-5">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-3-1-general-formula.jpg" data-caption="Figure 3.1: General formula of α-amino acids showing the predominant ionic form at pH 7, ball-and-stick model, tetrahedral geometry, and 3D space-filling model. (© 2018 Cengage Learning)">
+          <img src="assets/fig-3-1-general-formula.jpg" alt="General formula of amino acids at pH 7 showing tetrahedral alpha-carbon, amino group, carboxyl group, H, and R side chain">
+        </div>
+        <figcaption><strong>Figure 3.1:</strong> Tetrahedral general formula of amino acids at pH 7 (click to zoom).</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-3-2-stereochemistry.jpg" data-caption="Figure 3.2: Stereochemistry of L- and D-glyceraldehyde compared with L- and D-alanine, and mirror-image 3D enantiomers. Protein amino acids share the L-configuration. (© 2018 Cengage Learning)">
+          <img src="assets/fig-3-2-stereochemistry.jpg" alt="Stereochemistry of L- and D-glyceraldehyde and L- and D-alanine mirror-image enantiomers">
+        </div>
+        <figcaption><strong>Figure 3.2:</strong> L- vs. D-stereochemistry compared to glyceraldehyde (click to zoom).</figcaption>
+      </figure>
+    </div>
+
+    <!-- Chirality & Greek Numbering Bento Cards -->
+    <div class="grid md:grid-cols-2 gap-4 mt-5">
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-primary flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">flip</span>Stereoisomers: L- vs. D-Amino Acids</p>
+        <ul class="bullets text-sm mt-2">
+          <li>With the exception of <strong>glycine</strong> (R = &mdash;H, two identical H atoms), every amino acid has at least one chiral center at C<sub>&alpha;</sub>.</li>
+          <li><strong>Stereoisomers</strong> differ only in 3D configuration. L- and D-amino acids are designated by structural similarity to <strong>L- and D-glyceraldehyde</strong>.</li>
+          <li>The vast majority of protein &alpha;-amino acids—including <strong>proline</strong>—have the <strong>L-configuration</strong>.</li>
+        </ul>
+      </div>
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-secondary flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">format_list_numbered</span>Greek Carbon Numbering &amp; Codes</p>
+        <ul class="bullets text-sm mt-2">
+          <li>Side-chain carbons (in amino acids other than glycine) are labeled with Greek letters starting next to C<sub>&alpha;</sub>: <strong>&beta; &rarr; &gamma; &rarr; &delta; &rarr; &varepsilon; &rarr; &omega;</strong>.</li>
+          <li>For example, lysine's side chain runs C<sub>&beta;</sub>&ndash;C<sub>&gamma;</sub>&ndash;C<sub>&delta;</sub>&ndash;C<sub>&varepsilon;</sub> before its terminal &varepsilon;-amino group.</li>
+          <li>Each amino acid has a standard <strong>three-letter</strong> and <strong>one-letter</strong> abbreviation (Table 3.1).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Widget 1: Interactive Alpha-Amino Acid Anatomy & Enantiomer Explorer -->
+    <div class="widget mt-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">touch_app</span>Interactive &alpha;-Amino Acid &amp; L/D Enantiomer Explorer</p>
+        <button type="button" id="aa-label-btn" class="squish-btn inline-flex items-center gap-1 bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1 text-xs font-fredoka font-semibold text-on-surface-variant" aria-pressed="false">
+          <span class="material-symbols-outlined text-sm">label</span><span>Show labels</span>
+        </button>
+      </div>
+      <div class="inline-flex flex-wrap bg-surface-container-high rounded-full p-1 mb-3" role="tablist" aria-label="Amino acid stereochemistry views">
+        <button type="button" class="seg-btn" data-aa-view="l_ala" role="tab">L-Alanine (Protein Form)</button>
+        <button type="button" class="seg-btn" data-aa-view="d_ala" role="tab">D-Alanine (Mirror Image)</button>
+        <button type="button" class="seg-btn" data-aa-view="compare" role="tab">Compare Enantiomers</button>
+      </div>
+      <div id="aa-svg-stage" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3"></div>
+      <div id="aa-info" class="mt-3 bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 text-sm"></div>
+      <div id="aa-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+    </div>
+
+    <h3 class="sub-title">Table 3.1 · Names and Abbreviations of the 20 Common Amino Acids</h3>
+    <div class="overflow-x-auto">
+      <table class="qm-table">
+        <thead>
+          <tr><th>Amino Acid</th><th>3-Letter</th><th>1-Letter</th><th>Amino Acid</th><th>3-Letter</th><th>1-Letter</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-semibold text-on-surface">Alanine</td><td>Ala</td><td class="font-fredoka font-bold text-primary">A</td><td class="font-semibold text-on-surface">Leucine</td><td>Leu</td><td class="font-fredoka font-bold text-primary">L</td></tr>
+          <tr><td class="font-semibold text-on-surface">Arginine</td><td>Arg</td><td class="font-fredoka font-bold text-primary">R</td><td class="font-semibold text-on-surface">Lysine</td><td>Lys</td><td class="font-fredoka font-bold text-primary">K</td></tr>
+          <tr><td class="font-semibold text-on-surface">Asparagine</td><td>Asn</td><td class="font-fredoka font-bold text-primary">N</td><td class="font-semibold text-on-surface">Methionine</td><td>Met</td><td class="font-fredoka font-bold text-primary">M</td></tr>
+          <tr><td class="font-semibold text-on-surface">Aspartic acid</td><td>Asp</td><td class="font-fredoka font-bold text-primary">D</td><td class="font-semibold text-on-surface">Phenylalanine</td><td>Phe</td><td class="font-fredoka font-bold text-primary">F</td></tr>
+          <tr><td class="font-semibold text-on-surface">Cysteine</td><td>Cys</td><td class="font-fredoka font-bold text-primary">C</td><td class="font-semibold text-on-surface">Proline</td><td>Pro</td><td class="font-fredoka font-bold text-primary">P</td></tr>
+          <tr><td class="font-semibold text-on-surface">Glutamic acid</td><td>Glu</td><td class="font-fredoka font-bold text-primary">E</td><td class="font-semibold text-on-surface">Serine</td><td>Ser</td><td class="font-fredoka font-bold text-primary">S</td></tr>
+          <tr><td class="font-semibold text-on-surface">Glutamine</td><td>Gln</td><td class="font-fredoka font-bold text-primary">Q</td><td class="font-semibold text-on-surface">Threonine</td><td>Thr</td><td class="font-fredoka font-bold text-primary">T</td></tr>
+          <tr><td class="font-semibold text-on-surface">Glycine</td><td>Gly</td><td class="font-fredoka font-bold text-primary">G</td><td class="font-semibold text-on-surface">Tryptophan</td><td>Trp</td><td class="font-fredoka font-bold text-primary">W</td></tr>
+          <tr><td class="font-semibold text-on-surface">Histidine</td><td>His</td><td class="font-fredoka font-bold text-primary">H</td><td class="font-semibold text-on-surface">Tyrosine</td><td>Tyr</td><td class="font-fredoka font-bold text-primary">Y</td></tr>
+          <tr><td class="font-semibold text-on-surface">Isoleucine</td><td>Ile</td><td class="font-fredoka font-bold text-primary">I</td><td class="font-semibold text-on-surface">Valine</td><td>Val</td><td class="font-fredoka font-bold text-primary">V</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-memo">
+      <span class="material-symbols-outlined">psychology</span>
+      <div>
+        <p class="callout-title">Mnemonic · How One-Letter Codes Were Assigned (Table 3.1 Note)</p>
+        <p>Unique first letters match directly (<strong>C, H, I, M, S, V</strong>). When several names share a letter, the <em>smallest</em> amino acid wins its first letter (<strong>Gly=G, Ala=A, Leu=L, Pro=P, Thr=T</strong>), while others use phonetic cues: <strong>R</strong>ginine (R), aspar<strong>D</strong>ic (D), <strong>F</strong>enylalanine (F), t<strong>W</strong>yptophan (W), t<strong>Y</strong>rosine (Y), glu-E (<strong>E</strong>), <strong>Q</strong>-tamine (Q), asparagi<strong>N</strong>e (N), and <strong>K</strong> (near L) for Lysine.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 · Nonpolar (Hydrophobic) Amino Acids ===== -->
+  <section id="s2" data-toc="02 · Nonpolar" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 3.2</p>
+        <h2 class="sec-title">Nonpolar (Hydrophobic) Amino Acids</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      Nine amino acids carry <strong>nonpolar, hydrophobic side chains</strong> that avoid water and cluster inside the interior of folded globular proteins or across lipid membranes:
+    </p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-primary">1. Simplest &amp; Achiral</p>
+        <p class="font-fredoka text-sm font-semibold text-on-surface mt-1">Glycine (Gly, G)</p>
+        <p class="text-xs text-on-surface-variant mt-1">Side chain is a single <strong>&mdash;H</strong> atom, making Gly the only achiral standard amino acid and giving polypeptide chains tight-turn flexibility.</p>
+      </div>
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-primary">2. Aliphatic Hydrocarbons</p>
+        <p class="font-fredoka text-sm font-semibold text-on-surface mt-1">Ala (A), Val (V), Leu (L), Ile (I)</p>
+        <p class="text-xs text-on-surface-variant mt-1">Pure hydrocarbon alkyl chains. Note that <strong>Val</strong> and <strong>Ile</strong> (along with Thr) are C<sub>&beta;</sub>-branched, restricting backbone conformations.</p>
+      </div>
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-primary">3. Aliphatic Cyclic (Imino)</p>
+        <p class="font-fredoka text-sm font-semibold text-on-surface mt-1">Proline (Pro, P)</p>
+        <p class="text-xs text-on-surface-variant mt-1">Its 5-membered <strong>pyrrolidine ring</strong> loops back onto the &alpha;-amino nitrogen (H<sub>2</sub>N<sup>+</sup>), locking backbone geometry and introducing kinks in &alpha;-helices.</p>
+      </div>
+      <div class="bento-tile sm:col-span-2">
+        <p class="font-fredoka font-bold text-secondary">4. Aromatic Nonpolar</p>
+        <p class="font-fredoka text-sm font-semibold text-on-surface mt-1">Phenylalanine (Phe, F) &amp; Tryptophan (Trp, W)</p>
+        <p class="text-xs text-on-surface-variant mt-1"><strong>Phe</strong> has an aromatic benzyl ring (&mdash;CH<sub>2</sub>&ndash;C<sub>6</sub>H<sub>5</sub>). <strong>Trp</strong> contains a bulky bicyclic aromatic <strong>indole ring</strong> (a benzene ring fused to a nitrogen-containing pyrrole ring) and strongly absorbs UV light at 280 nm.</p>
+      </div>
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-secondary">5. Nonpolar Sulfur</p>
+        <p class="font-fredoka text-sm font-semibold text-on-surface mt-1">Methionine (Met, M)</p>
+        <p class="text-xs text-on-surface-variant mt-1">Contains a buried <strong>thioether sulfur atom</strong> (&mdash;CH<sub>2</sub>&ndash;CH<sub>2</sub>&ndash;S&ndash;CH<sub>3</sub>) inside an aliphatic chain; serves as the start residue in protein synthesis.</p>
+      </div>
+    </div>
+
+    <figure class="slide-fig mt-5">
+      <div class="slide-fig-plate" data-zoom="assets/fig-3-3a-nonpolar.jpg" data-caption="Figure 3.3A: Structures of the 9 nonpolar (hydrophobic) amino acids commonly found in proteins—Met, Leu, Trp, Pro, Phe, Ala, Ile, Val, and Gly. (© 2018 Cengage Learning)">
+        <img src="assets/fig-3-3a-nonpolar.jpg" alt="Structures of the 9 nonpolar hydrophobic amino acids with ball-and-stick, line-and-dash, and space-filling models">
+      </div>
+      <figcaption><strong>Figure 3.3A:</strong> The 9 nonpolar (hydrophobic) amino acids (click to zoom).</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===== Checkpoint 1 ===== -->
+  <div id="cp1" data-toc="Checkpoint 1" data-cp="cp-1"></div>
+
+  <!-- ===== 03 · Polar-Neutral (Uncharged) Amino Acids ===== -->
+  <section id="s3" data-toc="03 · Polar-Neutral" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 3.3</p>
+        <h2 class="sec-title">Polar-Neutral (Uncharged) Amino Acids</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      Six amino acids possess polar side chains that form hydrogen bonds with water and other residues yet remain <strong>electrically neutral at neutral pH</strong>:
+    </p>
+
+    <div class="grid sm:grid-cols-2 gap-3.5 mt-4">
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-primary">Aliphatic Hydroxyl (&mdash;OH)</p>
+        <p class="font-fredoka text-sm font-semibold text-on-surface mt-1">Serine (Ser, S) &amp; Threonine (Thr, T)</p>
+        <p class="text-xs text-on-surface-variant mt-1">Hydroxyl (&mdash;OH) groups bonded to aliphatic chains. Both are frequent sites for enzymatic phosphorylation and O-linked glycosylation.</p>
+      </div>
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-primary">Aromatic Phenol (&mdash;OH)</p>
+        <p class="font-fredoka text-sm font-semibold text-on-surface mt-1">Tyrosine (Tyr, Y)</p>
+        <p class="text-xs text-on-surface-variant mt-1">A phenolic hydroxyl (&mdash;OH) attached to an aromatic benzene ring. More acidic than Ser/Thr (side-chain p<em>K</em><sub>a</sub> = 10.07), though still neutral at pH 7.</p>
+      </div>
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-secondary">Sulfhydryl / Thiol (&mdash;SH)</p>
+        <p class="font-fredoka text-sm font-semibold text-on-surface mt-1">Cysteine (Cys, C)</p>
+        <p class="text-xs text-on-surface-variant mt-1">Contains a reactive <strong>thiol (&mdash;SH)</strong> group (p<em>K</em><sub>a</sub> = 8.33). Two cysteine thiols can oxidize to form a covalent <strong>disulfide bond (&mdash;S&mdash;S&mdash;)</strong> stabilizing extracellular proteins.</p>
+      </div>
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-secondary">Carboxamide (&mdash;CONH<sub>2</sub>)</p>
+        <p class="font-fredoka text-sm font-semibold text-on-surface mt-1">Asparagine (Asn, N) &amp; Glutamine (Gln, Q)</p>
+        <p class="text-xs text-on-surface-variant mt-1">Amide derivatives of Asp and Glu. Their <strong>&mdash;CONH<sub>2</sub></strong> groups are strong H-bond donors/acceptors and are <em>non-ionizable</em> (never charged).</p>
+      </div>
+    </div>
+
+    <figure class="slide-fig mt-5">
+      <div class="slide-fig-plate" data-zoom="assets/fig-3-3bc-polar-acidic.jpg" data-caption="Figure 3.3B &amp; 3.3C: Structures of the 6 polar uncharged amino acids (Thr, Ser, Cys, Asn, Tyr, Gln) and 2 acidic amino acids (Asp, Glu). (© 2018 Cengage Learning)">
+        <img src="assets/fig-3-3bc-polar-acidic.jpg" alt="Structures of the 6 polar uncharged amino acids and 2 acidic amino acids">
+      </div>
+      <figcaption><strong>Figure 3.3B &amp; 3.3C:</strong> Polar uncharged (B) and acidic (C) amino acids (click to zoom).</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===== 04 · Acidic & Basic Charged Amino Acids ===== -->
+  <section id="s4" data-toc="04 · Acidic & Basic" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 3.4</p>
+        <h2 class="sec-title">Acidic &amp; Basic Charged Amino Acids</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      Five amino acids carry ionizable side chains that bear a full formal charge at or near physiological pH 7, enabling electrostatic salt bridges and acid&ndash;base catalysis:
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <div class="bento-tile border-l-4 border-l-error">
+        <span class="inline-block bg-error-container text-on-error-container font-fredoka text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">Acidic · Negatively Charged at pH 7</span>
+        <p class="font-fredoka font-bold text-lg text-on-surface">Aspartic Acid (Asp, D) &amp; Glutamic Acid (Glu, E)</p>
+        <ul class="bullets text-sm mt-2">
+          <li>Each carries a second <strong>carboxyl group (&mdash;COOH)</strong> in its side chain (Asp: 1 CH<sub>2</sub>; Glu: 2 CH<sub>2</sub>'s).</li>
+          <li>With side-chain p<em>K</em><sub>a</sub> values of <strong>3.86</strong> (Asp) and <strong>4.25</strong> (Glu), these groups lose a proton at pH 7 to form negatively charged <strong>carboxylate anions (&mdash;COO<sup>&minus;</sup>)</strong>—often called <em>aspartate</em> and <em>glutamate</em>.</li>
+        </ul>
+      </div>
+      <div class="bento-tile border-l-4 border-l-secondary">
+        <span class="inline-block bg-secondary-container text-on-secondary-container font-fredoka text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">Basic · Positively Charged at/near pH 7</span>
+        <p class="font-fredoka font-bold text-lg text-on-surface">Histidine (His, H), Lysine (Lys, K) &amp; Arginine (Arg, R)</p>
+        <ul class="bullets text-sm mt-2">
+          <li><strong>Lysine:</strong> Primary amino group (&mdash;NH<sub>3</sub><sup>+</sup>, p<em>K</em><sub>a</sub> = 10.53) on an aliphatic &beta;&ndash;&gamma;&ndash;&delta;&ndash;&varepsilon; hydrocarbon chain.</li>
+          <li><strong>Arginine:</strong> Strongly basic <strong>guanidino group</strong> (p<em>K</em><sub>a</sub> = 12.48) bonded to an aliphatic chain.</li>
+          <li><strong>Histidine:</strong> Heterocyclic aromatic <strong>imidazole ring</strong> (p<em>K</em><sub>a</sub> = 6.0)—unique because it switches readily between +1 and 0 near pH 7!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-4 mt-5 items-start">
+      <div class="md:col-span-7">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-3-3d-basic.jpg" data-caption="Figure 3.3D: Structures of the 3 basic amino acids—Histidine (imidazole), Lysine (ε-amino with β,γ,δ,ε labels), and Arginine (guanidino). (© 2018 Cengage Learning)">
+            <img src="assets/fig-3-3d-basic.jpg" alt="Structures of Histidine, Lysine, and Arginine basic amino acids">
+          </div>
+          <figcaption><strong>Figure 3.3D:</strong> The 3 basic amino acids (click to zoom).</figcaption>
+        </figure>
+      </div>
+      <div class="md:col-span-5">
+        <div class="callout callout-pitfall !mt-0">
+          <span class="material-symbols-outlined">warning</span>
+          <div>
+            <p class="callout-title">Exam Pitfall · Protonation at pH 7</p>
+            <p>Textbook Figure 3.3C draws Asp and Glu side chains as <code>&mdash;COOH</code> simply to highlight the carboxyl functional group. In aqueous solution at <strong>pH 7</strong>, both are &gt;99% deprotonated as <strong>&mdash;COO<sup>&minus;</sup></strong> (net side-chain charge = <strong>&minus;1</strong>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Widget 2: Interactive 20-Amino-Acid Bento Filter & Self-Test Deck -->
+    <div class="widget mt-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">grid_view</span>Interactive 20-Amino-Acid Bento Classifier &amp; Self-Test</p>
+        <div class="flex items-center gap-2">
+          <input type="text" id="aa-search" placeholder="Search name/code..." class="bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-1 text-xs font-quicksand text-on-surface w-36 sm:w-44">
+          <button type="button" id="aa-quiz-toggle" class="squish-btn bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1 text-xs font-fredoka font-semibold text-on-surface" aria-pressed="false">Self-Test: Off</button>
+        </div>
+      </div>
+      <div id="aa-filter-bar" class="flex flex-wrap gap-1.5 mb-3"></div>
+      <div id="aa-deck" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 2 ===== -->
+  <div id="cp2" data-toc="Checkpoint 2" data-cp="cp-2"></div>
+
+  <!-- ===== 05 · Inductive/Resonance Effects, Example 3.1 & Uncommon AAs ===== -->
+  <section id="s5" data-toc="05 · Acidity & Uncommon" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 3.5</p>
+        <h2 class="sec-title">Acidity, Basicity, Worked Example 3.1 &amp; Uncommon Amino Acids</h2>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-primary">Inductive Effect on &alpha;-COOH &amp; &alpha;-NH<sub>3</sub><sup>+</sup></p>
+        <ul class="bullets text-sm mt-2">
+          <li>The average p<em>K</em><sub>a</sub> of an <strong>&alpha;-carboxyl group is 2.19</strong>—far more acidic than acetic acid (<strong>p<em>K</em><sub>a</sub> = 4.76</strong>).</li>
+          <li><strong>Why?</strong> The positively charged <strong>&mdash;NH<sub>3</sub><sup>+</sup></strong> exerts an <strong>electron-withdrawing inductive effect</strong> that stabilizes the negative &mdash;COO<sup>&minus;</sup> conjugate base.</li>
+          <li>Conversely, the &alpha;-NH<sub>3</sub><sup>+</sup> group has an average <strong>p<em>K</em><sub>a</sub> of 9.47</strong> (more acidic than a 2&deg; alkylammonium ion at <strong>10.76</strong>).</li>
+        </ul>
+      </div>
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-secondary">Resonance Basicity: Guanidino vs. Imidazole</p>
+        <ul class="bullets text-sm mt-2">
+          <li>Arginine's <strong>guanidino group</strong> (p<em>K</em><sub>a</sub> = 12.48) is a much stronger base than an aliphatic amine because its protonated form enjoys large <strong>resonance stabilization</strong> across three nitrogens.</li>
+          <li>Histidine's <strong>imidazole group</strong> is a heterocyclic aromatic amine with p<em>K</em><sub>a</sub> = <strong>6.0</strong>, making it an ideal proton shuttle at physiological pH.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Worked Example 3.1 -->
+    <div class="bg-surface-container rounded-2xl p-5 border border-outline-variant mt-5">
+      <p class="font-fredoka font-bold text-primary flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">calculate</span>Worked Example 3.1 · Classification &amp; Histidine Ionization Ratio</p>
+      <p class="text-sm text-on-surface-variant mt-2"><strong>Problem:</strong> (a) Given <em>alanine, serine, arginine, lysine, leucine, and phenylalanine</em>, identify the nonpolar vs. basic amino acids. (b) Given histidine's imidazole p<em>K</em><sub>a</sub> = 6.0, find the ratio of uncharged to charged side chains at pH 7.0.</p>
+      <div class="eq-box mt-3 text-sm space-y-1.5">
+        <p><strong>(a) Classification:</strong> Nonpolar = <strong>Alanine, Leucine, Phenylalanine</strong> · Basic = <strong>Arginine, Lysine</strong> · (Serine is polar-neutral).</p>
+        <p><strong>(b) Henderson&ndash;Hasselbalch:</strong> 7.0 = 6.0 + log([His<sup>0</sup>] / [His<sup>+</sup>]) &rArr; log([His<sup>0</sup>] / [His<sup>+</sup>]) = +1.0 &rArr; <strong>Ratio = 10 : 1</strong> (uncharged : charged).</p>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Uncommon Amino Acids (Posttranslational Modification)</h3>
+    <p class="text-on-surface-variant leading-relaxed">
+      <strong>Uncommon amino acids</strong> are derived from common parent amino acids through <strong>posttranslational modification</strong>—meaning the parent amino acid is enzymatically modified <em>after</em> the polypeptide is synthesized:
+    </p>
+
+    <div class="grid md:grid-cols-12 gap-4 mt-4 items-start">
+      <div class="md:col-span-6 space-y-3">
+        <div class="bento-tile">
+          <p class="font-fredoka font-bold text-primary">Hydroxyproline &amp; Hydroxylysine</p>
+          <p class="text-xs text-on-surface-variant mt-1">Modified from <strong>proline</strong> and <strong>lysine</strong>; found almost exclusively in connective-tissue proteins such as <strong>collagen</strong>, where hydroxyl groups form stabilizing H-bonds and cross-links.</p>
+        </div>
+        <div class="bento-tile">
+          <p class="font-fredoka font-bold text-secondary">Thyroxine (T<sub>4</sub>)</p>
+          <p class="text-xs text-on-surface-variant mt-1">Iodinated aromatic derivative of <strong>tyrosine</strong> produced exclusively in the <strong>thyroid gland</strong> to regulate basal metabolic rate.</p>
+        </div>
+        <details class="drawer">
+          <summary><span class="material-symbols-outlined text-tertiary">clinical_notes</span>Clinical Correlation · Vitamin C &amp; Scurvy</summary>
+          <div class="drawer-body">
+            Prolyl hydroxylase requires <strong>ascorbic acid (Vitamin C)</strong> as a cofactor to convert proline into hydroxyproline. In Vitamin C deficiency (<strong>scurvy</strong>), under-hydroxylated collagen triple helices destabilize—leading to fragile blood vessels, bleeding gums, and poor wound healing.
+          </div>
+        </details>
+      </div>
+      <div class="md:col-span-6">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-3-4-uncommon-aa.jpg" data-caption="Figure 3.4: Structures of uncommon amino acids—Hydroxyproline (from Proline), Hydroxylysine (from Lysine), and Thyroxine (from Tyrosine)—shown in predominant ionic forms at pH 7. (© 2018 Cengage Learning)">
+            <img src="assets/fig-3-4-uncommon-aa.jpg" alt="Structures of Proline vs Hydroxyproline, Lysine vs Hydroxylysine, and Tyrosine vs Thyroxine">
+          </div>
+          <figcaption><strong>Figure 3.4:</strong> Parent vs. posttranslationally modified uncommon amino acids at pH 7 (click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 · Zwitterions & Amino Acid Titration Curves ===== -->
+  <section id="s6" data-toc="06 · Zwitterions & Curves" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 3.6</p>
+        <h2 class="sec-title">Zwitterions &amp; Amino Acid Titration Curves</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      In a free amino acid without an ionizable side chain, the &alpha;-carboxyl group carries a negative charge (&mdash;COO<sup>&minus;</sup>) and the &alpha;-amino group carries a positive charge (&mdash;NH<sub>3</sub><sup>+</sup>) at neutral pH. A dipolar molecule carrying both positive and negative charges that balance to <strong>zero net charge</strong> is called a <strong>zwitterion</strong>.
+    </p>
+
+    <figure class="slide-fig mt-4">
+      <div class="slide-fig-plate" data-zoom="assets/fig-3-5-ionization.jpg" data-caption="Figure 3.5: (A) Stepwise ionization of a diprotic amino acid (+1 cationic → 0 zwitterion → −1 anionic). (B) Triprotic ionization of histidine (+2 → +1 → 0 zwitterion → −1). (© 2018 Cengage Learning)">
+        <img src="assets/fig-3-5-ionization.jpg" alt="Stepwise ionization of diprotic amino acids and triprotic histidine showing net charges and zwitterions">
+      </div>
+      <figcaption><strong>Figure 3.5:</strong> Stepwise ionization of (A) diprotic amino acids and (B) triprotic histidine (click to zoom).</figcaption>
+    </figure>
+
+    <p class="text-on-surface-variant leading-relaxed mt-4">
+      When an amino acid is titrated with strong base (OH<sup>&minus;</sup>), its titration curve displays a distinct buffer plateau around each titratable group's p<em>K</em><sub>a</sub>: <strong>Alanine</strong> behaves as a <strong>diprotic acid</strong> (two plateaus), whereas <strong>Histidine</strong> behaves as a <strong>triprotic acid</strong> (three plateaus).
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-3-6-titration-alanine.jpg" data-caption="Figure 3.6: Titration curve of alanine (diprotic acid): pK1 = 2.34, pI = 6.02, pK2 = 9.69 across 0 to 2.0 equivalents of OH−. (© 2018 Cengage Learning)">
+          <img src="assets/fig-3-6-titration-alanine.jpg" alt="Titration curve of alanine showing pK1 = 2.34, pI = 6.02, and pK2 = 9.69">
+        </div>
+        <figcaption><strong>Figure 3.6:</strong> Diprotic titration curve of alanine (click to zoom).</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-3-7-titration-histidine.jpg" data-caption="Figure 3.7: Titration curve of histidine (triprotic acid): pK1 = 1.82, pK2 = 6.0 (imidazole), pI = 7.59, and pK3 = 9.2 (9.17). (© 2018 Cengage Learning)">
+          <img src="assets/fig-3-7-titration-histidine.jpg" alt="Titration curve of histidine showing pK1 = 1.82, pK2 = 6.0, pI, and pK3 = 9.2">
+        </div>
+        <figcaption><strong>Figure 3.7:</strong> Triprotic titration curve of histidine (click to zoom).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 3 ===== -->
+  <div id="cp3" data-toc="Checkpoint 3" data-cp="cp-3"></div>
+
+  <!-- ===== 07 · pKa Values, Isoelectric Point (pI) & Charge Calculations ===== -->
+  <section id="s7" data-toc="07 · pKa & pI" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 3.7</p>
+        <h2 class="sec-title">p<em>K</em><sub>a</sub> Values, Isoelectric Point (pI) &amp; Charge Calculations</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      In free amino acids, both the &alpha;-carboxyl and &alpha;-amino groups are titratable, along with seven ionizable side chains (Asp, Glu, His, Cys, Tyr, Lys, Arg). Use <strong>Table 3.2</strong> to calculate exact protonation states and isoelectric points:
+    </p>
+
+    <h3 class="sub-title">Table 3.2 · p<em>K</em><sub>a</sub> Values of Common Amino Acids</h3>
+    <div class="overflow-x-auto">
+      <table class="qm-table">
+        <thead>
+          <tr><th>Amino Acid</th><th>&alpha;-COOH</th><th>&alpha;-NH<sub>3</sub><sup>+</sup></th><th>RH or RH<sup>+</sup></th><th>Amino Acid</th><th>&alpha;-COOH</th><th>&alpha;-NH<sub>3</sub><sup>+</sup></th><th>RH or RH<sup>+</sup></th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-semibold text-on-surface">Gly</td><td>2.34</td><td>9.60</td><td>&mdash;</td><td class="font-semibold text-on-surface">Asn</td><td>2.02</td><td>8.80</td><td>&mdash;</td></tr>
+          <tr><td class="font-semibold text-on-surface">Ala</td><td>2.34</td><td>9.69</td><td>&mdash;</td><td class="font-semibold text-on-surface">Gln</td><td>2.17</td><td>9.13</td><td>&mdash;</td></tr>
+          <tr><td class="font-semibold text-on-surface">Val</td><td>2.32</td><td>9.62</td><td>&mdash;</td><td class="font-semibold text-on-surface">Pro</td><td>1.99</td><td>10.6</td><td>&mdash;</td></tr>
+          <tr><td class="font-semibold text-on-surface">Leu</td><td>2.36</td><td>9.68</td><td>&mdash;</td><td class="font-semibold text-on-surface">Asp</td><td>2.09</td><td>9.82</td><td class="font-fredoka font-bold text-error">3.86*</td></tr>
+          <tr><td class="font-semibold text-on-surface">Ile</td><td>2.36</td><td>9.68</td><td>&mdash;</td><td class="font-semibold text-on-surface">Glu</td><td>2.19</td><td>9.67</td><td class="font-fredoka font-bold text-error">4.25*</td></tr>
+          <tr><td class="font-semibold text-on-surface">Ser</td><td>2.21</td><td>9.15</td><td>&mdash;</td><td class="font-semibold text-on-surface">His</td><td>1.82</td><td>9.17</td><td class="font-fredoka font-bold text-secondary">6.0*</td></tr>
+          <tr><td class="font-semibold text-on-surface">Thr</td><td>2.63</td><td>10.43</td><td>&mdash;</td><td class="font-semibold text-on-surface">Cys</td><td>1.71</td><td>10.78</td><td class="font-fredoka font-bold text-primary">8.33*</td></tr>
+          <tr><td class="font-semibold text-on-surface">Met</td><td>2.28</td><td>9.21</td><td>&mdash;</td><td class="font-semibold text-on-surface">Tyr</td><td>2.20</td><td>9.11</td><td class="font-fredoka font-bold text-primary">10.07</td></tr>
+          <tr><td class="font-semibold text-on-surface">Phe</td><td>1.83</td><td>9.13</td><td>&mdash;</td><td class="font-semibold text-on-surface">Lys</td><td>2.18</td><td>8.95</td><td class="font-fredoka font-bold text-secondary">10.53</td></tr>
+          <tr><td class="font-semibold text-on-surface">Trp</td><td>2.38</td><td>9.39</td><td>&mdash;</td><td class="font-semibold text-on-surface">Arg</td><td>2.17</td><td>9.04</td><td class="font-fredoka font-bold text-secondary">12.48</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[11px] text-on-surface-variant mt-2 italic">*For Asp, Glu, His, and Cys, the R-group ionization occurs before the &alpha;-NH<sub>3</sub><sup>+</sup> ionization.</p>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-5">
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-primary">Isoelectric pH (pI) Formula</p>
+        <p class="text-xs text-on-surface-variant mt-1">The <strong>isoelectric point (pI)</strong> is the pH at which a molecule has <strong>zero net charge</strong>. For diprotic amino acids like glycine, pI falls midway between p<em>K</em><sub>a1</sub> and p<em>K</em><sub>a2</sub>:</p>
+        <div class="eq-box mt-2 text-xs">
+          pI = <span class="frac"><span class="frac-num">p<em>K</em><sub>a1</sub> + p<em>K</em><sub>a2</sub></span><span class="frac-den">2</span></span>
+          &nbsp;&rArr;&nbsp; Gly: <span class="frac"><span class="frac-num">2.34 + 9.60</span><span class="frac-den">2</span></span> = <strong>5.97</strong>
+        </div>
+        <p class="text-xs text-on-surface-variant mt-2"><strong>Triprotic rule:</strong> Always average the <strong>two p<em>K</em><sub>a</sub> values that flank the neutral (0-charge) zwitterion</strong> (e.g., Asp: (2.09 + 3.86)/2 = <strong>2.98</strong>; His: (6.0 + 9.17)/2 = <strong>7.59</strong>).</p>
+      </div>
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-secondary">Worked Example 3.2 · Extreme pH Net Charges</p>
+        <p class="text-xs text-on-surface-variant mt-1">Among <em>Asp, Ala, Arg, Glu, Leu, Lys</em>:</p>
+        <ul class="bullets text-xs mt-1.5">
+          <li><strong>Net charge +2 at low pH:</strong> <strong>Arginine &amp; Lysine</strong> (protonated &alpha;-NH<sub>3</sub><sup>+</sup> + basic side chain +1; &alpha;-COOH is neutral).</li>
+          <li><strong>Net charge &minus;2 at high pH:</strong> <strong>Aspartic acid &amp; Glutamic acid</strong> (deprotonated &alpha;-COO<sup>&minus;</sup> + side-chain &mdash;COO<sup>&minus;</sup>; &alpha;-NH<sub>2</sub> is neutral).</li>
+          <li><strong>Neither (+1 / &minus;1 max):</strong> <strong>Alanine &amp; Leucine</strong> lack titratable side chains.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Widget 3: Interactive Titration Curve, Protonation & pI Simulator -->
+    <div class="widget mt-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">show_chart</span>Interactive Titration Curve, Protonation &amp; pI Simulator</p>
+        <span id="sim-pi-badge" class="bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold px-3 py-1 rounded-full"></span>
+      </div>
+      <div id="sim-aa-tabs" class="inline-flex flex-wrap bg-surface-container-high rounded-full p-1 mb-3" role="tablist" aria-label="Titration amino acid selector"></div>
+      <div class="grid md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-2xl p-3">
+          <svg id="sim-svg" viewBox="0 0 380 230" class="w-full h-auto block" role="img" aria-label="Dynamic amino acid titration curve"></svg>
+        </div>
+        <div class="md:col-span-6 space-y-3">
+          <div>
+            <div class="flex items-center justify-between text-xs font-fredoka font-semibold text-on-surface mb-1">
+              <span>Solution pH</span>
+              <span id="sim-ph-val" class="text-primary text-base font-bold">7.0</span>
+            </div>
+            <input type="range" id="sim-ph-slider" min="0" max="14" step="0.1" value="7.0" class="w-full accent-[var(--primary)] cursor-pointer">
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" class="sim-jump squish-btn bg-surface-container-lowest border border-outline-variant rounded-full px-2.5 py-0.5 text-[11px] font-fredoka font-semibold" data-jump="1.0">pH 1.0</button>
+              <button type="button" class="sim-jump squish-btn bg-surface-container-lowest border border-outline-variant rounded-full px-2.5 py-0.5 text-[11px] font-fredoka font-semibold" data-jump="pi">Jump to pI</button>
+              <button type="button" class="sim-jump squish-btn bg-surface-container-lowest border border-outline-variant rounded-full px-2.5 py-0.5 text-[11px] font-fredoka font-semibold" data-jump="7.4">Blood (7.4)</button>
+              <button type="button" class="sim-jump squish-btn bg-surface-container-lowest border border-outline-variant rounded-full px-2.5 py-0.5 text-[11px] font-fredoka font-semibold" data-jump="13.0">pH 13.0</button>
+            </div>
+          </div>
+          <div id="sim-readout" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 text-sm space-y-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 08 · The Peptide Bond, Planarity & Peptide Hormones ===== -->
+  <section id="s8" data-toc="08 · Peptide Bond" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 3.8</p>
+        <h2 class="sec-title">The Peptide Bond, Planarity &amp; Bioactive Peptides</h2>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-primary">Peptide Bond Formation &amp; Directionality</p>
+        <ul class="bullets text-sm mt-2">
+          <li>A <strong>peptide bond</strong> is a covalent amide bond formed between the <strong>&alpha;-carboxyl group</strong> of one amino acid and the <strong>&alpha;-amino group</strong> of the next, releasing one molecule of <strong>H<sub>2</sub>O</strong>.</li>
+          <li><strong>Peptides</strong> link two to several dozen amino acids; longer chains form the <strong>polypeptide backbone</strong> of proteins.</li>
+          <li>Chains are always read from the free <strong>N-terminal residue</strong> (&mdash;NH<sub>3</sub><sup>+</sup>) to the free <strong>C-terminal residue</strong> (&mdash;COO<sup>&minus;</sup>).</li>
+        </ul>
+      </div>
+      <div class="bento-tile">
+        <p class="font-fredoka font-bold text-secondary">Resonance &amp; the Planar Peptide Group</p>
+        <ul class="bullets text-sm mt-2">
+          <li>Although usually drawn as a C&mdash;N single bond, electron delocalization produces two <strong>resonance structures</strong> (O=C&mdash;N&mdash;H &harr; <sup>&minus;</sup>O&mdash;C=N<sup>+</sup>&mdash;H).</li>
+          <li>Because of this <strong>partial double-bond character</strong>, the peptide bond is stronger than an ordinary single bond, <strong>rotation around C&mdash;N is restricted</strong>, and all six atoms of the amide unit lie in a rigid <strong>planar group</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-5">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-3-8-peptide-bond.jpg" data-caption="Figure 3.8: Formation of the peptide bond via condensation (removal of H2O) to create the CO—NH amide linkage. (Garrett/Grisham, Biochemistry, 4th Ed., © 2009 Cengage Learning)">
+          <img src="assets/fig-3-8-peptide-bond.jpg" alt="Formation of the peptide bond between two amino acids by removal of water">
+        </div>
+        <figcaption><strong>Figure 3.8:</strong> Peptide bond condensation reaction (click to zoom).</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-3-9-peptide-direction.jpg" data-caption="Figure 3.9: A small hexapeptide showing the direction of the peptide chain from the N-terminal residue (H3N+) to the C-terminal residue (COO−). (© 2018 Cengage Learning)">
+          <img src="assets/fig-3-9-peptide-direction.jpg" alt="Hexapeptide showing N-terminal residue, five peptide bonds, and C-terminal residue">
+        </div>
+        <figcaption><strong>Figure 3.9:</strong> N-terminal to C-terminal polypeptide directionality (click to zoom).</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-3-10-peptide-resonance.jpg" data-caption="Figure 3.10: (A) Resonance structures of the peptide group. (B) The planar peptide group (amide plane) with restricted rotation. (Illustration, Irving Geis; HHMI)">
+          <img src="assets/fig-3-10-peptide-resonance.jpg" alt="Resonance structures of the peptide bond and planar amide group">
+        </div>
+        <figcaption><strong>Figure 3.10:</strong> Peptide resonance hybrid &amp; planar amide group (click to zoom).</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-3-11-oxytocin-vasopressin.jpg" data-caption="Figure 3.11: Cyclic nonapeptide hormones Oxytocin (Ile3, Leu8) and Vasopressin (Phe3, Arg8), each closed by a Cys1—S—S—Cys6 disulfide bond. (© 2018 Cengage Learning)">
+          <img src="assets/fig-3-11-oxytocin-vasopressin.jpg" alt="Cyclic peptide structures of Oxytocin and Vasopressin with Cys1-Cys6 disulfide bonds">
+        </div>
+        <figcaption><strong>Figure 3.11:</strong> Cyclic structures of Oxytocin and Vasopressin (click to zoom).</figcaption>
+      </figure>
+    </div>
+
+    <!-- Widget 4: Clickable Peptide Resonance & Oxytocin vs Vasopressin SVG Comparator -->
+    <div class="widget mt-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">hub</span>Interactive Peptide Planarity &amp; Cyclic Hormone Explorer</p>
+        <button type="button" id="pep-label-btn" class="squish-btn inline-flex items-center gap-1 bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1 text-xs font-fredoka font-semibold text-on-surface-variant" aria-pressed="false">
+          <span class="material-symbols-outlined text-sm">label</span><span>Show labels</span>
+        </button>
+      </div>
+      <div class="inline-flex flex-wrap bg-surface-container-high rounded-full p-1 mb-3" role="tablist" aria-label="Peptide bond and hormone models">
+        <button type="button" class="seg-btn" data-pep-view="resonance" role="tab">Peptide Resonance &amp; Plane</button>
+        <button type="button" class="seg-btn" data-pep-view="oxytocin" role="tab">Oxytocin</button>
+        <button type="button" class="seg-btn" data-pep-view="vasopressin" role="tab">Vasopressin (ADH)</button>
+        <button type="button" class="seg-btn" data-pep-view="compare" role="tab">Compare Both Hormones</button>
+      </div>
+      <div id="pep-svg-stage" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3"></div>
+      <div id="pep-info" class="mt-3 bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 text-sm"></div>
+      <div id="pep-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+    </div>
+
+    <!-- Widget 5: Interactive 3D Enantiomer & Peptide Structure Viewer -->
+    <div class="widget mt-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="widget-title !mb-0 text-sm"><span class="material-symbols-outlined text-primary">view_in_ar</span>Interactive 3D Amino Acid &amp; Peptide Viewer</p>
+        <span class="text-xs font-fredoka text-on-surface-variant">Drag to rotate in 3D</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5 mt-3" id="aa-3d-tabs" role="tablist" aria-label="3D amino acid and peptide models">
+        <button type="button" class="m3d-tab squish-btn bg-primary text-on-primary border border-primary rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold" data-m3d="enantiomer">3D L- vs D-Alanine</button>
+        <button type="button" class="m3d-tab squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold" data-m3d="2MGO">3D Oxytocin (PDB: 2MGO)</button>
+        <button type="button" class="m3d-tab squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full px-3 py-1.5 text-xs font-fredoka font-semibold" data-m3d="1AKI">3D Lysozyme Backbone (PDB: 1AKI)</button>
+      </div>
+      <div class="h-64 w-full rounded-2xl bg-surface-container-lowest border border-outline-variant relative overflow-hidden mt-3">
+        <canvas id="aa-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+        <div id="aa-3d-mol" class="hidden absolute inset-0"></div>
+        <div id="aa-3d-status" class="hidden absolute inset-0 items-center justify-center text-sm font-fredoka text-on-surface-variant p-4 text-center pointer-events-none">Loading 3D molecular structure…</div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+        <div id="aa-3d-mol-controls" class="hidden flex-wrap gap-1.5">
+          <button type="button" class="mstyle-btn squish-btn bg-primary-container text-on-primary-container border border-outline-variant rounded-xl px-2.5 py-1 text-xs font-fredoka font-semibold" data-style="cartoon">Cartoon</button>
+          <button type="button" class="mstyle-btn squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-2.5 py-1 text-xs font-fredoka font-semibold" data-style="stick">Stick</button>
+          <button type="button" class="mstyle-btn squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-2.5 py-1 text-xs font-fredoka font-semibold" data-style="sphere">Sphere</button>
+          <button type="button" id="aa-3d-spin" class="squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-2.5 py-1 text-xs font-fredoka font-semibold">Spin: Off</button>
+          <button type="button" id="aa-3d-reset" class="squish-btn bg-surface-container-lowest text-on-surface border border-outline-variant rounded-xl px-2.5 py-1 text-xs font-fredoka font-semibold">Reset</button>
+        </div>
+        <p id="aa-3d-caption" class="text-xs text-on-surface-variant flex-1 min-w-[200px]"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 4 ===== -->
+  <div id="cp4" data-toc="Checkpoint 4" data-cp="cp-4"></div>
+
+  <!-- ===== Summary & Quick Reference ===== -->
+  <section id="summary" data-toc="Summary" class="lesson-card border-t-8 border-secondary-container">
+    <div class="sec-head">
+      <span class="sec-num"><span class="material-symbols-outlined">summarize</span></span>
+      <h2 class="sec-title">Summary &amp; Quick Reference</h2>
+    </div>
+
+    <h3 class="sub-title !mt-2">The 4 Amino Acid Side-Chain Families</h3>
+    <div class="overflow-x-auto">
+      <table class="qm-table">
+        <thead><tr><th>Family</th><th>Members (Count)</th><th>Key Chemical Feature</th><th>pH 7 Side-Chain Charge</th></tr></thead>
+        <tbody>
+          <tr><td class="font-semibold text-on-surface">Nonpolar (Hydrophobic)</td><td>Gly, Ala, Val, Leu, Ile, Pro, Phe, Trp, Met (<strong>9</strong>)</td><td>Alkyl, pyrrolidine ring, benzyl, indole, or thioether</td><td>0</td></tr>
+          <tr><td class="font-semibold text-on-surface">Polar-Neutral</td><td>Ser, Thr, Tyr, Cys, Asn, Gln (<strong>6</strong>)</td><td>Hydroxyl, phenol, thiol (&mdash;SH), or amide (&mdash;CONH<sub>2</sub>)</td><td>0</td></tr>
+          <tr><td class="font-semibold text-on-surface">Acidic</td><td>Asp, Glu (<strong>2</strong>)</td><td>Side-chain carboxyl (&mdash;COOH &rarr; &mdash;COO<sup>&minus;</sup>)</td><td class="font-fredoka font-bold text-error">&minus;1</td></tr>
+          <tr><td class="font-semibold text-on-surface">Basic</td><td>His, Lys, Arg (<strong>3</strong>)</td><td>Imidazole (p<em>K</em><sub>a</sub> 6.0), &varepsilon;-amino, or guanidino</td><td class="font-fredoka font-bold text-secondary">+1 (Lys, Arg); ~0/+1 (His)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">High-Yield Exam Takeaways</h3>
+    <ul class="bullets text-sm">
+      <li><strong>Chirality:</strong> All standard amino acids except <strong>glycine</strong> are chiral; proteins use the <strong>L-configuration</strong> (matching L-glyceraldehyde).</li>
+      <li><strong>Acidity &amp; Basicity:</strong> Inductive pull of &mdash;NH<sub>3</sub><sup>+</sup> lowers &alpha;-COOH p<em>K</em><sub>a</sub> to ~2.19; resonance stabilizes Arginine's guanidinium ion (p<em>K</em><sub>a</sub> 12.48).</li>
+      <li><strong>pI &amp; Net Charge:</strong> At pI, net charge = 0 (zwitterion); average the two p<em>K</em><sub>a</sub>'s flanking the 0-charge species. At low pH, Arg/Lys reach +2; at high pH, Asp/Glu reach &minus;2.</li>
+      <li><strong>Peptide Bond:</strong> Condensation removes H<sub>2</sub>O; chains read N-terminal &rarr; C-terminal; amide resonance gives partial double-bond character and a <strong>planar peptide group</strong>.</li>
+    </ul>
+  </section>
+
+  <!-- ===== Final Review ("Check Your Understanding") ===== -->
+  <section id="final" data-toc="Final Review" class="space-y-4" style="scroll-margin-top:8.5rem">
+    <div class="bg-surface-container-lowest rounded-3xl border border-surface-variant border-t-8 border-t-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            <span class="material-symbols-outlined text-base">quiz</span>Final Review
+          </span>
+          <h2 class="font-fredoka font-bold text-3xl mt-2 text-on-surface">Check Your Understanding</h2>
+        </div>
+        <span id="fr-score" class="font-fredoka font-bold bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5">Score: 0/10</span>
+      </div>
+
+      <!-- Yarn-Ball Progress Indicator -->
+      <div class="bg-surface-container rounded-2xl p-4 flex items-center gap-4 border border-outline-variant mt-5">
+        <span class="material-symbols-outlined text-primary text-3xl">cruelty_free</span>
+        <div class="flex-grow h-3 bg-surface-container-highest rounded-full relative">
+          <div id="yarn-fill" class="absolute top-0 left-0 h-full bg-secondary-container rounded-full transition-all duration-300" style="width:0%"></div>
+          <div id="yarn-thumb" class="absolute top-1/2 -translate-y-1/2 -ml-3 w-6 h-6 bg-primary rounded-full border-2 border-surface flex items-center justify-center shadow-sm transition-all duration-300" style="left:0%">
+            <span class="material-symbols-outlined filled text-[14px] text-on-primary">pets</span>
+          </div>
+        </div>
+        <span id="yarn-count" class="font-fredoka font-bold text-sm text-on-surface-variant shrink-0">0 / 10</span>
+      </div>
+
+      <div id="fr-dots" class="flex flex-wrap gap-1.5 mt-4"></div>
+    </div>
+
+    <div id="fr-stage"></div>
+    <div id="fr-complete" class="hidden"></div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="text-center text-sm text-on-surface-variant py-10 space-y-3">
+    <p class="flex items-center justify-center gap-1.5 font-fredoka">
+      <span class="material-symbols-outlined filled text-primary">pets</span>
+      quizMeow · CHM104A Amino Acids &amp; Peptides
+    </p>
+    <p class="text-xs">Created for my students &lt;3 by <a href="https://github.com/butterglazed-paulomon" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">@tinkeringwithPaulomon</a></p>
+    <p class="text-xs">Lecture content &amp; figures adapted from Campbell &amp; Farrell, <em>Biochemistry</em> (&copy; 2018 Cengage Learning). Interactive schematics &amp; assessments built for self-paced study.</p>
+    <button type="button" id="reset-all" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2 text-on-surface">
+      Reset All Progress
+    </button>
+  </footer>
+</main>
+</div>
+
+<!-- ===== Click-to-Zoom Lightbox Modal ===== -->
+<div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Zoomed textbook figure">
+  <div class="bg-surface-container-lowest border border-outline-variant rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-3 border-b border-outline-variant bg-surface-container">
+      <span class="font-fredoka font-semibold text-sm text-on-surface">Figure Preview</span>
+      <button type="button" id="lb-close" class="squish-btn w-8 h-8 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface" aria-label="Close preview">
+        <span class="material-symbols-outlined text-lg">close</span>
+      </button>
+    </div>
+    <div class="p-4 bg-white overflow-auto flex-1 flex items-center justify-center">
+      <img id="lb-img" src="" alt="" class="max-w-full max-h-[70vh] object-contain rounded-lg">
+    </div>
+    <p id="lb-cap" class="px-5 py-3 text-xs text-on-surface-variant bg-surface-container border-t border-outline-variant"></p>
+  </div>
+</div>
+
+<script>
+/* ================= CONSTANTS & THEME ================= */
+const LESSON_KEY = "paulomon_inlesson_chm104a-amino-acids_v1";
+const THEME_KEY = "paulomon_theme";
+
+const QM_THEMES = [
+  { id: "light", label: "Light", emoji: "☀️" },
+  { id: "dark", label: "Dark", emoji: "🌙", isDark: true },
+  { id: "matcha", label: "Matcha", emoji: "🍵" },
+  { id: "strawberry", label: "Strawberry", emoji: "🍓" },
+  { id: "pure-black", label: "Pure Black", emoji: "⬛", isDark: true },
+  { id: "chocolate", label: "Chocolate", emoji: "🍫", isDark: true },
+  { id: "vanilla-strawberry", label: "Vanilla Strawberry", emoji: "🌸" },
+  { id: "butterscotch-cream", label: "Butterscotch", emoji: "🧈" },
+  { id: "toffee", label: "Toffee", emoji: "🍬" },
+  { id: "matcha-strawberry", label: "Matcha Strawberry", emoji: "🍓🍵" },
+  { id: "orange-cream", label: "Orange Cream", emoji: "🍊" }
+];
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+let state = {};
+try { state = JSON.parse(localStorage.getItem(LESSON_KEY) || "{}"); } catch (e) { state = {}; }
+
+(function initTheme() {
+  const btn = $("#theme-btn"), pop = $("#theme-pop"), emojiEl = $("#theme-emoji");
+  function apply(id) {
+    const meta = QM_THEMES.find(t => t.id === id) || QM_THEMES[0];
+    document.documentElement.setAttribute("data-theme", meta.id);
+    document.documentElement.classList.toggle("dark", Boolean(meta.isDark));
+    emojiEl.textContent = meta.emoji;
+    localStorage.setItem(THEME_KEY, meta.id);
+    pop.innerHTML = QM_THEMES.map(t => `
+      <button type="button" data-theme-id="${t.id}" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-fredoka font-semibold transition-colors ${t.id === meta.id ? "bg-primary-container text-on-primary-container" : "bg-surface-container text-on-surface-variant hover:bg-surface-variant"}">
+        <span>${t.emoji}</span><span class="truncate">${t.label}</span>
+      </button>`).join("");
+  }
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = !pop.classList.contains("hidden");
+    pop.classList.toggle("hidden", open);
+    btn.setAttribute("aria-expanded", String(!open));
+  });
+  pop.addEventListener("click", e => {
+    const b = e.target.closest("[data-theme-id]");
+    if (b) { apply(b.dataset.themeId); pop.classList.add("hidden"); btn.setAttribute("aria-expanded", "false"); }
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#theme-pop") && !e.target.closest("#theme-btn")) {
+      pop.classList.add("hidden"); btn.setAttribute("aria-expanded", "false");
+    }
+  });
+  apply(localStorage.getItem(THEME_KEY) || "light");
+})();
+
+/* ================= TOC & PROGRESS ================= */
+(function initNav() {
+  const sections = $$("[data-toc]");
+  const sideToc = $("#side-toc"), mobileToc = $("#mobile-toc"), prog = $("#read-progress");
+  const linksHtml = sections.map(s => {
+    const isCp = s.dataset.cp ? "toc-cp" : "";
+    return `<a href="#${s.id}" data-target="${s.id}" class="toc-item ${isCp} px-3 py-1.5 rounded-xl font-fredoka text-xs font-semibold">${s.dataset.toc}</a>`;
+  }).join("");
+  sideToc.innerHTML = linksHtml;
+  mobileToc.innerHTML = linksHtml;
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const id = en.target.id;
+        $$(".toc-item").forEach(a => a.classList.toggle("active", a.dataset.target === id));
+        const activeMob = mobileToc.querySelector(`[data-target="${id}"]`);
+        if (activeMob) activeMob.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+  }, { rootMargin: "-25% 0px -60% 0px" });
+  sections.forEach(s => io.observe(s));
+
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+  }, { passive: true });
+})();
+
+/* ================= LIGHTBOX ================= */
+(function initLightbox() {
+  const lb = $("#lightbox"), img = $("#lb-img"), cap = $("#lb-cap"), closeBtn = $("#lb-close");
+  function open(src, caption, alt) {
+    img.src = src; img.alt = alt || caption || ""; cap.textContent = caption || "";
+    lb.classList.remove("hidden"); lb.classList.add("flex");
+  }
+  function close() { lb.classList.add("hidden"); lb.classList.remove("flex"); img.src = ""; }
+  document.addEventListener("click", e => {
+    const plate = e.target.closest(".slide-fig-plate[data-zoom]");
+    if (plate) { open(plate.dataset.zoom, plate.dataset.caption, plate.querySelector("img")?.alt); }
+  });
+  closeBtn.addEventListener("click", close);
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.classList.contains("hidden")) close(); });
+})();
+
+/* ================= WIDGET 1: ALPHA-AMINO ACID & L/D ENANTIOMER SVG ================= */
+(function initAaExplorer() {
+  const stage = $("#aa-svg-stage"), info = $("#aa-info"), chips = $("#aa-chips"), lblBtn = $("#aa-label-btn");
+  let mode = "l_ala", selPart = "ca", showLabels = false;
+
+  const PARTS = {
+    ca: { name: "&alpha;-Carbon (Chiral Center)", swatch: "var(--aa-ca)", desc: "Central tetrahedral carbon (sp<sup>3</sup>, 109.5&deg;). Bonded to four different groups in 19 of the 20 standard amino acids (<strong>glycine</strong> is the sole achiral exception because R = H)." },
+    nh3: { name: "&alpha;-Amino Group (&mdash;NH<sub>3</sub><sup>+</sup>)", swatch: "var(--aa-n)", desc: "Protonated at neutral pH (average p<em>K</em><sub>a</sub> = <strong>9.47</strong>). In <strong>L-amino acids</strong> (Fischer projection, COO<sup>&minus;</sup> at top), &mdash;NH<sub>3</sub><sup>+</sup> sits on the <strong>Left</strong> (just like &mdash;OH in L-glyceraldehyde)." },
+    coo: { name: "&alpha;-Carboxyl Group (&mdash;COO<sup>&minus;</sup>)", swatch: "var(--aa-o)", desc: "Deprotonated carboxylate anion at pH 7 (average p<em>K</em><sub>a</sub> = <strong>2.19</strong>—much more acidic than acetic acid at 4.76 due to the inductive pull of &mdash;NH<sub>3</sub><sup>+</sup>)." },
+    h: { name: "&alpha;-Hydrogen (&mdash;H)", swatch: "var(--aa-h)", desc: "Single hydrogen atom attached to C<sub>&alpha;</sub>. In D-amino acids, &mdash;H and &mdash;NH<sub>3</sub><sup>+</sup> swap places relative to L-amino acids." },
+    r: { name: "Side Chain (&mdash;R = &mdash;CH<sub>3</sub> in Alanine)", swatch: "var(--aa-r)", desc: "Defines each amino acid's chemical personality. Side-chain carbons are labeled with Greek letters (&beta;, &gamma;, &delta;, &varepsilon;, &omega;) starting at the carbon attached to C<sub>&alpha;</sub>." }
+  };
+
+  function drawSingle(cx, cy, isD, tag) {
+    const nX = isD ? cx + 78 : cx - 78;
+    const hX = isD ? cx - 78 : cx + 78;
+    return `
+      <text x="${cx}" y="26" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="var(--primary)">${tag}</text>
+      <g class="part" data-part="coo" tabindex="0"><title>α-Carboxyl group</title>
+        <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 54}" stroke="var(--aa-bond)" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="${cx}" cy="${cy - 66}" rx="34" ry="16" fill="var(--aa-o)" stroke="var(--aa-o-stroke)" stroke-width="2.5"/>
+        <text x="${cx}" y="${cy - 62}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#fff">COO⁻</text>
+      </g>
+      <g class="part" data-part="nh3" tabindex="0"><title>α-Amino group</title>
+        <line x1="${cx}" y1="${cy}" x2="${nX}" y2="${cy + 10}" stroke="var(--aa-bond)" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="${nX}" cy="${cy + 12}" r="22" fill="var(--aa-n)" stroke="var(--aa-n-stroke)" stroke-width="2.5"/>
+        <text x="${nX}" y="${cy + 16}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="#fff">⁺NH₃</text>
+      </g>
+      <g class="part" data-part="h" tabindex="0"><title>α-Hydrogen</title>
+        <line x1="${cx}" y1="${cy}" x2="${hX}" y2="${cy + 10}" stroke="var(--aa-bond)" stroke-width="3" stroke-dasharray="4 3"/>
+        <circle cx="${hX}" cy="${cy + 12}" r="16" fill="var(--aa-h)" stroke="var(--aa-h-stroke)" stroke-width="2"/>
+        <text x="${hX}" y="${cy + 16}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">H</text>
+      </g>
+      <g class="part" data-part="r" tabindex="0"><title>R Side chain</title>
+        <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy + 58}" stroke="var(--aa-bond)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="${cx}" cy="${cy + 70}" r="22" fill="var(--aa-r)" stroke="var(--aa-r-stroke)" stroke-width="2.5"/>
+        <text x="${cx}" y="${cy + 74}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="#1c1c19">R (CH₃)</text>
+      </g>
+      <g class="part" data-part="ca" tabindex="0"><title>α-Carbon</title>
+        <circle cx="${cx}" cy="${cy}" r="19" fill="var(--aa-ca)" stroke="var(--aa-ca-stroke)" stroke-width="2.5"/>
+        <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#fff">Cα</text>
+      </g>`;
+  }
+
+  function render() {
+    let svgInner = "";
+    if (mode === "compare") {
+      svgInner = `
+        ${drawSingle(105, 114, false, "L-Alanine (Left ⁺NH₃)")}
+        <line x1="210" y1="22" x2="210" y2="206" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="210" y="216" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10" fill="var(--on-surface-variant)">Mirror Plane</text>
+        ${drawSingle(315, 114, true, "D-Alanine (Right ⁺NH₃)")}
+        <g class="aa-labels" aria-hidden="true">
+          <rect class="lbl-pill" x="8" y="182" width="122" height="17" rx="8.5"/><text class="lbl-txt" x="69" y="194" text-anchor="middle">Used in proteins (L)</text>
+          <rect class="lbl-pill" x="288" y="182" width="124" height="17" rx="8.5"/><text class="lbl-txt" x="350" y="194" text-anchor="middle">Mirror enantiomer (D)</text>
+        </g>`;
+    } else {
+      const isD = mode === "d_ala";
+      const label = isD ? "D-Alanine (Mirror Enantiomer)" : "L-Alanine (Predominant Protein Form)";
+      svgInner = `
+        ${drawSingle(210, 114, isD, label)}
+        <g class="aa-labels" aria-hidden="true">
+          <rect class="lbl-pill" x="255" y="38" width="142" height="18" rx="9"/><text class="lbl-txt" x="326" y="50" text-anchor="middle">pKa ≈ 2.19 (Carboxylate)</text>
+          <rect class="lbl-pill" x="12" y="156" width="128" height="18" rx="9"/><text class="lbl-txt" x="76" y="168" text-anchor="middle">pKa ≈ 9.47 (α-Amino)</text>
+          <rect class="lbl-pill" x="266" y="172" width="132" height="18" rx="9"/><text class="lbl-txt" x="332" y="184" text-anchor="middle">Identity R (Cβ, Cγ...)</text>
+        </g>`;
+    }
+
+    stage.innerHTML = `<svg id="aa-svg" viewBox="0 0 420 222" class="aa-svg ${showLabels ? "show-labels" : ""} ${selPart ? "has-sel" : ""}" role="img" aria-label="Interactive amino acid stereochemistry">${svgInner}</svg>`;
+    const svgEl = $("#aa-svg");
+    svgEl.querySelectorAll(".part").forEach(p => {
+      if (p.dataset.part === selPart) p.classList.add("part-active");
+    });
+
+    const pObj = PARTS[selPart] || PARTS.ca;
+    info.innerHTML = `<div class="flex items-center gap-2 mb-1"><span class="w-3 h-3 rounded-full inline-block border border-outline-variant" style="background:${pObj.swatch}"></span><strong class="font-fredoka text-on-surface">${pObj.name}</strong></div><p class="text-on-surface-variant text-xs md:text-sm leading-relaxed">${pObj.desc}</p>`;
+
+    chips.innerHTML = Object.keys(PARTS).map(k => `
+      <button type="button" data-aa-chip="${k}" class="chip px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-fredoka font-semibold ${k === selPart ? "chip-active" : "text-on-surface-variant"}">${PARTS[k].name.split(" (")[0]}</button>
+    `).join("");
+
+    $$("[data-aa-view]").forEach(b => {
+      const on = b.dataset.aaView === mode;
+      b.classList.toggle("bg-primary", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+  }
+
+  $("[aria-label='Amino acid stereochemistry views']").addEventListener("click", e => {
+    const b = e.target.closest("[data-aa-view]");
+    if (b) { mode = b.dataset.aaView; render(); }
+  });
+  lblBtn.addEventListener("click", () => {
+    showLabels = !showLabels;
+    lblBtn.setAttribute("aria-pressed", String(showLabels));
+    lblBtn.classList.toggle("bg-primary-container", showLabels);
+    lblBtn.classList.toggle("text-on-primary-container", showLabels);
+    render();
+  });
+  stage.addEventListener("click", e => {
+    const p = e.target.closest(".part");
+    if (p) { selPart = p.dataset.part; render(); }
+  });
+  stage.addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches(".part")) { e.preventDefault(); selPart = e.target.dataset.part; render(); }
+  });
+  chips.addEventListener("click", e => {
+    const c = e.target.closest("[data-aa-chip]");
+    if (c) { selPart = c.dataset.aaChip; render(); }
+  });
+  render();
+})();
+
+/* ================= WIDGET 2: 20-AA BENTO FILTER & SELF-TEST ================= */
+(function initAaDeck() {
+  const DATA = [
+    { name: "Glycine", code3: "Gly", code1: "G", fam: "nonpolar", group: "Single H (achiral)", charge: "0", tags: ["nonpolar"] },
+    { name: "Alanine", code3: "Ala", code1: "A", fam: "nonpolar", group: "Aliphatic methyl", charge: "0", tags: ["nonpolar"] },
+    { name: "Valine", code3: "Val", code1: "V", fam: "nonpolar", group: "Aliphatic (β-branched)", charge: "0", tags: ["nonpolar"] },
+    { name: "Leucine", code3: "Leu", code1: "L", fam: "nonpolar", group: "Aliphatic isobutyl", charge: "0", tags: ["nonpolar"] },
+    { name: "Isoleucine", code3: "Ile", code1: "I", fam: "nonpolar", group: "Aliphatic (β-branched)", charge: "0", tags: ["nonpolar"] },
+    { name: "Proline", code3: "Pro", code1: "P", fam: "nonpolar", group: "Cyclic pyrrolidine", charge: "0", tags: ["nonpolar"] },
+    { name: "Phenylalanine", code3: "Phe", code1: "F", fam: "nonpolar", group: "Aromatic benzyl", charge: "0", tags: ["nonpolar", "aromatic"] },
+    { name: "Tryptophan", code3: "Trp", code1: "W", fam: "nonpolar", group: "Aromatic indole", charge: "0", tags: ["nonpolar", "aromatic"] },
+    { name: "Methionine", code3: "Met", code1: "M", fam: "nonpolar", group: "Sulfur thioether", charge: "0", tags: ["nonpolar", "sulfur"] },
+    { name: "Serine", code3: "Ser", code1: "S", fam: "polar", group: "Aliphatic hydroxyl (—OH)", charge: "0", tags: ["polar"] },
+    { name: "Threonine", code3: "Thr", code1: "T", fam: "polar", group: "Aliphatic hydroxyl (β-branched)", charge: "0", tags: ["polar"] },
+    { name: "Tyrosine", code3: "Tyr", code1: "Y", fam: "polar", group: "Aromatic phenol (—OH)", charge: "0", tags: ["polar", "aromatic"] },
+    { name: "Cysteine", code3: "Cys", code1: "C", fam: "polar", group: "Sulfhydryl thiol (—SH)", charge: "0", tags: ["polar", "sulfur"] },
+    { name: "Asparagine", code3: "Asn", code1: "N", fam: "polar", group: "Carboxamide (—CONH₂)", charge: "0", tags: ["polar"] },
+    { name: "Glutamine", code3: "Gln", code1: "Q", fam: "polar", group: "Carboxamide (—CONH₂)", charge: "0", tags: ["polar"] },
+    { name: "Aspartic acid", code3: "Asp", code1: "D", fam: "acidic", group: "Carboxylate (—COO⁻)", charge: "−1", tags: ["acidic"] },
+    { name: "Glutamic acid", code3: "Glu", code1: "E", fam: "acidic", group: "Carboxylate (—COO⁻)", charge: "−1", tags: ["acidic"] },
+    { name: "Histidine", code3: "His", code1: "H", fam: "basic", group: "Imidazole ring (pKa 6.0)", charge: "0 / +1", tags: ["basic"] },
+    { name: "Lysine", code3: "Lys", code1: "K", fam: "basic", group: "ε-Amino (—NH₃⁺)", charge: "+1", tags: ["basic"] },
+    { name: "Arginine", code3: "Arg", code1: "R", fam: "basic", group: "Guanidino group", charge: "+1", tags: ["basic"] }
+  ];
+  const FILTERS = [
+    { id: "all", label: "All 20" },
+    { id: "nonpolar", label: "Nonpolar (9)" },
+    { id: "polar", label: "Polar-Neutral (6)" },
+    { id: "acidic", label: "Acidic (2)" },
+    { id: "basic", label: "Basic (3)" },
+    { id: "aromatic", label: "Aromatic (3)" },
+    { id: "sulfur", label: "Sulfur (2)" }
+  ];
+  const FAM_BADGE = {
+    nonpolar: "bg-surface-container-high text-on-surface-variant",
+    polar: "bg-tertiary-container text-on-tertiary-container",
+    acidic: "bg-error-container text-on-error-container",
+    basic: "bg-secondary-container text-on-secondary-container"
+  };
+
+  const bar = $("#aa-filter-bar"), deck = $("#aa-deck"), search = $("#aa-search"), quizBtn = $("#aa-quiz-toggle");
+  let activeFilter = "all", query = "", quizMode = false, revealed = new Set();
+
+  function render() {
+    bar.innerHTML = FILTERS.map(f => `
+      <button type="button" data-f="${f.id}" class="chip px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-fredoka font-semibold ${activeFilter === f.id ? "chip-active" : "text-on-surface-variant"}">${f.label}</button>
+    `).join("");
+
+    const list = DATA.filter(a => {
+      const okF = activeFilter === "all" || a.tags.includes(activeFilter);
+      const q = query.trim().toLowerCase();
+      const okQ = !q || a.name.toLowerCase().includes(q) || a.code3.toLowerCase().includes(q) || a.code1.toLowerCase() === q || a.group.toLowerCase().includes(q);
+      return okF && okQ;
+    });
+
+    deck.innerHTML = list.length ? list.map(a => {
+      const isHidden = quizMode && !revealed.has(a.code3);
+      return `
+        <button type="button" data-aa="${a.code3}" class="text-left bg-surface-container-lowest border border-outline-variant rounded-2xl p-3 hover:border-primary transition-colors">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-fredoka font-bold text-sm text-on-surface">${a.name}</span>
+            <span class="font-fredoka font-bold text-xs px-2 py-0.5 rounded-full ${isHidden ? "bg-surface-container-high text-on-surface-variant" : FAM_BADGE[a.fam]}">${isHidden ? "?" : `${a.code3} · ${a.code1}`}</span>
+          </div>
+          <p class="text-[11px] text-on-surface-variant mt-1">${isHidden ? "Click to reveal side chain &amp; charge" : `${a.group} · pH 7: <strong>${a.charge}</strong>`}</p>
+        </button>`;
+    }).join("") : `<p class="col-span-full text-xs text-on-surface-variant italic py-3 text-center">No amino acids match "${query}".</p>`;
+  }
+
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("[data-f]");
+    if (b) { activeFilter = b.dataset.f; render(); }
+  });
+  search.addEventListener("input", e => { query = e.target.value; render(); });
+  quizBtn.addEventListener("click", () => {
+    quizMode = !quizMode; revealed.clear();
+    quizBtn.setAttribute("aria-pressed", String(quizMode));
+    quizBtn.textContent = quizMode ? "Self-Test: On" : "Self-Test: Off";
+    quizBtn.classList.toggle("bg-primary", quizMode);
+    quizBtn.classList.toggle("text-on-primary", quizMode);
+    render();
+  });
+  deck.addEventListener("click", e => {
+    const c = e.target.closest("[data-aa]");
+    if (c && quizMode) {
+      const k = c.dataset.aa;
+      if (revealed.has(k)) revealed.delete(k); else revealed.add(k);
+      render();
+    }
+  });
+  render();
+})();
+
+/* ================= WIDGET 3: TITRATION CURVE & pI SIMULATOR ================= */
+(function initTitrationSim() {
+  const AAS = {
+    gly: { name: "Glycine", pks: [2.34, 9.60], charges: [1, 0, -1], pi: 5.97, piFormula: "(2.34 + 9.60) / 2 = 5.97", species: ["H₃N⁺—CH₂—COOH (+1)", "H₃N⁺—CH₂—COO⁻ (0, Zwitterion)", "H₂N—CH₂—COO⁻ (−1)"] },
+    ala: { name: "Alanine", pks: [2.34, 9.69], charges: [1, 0, -1], pi: 6.02, piFormula: "(2.34 + 9.69) / 2 = 6.02", species: ["H₃N⁺—CH(CH₃)—COOH (+1)", "H₃N⁺—CH(CH₃)—COO⁻ (0, Zwitterion)", "H₂N—CH(CH₃)—COO⁻ (−1)"] },
+    asp: { name: "Aspartic Acid", pks: [2.09, 3.86, 9.82], charges: [1, 0, -1, -2], pi: 2.98, piFormula: "(2.09 + 3.86) / 2 = 2.98", species: ["+1 (all protonated)", "0 (α-COO⁻, R-COOH, α-NH₃⁺)", "−1 (α-COO⁻, R-COO⁻, α-NH₃⁺)", "−2 (all deprotonated)"] },
+    his: { name: "Histidine", pks: [1.82, 6.00, 9.17], charges: [2, 1, 0, -1], pi: 7.59, piFormula: "(6.00 + 9.17) / 2 = 7.59", species: ["+2 (Imidazolium⁺, α-NH₃⁺, COOH)", "+1 (Imidazolium⁺, α-NH₃⁺, COO⁻)", "0 (Imidazole⁰, α-NH₃⁺, COO⁻)", "−1 (Imidazole⁰, α-NH₂, COO⁻)"] },
+    lys: { name: "Lysine", pks: [2.18, 8.95, 10.53], charges: [2, 1, 0, -1], pi: 9.74, piFormula: "(8.95 + 10.53) / 2 = 9.74", species: ["+2 (ε-NH₃⁺, α-NH₃⁺, COOH)", "+1 (ε-NH₃⁺, α-NH₃⁺, COO⁻)", "0 (ε-NH₃⁺, α-NH₂, COO⁻)", "−1 (ε-NH₂, α-NH₂, COO⁻)"] }
+  };
+
+  const tabsEl = $("#sim-aa-tabs"), svg = $("#sim-svg"), slider = $("#sim-ph-slider"), phVal = $("#sim-ph-val"), readout = $("#sim-readout"), piBadge = $("#sim-pi-badge");
+  let cur = "his", curPh = 7.0;
+
+  tabsEl.innerHTML = Object.keys(AAS).map(k => `<button type="button" class="seg-btn" data-sim-aa="${k}" role="tab">${AAS[k].name}</button>`).join("");
+
+  function equivOH(aa, ph) {
+    return aa.pks.reduce((acc, pk) => acc + 1 / (1 + Math.pow(10, pk - ph)), 0);
+  }
+  function avgCharge(aa, ph) {
+    return aa.charges[0] - equivOH(aa, ph);
+  }
+  function dominantIdx(aa, ph) {
+    let idx = 0;
+    aa.pks.forEach(pk => { if (ph > pk) idx++; });
+    return idx;
+  }
+
+  function render() {
+    const aa = AAS[cur];
+    const maxEq = aa.pks.length;
+    const eq = equivOH(aa, curPh);
+    const chg = avgCharge(aa, curPh);
+    const dom = aa.species[dominantIdx(aa, curPh)];
+
+    phVal.textContent = curPh.toFixed(1);
+    piBadge.textContent = `pI = ${aa.pi.toFixed(2)}`;
+
+    const padL = 44, padR = 16, padT = 16, padB = 34, w = 380 - padL - padR, h = 230 - padT - padB;
+    const xOf = e => padL + (e / maxEq) * w;
+    const yOf = p => padT + (1 - p / 14) * h;
+
+    let pathD = "";
+    for (let p = 0.2; p <= 13.8; p += 0.2) {
+      const x = xOf(equivOH(aa, p)), y = yOf(p);
+      pathD += (p < 0.3 ? `M ${x.toFixed(1)} ${y.toFixed(1)}` : ` L ${x.toFixed(1)} ${y.toFixed(1)}`);
+    }
+
+    const piEq = equivOH(aa, aa.pi);
+    const pkDots = aa.pks.map((pk, i) => {
+      const px = xOf(i + 0.5), py = yOf(pk);
+      return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="var(--secondary)"/><text x="${(px + 6).toFixed(1)}" y="${(py + 4).toFixed(1)}" font-family="Fredoka, sans-serif" font-size="9.5" font-weight="600" fill="var(--secondary)">pK${i + 1}=${pk}</text>`;
+    }).join("");
+
+    const curX = xOf(eq), curY = yOf(curPh);
+    svg.innerHTML = `
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + h}" stroke="var(--outline)" stroke-width="1.5"/>
+      <line x1="${padL}" y1="${padT + h}" x2="${padL + w}" y2="${padT + h}" stroke="var(--outline)" stroke-width="1.5"/>
+      ${[0, 4, 7, 10, 14].map(p => `<line x1="${padL}" y1="${yOf(p).toFixed(1)}" x2="${padL + w}" y2="${yOf(p).toFixed(1)}" stroke="var(--aa-grid)" stroke-dasharray="3 3"/><text x="${padL - 6}" y="${(yOf(p) + 3.5).toFixed(1)}" text-anchor="end" font-family="Fredoka, sans-serif" font-size="9" fill="var(--on-surface-variant)">${p}</text>`).join("")}
+      <line x1="${padL}" y1="${yOf(aa.pi).toFixed(1)}" x2="${xOf(piEq).toFixed(1)}" y2="${yOf(aa.pi).toFixed(1)}" stroke="var(--primary)" stroke-dasharray="4 3" stroke-width="1.3"/>
+      <circle cx="${xOf(piEq).toFixed(1)}" cy="${yOf(aa.pi).toFixed(1)}" r="4.5" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+      <text x="${(xOf(piEq) + 6).toFixed(1)}" y="${(yOf(aa.pi) - 5).toFixed(1)}" font-family="Fredoka, sans-serif" font-size="9.5" font-weight="700" fill="var(--primary)">pI=${aa.pi.toFixed(2)}</text>
+      <path d="${pathD}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+      ${pkDots}
+      <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="6.5" fill="var(--primary)" stroke="var(--surface-container-lowest)" stroke-width="2"/>
+      <text x="${padL + w / 2}" y="220" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface-variant)">Equivalents of OH⁻ added (0 to ${maxEq}.0)</text>
+      <text x="12" y="${padT + h / 2}" text-anchor="middle" transform="rotate(-90 12 ${padT + h / 2})" font-family="Fredoka, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface-variant)">pH</text>`;
+
+    readout.innerHTML = `
+      <div class="flex items-center justify-between"><span class="text-xs font-fredoka text-on-surface-variant">Average Net Charge</span><span class="font-fredoka font-bold text-base ${chg > 0.1 ? "text-secondary" : chg < -0.1 ? "text-error" : "text-primary"}">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}</span></div>
+      <div class="text-xs text-on-surface-variant"><strong>Predominant Species:</strong> <span class="text-on-surface">${dom}</span></div>
+      <div class="text-xs text-on-surface-variant"><strong>Equivalents OH<sup>&minus;</sup>:</strong> ${eq.toFixed(2)} mol/mol · <strong>pI Formula:</strong> ${aa.piFormula}</div>`;
+
+    $$("[data-sim-aa]").forEach(b => {
+      const on = b.dataset.simAa === cur;
+      b.classList.toggle("bg-primary", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+  }
+
+  tabsEl.addEventListener("click", e => {
+    const b = e.target.closest("[data-sim-aa]");
+    if (b) { cur = b.dataset.simAa; render(); }
+  });
+  slider.addEventListener("input", e => { curPh = parseFloat(e.target.value); render(); });
+  $$(".sim-jump").forEach(b => b.addEventListener("click", () => {
+    const j = b.dataset.jump;
+    curPh = j === "pi" ? AAS[cur].pi : parseFloat(j);
+    slider.value = curPh.toFixed(1);
+    render();
+  }));
+  render();
+})();
+
+/* ================= WIDGET 4: PEPTIDE RESONANCE & HORMONE SVG ================= */
+(function initPepExplorer() {
+  const stage = $("#pep-svg-stage"), info = $("#pep-info"), chips = $("#pep-chips"), lblBtn = $("#pep-label-btn");
+  let mode = "resonance", selPart = "cn_bond", showLabels = false;
+
+  const PARTS = {
+    cn_bond: { name: "Peptide C&mdash;N Bond (Partial Double Bond)", swatch: "var(--aa-n)", desc: "Resonance delocalizes the nitrogen lone pair into the carbonyl, giving the C&mdash;N bond ~40% double-bond character, shortening it, and <strong>restricting rotation</strong>." },
+    amide_plane: { name: "Planar Peptide Group (6 Coplanar Atoms)", swatch: "var(--aa-plane-stroke)", desc: "C<sub>&alpha;1</sub>, C, O, N, H, and C<sub>&alpha;2</sub> all lie in one flat <strong>amide plane</strong>—creating the rigid repeating scaffold of protein backbones." },
+    disulfide: { name: "Cys<sup>1</sup>&mdash;S&mdash;S&mdash;Cys<sup>6</sup> Disulfide Bridge", swatch: "var(--aa-ss)", desc: "Both Oxytocin and Vasopressin are 9-residue cyclic peptides locked into a ring by a covalent disulfide bond between Cys<sup>1</sup> and Cys<sup>6</sup>." },
+    pos3: { name: "Position 3 (Ile in Oxytocin vs. Phe in Vasopressin)", swatch: "var(--aa-ox)", desc: "Oxytocin has aliphatic <strong>Ile<sup>3</sup></strong>; Vasopressin substitutes aromatic <strong>Phe<sup>3</sup></strong>." },
+    pos8: { name: "Position 8 (Leu in Oxytocin vs. Arg in Vasopressin)", swatch: "var(--aa-vp)", desc: "Oxytocin has nonpolar <strong>Leu<sup>8</sup></strong> (uterine contraction &amp; lactation); Vasopressin has positively charged basic <strong>Arg<sup>8</sup></strong> (blood pressure &amp; kidney water retention)." }
+  };
+
+  function hormoneSvg(ox, xOffset) {
+    const col = ox ? "var(--aa-ox)" : "var(--aa-vp)";
+    const title = ox ? "Oxytocin (Ile³, Leu⁸)" : "Vasopressin / ADH (Phe³, Arg⁸)";
+    const r3 = ox ? "3·Ile" : "3·Phe";
+    const r8 = ox ? "8·Leu" : "8·Arg⁺";
+    return `
+      <g transform="translate(${xOffset} 0)">
+        <text x="105" y="24" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="${col}">${title}</text>
+        <g class="part" data-part="disulfide" tabindex="0"><title>Cys1–Cys6 disulfide bridge</title>
+          <path d="M 46 66 L 46 132 L 70 132" fill="none" stroke="var(--aa-ss)" stroke-width="3.5"/>
+          <circle cx="46" cy="99" r="13" fill="var(--aa-ss)"/><text x="46" y="103" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9.5" font-weight="700" fill="#1c1c19">S–S</text>
+        </g>
+        <polyline points="46,66 105,54 156,74 156,118 112,134 70,132 70,174 122,174 172,174" fill="none" stroke="var(--aa-bond)" stroke-width="2.5"/>
+        <circle cx="46" cy="66" r="14" fill="var(--surface-container-high)" stroke="${col}" stroke-width="2"/><text x="46" y="70" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)">1·Cys</text>
+        <circle cx="105" cy="54" r="14" fill="var(--surface-container-high)" stroke="${col}" stroke-width="2"/><text x="105" y="58" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)">2·Tyr</text>
+        <g class="part" data-part="pos3" tabindex="0"><title>Position 3 difference</title>
+          <circle cx="156" cy="74" r="16" fill="${col}"/><text x="156" y="78" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9.5" font-weight="700" fill="#fff">${r3}</text>
+        </g>
+        <circle cx="156" cy="118" r="14" fill="var(--surface-container-high)" stroke="${col}" stroke-width="2"/><text x="156" y="122" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)">4·Gln</text>
+        <circle cx="112" cy="134" r="14" fill="var(--surface-container-high)" stroke="${col}" stroke-width="2"/><text x="112" y="138" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)">5·Asn</text>
+        <circle cx="70" cy="132" r="14" fill="var(--surface-container-high)" stroke="${col}" stroke-width="2"/><text x="70" y="136" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)">6·Cys</text>
+        <circle cx="70" cy="174" r="14" fill="var(--surface-container-high)" stroke="${col}" stroke-width="2"/><text x="70" y="178" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)">7·Pro</text>
+        <g class="part" data-part="pos8" tabindex="0"><title>Position 8 difference</title>
+          <circle cx="122" cy="174" r="16" fill="${col}"/><text x="122" y="178" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9.5" font-weight="700" fill="#fff">${r8}</text>
+        </g>
+        <circle cx="172" cy="174" r="15" fill="var(--surface-container-high)" stroke="${col}" stroke-width="2"/><text x="172" y="178" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8.5" font-weight="700" fill="var(--on-surface)">9·Gly</text>
+      </g>`;
+  }
+
+  function render() {
+    let svgInner = "";
+    if (mode === "resonance") {
+      svgInner = `
+        <text x="210" y="24" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" font-weight="700" fill="var(--primary)">Planar Peptide Unit (Resonance Hybrid)</text>
+        <g class="part" data-part="amide_plane" tabindex="0"><title>Amide plane</title>
+          <polygon points="105,62 295,44 315,172 125,190" fill="var(--aa-plane)" stroke="var(--aa-plane-stroke)" stroke-width="2" stroke-dasharray="5 3"/>
+        </g>
+        <line x1="88" y1="138" x2="175" y2="112" stroke="var(--aa-bond)" stroke-width="4"/>
+        <line x1="175" y1="112" x2="175" y2="54" stroke="var(--aa-o)" stroke-width="4.5"/>
+        <line x1="181" y1="112" x2="181" y2="54" stroke="var(--aa-o)" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="248" y1="126" x2="332" y2="100" stroke="var(--aa-bond)" stroke-width="4"/>
+        <line x1="248" y1="126" x2="248" y2="178" stroke="var(--aa-bond)" stroke-width="3.5"/>
+        <g class="part" data-part="cn_bond" tabindex="0"><title>Partial double-bond C–N</title>
+          <line x1="178" y1="112" x2="248" y2="126" stroke="var(--aa-n)" stroke-width="6" stroke-linecap="round"/>
+          <line x1="178" y1="119" x2="248" y2="133" stroke="var(--aa-n)" stroke-width="2.5" stroke-dasharray="4 3"/>
+        </g>
+        <circle cx="88" cy="138" r="17" fill="var(--aa-ca)" stroke="var(--aa-ca-stroke)" stroke-width="2"/><text x="88" y="142" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#fff">Cα₁</text>
+        <circle cx="178" cy="112" r="18" fill="var(--aa-ca)" stroke="var(--aa-ca-stroke)" stroke-width="2"/><text x="178" y="116" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#fff">C</text>
+        <circle cx="178" cy="50" r="16" fill="var(--aa-o)" stroke="var(--aa-o-stroke)" stroke-width="2"/><text x="178" y="54" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#fff">O (δ⁻)</text>
+        <circle cx="248" cy="126" r="18" fill="var(--aa-n)" stroke="var(--aa-n-stroke)" stroke-width="2"/><text x="248" y="130" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="#fff">N (δ⁺)</text>
+        <circle cx="248" cy="182" r="14" fill="var(--aa-h)" stroke="var(--aa-h-stroke)" stroke-width="2"/><text x="248" y="186" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">H</text>
+        <circle cx="332" cy="100" r="17" fill="var(--aa-ca)" stroke="var(--aa-ca-stroke)" stroke-width="2"/><text x="332" y="104" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#fff">Cα₂</text>
+        <g class="aa-labels" aria-hidden="true">
+          <rect class="lbl-pill" x="14" y="42" width="128" height="18" rx="9"/><text class="lbl-txt" x="78" y="54" text-anchor="middle">6 atoms coplanar</text>
+          <rect class="lbl-pill" x="276" y="156" width="132" height="18" rx="9"/><text class="lbl-txt" x="342" y="168" text-anchor="middle">No free C–N rotation</text>
+        </g>`;
+    } else if (mode === "oxytocin") {
+      svgInner = hormoneSvg(true, 105);
+    } else if (mode === "vasopressin") {
+      svgInner = hormoneSvg(false, 105);
+    } else {
+      svgInner = `${hormoneSvg(true, 0)}<line x1="210" y1="22" x2="210" y2="206" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3"/>${hormoneSvg(false, 210)}`;
+    }
+
+    stage.innerHTML = `<svg id="pep-svg" viewBox="0 0 420 212" class="aa-svg ${showLabels ? "show-labels" : ""} ${selPart ? "has-sel" : ""}" role="img" aria-label="Interactive peptide bond and cyclic hormone explorer">${svgInner}</svg>`;
+    $("#pep-svg").querySelectorAll(".part").forEach(p => { if (p.dataset.part === selPart) p.classList.add("part-active"); });
+
+    const pObj = PARTS[selPart] || PARTS.cn_bond;
+    info.innerHTML = `<div class="flex items-center gap-2 mb-1"><span class="w-3 h-3 rounded-full inline-block border border-outline-variant" style="background:${pObj.swatch}"></span><strong class="font-fredoka text-on-surface">${pObj.name}</strong></div><p class="text-on-surface-variant text-xs md:text-sm leading-relaxed">${pObj.desc}</p>`;
+
+    chips.innerHTML = Object.keys(PARTS).map(k => `
+      <button type="button" data-pep-chip="${k}" class="chip px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-fredoka font-semibold ${k === selPart ? "chip-active" : "text-on-surface-variant"}">${PARTS[k].name.split(" (")[0]}</button>
+    `).join("");
+
+    $$("[data-pep-view]").forEach(b => {
+      const on = b.dataset.pepView === mode;
+      b.classList.toggle("bg-primary", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+  }
+
+  $("[aria-label='Peptide bond and hormone models']").addEventListener("click", e => {
+    const b = e.target.closest("[data-pep-view]");
+    if (b) {
+      mode = b.dataset.pepView;
+      if (mode === "resonance" && !["cn_bond", "amide_plane"].includes(selPart)) selPart = "cn_bond";
+      if (mode !== "resonance" && ["cn_bond", "amide_plane"].includes(selPart)) selPart = "pos8";
+      render();
+    }
+  });
+  lblBtn.addEventListener("click", () => {
+    showLabels = !showLabels;
+    lblBtn.setAttribute("aria-pressed", String(showLabels));
+    lblBtn.classList.toggle("bg-primary-container", showLabels);
+    lblBtn.classList.toggle("text-on-primary-container", showLabels);
+    render();
+  });
+  stage.addEventListener("click", e => { const p = e.target.closest(".part"); if (p) { selPart = p.dataset.part; render(); } });
+  chips.addEventListener("click", e => {
+    const c = e.target.closest("[data-pep-chip]");
+    if (c) {
+      selPart = c.dataset.pepChip;
+      if (["cn_bond", "amide_plane"].includes(selPart)) mode = "resonance";
+      else if (mode === "resonance") mode = "compare";
+      render();
+    }
+  });
+  render();
+})();
+
+/* ================= WIDGET 5: 3D ENANTIOMER & PEPTIDE VIEWER ================= */
+(function initAa3D() {
+  const canvas = $("#aa-3d-canvas"), molHost = $("#aa-3d-mol"), statusEl = $("#aa-3d-status"), controls = $("#aa-3d-mol-controls"), captionEl = $("#aa-3d-caption"), spinBtn = $("#aa-3d-spin"), resetBtn = $("#aa-3d-reset");
+  if (!canvas || !molHost) return;
+  const ctx = canvas.getContext("2d");
+  let mode = "enantiomer", rotX = 0.28, rotY = -0.35, dragging = false, lastX = 0, lastY = 0, viewer = null, spinning = false;
+
+  const CAPTIONS = {
+    enantiomer: "<strong>3D L- vs D-Alanine Enantiomers:</strong> Tetrahedral &alpha;-carbons (dark) bonded to &mdash;COO<sup>&minus;</sup> (red), &mdash;NH<sub>3</sub><sup>+</sup> (blue), &mdash;H (white), and &mdash;CH<sub>3</sub> (gold) as non-superimposable mirror images.",
+    "2MGO": "<strong>3D Oxytocin (PDB: 2MGO):</strong> Cyclic 9-residue peptide hormone closed by a Cys<sup>1</sup>&mdash;S&mdash;S&mdash;Cys<sup>6</sup> disulfide bridge.",
+    "1AKI": "<strong>3D Lysozyme Polypeptide (PDB: 1AKI):</strong> Folded protein backbone built from rigid planar peptide bonds linking L-amino acid residues."
+  };
+
+  function proj(x, y, z, w, h, cx) {
+    const cy = Math.cos(rotY), sy = Math.sin(rotY), cxs = Math.cos(rotX), sxs = Math.sin(rotX);
+    const x1 = x * cy - z * sy, z1 = x * sy + z * cy, y2 = y * cxs - z1 * sxs, z2 = y * sxs + z1 * cxs;
+    const sc = 320 / (320 + z2);
+    return { x: cx + x1 * sc, y: h / 2 + y2 * sc, z: z2, s: sc };
+  }
+
+  function drawMol(cx, h, w, sign, label) {
+    const atoms = [
+      { x: 0, y: 0, z: 0, r: 15, c: "#3b4252", t: "Cα" },
+      { x: 0, y: -56, z: 0, r: 16, c: "#d94a4a", t: "COO⁻" },
+      { x: sign * -50, y: 22, z: 26, r: 15, c: "#2b7bba", t: "NH₃⁺" },
+      { x: sign * 50, y: 22, z: -26, r: 11, c: "#dfe6ec", t: "H", darkTxt: true },
+      { x: 0, y: 30, z: -48, r: 15, c: "#e5a93c", t: "CH₃", darkTxt: true }
+    ];
+    const pts = atoms.map(a => ({ ...a, p: proj(a.x, a.y, a.z, w, h, cx) }));
+    const center = pts[0].p;
+    ctx.strokeStyle = "#887365"; ctx.lineWidth = 3;
+    pts.slice(1).forEach(a => { ctx.beginPath(); ctx.moveTo(center.x, center.y); ctx.lineTo(a.p.x, a.p.y); ctx.stroke(); });
+    pts.sort((a, b) => b.p.z - a.p.z).forEach(a => {
+      ctx.fillStyle = a.c; ctx.beginPath(); ctx.arc(a.p.x, a.p.y, a.r * a.p.s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = a.darkTxt ? "#1c1c19" : "#ffffff";
+      ctx.font = "700 10px Fredoka, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(a.t, a.p.x, a.p.y);
+    });
+    ctx.fillStyle = "#944a00"; ctx.font = "700 12px Fredoka, sans-serif"; ctx.fillText(label, cx, 22);
+  }
+
+  function drawCanvas() {
+    if (mode !== "enantiomer") return;
+    const rect = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    const w = Math.max(280, rect.width || 500), h = Math.max(200, rect.height || 256);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    drawMol(w * 0.28, h, w, 1, "L-Alanine");
+    ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = "#887365"; ctx.beginPath(); ctx.moveTo(w / 2, 16); ctx.lineTo(w / 2, h - 16); ctx.stroke(); ctx.restore();
+    drawMol(w * 0.72, h, w, -1, "D-Alanine");
+  }
+
+  function animate() {
+    if (!dragging && mode === "enantiomer") { rotY += 0.008; drawCanvas(); }
+    requestAnimationFrame(animate);
+  }
+  canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => { if (!dragging) return; rotY += (e.clientX - lastX) * 0.01; rotX += (e.clientY - lastY) * 0.01; lastX = e.clientX; lastY = e.clientY; drawCanvas(); });
+  canvas.addEventListener("pointerup", () => { dragging = false; });
+  canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+  function applyMolStyle(styleName) {
+    if (!viewer) return;
+    viewer.setStyle({}, {});
+    if (styleName === "cartoon") viewer.setStyle({}, { cartoon: { color: "spectrum" } });
+    else if (styleName === "stick") viewer.setStyle({}, { stick: { colorscheme: "Jmol" } });
+    else if (styleName === "sphere") viewer.setStyle({}, { sphere: { colorscheme: "Jmol", scale: 0.78 } });
+    viewer.render();
+    $$(".mstyle-btn").forEach(b => {
+      const on = b.dataset.style === styleName;
+      b.classList.toggle("bg-primary-container", on); b.classList.toggle("text-on-primary-container", on);
+      b.classList.toggle("bg-surface-container-lowest", !on); b.classList.toggle("text-on-surface", !on);
+    });
+  }
+
+  function setMode(next) {
+    mode = next; captionEl.innerHTML = CAPTIONS[next] || "";
+    $$("#aa-3d-tabs .m3d-tab").forEach(b => {
+      const on = b.dataset.m3d === next;
+      b.classList.toggle("bg-primary", on); b.classList.toggle("text-on-primary", on); b.classList.toggle("border-primary", on);
+      b.classList.toggle("bg-surface-container-lowest", !on); b.classList.toggle("text-on-surface", !on);
+    });
+    const isMol = next !== "enantiomer";
+    canvas.classList.toggle("hidden", isMol); molHost.classList.toggle("hidden", !isMol);
+    controls.classList.toggle("hidden", !isMol); controls.classList.toggle("flex", isMol);
+    if (!isMol) { statusEl.style.display = "none"; drawCanvas(); return; }
+    if (!window.$3Dmol) { statusEl.textContent = "3Dmol.js requires an internet connection to fetch live PDB structures."; statusEl.style.display = "flex"; return; }
+    if (!viewer) viewer = $3Dmol.createViewer(molHost, { backgroundColor: "0x00000000" });
+    statusEl.textContent = "Loading 3D structure…"; statusEl.style.display = "flex"; viewer.clear();
+    $3Dmol.download(`pdb:${next}`, viewer, {}, () => { statusEl.style.display = "none"; applyMolStyle(next === "2MGO" ? "stick" : "cartoon"); viewer.zoomTo(); viewer.render(); });
+  }
+  $("#aa-3d-tabs").addEventListener("click", e => { const b = e.target.closest(".m3d-tab"); if (b) setMode(b.dataset.m3d); });
+  $$(".mstyle-btn").forEach(b => b.addEventListener("click", () => applyMolStyle(b.dataset.style)));
+  spinBtn.addEventListener("click", () => { if (!viewer) return; spinning = !spinning; viewer.spin(spinning ? "y" : false, 0.8); spinBtn.textContent = spinning ? "Spin: On" : "Spin: Off"; });
+  resetBtn.addEventListener("click", () => { if (viewer) { viewer.zoomTo(); viewer.render(); } });
+  setMode("enantiomer"); requestAnimationFrame(animate);
+})();
+
+/* ================= QUESTIONS ================= */
+const CHECKPOINTS = {
+  "cp-1": [
+    {
+      id: "cp1-q1", type: "mcq",
+      prompt: "Which statement accurately describes the stereochemistry of the 20 common &alpha;-amino acids?",
+      options: [
+        "All 20 amino acids are chiral at the α-carbon, including glycine",
+        "Protein amino acids have the L-configuration, matching L-glyceraldehyde",
+        "Proline is the only amino acid found predominantly in the D-configuration",
+        "L- and D-amino acids have identical 3D configurations"
+      ],
+      answer: 1,
+      optionFeedback: [
+        "Glycine has two identical H atoms on its α-carbon, making it achiral.",
+        "Correct! Except for achiral glycine, protein α-amino acids (including proline) overwhelmingly have the L-configuration.",
+        "Proline is also usually in the L-form in proteins.",
+        "L- and D-amino acids are mirror-image stereoisomers that differ in 3D configuration."
+      ]
+    },
+    {
+      id: "cp1-q2", type: "fitb",
+      prompt: "Name the bicyclic aromatic ring found in the nonpolar side chain of <strong>tryptophan (Trp, W)</strong>.",
+      placeholder: "Type ring name...",
+      hint: "A benzene ring fused to a nitrogen-containing pyrrole ring.",
+      acceptedAnswers: ["indole", "indole ring", "indole group"],
+      explanation: "Tryptophan's side chain contains an aromatic <strong>indole ring</strong>, which absorbs UV light strongly around 280 nm."
+    }
+  ],
+  "cp-2": [
+    {
+      id: "cp2-q1", type: "multi",
+      prompt: "Select ALL statements that are true about <strong>polar-neutral</strong> and <strong>charged</strong> amino acids.",
+      options: [
+        "Cysteine contains a thiol (—SH) group that can oxidize to form disulfide bonds",
+        "Asparagine and glutamine contain amide side chains and are electrically neutral at pH 7",
+        "Aspartic acid and glutamic acid carry negatively charged carboxylate side chains at pH 7",
+        "Histidine's side-chain imidazole group has a pKa of 12.48"
+      ],
+      answers: [0, 1, 2],
+      explanation: "Cys has a thiol (—SH), Asn/Gln have neutral amides, and Asp/Glu are negatively charged at pH 7. Histidine's imidazole has p<em>K</em><sub>a</sub> = <strong>6.0</strong> (Arginine's guanidino has 12.48)."
+    },
+    {
+      id: "cp2-q2", type: "tf",
+      prompt: "At physiological pH 7, the side chains of <strong>glutamine (Gln)</strong> and <strong>asparagine (Asn)</strong> carry a +1 positive charge like lysine.",
+      answer: false,
+      explanation: "False! Gln and Asn have <strong>carboxamide (&mdash;CONH<sub>2</sub>)</strong> side chains that are polar but <strong>electrically neutral</strong> at pH 7."
+    }
+  ],
+  "cp-3": [
+    {
+      id: "cp3-q1", type: "mcq",
+      prompt: "Why is the &alpha;-carboxyl group of an amino acid (average p<em>K</em><sub>a</sub> = 2.19) a much stronger acid than acetic acid (p<em>K</em><sub>a</sub> = 4.76)?",
+      options: [
+        "The side chain R group always donates electrons to —COOH",
+        "The adjacent —NH₃⁺ group exerts an electron-withdrawing inductive effect",
+        "Amino acids lack hydrogen bonding in water",
+        "The α-carboxyl group has resonance with a disulfide bridge"
+      ],
+      answer: 1,
+      optionFeedback: [
+        "Electron donation would destabilize —COO⁻ and raise pKa, not lower it.",
+        "Correct! The positively charged —NH₃⁺ pulls electron density away, stabilizing the —COO⁻ anion and lowering pKa to ~2.19.",
+        "Amino acids hydrogen-bond strongly with water.",
+        "α-Carboxyl acidity is an inductive effect of —NH₃⁺, not a disulfide bridge."
+      ]
+    },
+    {
+      id: "cp3-q2", type: "fitb",
+      prompt: "In Worked Example 3.1, if histidine's imidazole p<em>K</em><sub>a</sub> is 6.0, what is the ratio of <strong>uncharged to charged</strong> side chains at pH 7.0? (Format: <code>10:1</code>)",
+      placeholder: "e.g., 10:1",
+      hint: "pH is 1.0 unit above pKa, so log([His⁰]/[His⁺]) = 1.",
+      acceptedAnswers: ["10:1", "10 : 1", "10 to 1", "10"],
+      explanation: "Because pH 7.0 is 1.0 unit above p<em>K</em><sub>a</sub> 6.0, 10<sup>1</sup> = <strong>10:1</strong> uncharged to charged side chains."
+    }
+  ],
+  "cp-4": [
+    {
+      id: "cp4-q1", type: "mcq",
+      prompt: "Why is rotation restricted around the C&mdash;N peptide bond in a polypeptide backbone?",
+      options: [
+        "A disulfide bridge locks every peptide bond",
+        "Resonance gives the C—N bond partial double-bond character and a planar geometry",
+        "Proline's side chain replaces every peptide nitrogen",
+        "Water molecules covalently cross-link adjacent amides"
+      ],
+      answer: 1,
+      optionFeedback: [
+        "Disulfide bridges only link Cys side chains, not every peptide bond.",
+        "Correct! Resonance between O=C—N—H and ⁻O—C=N⁺—H imparts partial double-bond character, keeping all six amide atoms planar.",
+        "Proline is only one of 20 residues.",
+        "Water is removed during condensation and does not cross-link amides."
+      ]
+    },
+    {
+      id: "cp4-q2", type: "multi",
+      prompt: "Select ALL true statements about <strong>pI</strong>, <strong>net charge</strong>, and <strong>cyclic peptide hormones</strong>.",
+      options: [
+        "Arginine and lysine have a net charge of +2 at very low pH",
+        "Aspartic acid and glutamic acid have a net charge of −2 at very high pH",
+        "The isoelectric point (pI) of glycine (pKa 2.34 and 9.60) is 5.97",
+        "Oxytocin and vasopressin differ at positions 3 and 8, with Arg⁸ in oxytocin"
+      ],
+      answers: [0, 1, 2],
+      explanation: "Arg/Lys reach +2 at low pH, Asp/Glu reach &minus;2 at high pH, and Gly pI = (2.34 + 9.60)/2 = 5.97. Position 8 has <strong>Leu<sup>8</sup> in oxytocin</strong> and <strong>Arg<sup>8</sup> in vasopressin</strong>."
+    }
+  ]
+};
+
+const FINAL_REVIEW = [
+  {
+    id: "fr-1", type: "mcq",
+    prompt: "Which amino acid is the <strong>only achiral</strong> member among the 20 common protein amino acids?",
+    options: ["Alanine", "Proline", "Glycine", "Serine"],
+    answer: 2,
+    optionFeedback: [
+      "Alanine has a methyl (—CH₃) R group, giving it four different substituents on Cα.",
+      "Proline's Cα is chiral (usually in the L-form).",
+      "Correct! Glycine's side chain is —H, so Cα carries two identical hydrogens and has no chiral center.",
+      "Serine's —CH₂OH side chain makes its α-carbon chiral."
+    ]
+  },
+  {
+    id: "fr-2", type: "mcq",
+    prompt: "Which group of three amino acids is classified entirely as <strong>nonpolar (hydrophobic)</strong>?",
+    options: [
+      "Leucine, Phenylalanine, Methionine",
+      "Serine, Alanine, Valine",
+      "Tyrosine, Tryptophan, Cysteine",
+      "Proline, Asparagine, Isoleucine"
+    ],
+    answer: 0,
+    optionFeedback: [
+      "Correct! Leu (aliphatic), Phe (aromatic benzyl), and Met (thioether) all have nonpolar side chains.",
+      "Serine has a polar hydroxyl (—OH) side chain.",
+      "Tyrosine (phenol) and Cysteine (thiol) are polar-neutral.",
+      "Asparagine has a polar carboxamide (—CONH₂) side chain."
+    ]
+  },
+  {
+    id: "fr-3", type: "fitb",
+    prompt: "What <strong>one-letter abbreviation</strong> represents <strong>Tryptophan</strong>?",
+    placeholder: "Type 1 letter...",
+    hint: "Phonetic mnemonic from Table 3.1: 'tWyptophan'.",
+    acceptedAnswers: ["w"],
+    explanation: "Tryptophan's one-letter code is <strong>W</strong> (because T is assigned to Threonine, the smaller T-named amino acid)."
+  },
+  {
+    id: "fr-4", type: "tf",
+    prompt: "Hydroxyproline and hydroxylysine are incorporated directly by ribosomes using their own unique genetic codons rather than by posttranslational modification.",
+    answer: false,
+    explanation: "False! Uncommon amino acids such as <strong>hydroxyproline</strong>, <strong>hydroxylysine</strong> (in collagen), and <strong>thyroxine</strong> (in the thyroid gland) are formed by <strong>posttranslational modification</strong> after protein synthesis."
+  },
+  {
+    id: "fr-5", type: "mcq",
+    prompt: "What explains the unusually high basicity of arginine's <strong>guanidino</strong> side chain (p<em>K</em><sub>a</sub> = 12.48)?",
+    options: [
+      "An electron-withdrawing inductive effect from the carboxyl group",
+      "Large resonance stabilization of the protonated guanidinium form",
+      "Formation of a covalent disulfide bridge at pH 7",
+      "Lack of any hydrogen atoms on its nitrogen atoms"
+    ],
+    answer: 1,
+    optionFeedback: [
+      "Inductive electron withdrawal decreases basicity (lowers pKa).",
+      "Correct! Positive charge in the protonated guanidinium ion is delocalized across three nitrogens by resonance.",
+      "Only cysteine forms disulfide bridges.",
+      "The guanidinium group has five hydrogens on its three nitrogens."
+    ]
+  },
+  {
+    id: "fr-6", type: "fitb",
+    prompt: "What term describes an electrically neutral amino acid molecule that simultaneously carries both a positive (&mdash;NH<sub>3</sub><sup>+</sup>) and a negative (&mdash;COO<sup>&minus;</sup>) charge?",
+    placeholder: "Type the biochemical term...",
+    hint: "From the German word for 'hybrid ion' (starts with Z).",
+    acceptedAnswers: ["zwitterion", "zwitterions", "isoelectric zwitterion"],
+    explanation: "A <strong>zwitterion</strong> is a dipolar ion with equal positive and negative charges, giving a net charge of zero."
+  },
+  {
+    id: "fr-7", type: "multi",
+    prompt: "Select ALL amino acids from Example 3.2 that carry a <strong>net charge of &minus;2</strong> at very high pH (e.g., pH 13).",
+    options: ["Aspartic acid (Asp)", "Alanine (Ala)", "Glutamic acid (Glu)", "Lysine (Lys)"],
+    answers: [0, 2],
+    explanation: "<strong>Aspartic acid</strong> and <strong>glutamic acid</strong> each have two carboxyl groups (α-COOH and R-COOH), both deprotonated to —COO⁻ at high pH (net charge −2)."
+  },
+  {
+    id: "fr-8", type: "mcq",
+    prompt: "Using Table 3.2 (p<em>K</em><sub>a1</sub> = 2.09, p<em>K</em><sub>R</sub> = 3.86, p<em>K</em><sub>a2</sub> = 9.82), what is the <strong>isoelectric point (pI)</strong> of aspartic acid?",
+    options: ["2.98", "5.96", "6.84", "3.86"],
+    answer: 0,
+    optionFeedback: [
+      "Correct! The 0-charge zwitterion of Asp sits between pKa1 (2.09) and pKR (3.86): (2.09 + 3.86) / 2 = 2.975 ≈ 2.98.",
+      "(2.09 + 9.82) / 2 = 5.96 mistakenly ignores the acidic side chain pKR.",
+      "(3.86 + 9.82) / 2 = 6.84 averages the two pKa's flanking the −1 species, not the 0-charge species.",
+      "3.86 is pKR itself, where the side chain is 50% ionized (net charge −0.5)."
+    ]
+  },
+  {
+    id: "fr-9", type: "tf",
+    prompt: "By convention, a polypeptide chain is always written and numbered from the <strong>C-terminal residue</strong> to the <strong>N-terminal residue</strong>.",
+    answer: false,
+    explanation: "False! Polypeptide chains are always written from the free <strong>N-terminal residue</strong> (&mdash;NH<sub>3</sub><sup>+</sup>) to the free <strong>C-terminal residue</strong> (&mdash;COO<sup>&minus;</sup>)."
+  },
+  {
+    id: "fr-10", type: "multi",
+    prompt: "Select ALL true statements comparing <strong>Oxytocin</strong> and <strong>Vasopressin</strong> (Figure 3.11).",
+    options: [
+      "Both are cyclic nonapeptides closed by a Cys¹—S—S—Cys⁶ disulfide bond",
+      "Oxytocin has Ile at position 3 and Leu at position 8",
+      "Vasopressin has Phe at position 3 and Arg at position 8",
+      "Neither hormone contains a C-terminal amide"
+    ],
+    answers: [0, 1, 2],
+    explanation: "Both hormones are cyclic 9-residue peptides with a Cys¹–Cys⁶ disulfide bridge and a C-terminal glycinamide (—Gly—NH₂), differing only at positions 3 and 8 (Ile³/Leu⁸ in oxytocin vs. Phe³/Arg⁸ in vasopressin)."
+  }
+];
+
+/* ================= CHECKPOINT & FINAL REVIEW ENGINE ================= */
+function norm(s) { return (s || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, ""); }
+function gradeFitb(ans, accepted) { return accepted.map(norm).includes(norm(ans)); }
+function optionStateClasses(done, isCorrectOpt, isSelected) {
+  if (!done) return "border-outline-variant bg-surface-container-lowest hover:border-primary text-on-surface";
+  if (isCorrectOpt) return "border-secondary bg-secondary-container text-on-secondary-container font-semibold";
+  if (isSelected) return "border-error bg-error-container text-on-error-container";
+  return "border-outline-variant bg-surface-container-low text-on-surface-variant opacity-70";
+}
+
+function renderCheckpoint(id) {
+  const qs = CHECKPOINTS[id];
+  const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
+  if (!container || !qs) return;
+  container.className = "checkpoint-card bg-surface-container rounded-3xl p-6 border-2 border-outline-variant relative shadow-sm";
+  let out = `<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined filled text-primary">pets</span><span class="font-fredoka font-bold text-sm uppercase tracking-wider text-primary">Checkpoint · Quick Paw-se</span></div>`;
+  qs.forEach((q, qi) => {
+    const qid = `${id}-${q.id}`, done = state[qid]?.done, sel = state[qid]?.sel, correct = state[qid]?.correct;
+    out += `<div class="q-item ${qi < qs.length - 1 ? "mb-6 pb-6 border-b border-outline-variant" : ""}" data-qid="${qid}" data-qi="${qi}">`;
+    out += `<p class="q-prompt font-fredoka font-semibold text-on-surface mb-3">${q.prompt}</p>`;
+    if (q.type === "mcq") {
+      out += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
+    } else if (q.type === "tf") {
+      out += `<div class="grid sm:grid-cols-2 gap-2" role="radiogroup">${[true, false].map(val => `<button type="button" class="tf-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm font-semibold ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
+    } else if (q.type === "fitb") {
+      const safeVal = (sel || "").replace(/"/g, "&quot;");
+      out += `<div class="flex gap-2 flex-wrap"><input type="text" class="fitb-in flex-1 min-w-[200px] bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2.5 font-quicksand text-sm text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka text-sm font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-2.5 font-fredoka text-xs font-semibold">Show hint</button>` : ""}</div>`;
+      if (q.hint) out += `<p class="fitb-hint-text text-xs text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+    } else if (q.type === "multi") {
+      out += `<div class="space-y-2">${q.options.map((o, oi) => {
+        const isTarget = q.answers.includes(oi), isChecked = sel?.includes(oi);
+        const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
+        return `<label class="multi-opt flex items-center gap-3 cursor-pointer bg-surface-container-lowest border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm"><input type="checkbox" class="multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`;
+      }).join("")}</div>`;
+      if (!done) out += `<button type="button" class="multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka text-sm font-semibold">Check Selection</button>`;
+    }
+    if (done) {
+      const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+      const fbIcon = correct ? "check_circle" : "cancel";
+      const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+      out += `<div class="feedback ${fbClass} rounded-xl p-3.5 mt-3 flex items-start gap-2.5 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
+      out += `<button type="button" class="reset-cp squish-btn mt-3 text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-1.5 text-on-surface">Try Again</button>`;
+    }
+    out += `</div>`;
+  });
+  container.innerHTML = out;
+}
+
+function bindCheckpoint(id) {
+  const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
+  if (!container || container.dataset.bound) return;
+  container.dataset.bound = "1";
+  container.addEventListener("click", e => {
+    const item = e.target.closest(".q-item");
+    if (!item) return;
+    const qid = item.dataset.qid, qi = parseInt(item.dataset.qi, 10), q = CHECKPOINTS[id]?.[qi];
+    if (!q) return;
+
+    const mcqBtn = e.target.closest(".mcq-opt");
+    if (mcqBtn && !mcqBtn.disabled) {
+      const oi = parseInt(mcqBtn.dataset.oi, 10);
+      state[qid] = { done: true, sel: oi, correct: oi === q.answer };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    const tfBtn = e.target.closest(".tf-opt");
+    if (tfBtn && !tfBtn.disabled) {
+      const val = tfBtn.dataset.val === "true";
+      state[qid] = { done: true, sel: val, correct: val === q.answer };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    if (e.target.closest(".fitb-submit")) {
+      const val = item.querySelector(".fitb-in").value; if (!val.trim()) return;
+      state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    const hintBtn = e.target.closest(".fitb-hint");
+    if (hintBtn) {
+      const h = item.querySelector(".fitb-hint-text"); h.classList.toggle("hidden");
+      hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint"; return;
+    }
+    if (e.target.closest(".multi-submit")) {
+      const checks = Array.from(item.querySelectorAll(".multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
+      const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
+      state[qid] = { done: true, sel: checks, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    if (e.target.closest(".reset-cp")) {
+      delete state[qid]; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id);
+    }
+  });
+  container.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches(".fitb-in")) { e.preventDefault(); e.target.closest(".q-item")?.querySelector(".fitb-submit")?.click(); }
+  });
+}
+Object.keys(CHECKPOINTS).forEach(id => { renderCheckpoint(id); bindCheckpoint(id); });
+
+/* ---- Final Review Stepper ---- */
+const frStage = $("#fr-stage"), frScore = $("#fr-score"), yarnFill = $("#yarn-fill"), yarnThumb = $("#yarn-thumb"), yarnCount = $("#yarn-count"), frDots = $("#fr-dots"), frComplete = $("#fr-complete");
+let frIndex = 0;
+
+function renderFr() {
+  const q = FINAL_REVIEW[frIndex], qid = `fr-${q.id}`, done = state[qid]?.done, sel = state[qid]?.sel, correct = state[qid]?.correct;
+  const typeLabel = { mcq: "MCQ", tf: "True / False", fitb: "Fill in the Blank", multi: "Select All" }[q.type] || q.type;
+  let html = `<div class="fr-item bg-surface-container-lowest rounded-3xl border border-surface-variant border-t-8 border-t-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8" data-qid="${qid}">`;
+  html += `<div class="flex items-center justify-between mb-4"><span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">${typeLabel}</span><span class="text-sm font-fredoka text-on-surface-variant">Question ${frIndex + 1} of ${FINAL_REVIEW.length}</span></div>`;
+  html += `<p class="fr-prompt font-fredoka font-semibold text-lg md:text-xl text-on-surface mb-4">${q.prompt}</p>`;
+
+  if (q.type === "mcq") {
+    html += `<div class="space-y-2.5" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm md:text-base ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
+  } else if (q.type === "tf") {
+    html += `<div class="grid sm:grid-cols-2 gap-2.5" role="radiogroup">${[true, false].map(val => `<button type="button" class="fr-tf-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand font-semibold ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
+  } else if (q.type === "fitb") {
+    const safeVal = (sel || "").replace(/"/g, "&quot;");
+    html += `<div class="flex gap-2 flex-wrap"><input type="text" class="fr-fitb-in flex-1 min-w-[200px] bg-surface-container border border-outline-variant rounded-xl px-4 py-3 font-quicksand text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fr-fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fr-fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-fredoka text-sm font-semibold">Show hint</button>` : ""}</div>`;
+    if (q.hint) html += `<p class="fr-fitb-hint-text text-sm text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+  } else if (q.type === "multi") {
+    html += `<div class="space-y-2">${q.options.map((o, oi) => {
+      const isTarget = q.answers.includes(oi), isChecked = sel?.includes(oi);
+      const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
+      return `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer bg-surface-container border border-outline-variant rounded-xl px-4 py-3"><input type="checkbox" class="fr-multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand text-sm md:text-base ${lblCls}">${o}</span></label>`;
+    }).join("")}</div>`;
+    if (!done) html += `<button type="button" class="fr-multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka font-semibold">Check Selection</button>`;
+  }
+  if (done) {
+    const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+    const fbIcon = correct ? "check_circle" : "cancel";
+    const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+    html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-4 flex items-start gap-3 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
+  }
+  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant">
+    <button type="button" class="fr-prev squish-btn text-sm font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-4 py-2 text-on-surface" ${frIndex === 0 ? "disabled" : ""}>&larr; Back</button>
+    <span class="text-xs font-fredoka text-on-surface-variant">${frIndex + 1} / ${FINAL_REVIEW.length}</span>
+    <button type="button" class="fr-next squish-btn text-sm font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-4 py-2" ${frIndex === FINAL_REVIEW.length - 1 ? "disabled" : ""}>Next &rarr;</button>
+  </div></div>`;
+  frStage.innerHTML = html;
+  updateFrBar();
+}
+
+function updateFrBar() {
+  let doneCount = 0, correctCount = 0; const missed = [];
+  FINAL_REVIEW.forEach((q, idx) => { const s = state[`fr-${q.id}`]; if (s?.done) { doneCount++; if (s.correct) correctCount++; else missed.push(idx); } });
+  const pct = FINAL_REVIEW.length ? (doneCount / FINAL_REVIEW.length) * 100 : 0;
+  yarnFill.style.width = pct + "%"; yarnThumb.style.left = pct + "%";
+  yarnCount.textContent = `${doneCount} / ${FINAL_REVIEW.length}`;
+  frScore.textContent = `Score: ${correctCount}/${FINAL_REVIEW.length}`;
+
+  frDots.innerHTML = FINAL_REVIEW.map((q, i) => {
+    const s = state[`fr-${q.id}`], isCur = i === frIndex;
+    const cls = s?.done ? (s.correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : "bg-surface-container text-on-surface-variant border-outline-variant";
+    return `<button type="button" class="fr-jump squish-btn w-8 h-8 rounded-xl border font-fredoka text-xs font-bold ${cls} ${isCur ? "ring-2 ring-primary ring-offset-1" : ""}" data-fr="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`;
+  }).join("");
+
+  if (doneCount === FINAL_REVIEW.length) {
+    const scorePct = Math.round((correctCount / FINAL_REVIEW.length) * 100);
+    const tier = scorePct >= 90 ? "Purr-fect Mastery! You're ready for protein structure in CHM104A."
+      : scorePct >= 70 ? "Paws-itively solid work! Review any missed items below."
+      : "Good warm-up! Revisit the summary table and retry the missed items.";
+    frComplete.className = "paw-pattern rounded-3xl p-3";
+    frComplete.innerHTML = `
+      <div class="bg-surface-container-lowest rounded-2xl p-6 text-center space-y-3 border border-outline-variant">
+        <span class="material-symbols-outlined filled text-primary text-4xl">emoji_events</span>
+        <p class="font-fredoka font-bold text-2xl text-on-surface">Final Review Complete · ${scorePct}% (${correctCount}/${FINAL_REVIEW.length})</p>
+        <p class="text-sm text-on-surface-variant">${tier}</p>
+        <div class="flex flex-wrap justify-center gap-2 pt-2">
+          ${missed.length ? `<button type="button" id="fr-retry-missed" class="squish-btn bg-primary text-on-primary font-fredoka font-semibold text-sm rounded-xl px-4 py-2">Retry Missed (${missed.length})</button>` : ""}
+          <button type="button" id="fr-retry-all" class="squish-btn bg-surface-container border border-outline-variant font-fredoka font-semibold text-sm rounded-xl px-4 py-2 text-on-surface">Restart Final Review</button>
+        </div>
+      </div>`;
+    const retryMissed = $("#fr-retry-missed");
+    if (retryMissed) { retryMissed.addEventListener("click", () => { missed.forEach(i => delete state[`fr-${FINAL_REVIEW[i].id}`]); localStorage.setItem(LESSON_KEY, JSON.stringify(state)); frIndex = missed[0]; renderFr(); }); }
+    $("#fr-retry-all").addEventListener("click", () => { FINAL_REVIEW.forEach(q => delete state[`fr-${q.id}`]); localStorage.setItem(LESSON_KEY, JSON.stringify(state)); frIndex = 0; renderFr(); });
+  } else { frComplete.className = "hidden"; frComplete.innerHTML = ""; }
+}
+
+frDots.addEventListener("click", e => { const b = e.target.closest(".fr-jump"); if (b) { frIndex = parseInt(b.dataset.fr, 10); renderFr(); } });
+frStage.addEventListener("click", e => {
+  const item = frStage.querySelector(".fr-item"); if (!item) return;
+  const q = FINAL_REVIEW[frIndex], qid = `fr-${q.id}`;
+  const mcqBtn = e.target.closest(".fr-opt");
+  if (mcqBtn && !mcqBtn.disabled) { const oi = parseInt(mcqBtn.dataset.oi, 10); state[qid] = { done: true, sel: oi, correct: oi === q.answer }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return; }
+  const tfBtn = e.target.closest(".fr-tf-opt");
+  if (tfBtn && !tfBtn.disabled) { const val = tfBtn.dataset.val === "true"; state[qid] = { done: true, sel: val, correct: val === q.answer }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return; }
+  if (e.target.closest(".fr-fitb-submit")) { const val = item.querySelector(".fr-fitb-in").value; if (!val.trim()) return; state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return; }
+  const hintBtn = e.target.closest(".fr-fitb-hint");
+  if (hintBtn) { const h = item.querySelector(".fr-fitb-hint-text"); h.classList.toggle("hidden"); hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint"; return; }
+  if (e.target.closest(".fr-multi-submit")) {
+    const checks = Array.from(item.querySelectorAll(".fr-multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
+    const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
+    state[qid] = { done: true, sel: checks, correct }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return;
+  }
+  if (e.target.closest(".fr-prev")) { frIndex = Math.max(0, frIndex - 1); renderFr(); return; }
+  if (e.target.closest(".fr-next")) { frIndex = Math.min(FINAL_REVIEW.length - 1, frIndex + 1); renderFr(); }
+});
+frStage.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".fr-fitb-in")) { e.preventDefault(); frStage.querySelector(".fr-fitb-submit")?.click(); } });
+renderFr();
+
+$("#reset-all").addEventListener("click", () => {
+  if (confirm("This will erase all your checkpoint answers and final review progress for this lesson. Continue?")) {
+    localStorage.removeItem(LESSON_KEY); location.reload();
+  }
+});
+</script>
+</body>
+</html>
