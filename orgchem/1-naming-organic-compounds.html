@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naming Organic Compounds (IUPAC Nomenclature) · ORGCHEM · quizMeow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<link
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+  rel="stylesheet"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://3Dmol.org/build/3Dmol-min.js" defer></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "var(--primary)",
+          "on-primary": "var(--on-primary)",
+          "primary-container": "var(--primary-container)",
+          "on-primary-container": "var(--on-primary-container)",
+          "primary-fixed": "var(--primary-fixed)",
+          "primary-fixed-dim": "var(--primary-fixed-dim)",
+          secondary: "var(--secondary)",
+          "on-secondary": "var(--on-secondary)",
+          "secondary-container": "var(--secondary-container)",
+          "on-secondary-container": "var(--on-secondary-container)",
+          "secondary-fixed": "var(--secondary-fixed)",
+          tertiary: "var(--tertiary)",
+          "on-tertiary": "var(--on-tertiary)",
+          "tertiary-container": "var(--tertiary-container)",
+          "on-tertiary-container": "var(--on-tertiary-container)",
+          "tertiary-fixed": "var(--tertiary-fixed)",
+          surface: "var(--surface)",
+          "surface-dim": "var(--surface-dim)",
+          "surface-bright": "var(--surface-bright)",
+          "surface-variant": "var(--surface-variant)",
+          "surface-container-lowest": "var(--surface-container-lowest)",
+          "surface-container-low": "var(--surface-container-low)",
+          "surface-container": "var(--surface-container)",
+          "surface-container-high": "var(--surface-container-high)",
+          "surface-container-highest": "var(--surface-container-highest)",
+          "on-surface": "var(--on-surface)",
+          "on-surface-variant": "var(--on-surface-variant)",
+          "on-background": "var(--on-background)",
+          outline: "var(--outline)",
+          "outline-variant": "var(--outline-variant)",
+          "inverse-surface": "var(--inverse-surface)",
+          "inverse-on-surface": "var(--inverse-on-surface)",
+          error: "var(--error)",
+          "on-error": "var(--on-error)",
+          "error-container": "var(--error-container)",
+          "on-error-container": "var(--on-error-container)",
+        },
+        fontFamily: {
+          quicksand: ["Quicksand", "sans-serif"],
+          fredoka: ["Fredoka", "sans-serif"],
+        },
+      }
+    }
+  };
+</script>
+<style>
+/* ==== Feline Academic Theme CSS (All 11 Palettes) ==== */
+:root,
+[data-theme="light"] {
+  --primary: #944a00;
+  --on-primary: #ffffff;
+  --primary-container: #f48c36;
+  --on-primary-container: #602e00;
+  --primary-fixed: #ffdcc5;
+  --primary-fixed-dim: #ffb784;
+  --secondary: #196b50;
+  --on-secondary: #ffffff;
+  --secondary-container: #a2efcd;
+  --on-secondary-container: #1f6f54;
+  --secondary-fixed: #a5f2d0;
+  --tertiary: #755a2c;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #c3a16d;
+  --on-tertiary-container: #4f380d;
+  --tertiary-fixed: #ffdead;
+  --surface: #fcf9f4;
+  --surface-dim: #dcdad5;
+  --surface-bright: #fcf9f4;
+  --surface-variant: #e5e2dd;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3ee;
+  --surface-container: #f0ede9;
+  --surface-container-high: #ebe8e3;
+  --surface-container-highest: #e5e2dd;
+  --on-surface: #1c1c19;
+  --on-surface-variant: #554337;
+  --on-background: #1c1c19;
+  --outline: #887365;
+  --outline-variant: #dbc1b2;
+  --inverse-surface: #31302d;
+  --inverse-on-surface: #f3f0eb;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --font-quicksand: 'Quicksand', sans-serif;
+  --font-fredoka: 'Fredoka', sans-serif;
+
+  /* Custom theme-aware SVG chemistry palette (Light) */
+  --chem-stage-bg: #fffdf9;
+  --chem-bond: #332820;
+  --chem-ink: #1c1c19;
+  --chem-muted: #6b594c;
+  --chem-parent: #d96b12;
+  --chem-parent-fill: #ffe8d1;
+  --chem-fg: #147a58;
+  --chem-fg-fill: #d4f7e7;
+  --chem-sub: #2563eb;
+  --chem-sub-fill: #dbeafe;
+  --chem-stereo: #7c3aed;
+  --chem-stereo-fill: #ede9fe;
+  --chem-halo: #b91c1c;
+  --chem-halo-fill: #fee2e2;
+  --chem-pill-bg: #ffffff;
+  --chem-pill-border: #cbb3a3;
+}
+
+.dark,
+[data-theme="dark"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #713700;
+  --on-primary-container: #ffdcc5;
+  --secondary: #a2efcd;
+  --on-secondary: #003826;
+  --secondary-container: #196b50;
+  --on-secondary-container: #a2efcd;
+  --tertiary: #e5c18a;
+  --on-tertiary: #3b2705;
+  --tertiary-container: #5c4318;
+  --on-tertiary-container: #ffdead;
+  --surface: #1a1a1a;
+  --surface-dim: #111111;
+  --surface-bright: #2c2c2c;
+  --surface-variant: #2a2a2a;
+  --surface-container-lowest: #141414;
+  --surface-container-low: #1d1d1d;
+  --surface-container: #222222;
+  --surface-container-high: #292929;
+  --surface-container-highest: #333333;
+  --on-surface: #f3f0eb;
+  --on-surface-variant: #dbc1b2;
+  --on-background: #f3f0eb;
+  --outline: #887365;
+  --outline-variant: #554337;
+  --inverse-surface: #f3f0eb;
+  --inverse-on-surface: #1c1c19;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="matcha"] {
+  --primary: #2d6a4f;
+  --on-primary: #ffffff;
+  --primary-container: #95d5b2;
+  --on-primary-container: #1b4332;
+  --secondary: #52796f;
+  --on-secondary: #ffffff;
+  --secondary-container: #cce3d9;
+  --on-secondary-container: #2f4a44;
+  --tertiary: #7d9d76;
+  --tertiary-container: #c1ddb8;
+  --on-tertiary-container: #2c4428;
+  --surface: #f0f4ed;
+  --surface-dim: #d4d8d2;
+  --surface-bright: #f0f4ed;
+  --surface-variant: #d8e0d5;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eaf0e7;
+  --surface-container: #e4ebe1;
+  --surface-container-high: #dee5db;
+  --surface-container-highest: #d8e0d5;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #3d5c45;
+  --on-background: #1a2b1e;
+  --outline: #5a7a62;
+  --outline-variant: #b8d4c0;
+  --inverse-surface: #2f3e34;
+  --inverse-on-surface: #e8f0eb;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+[data-theme="strawberry"] {
+  --primary: #c9184a;
+  --on-primary: #ffffff;
+  --primary-container: #ff8fa3;
+  --on-primary-container: #80002a;
+  --secondary: #b5464f;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffdce0;
+  --on-secondary-container: #7c2d35;
+  --tertiary: #d47d8a;
+  --tertiary-container: #ffd8de;
+  --on-tertiary-container: #8f3944;
+  --surface: #fff8f8;
+  --surface-dim: #e8d8da;
+  --surface-bright: #fff8f8;
+  --surface-variant: #fbe0e3;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fef2f3;
+  --surface-container: #fdeced;
+  --surface-container-high: #fce6e8;
+  --surface-container-highest: #fbe0e3;
+  --on-surface: #2b0a12;
+  --on-surface-variant: #7a3a42;
+  --on-background: #2b0a12;
+  --outline: #a06070;
+  --outline-variant: #f0c8d0;
+  --inverse-surface: #4a1a22;
+  --inverse-on-surface: #fce8ec;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+[data-theme="pure-black"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #4a2800;
+  --on-primary-container: #ffdcc5;
+  --secondary: #86d5b2;
+  --on-secondary: #003826;
+  --secondary-container: #003d28;
+  --on-secondary-container: #86d5b2;
+  --tertiary: #d4b580;
+  --on-tertiary: #3b2705;
+  --tertiary-container: #3a2a08;
+  --on-tertiary-container: #d4b580;
+  --surface: #000000;
+  --surface-dim: #000000;
+  --surface-bright: #1a1a1a;
+  --surface-variant: #1c1c1c;
+  --surface-container-lowest: #0a0a0a;
+  --surface-container-low: #0e0e0e;
+  --surface-container: #141414;
+  --surface-container-high: #1b1b1b;
+  --surface-container-highest: #262626;
+  --on-surface: #eeeeee;
+  --on-surface-variant: #b4b4b4;
+  --on-background: #eeeeee;
+  --outline: #555555;
+  --outline-variant: #333333;
+  --inverse-surface: #eeeeee;
+  --inverse-on-surface: #111111;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="chocolate"] {
+  --primary: #e8a87c;
+  --on-primary: #2e1505;
+  --primary-container: #6b3818;
+  --on-primary-container: #ffddc5;
+  --secondary: #d4a882;
+  --on-secondary: #2b1808;
+  --secondary-container: #4a2c10;
+  --on-secondary-container: #f0d0b0;
+  --tertiary: #c8b090;
+  --on-tertiary: #2b1808;
+  --tertiary-container: #3a2808;
+  --on-tertiary-container: #e8d0a8;
+  --surface: #1c1008;
+  --surface-dim: #120a04;
+  --surface-bright: #2e1c10;
+  --surface-variant: #342014;
+  --surface-container-lowest: #150c06;
+  --surface-container-low: #1a1008;
+  --surface-container: #20140a;
+  --surface-container-high: #2a1a0e;
+  --surface-container-highest: #342014;
+  --on-surface: #f0dcc8;
+  --on-surface-variant: #c8a882;
+  --on-background: #f0dcc8;
+  --outline: #8a6848;
+  --outline-variant: #5a3c24;
+  --inverse-surface: #f0dcc8;
+  --inverse-on-surface: #1c1008;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #5a1c14;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="vanilla-strawberry"] {
+  --primary: #e05478;
+  --on-primary: #ffffff;
+  --primary-container: #ffdce6;
+  --on-primary-container: #8c1c40;
+  --secondary: #d4809c;
+  --on-secondary: #ffffff;
+  --secondary-container: #fff0f4;
+  --on-secondary-container: #7a2c48;
+  --tertiary: #e8b4c4;
+  --tertiary-container: #fff8fa;
+  --on-tertiary-container: #6a3048;
+  --surface: #fffaf0;
+  --surface-dim: #e8dcd4;
+  --surface-bright: #fffaf0;
+  --surface-variant: #ffe8d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff8f0;
+  --surface-container: #fff4e8;
+  --surface-container-high: #ffeede;
+  --surface-container-highest: #ffe8d4;
+  --on-surface: #2c1018;
+  --on-surface-variant: #7c3850;
+  --on-background: #2c1018;
+  --outline: #b06080;
+  --outline-variant: #f0ccd8;
+  --inverse-surface: #4a2030;
+  --inverse-on-surface: #ffe8f0;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+[data-theme="butterscotch-cream"] {
+  --primary: #c07800;
+  --on-primary: #ffffff;
+  --primary-container: #ffd080;
+  --on-primary-container: #5a3800;
+  --secondary: #8c6820;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffe8a0;
+  --on-secondary-container: #4a3800;
+  --tertiary: #a0885c;
+  --tertiary-container: #f8e0b8;
+  --on-tertiary-container: #483008;
+  --surface: #fffdf0;
+  --surface-dim: #e8e4d0;
+  --surface-bright: #fffdf0;
+  --surface-variant: #f4ecc8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fdf8e4;
+  --surface-container: #faf4dc;
+  --surface-container-high: #f7f0d4;
+  --surface-container-highest: #f4ecc8;
+  --on-surface: #2a1c00;
+  --on-surface-variant: #6c4c10;
+  --on-background: #2a1c00;
+  --outline: #9c7c38;
+  --outline-variant: #e0cc98;
+  --inverse-surface: #3e2c08;
+  --inverse-on-surface: #fff8e0;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+[data-theme="matcha-strawberry"] {
+  --primary: #2d6a4f;
+  --on-primary: #ffffff;
+  --primary-container: #a8d5b5;
+  --on-primary-container: #1b4332;
+  --secondary: #c9184a;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffd6e0;
+  --on-secondary-container: #80002a;
+  --tertiary: #9b6e50;
+  --tertiary-container: #f0d0b8;
+  --on-tertiary-container: #4a2c10;
+  --surface: #f6fbf0;
+  --surface-dim: #d4dcd0;
+  --surface-bright: #f6fbf0;
+  --surface-variant: #d6e0d0;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eef7e8;
+  --surface-container: #e6f0e0;
+  --surface-container-high: #dee8d8;
+  --surface-container-highest: #d6e0d0;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #4a6050;
+  --on-background: #1a2b1e;
+  --outline: #6a9070;
+  --outline-variant: #b8d8c0;
+  --inverse-surface: #2c3e30;
+  --inverse-on-surface: #e8f4ec;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+[data-theme="toffee"] {
+  --primary: #8b5e3c;
+  --on-primary: #ffffff;
+  --primary-container: #e8c4a0;
+  --on-primary-container: #4a2c10;
+  --secondary: #a07848;
+  --on-secondary: #ffffff;
+  --secondary-container: #f0dcc0;
+  --on-secondary-container: #5a3c18;
+  --tertiary: #b89060;
+  --tertiary-container: #f8e8d0;
+  --on-tertiary-container: #5c3c18;
+  --surface: #fdf6ee;
+  --surface-dim: #e0d4c8;
+  --surface-bright: #fdf6ee;
+  --surface-variant: #e4d4bc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8f0e4;
+  --surface-container: #f2e8d8;
+  --surface-container-high: #ece0cc;
+  --surface-container-highest: #e4d4bc;
+  --on-surface: #281808;
+  --on-surface-variant: #6a4c2c;
+  --on-background: #281808;
+  --outline: #9a7450;
+  --outline-variant: #d4bca0;
+  --inverse-surface: #3c2410;
+  --inverse-on-surface: #fdf0e0;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+[data-theme="orange-cream"] {
+  --primary: #d45a00;
+  --on-primary: #ffffff;
+  --primary-container: #ffb87a;
+  --on-primary-container: #6a2c00;
+  --secondary: #c87040;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffeacc;
+  --on-secondary-container: #5c3018;
+  --tertiary: #d49060;
+  --tertiary-container: #ffe8d8;
+  --on-tertiary-container: #5a2c10;
+  --surface: #fff8f4;
+  --surface-dim: #e8dcd5;
+  --surface-bright: #fff8f4;
+  --surface-variant: #ffe4d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff4ec;
+  --surface-container: #fff0e4;
+  --surface-container-high: #ffeadc;
+  --surface-container-highest: #ffe4d4;
+  --on-surface: #2a1400;
+  --on-surface-variant: #6e3820;
+  --on-background: #2a1400;
+  --outline: #a06040;
+  --outline-variant: #f0d0b8;
+  --inverse-surface: #402008;
+  --inverse-on-surface: #fff0e8;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+/* Dark theme overrides for custom chemistry SVG palette */
+.dark,
+[data-theme="dark"],
+[data-theme="pure-black"],
+[data-theme="chocolate"] {
+  --chem-stage-bg: #181614;
+  --chem-bond: #e9dfd5;
+  --chem-ink: #f5efe8;
+  --chem-muted: #c2b2a3;
+  --chem-parent: #ffb067;
+  --chem-parent-fill: #4e2a08;
+  --chem-fg: #6ee7b7;
+  --chem-fg-fill: #0b3b2a;
+  --chem-sub: #93c5fd;
+  --chem-sub-fill: #172e54;
+  --chem-stereo: #c4b5fd;
+  --chem-stereo-fill: #2e1d5e;
+  --chem-halo: #fca5a5;
+  --chem-halo-fill: #4c1414;
+  --chem-pill-bg: #24201c;
+  --chem-pill-border: #635143;
+}
+
+/* ==== Feline Academic Motifs & Component Styles ==== */
+html { scroll-behavior: smooth; }
+body { background-color: var(--surface); color: var(--on-surface); min-height: 100vh; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.material-symbols-fill,
+.material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+
+.paw-pattern {
+  background-color: #fdf1da;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.22'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 1.02 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.dark .paw-pattern,
+[data-theme="dark"] .paw-pattern,
+[data-theme="pure-black"] .paw-pattern,
+[data-theme="chocolate"] .paw-pattern {
+  background-color: #1f1a16;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.14'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.paw-pattern-subtle {
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23887365' fill-opacity='0.07'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.1)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.1)'/%3E%3C/svg%3E");
+}
+
+/* Orientation-responsive lesson navigation */
+.qm-top-nav { display: block; }
+.qm-side-nav { display: none; }
+.qm-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (orientation: landscape) and (min-width: 768px) {
+  .qm-top-nav { display: none !important; }
+  .qm-side-nav { display: block !important; max-height: calc(100vh - 6.5rem); overflow-y: auto; }
+  .qm-shell { grid-template-columns: clamp(210px, 22vw, 260px) minmax(0, 1fr); }
+}
+@media (orientation: portrait), (max-width: 767px) {
+  .qm-top-nav { display: block !important; }
+  .qm-side-nav { display: none !important; }
+  .qm-shell { grid-template-columns: minmax(0, 1fr); }
+}
+
+.squish-btn { transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.18s ease; cursor: pointer; }
+.squish-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.squish-btn:active:not(:disabled) { transform: scale(0.96); }
+.squish-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.answer-chip-shadow { box-shadow: 0 3px 0 0 var(--outline-variant); transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease; }
+.answer-chip-shadow:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--primary); }
+.answer-chip-shadow:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 0 var(--outline-variant); }
+
+.matte-glass {
+  background-color: color-mix(in srgb, var(--surface-container-lowest) 52%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+.toc-item { color: var(--on-surface-variant); transition: background-color 0.15s ease, color 0.15s ease; }
+#side-toc .toc-item { display: block; line-height: 1.35; }
+#mobile-toc .toc-item { white-space: nowrap; flex-shrink: 0; }
+.toc-item:hover { background: var(--surface-container); color: var(--on-surface); }
+.toc-item.toc-cp { font-size: 0.78rem; color: var(--primary); }
+.toc-item.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
+
+/* Preset D + A Hybrid: Guided Pathway Spine + Reference Cards & Bento Islands */
+.lesson-card {
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--surface-variant);
+  border-radius: 1.75rem;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem 1.5rem 2rem;
+  scroll-margin-top: 8.5rem;
+}
+@media (min-width: 768px) { .lesson-card { padding: 2rem 2.25rem 2.25rem; } }
+.cat-ear-card {
+  clip-path: polygon(0 14px, 14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.bento-tile {
+  background-color: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.35rem;
+  padding: 1.1rem 1.15rem;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.bento-tile:hover { border-color: var(--primary); }
+
+/* Guided Pathway Timeline Spine (Preset D) */
+.pathway-spine {
+  position: relative;
+  padding-left: 2.35rem;
+}
+.pathway-spine::before {
+  content: "";
+  position: absolute;
+  left: 0.92rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 3px;
+  border-radius: 9999px;
+  background: var(--primary-container);
+}
+.pathway-step {
+  position: relative;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.25rem;
+  padding: 1rem 1.15rem;
+  margin-bottom: 0.85rem;
+}
+.pathway-step:last-child { margin-bottom: 0; }
+.pathway-badge {
+  position: absolute;
+  left: -2.35rem;
+  top: 0.9rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--surface-container-lowest);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.sec-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+.sec-num {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  border-radius: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  min-width: 3rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+.sec-title { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.65rem; line-height: 1.2; color: var(--on-surface); }
+.sub-title { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.125rem; color: var(--on-surface); margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.bullets { list-style: disc; padding-left: 1.35rem; color: var(--on-surface-variant); line-height: 1.75; }
+.bullets li { margin-bottom: 0.35rem; }
+
+.callout { display: flex; gap: 0.75rem; background-color: var(--surface-container); border-radius: 1.15rem; padding: 1rem 1.15rem; margin-top: 1.15rem; border: 1px solid var(--outline-variant); }
+.callout-key { border-left: 4px solid var(--primary); }
+.callout-pitfall { border-left: 4px solid var(--error); }
+.callout-memo { border-left: 4px solid var(--secondary); }
+.callout-lab { border-left: 4px solid var(--tertiary); }
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.meta-chip .material-symbols-outlined { color: var(--primary); }
+
+.widget { background: var(--surface-container); border-radius: 1.35rem; padding: 1.25rem; border: 1px solid var(--outline-variant); }
+.match-lab { scroll-margin-top: 8.5rem; }
+.match-lab .match-col { display: flex; flex-direction: column; gap: 0.5rem; }
+.match-lab .match-btn {
+  text-align: left; width: 100%; border-radius: 1rem; padding: 0.7rem 0.85rem;
+  border: 2px solid var(--outline-variant); background: var(--surface-container-lowest);
+  color: var(--on-surface); font-family: "Quicksand", sans-serif; font-size: 0.92rem; line-height: 1.35;
+  cursor: pointer; transition: border-color .15s, background .15s;
+}
+.match-lab .match-btn code { font-size: 0.85em; }
+.match-lab .match-btn.picked { border-color: var(--primary); background: var(--primary-container); color: var(--on-primary-container); }
+.match-lab .match-btn.locked-ok { border-color: var(--secondary); background: var(--secondary-container); color: var(--on-secondary-container); cursor: default; }
+.match-lab .match-btn.shake { animation: match-shake .35s ease; border-color: var(--error); }
+@keyframes match-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.match-lab .match-status { min-height: 1.25rem; font-family: "Fredoka", sans-serif; font-size: 0.85rem; color: var(--on-surface-variant); }
+.widget-title { font-family: "Fredoka", sans-serif; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; color: var(--on-surface); }
+.seg-btn {
+  background: transparent;
+  border: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.seg-btn.bg-primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16); }
+
+.qm-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.qm-table th, .qm-table td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
+.qm-table th { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--on-surface); background: var(--surface-container); }
+.qm-table tbody tr:hover td { background: var(--surface-container-low); }
+
+.eq-box {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.15rem;
+  padding: 0.85rem 1.1rem;
+  font-family: "Fredoka", sans-serif;
+}
+
+/* Interactive SVG molecule explorer states */
+.chem-stage {
+  background: var(--chem-stage-bg);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.25rem;
+}
+.mol-part { cursor: pointer; transition: opacity 0.18s ease, filter 0.18s ease; }
+.mol-part:hover { filter: brightness(1.06); }
+.mol-part:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.dimmed-part { opacity: 0.28; }
+.active-part { opacity: 1; filter: drop-shadow(0 0 6px rgba(244, 140, 54, 0.45)); }
+
+.chip { cursor: pointer; transition: all 0.15s; }
+.chip.chip-active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
+.checkpoint-card { scroll-margin-top: 8.5rem; }
+.feedback { animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body class="paw-pattern-subtle text-on-surface font-quicksand antialiased">
+
+<!-- ===== Sticky Matte-Glass Header ===== -->
+<header class="matte-glass sticky top-0 z-40 h-16 border-b border-surface-variant">
+  <div class="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="../index.html" class="squish-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-fredoka text-xs font-semibold shrink-0" title="Back to Lesson Library">
+        <span class="material-symbols-outlined text-base">arrow_back</span><span class="hidden sm:inline">Library</span>
+      </a>
+      <a href="#top" class="flex items-center gap-2 min-w-0">
+        <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
+        <span class="font-fredoka font-bold text-xl text-on-surface hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
+        <span class="hidden md:inline text-on-surface-variant">·</span>
+        <span class="font-fredoka font-semibold text-on-surface-variant truncate text-sm md:text-base">ORGCHEM · Naming Organic Compounds</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <a href="2-naming-practice.html" class="squish-btn hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-surface-container border border-outline-variant font-fredoka text-xs font-semibold text-on-surface hover:text-primary">
+        <span class="material-symbols-outlined text-base">quiz</span>Practice Lab
+      </a>
+      <div class="relative">
+        <button type="button" id="theme-btn" class="squish-btn flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5 font-fredoka text-sm font-semibold text-on-surface" aria-haspopup="true" aria-expanded="false">
+          <span class="material-symbols-outlined text-lg text-primary">palette</span>
+          <span id="theme-emoji">☀️</span>
+        </button>
+        <div id="theme-pop" class="hidden absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-variant rounded-2xl shadow-[0px_8px_32px_rgba(0,0,0,0.14)] p-2 grid grid-cols-2 gap-1.5 z-50"></div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute left-0 bottom-0 h-1 w-full bg-surface-container-highest">
+    <div id="read-progress" class="h-full bg-primary-container transition-all duration-100" style="width:0%"></div>
+  </div>
+</header>
+
+<!-- Portrait sticky top jump strip -->
+<nav aria-label="Lesson sections (portrait)" class="qm-top-nav matte-glass sticky top-16 z-30 border-b border-surface-variant">
+  <div id="mobile-toc" class="max-w-7xl mx-auto flex gap-1.5 overflow-x-auto px-4 md:px-8 py-2.5 no-scrollbar"></div>
+</nav>
+
+<div id="top" class="qm-shell max-w-7xl mx-auto px-4 md:px-8 py-8">
+  <!-- ===== Landscape sticky sidebar TOC ===== -->
+  <aside class="qm-side-nav sticky top-24 self-start no-scrollbar">
+    <div class="matte-glass rounded-3xl border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-4">
+      <p class="font-fredoka text-xs font-bold uppercase tracking-wider text-on-surface-variant px-2 mb-2">Lesson Map</p>
+      <nav id="side-toc" aria-label="Lesson sections (landscape)" class="flex flex-col gap-1 text-sm"></nav>
+    </div>
+  </aside>
+
+  <main class="max-w-4xl w-full mx-auto space-y-10">
+
+    <!-- ===== Hero Banner ===== -->
+    <section class="paw-pattern rounded-[2rem] p-3 md:p-5 shadow-sm">
+      <div class="bg-surface-container-lowest rounded-[1.75rem] border-t-8 border-primary-container shadow-[0px_8px_32px_rgba(0,0,0,0.10)] p-6 md:p-10 relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-primary-container blur-2xl opacity-15 pointer-events-none"></div>
+        <div class="absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-secondary-container blur-2xl opacity-15 pointer-events-none"></div>
+        <div class="relative z-10 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+              <span class="material-symbols-outlined text-base">science</span>ORGCHEM · Organic Chemistry · Lesson 1
+            </span>
+            <span class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold px-3 py-1.5 rounded-full">
+              IUPAC PIN (2013) + Classic (1979)
+            </span>
+          </div>
+          <h1 class="font-fredoka font-bold text-4xl md:text-5xl text-on-surface leading-tight" style="letter-spacing:-0.02em">
+            Naming Organic Compounds
+          </h1>
+          <p class="font-fredoka text-xl text-primary mt-1">
+            Comprehensive IUPAC Nomenclature, Functional Groups &amp; Stereochemistry
+          </p>
+          <p class="text-base md:text-lg text-on-surface-variant leading-relaxed">
+            Roughly one-third of all industrially produced chemicals—and nearly every drug, fuel, polymer, and biomolecule—are carbon-based organic compounds. Because tens of millions of organic structures share only a handful of elements (C, H, O, N, S, P, and halogens), binary Greek-prefix naming fails completely; instead, chemists rely on the modular, unambiguous grammar of <strong>IUPAC substitutive nomenclature</strong> so that every systematic name encodes one exact 3D molecular connectivity.
+          </p>
+
+          <!-- Learning Objectives -->
+          <div class="bg-surface-container border border-outline-variant rounded-2xl p-5 mt-3">
+            <p class="font-fredoka font-semibold text-on-surface flex items-center gap-2 mb-2.5">
+              <span class="material-symbols-outlined text-primary">flag</span>By the end of this lesson, you should be able to:
+            </p>
+            <ul class="grid md:grid-cols-2 gap-2 text-sm text-on-surface-variant">
+              <li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0">check_circle</span><span>Deconstruct any systematic IUPAC name into its 5 slots: <strong>stereodescriptors, prefix substituents, parent root stem, unsaturation infix, and principal suffix</strong>.</span></li>
+              <li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0">check_circle</span><span>Name straight-chain, branched, cyclic, and bicyclic alkanes and haloalkanes using the <strong>First Point of Difference</strong> and alphabetization rules.</span></li>
+              <li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0">check_circle</span><span>Name alkenes, alkynes, enynes, and aromatic benzene derivatives using both <strong>2013 IUPAC Preferred Names (PIN)</strong> and <strong>1979 classic</strong> locants.</span></li>
+              <li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0">check_circle</span><span>Apply the complete <strong>IUPAC Functional Group Precedence Hierarchy</strong> (carboxylic acids &rarr; derivatives &rarr; nitriles &rarr; carbonyls &rarr; alcohols/thiols/amines &rarr; unsaturation &rarr; prefix-only groups) and assign <strong><em>cis</em>/<em>trans</em>, (<em>E</em>)/(<em>Z</em>), and (<em>R</em>)/(<em>S</em>)</strong> descriptors.</span></li>
+              <li class="flex items-start gap-2 md:col-span-2"><span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0">check_circle</span><span>Match common groups, suffixes, root stems, and condensed formulas to the correct IUPAC name in five inline naming labs.</span></li>
+            </ul>
+          </div>
+
+          <!-- Metadata Strip -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="meta-chip"><span class="material-symbols-outlined text-base">schedule</span>~55 min read</span>
+            <span class="meta-chip"><span class="material-symbols-outlined text-base">view_list</span>10 Core Sections</span>
+            <span class="meta-chip"><span class="material-symbols-outlined text-base">pets</span>4 Checkpoints (8 Qs)</span>
+            <span class="meta-chip"><span class="material-symbols-outlined text-base">join_inner</span>5 Naming Match Labs</span>
+            <span class="meta-chip"><span class="material-symbols-outlined text-base">3d_rotation</span>4 Interactive Labs + 3D Viewer</span>
+            <span class="meta-chip"><span class="material-symbols-outlined text-base">quiz</span>10-Item Final Review</span>
+          </div>
+
+          <!-- Purr-fessor's Tip -->
+          <p class="mt-4 text-xs md:text-sm text-on-surface-variant italic flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-primary">pets</span>
+            Paulomon-sensei · Purr-fessor's Tip: Always identify the highest-priority principal functional group first to establish your suffix and numbering direction—substituent prefixes follow naturally after!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 01 ===== -->
+    <section id="sec-1" data-toc="01 · Anatomy of an IUPAC Name" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <div>
+          <h2 class="sec-title">Organic Architecture &amp; Anatomy of an IUPAC Name</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">Hydrocarbon Classes · Structural Formulas · The 5-Slot IUPAC Grammar</p>
+        </div>
+      </div>
+
+      <p class="text-on-surface-variant leading-relaxed">
+        In inorganic chemistry, covalent binary molecules like N<sub>2</sub>O<sub>5</sub> (<em>dinitrogen pentoxide</em>) are named with simple Greek atom-count prefixes. Try that approach on C<sub>5</sub>H<sub>12</sub> or C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> and it collapses: <strong>constitutional (structural) isomers</strong> share the exact same molecular formula while connecting their atoms in completely different ways with distinct boiling points, odors, and biological activities. The <strong>International Union of Pure and Applied Chemistry (IUPAC)</strong> solved this by treating every organic compound as a <strong>parent carbon skeleton</strong> modified by prefixes, infixes, and suffixes.
+      </p>
+
+      <h3 class="sub-title">Hydrocarbon Classification &amp; Degree of Unsaturation (IHD)</h3>
+      <div class="grid md:grid-cols-2 gap-3.5 mt-3">
+        <div class="bento-tile">
+          <div class="flex items-center gap-2 font-fredoka font-bold text-on-surface mb-1.5">
+            <span class="material-symbols-outlined text-primary">account_tree</span>Aliphatic Hydrocarbons
+          </div>
+          <p class="text-sm text-on-surface-variant leading-relaxed">
+            From Greek <em>aleiphar</em> ("fat" or "oil"). Includes open-chain and non-aromatic ring hydrocarbons:
+          </p>
+          <ul class="text-sm text-on-surface-variant mt-2 space-y-1">
+            <li><strong>Alkanes &amp; Cycloalkanes (Saturated):</strong> Only C&ndash;C and C&ndash;H single (&sigma;) bonds. Acyclic formula: <strong>C<sub><em>n</em></sub>H<sub>2<em>n</em>+2</sub></strong>; monocyclic: <strong>C<sub><em>n</em></sub>H<sub>2<em>n</em></sub></strong>.</li>
+            <li><strong>Alkenes (Unsaturated):</strong> At least one C=C double bond (1 &sigma; + 1 &pi;, <em>sp</em><sup>2</sup>, ~120&deg;). Acyclic monoalkene: <strong>C<sub><em>n</em></sub>H<sub>2<em>n</em></sub></strong>.</li>
+            <li><strong>Alkynes (Unsaturated):</strong> At least one C&equiv;C triple bond (1 &sigma; + 2 &pi;, <em>sp</em>, 180&deg; linear). Acyclic monoalkyne: <strong>C<sub><em>n</em></sub>H<sub>2<em>n</em>&minus;2</sub></strong>.</li>
+          </ul>
+        </div>
+        <div class="bento-tile">
+          <div class="flex items-center gap-2 font-fredoka font-bold text-on-surface mb-1.5">
+            <span class="material-symbols-outlined text-secondary">hexagon</span>Aromatic Hydrocarbons (Arenes) &amp; IHD
+          </div>
+          <p class="text-sm text-on-surface-variant leading-relaxed">
+            Originally isolated from fragrant tree resins, <strong>arenes</strong> contain planar conjugated &pi;-electron rings such as <strong>benzene (C<sub>6</sub>H<sub>6</sub>)</strong> that undergo substitution rather than alkene-like addition.
+          </p>
+          <div class="eq-box mt-2.5 text-xs md:text-sm">
+            <span class="text-primary font-bold">Index of Hydrogen Deficiency (IHD / DoU):</span><br>
+            IHD = &frac12; (2C + 2 + N &minus; H &minus; X)
+          </div>
+          <p class="text-xs text-on-surface-variant mt-1.5">
+            Each ring or &pi; bond contributes <strong>+1 IHD</strong> (double bond = 1, triple bond = 2, benzene ring = 1 ring + 3 &pi; = <strong>4 IHD</strong>; O and divalent S do not change the count; X = F, Cl, Br, I).
+          </p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Reading Condensed, Skeletal (Bond-Line) &amp; Carbon Substitution Degrees</h3>
+      <p class="text-sm text-on-surface-variant leading-relaxed">
+        Before naming a structure, translate accurately between <strong>condensed formulas</strong>—where parentheses denote either repeating chain units like CH<sub>3</sub>(CH<sub>2</sub>)<sub>3</sub>CH<sub>3</sub> (<em>pentane</em>) or attached branches like (CH<sub>3</sub>)<sub>3</sub>CCH<sub>2</sub>CH<sub>3</sub> (<em>2,2-dimethylbutane</em>)—and <strong>skeletal (bond-line) structures</strong>, where carbon atoms sit at every vertex and line terminus and C&ndash;H hydrogens are implicit (each neutral carbon forms exactly <strong>4 covalent bonds</strong>; heteroatoms like &mdash;OH, &mdash;NH<sub>2</sub>, &mdash;SH always show their attached hydrogens explicitly).
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
+        <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-3 text-center">
+          <p class="font-fredoka font-bold text-lg text-primary">1&deg; Primary</p>
+          <p class="text-xs text-on-surface-variant mt-1">Carbon bonded to <strong>1</strong> other carbon (e.g., terminal &mdash;CH<sub>3</sub>).</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-3 text-center">
+          <p class="font-fredoka font-bold text-lg text-secondary">2&deg; Secondary</p>
+          <p class="text-xs text-on-surface-variant mt-1">Carbon bonded to <strong>2</strong> other carbons (internal &mdash;CH<sub>2</sub>&mdash;).</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-3 text-center">
+          <p class="font-fredoka font-bold text-lg text-tertiary">3&deg; Tertiary</p>
+          <p class="text-xs text-on-surface-variant mt-1">Carbon bonded to <strong>3</strong> other carbons (branch methine &equiv;CH).</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-3 text-center">
+          <p class="font-fredoka font-bold text-lg text-on-surface">4&deg; Quaternary</p>
+          <p class="text-xs text-on-surface-variant mt-1">Carbon bonded to <strong>4</strong> other carbons (no C&ndash;H bonds).</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">The 5-Slot Modular Blueprint of Every IUPAC Name</h3>
+      <p class="text-sm text-on-surface-variant leading-relaxed mb-3">
+        Every systematic organic name snaps together from five ordered slots. Learning to read a name from <strong>right to left</strong> lets you draw the structure immediately, while building it from <strong>parent &rarr; suffix &rarr; prefixes &rarr; stereochemistry</strong> lets you name any molecule systematically:
+      </p>
+
+      <div class="bg-surface-container rounded-2xl p-4 border border-outline-variant space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-center">
+          <div class="bg-surface-container-lowest border-2 border-outline-variant rounded-xl p-2.5">
+            <span class="text-[11px] font-fredoka uppercase tracking-wider text-on-surface-variant block">1. Stereochemistry</span>
+            <span class="font-fredoka font-bold text-base text-primary">(2<em>E</em>,4<em>R</em>)-</span>
+            <span class="text-xs text-on-surface-variant block mt-1"><em>cis</em>/<em>trans</em>, (<em>E</em>)/(<em>Z</em>), (<em>R</em>)/(<em>S</em>)</span>
+          </div>
+          <div class="bg-surface-container-lowest border-2 border-outline-variant rounded-xl p-2.5">
+            <span class="text-[11px] font-fredoka uppercase tracking-wider text-on-surface-variant block">2. Prefixes + Locants</span>
+            <span class="font-fredoka font-bold text-base text-secondary">4-bromo-3-methyl</span>
+            <span class="text-xs text-on-surface-variant block mt-1">Alphabetized branches &amp; minor groups</span>
+          </div>
+          <div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-2.5">
+            <span class="text-[11px] font-fredoka uppercase tracking-wider text-primary block">3. Parent Root (+ cyclo)</span>
+            <span class="font-fredoka font-bold text-base text-on-surface">pent</span>
+            <span class="text-xs text-on-surface-variant block mt-1">Carbon count in principal chain/ring</span>
+          </div>
+          <div class="bg-surface-container-lowest border-2 border-outline-variant rounded-xl p-2.5">
+            <span class="text-[11px] font-fredoka uppercase tracking-wider text-on-surface-variant block">4. Unsaturation Infix</span>
+            <span class="font-fredoka font-bold text-base text-tertiary">-2-en-</span>
+            <span class="text-xs text-on-surface-variant block mt-1"><em>-an-</em> (C&ndash;C), <em>-en-</em> (C=C), <em>-yn-</em> (C&equiv;C)</span>
+          </div>
+          <div class="bg-surface-container-lowest border-2 border-secondary rounded-xl p-2.5">
+            <span class="text-[11px] font-fredoka uppercase tracking-wider text-secondary block">5. Principal Suffix</span>
+            <span class="font-fredoka font-bold text-base text-secondary">1-ol</span>
+            <span class="text-xs text-on-surface-variant block mt-1">Highest-priority functional group</span>
+          </div>
+        </div>
+        <p class="text-xs md:text-sm text-center font-fredoka text-on-surface">
+          Assembled Preferred IUPAC Name (PIN): <strong class="text-primary">(2<em>E</em>,4<em>R</em>)-4-bromo-3-methylpent-2-en-1-ol</strong>
+        </p>
+      </div>
+
+      <div class="callout callout-key">
+        <span class="material-symbols-outlined text-primary text-2xl shrink-0">info</span>
+        <div class="text-sm text-on-surface-variant space-y-1">
+          <p class="font-fredoka font-bold text-on-surface">2013 IUPAC Preferred Name (PIN) vs. 1979 Classic Textbook Placement &amp; Vowel Elision</p>
+          <p>
+            <strong>Locant placement:</strong> Since the 1993/2013 IUPAC recommendations, locants sit <em>immediately before</em> the syllable they modify: <strong>but-1-ene</strong>, <strong>propan-2-ol</strong>, and <strong>pent-3-en-1-ol</strong>. Older 1979 general/organic textbooks (including LibreTexts General Chemistry) often place a single suffix locant in front of the root: <strong>1-butene</strong>, <strong>2-propanol</strong>. Know both for exams!
+          </p>
+          <p>
+            <strong>Vowel elision &amp; punctuation:</strong> Drop the final <strong>"e"</strong> of <em>-ane</em>, <em>-ene</em>, or <em>-yne</em> whenever the following suffix starts with a vowel or "y" (e.g., <em>propan<s>e</s> + -ol &rarr; propanol</em>; <em>pent-2-en<s>e</s> + -1-ol &rarr; pent-2-en-1-ol</em>), <strong>keep</strong> the "e" before consonants (<em>propane-1,2-diol</em>, <em>ethanethiol</em>, <em>butanenitrile</em>), separate <strong>numbers from numbers with commas</strong> (<code>2,2,4</code>), separate <strong>numbers from letters with hyphens</strong> (<code>2,2,4-trimethylpentane</code>), and leave <strong>no space</strong> between the last substituent and the parent root (except in acids, esters, anhydrides, and acyl halides).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 02 ===== -->
+    <section id="sec-2" data-toc="02 · Root Stems & Alkyl Groups" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <div>
+          <h2 class="sec-title">Straight-Chain Alkanes (C<sub>1</sub>&ndash;C<sub>20</sub>) &amp; Branched Alkyl Substituents</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">Homologous Series · Physical Trends · Common &amp; Systematic Substituent Stems</p>
+        </div>
+      </div>
+
+      <p class="text-on-surface-variant leading-relaxed">
+        Straight-chain (<em>n</em>-alkanes, "normal" unbranched) hydrocarbons form a <strong>homologous series</strong> in which each member differs from the next by one methylene (<strong>&mdash;CH<sub>2</sub>&mdash;</strong>) unit (14.03 g/mol). The first four root stems (<em>meth-, eth-, prop-, but-</em>) reflect 19th-century historical origins (methanol from wood spirit, ether/potassium ethanoate, propionic "first fat" acid, butyric butter acid), whereas C<sub>5</sub> onward use standard Greek/Latin numerical roots.
+      </p>
+
+      <div class="overflow-x-auto mt-4 rounded-2xl border border-outline-variant">
+        <table class="qm-table">
+          <thead>
+            <tr>
+              <th>C Count</th>
+              <th>Root Stem</th>
+              <th>Alkane Name</th>
+              <th>Formula &amp; Condensed Structure</th>
+              <th>bp (&deg;C) &amp; State (25 &deg;C)</th>
+              <th>Alkyl Group (&minus;H)</th>
+              <th>Major Fuel / Lab Use</th>
+            </tr>
+          </thead>
+          <tbody class="text-on-surface-variant">
+            <tr><td class="font-bold text-on-surface">1</td><td><code>meth-</code></td><td class="font-semibold">methane</td><td>CH<sub>4</sub></td><td>&minus;162 &deg;C (Gas)</td><td>methyl (&mdash;CH<sub>3</sub>)</td><td>Natural gas, biogas</td></tr>
+            <tr><td class="font-bold text-on-surface">2</td><td><code>eth-</code></td><td class="font-semibold">ethane</td><td>C<sub>2</sub>H<sub>6</sub> · CH<sub>3</sub>CH<sub>3</sub></td><td>&minus;89 &deg;C (Gas)</td><td>ethyl (&mdash;CH<sub>2</sub>CH<sub>3</sub>)</td><td>Natural gas, ethene feedstock</td></tr>
+            <tr><td class="font-bold text-on-surface">3</td><td><code>prop-</code></td><td class="font-semibold">propane</td><td>C<sub>3</sub>H<sub>8</sub> · CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub></td><td>&minus;42 &deg;C (Gas)</td><td>propyl (&mdash;C<sub>3</sub>H<sub>7</sub>)</td><td>LPG compressed fuel gas</td></tr>
+            <tr><td class="font-bold text-on-surface">4</td><td><code>but-</code></td><td class="font-semibold">butane</td><td>C<sub>4</sub>H<sub>10</sub> · CH<sub>3</sub>(CH<sub>2</sub>)<sub>2</sub>CH<sub>3</sub></td><td>0 &deg;C (Gas)</td><td>butyl (&mdash;C<sub>4</sub>H<sub>9</sub>)</td><td>Lighters, aerosol propellant</td></tr>
+            <tr><td class="font-bold text-on-surface">5</td><td><code>pent-</code></td><td class="font-semibold">pentane</td><td>C<sub>5</sub>H<sub>12</sub> · CH<sub>3</sub>(CH<sub>2</sub>)<sub>3</sub>CH<sub>3</sub></td><td>36 &deg;C (Liquid)</td><td>pentyl (<em>amyl</em>)</td><td>Nonpolar solvent, blowing agent</td></tr>
+            <tr><td class="font-bold text-on-surface">6</td><td><code>hex-</code></td><td class="font-semibold">hexane</td><td>C<sub>6</sub>H<sub>14</sub> · CH<sub>3</sub>(CH<sub>2</sub>)<sub>4</sub>CH<sub>3</sub></td><td>69 &deg;C (Liquid)</td><td>hexyl (&mdash;C<sub>6</sub>H<sub>13</sub>)</td><td>Vegetable oil extraction solvent</td></tr>
+            <tr><td class="font-bold text-on-surface">7</td><td><code>hept-</code></td><td class="font-semibold">heptane</td><td>C<sub>7</sub>H<sub>16</sub> · CH<sub>3</sub>(CH<sub>2</sub>)<sub>5</sub>CH<sub>3</sub></td><td>98 &deg;C (Liquid)</td><td>heptyl (&mdash;C<sub>7</sub>H<sub>15</sub>)</td><td>0-octane rating standard, solvent</td></tr>
+            <tr><td class="font-bold text-on-surface">8</td><td><code>oct-</code></td><td class="font-semibold">octane</td><td>C<sub>8</sub>H<sub>18</sub> · CH<sub>3</sub>(CH<sub>2</sub>)<sub>6</sub>CH<sub>3</sub></td><td>126 &deg;C (Liquid)</td><td>octyl (&mdash;C<sub>8</sub>H<sub>17</sub>)</td><td>Gasoline hydrocarbon blend</td></tr>
+            <tr><td class="font-bold text-on-surface">9</td><td><code>non-</code></td><td class="font-semibold">nonane</td><td>C<sub>9</sub>H<sub>20</sub> · CH<sub>3</sub>(CH<sub>2</sub>)<sub>7</sub>CH<sub>3</sub></td><td>151 &deg;C (Liquid)</td><td>nonyl (&mdash;C<sub>9</sub>H<sub>19</sub>)</td><td>Motor &amp; aviation fuel fraction</td></tr>
+            <tr><td class="font-bold text-on-surface">10</td><td><code>dec-</code></td><td class="font-semibold">decane</td><td>C<sub>10</sub>H<sub>22</sub> · CH<sub>3</sub>(CH<sub>2</sub>)<sub>8</sub>CH<sub>3</sub></td><td>174 &deg;C (Liquid)</td><td>decyl (&mdash;C<sub>10</sub>H<sub>21</sub>)</td><td>Kerosene &amp; jet fuel fraction</td></tr>
+            <tr><td class="font-bold text-on-surface">11 / 12 / 20</td><td><code>undec-</code> / <code>dodec-</code> / <code>icos-</code></td><td class="font-semibold">undecane, dodecane, icosane</td><td>C<sub>11</sub>H<sub>24</sub> · C<sub>12</sub>H<sub>26</sub> · C<sub>20</sub>H<sub>42</sub></td><td>196 / 216 / 343 &deg;C (C<sub>18+</sub> Waxy solid)</td><td>undecyl, dodecyl, icosyl</td><td>Diesel, surfactants, paraffin wax</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">Branched, Unsaturated &amp; Aryl Substituents (Common vs. Systematic IUPAC)</h3>
+      <p class="text-sm text-on-surface-variant leading-relaxed">
+        Removing one hydrogen from an alkane creates an <strong>alkyl substituent</strong> (<em>-ane &rarr; -yl</em>). Once an alkyl group has 3 or more carbons, it can attach to the parent chain through different carbons. In systematic complex-substituent naming, <strong>C1 of the substituent is ALWAYS the atom directly attached to the parent chain</strong> (e.g., <code>(1-methylethyl)</code>, or 2013 PIN <code>propan-2-yl</code>), enclosed in parentheses so substituent internal locants never collide with parent chain locants:
+      </p>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+        <div class="bento-tile">
+          <span class="text-xs font-fredoka font-bold uppercase text-primary">C<sub>3</sub> Branched Alkyl</span>
+          <p class="font-fredoka font-bold text-base text-on-surface mt-0.5">isopropyl (<em>i</em>-Pr)</p>
+          <p class="text-xs font-mono text-on-surface-variant mt-1">&mdash;CH(CH<sub>3</sub>)<sub>2</sub></p>
+          <p class="text-xs text-on-surface-variant mt-1.5"><strong>Systematic:</strong> <code>propan-2-yl</code> or <code>(1-methylethyl)</code>. Attaches via the secondary middle carbon. Alphabetized under <strong>"i"</strong>.</p>
+        </div>
+        <div class="bento-tile">
+          <span class="text-xs font-fredoka font-bold uppercase text-primary">C<sub>4</sub> Primary Branched</span>
+          <p class="font-fredoka font-bold text-base text-on-surface mt-0.5">isobutyl (<em>i</em>-Bu)</p>
+          <p class="text-xs font-mono text-on-surface-variant mt-1">&mdash;CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub></p>
+          <p class="text-xs text-on-surface-variant mt-1.5"><strong>Systematic:</strong> <code>(2-methylpropyl)</code>. V-fork sits at the far end; attaches via a 1&deg; &mdash;CH<sub>2</sub>&mdash;. Alphabetized under <strong>"i"</strong>.</p>
+        </div>
+        <div class="bento-tile">
+          <span class="text-xs font-fredoka font-bold uppercase text-primary">C<sub>4</sub> Secondary Branched</span>
+          <p class="font-fredoka font-bold text-base text-on-surface mt-0.5"><em>sec</em>-butyl (<em>s</em>-Bu)</p>
+          <p class="text-xs font-mono text-on-surface-variant mt-1">&mdash;CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub></p>
+          <p class="text-xs text-on-surface-variant mt-1.5"><strong>Systematic:</strong> <code>butan-2-yl</code> or <code>(1-methylpropyl)</code>. Attaches at a 2&deg; carbon. Hyphenated <em>sec-</em> is ignored &rarr; alphabetized under <strong>"b"</strong>!</p>
+        </div>
+        <div class="bento-tile">
+          <span class="text-xs font-fredoka font-bold uppercase text-primary">C<sub>4</sub> Tertiary Branched</span>
+          <p class="font-fredoka font-bold text-base text-on-surface mt-0.5"><em>tert</em>-butyl (<em>t</em>-Bu)</p>
+          <p class="text-xs font-mono text-on-surface-variant mt-1">&mdash;C(CH<sub>3</sub>)<sub>3</sub></p>
+          <p class="text-xs text-on-surface-variant mt-1.5"><strong>Systematic:</strong> <code>(1,1-dimethylethyl)</code> or <code>2-methylpropan-2-yl</code>. Chicken-foot 3&deg; attachment. Hyphenated <em>tert-</em> ignored &rarr; alphabetized under <strong>"b"</strong>!</p>
+        </div>
+        <div class="bento-tile">
+          <span class="text-xs font-fredoka font-bold uppercase text-secondary">C<sub>5</sub> &amp; Alkenyl Stems</span>
+          <p class="font-fredoka font-bold text-base text-on-surface mt-0.5">neopentyl · vinyl · allyl</p>
+          <p class="text-xs text-on-surface-variant mt-1.5">
+            <strong>neopentyl:</strong> &mdash;CH<sub>2</sub>C(CH<sub>3</sub>)<sub>3</sub> (<code>2,2-dimethylpropyl</code>, under <strong>"n"</strong>).<br>
+            <strong>vinyl:</strong> &mdash;CH=CH<sub>2</sub> (<code>ethenyl</code>).<br>
+            <strong>allyl:</strong> &mdash;CH<sub>2</sub>CH=CH<sub>2</sub> (<code>prop-2-en-1-yl</code>).
+          </p>
+        </div>
+        <div class="bento-tile border-error">
+          <span class="text-xs font-fredoka font-bold uppercase text-error">Classic Exam Trap: Aryl</span>
+          <p class="font-fredoka font-bold text-base text-on-surface mt-0.5">phenyl (Ph&ndash;) vs. benzyl (Bn&ndash;)</p>
+          <p class="text-xs text-on-surface-variant mt-1.5">
+            <strong>phenyl:</strong> &mdash;C<sub>6</sub>H<sub>5</sub> (benzene ring attached <em>directly</em> to parent).<br>
+            <strong>benzyl:</strong> &mdash;CH<sub>2</sub>C<sub>6</sub>H<sub>5</sub> (benzene ring + a &mdash;CH<sub>2</sub>&mdash; spacer!). Never call &mdash;C<sub>6</sub>H<sub>5</sub> "benzyl"!
+          </p>
+        </div>
+      </div>
+
+      <div id="match-groups" class="widget match-lab mt-6 space-y-3" data-match="groups"></div>
+    </section>
+
+    <!-- ===== SECTION 03 ===== -->
+    <section id="sec-3" data-toc="03 · Branched Alkanes & Haloalkanes" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <div>
+          <h2 class="sec-title">Systematic Naming of Branched Alkanes &amp; Haloalkanes</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">6-Step IUPAC Algorithm · First Point of Difference · Alphabetization Rules</p>
+        </div>
+      </div>
+
+      <p class="text-on-surface-variant leading-relaxed mb-4">
+        As carbon count rises, constitutional isomers multiply rapidly: C<sub>4</sub>H<sub>10</sub> has <strong>2</strong> isomers (<em>butane</em>, bp &minus;0.5 &deg;C; <em>2-methylpropane</em> / isobutane, bp &minus;11.7 &deg;C), C<sub>5</sub>H<sub>12</sub> has <strong>3</strong> (<em>pentane</em>, 36.1 &deg;C; <em>2-methylbutane</em>, 27.8 &deg;C; <em>2,2-dimethylpropane</em>, 9.5 &deg;C—branching lowers surface area and London dispersion forces!), C<sub>10</sub>H<sub>22</sub> has <strong>75</strong>, and C<sub>20</sub>H<sub>42</sub> has <strong>366,319</strong>. Follow this exact 6-step IUPAC pipeline for any branched alkane or haloalkane:
+      </p>
+
+      <!-- Preset D Guided Pathway Timeline -->
+      <div class="pathway-spine">
+        <div class="pathway-step">
+          <span class="pathway-badge">1</span>
+          <p class="font-fredoka font-bold text-on-surface">Find the Longest Continuous Carbon Chain (Parent Chain)</p>
+          <p class="text-sm text-on-surface-variant mt-1">
+            Trace every possible continuous carbon path—chains often turn corners in textbook drawings! <strong>Equal-length tie-breaker:</strong> If two candidate chains share the same maximum carbon count, choose the chain bearing the <strong>greater number of substituents</strong> (producing simpler, less-branched side groups).
+          </p>
+        </div>
+        <div class="pathway-step">
+          <span class="pathway-badge">2</span>
+          <p class="font-fredoka font-bold text-on-surface">Number for Lowest Locants at the First Point of Difference</p>
+          <p class="text-sm text-on-surface-variant mt-1">
+            Write out the ordered locant sequence from both ends (left-to-right vs. right-to-left) and compare term-by-term from the first number. Pick whichever direction gives the <strong>smaller number at the very first mismatch</strong>. For example, <code>(2, 7, 8)</code> beats <code>(3, 4, 9)</code> because at the first term <strong>2 &lt; 3</strong>—even though the sum 2+7+8 = 17 exceeds 3+4+9 = 16! <em>Never use "lowest sum of locants" when first point of difference decides.</em>
+          </p>
+        </div>
+        <div class="pathway-step">
+          <span class="pathway-badge">3</span>
+          <p class="font-fredoka font-bold text-on-surface">Break True Symmetrical Locant Ties Alphabetically</p>
+          <p class="text-sm text-on-surface-variant mt-1">
+            If numbering from both ends yields the <em>exact same locant tuple</em>—e.g., <code>(3, 5)</code> in both directions on a heptane bearing an ethyl and a methyl—assign the <strong>lower locant to the group cited first alphabetically</strong>: <strong>3-ethyl-5-methylheptane</strong> (not 5-ethyl-3-methylheptane), and <strong>2-bromo-4-chloropentane</strong> (not 4-bromo-2-chloropentane).
+          </p>
+        </div>
+        <div class="pathway-step">
+          <span class="pathway-badge">4</span>
+          <p class="font-fredoka font-bold text-on-surface">Include Halo- and Nitro- Groups Equal in Rank to Alkyl Branches</p>
+          <p class="text-sm text-on-surface-variant mt-1">
+            Halogens (<strong>fluoro-</strong>, <strong>chloro-</strong>, <strong>bromo-</strong>, <strong>iodo-</strong>) and nitro groups (<strong>nitro-</strong>, &mdash;NO<sub>2</sub>) have <em>no suffix</em> in IUPAC nomenclature. They are treated purely as prefix substituents on equal footing with alkyl groups for chain numbering and alphabetization.
+          </p>
+        </div>
+        <div class="pathway-step">
+          <span class="pathway-badge">5</span>
+          <p class="font-fredoka font-bold text-on-surface">Group Identical Substituents with Multiplying Prefixes &amp; Repeat Every Locant</p>
+          <p class="text-sm text-on-surface-variant mt-1">
+            Use <strong>di-</strong> (2), <strong>tri-</strong> (3), <strong>tetra-</strong> (4), <strong>penta-</strong> (5), <strong>hexa-</strong> (6) for identical simple substituents, and write <em>every single locant</em> even when on the same carbon: <strong>2,2-dimethylpropane</strong> (two numbers &harr; <code>di-</code>; three numbers &harr; <code>tri-</code>). For identical <em>complex</em> parenthesized substituents, use <strong>bis-</strong> (2), <strong>tris-</strong> (3), <strong>tetrakis-</strong> (4), e.g., <code>5,5-bis(1,1-dimethylethyl)decane</code>.
+          </p>
+        </div>
+        <div class="pathway-step">
+          <span class="pathway-badge">6</span>
+          <p class="font-fredoka font-bold text-on-surface">Alphabetize All Substituents Before the Parent Root</p>
+          <p class="text-sm text-on-surface-variant mt-1">
+            Cite substituents in strict A&rarr;Z order regardless of locant number: <code>4-ethyl-2,2-dimethylhexane</code> ("<strong>e</strong>thyl" precedes "<strong>m</strong>ethyl"). Use the alphabetization table below so multiplying and structural prefixes never trip you up:
+          </p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-3 mt-4">
+        <div class="callout callout-memo mt-0">
+          <span class="material-symbols-outlined text-secondary text-xl shrink-0">sort_by_alpha</span>
+          <div class="text-xs md:text-sm text-on-surface-variant">
+            <p class="font-fredoka font-bold text-on-surface">IGNORED When Alphabetizing</p>
+            <ul class="mt-1 space-y-1">
+              <li>Simple multipliers: <strong>di-, tri-, tetra-, penta-</strong> (<code>dimethyl</code> &rarr; <strong>m</strong>)</li>
+              <li>Hyphenated italicized prefixes: <strong><em>sec</em>-</strong>, <strong><em>tert</em>-</strong> (<code><em>tert</em>-butyl</code> &rarr; <strong>b</strong>; <code><em>sec</em>-butyl</code> &rarr; <strong>b</strong>; between both, <em>sec</em>-butyl precedes <em>tert</em>-butyl)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout callout-pitfall mt-0">
+          <span class="material-symbols-outlined text-error text-xl shrink-0">priority_high</span>
+          <div class="text-xs md:text-sm text-on-surface-variant">
+            <p class="font-fredoka font-bold text-on-surface">COUNTED When Alphabetizing</p>
+            <ul class="mt-1 space-y-1">
+              <li>Non-hyphenated prefixes: <strong>iso</strong>, <strong>neo</strong>, <strong>cyclo</strong> (<code>isopropyl</code> &rarr; <strong>i</strong>; <code>cyclopentyl</code> &rarr; <strong>c</strong>)</li>
+              <li>First letter inside parenthesized complex names—even if it is <code>d</code> of <code>dimethyl</code>! e.g., <code>(1,1-dimethylethyl)</code> alphabetizes under <strong>d</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== INTERACTIVE WIDGET 1: Clickable SVG IUPAC Molecule & Numbering Explorer ===== -->
+      <div id="w-mol-explorer" class="widget mt-6 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="widget-title text-base md:text-lg">
+            <span class="material-symbols-outlined text-primary">gesture_select</span>Interactive SVG IUPAC Skeleton &amp; Tie-Breaker Explorer
+          </div>
+          <button type="button" id="mol-lbl-btn" aria-pressed="true" class="squish-btn px-3 py-1 rounded-xl font-fredoka text-xs font-semibold border border-outline-variant bg-primary-container text-on-primary-container">
+            Show Role Callouts
+          </button>
+        </div>
+        <p class="text-xs md:text-sm text-on-surface-variant">
+          Switch across three archetypal molecules—or open <strong>Compare Both (First-Point-of-Difference Trap)</strong>—then click any colored chemical region on the SVG or any jump chip below to inspect why each syllable and locant lands where it does.
+        </p>
+
+        <!-- Mode Selector -->
+        <div id="mol-tabs" class="inline-flex flex-wrap gap-1 p-1 rounded-2xl bg-surface-container-lowest border border-outline-variant">
+          <button type="button" data-mol-mode="branched" class="seg-btn bg-primary">1 · Branched Alkane</button>
+          <button type="button" data-mol-mode="polyeneol" class="seg-btn">2 · E-Enol + Halide</button>
+          <button type="button" data-mol-mode="oxoacid" class="seg-btn">3 · Oxo Acid</button>
+          <button type="button" data-mol-mode="compare" class="seg-btn">Compare · Locant Sum Trap</button>
+        </div>
+
+        <!-- SVG Stage -->
+        <div id="mol-stage" class="chem-stage p-3 md:p-4 overflow-x-auto"></div>
+
+        <!-- 1-to-1 Jump Chips -->
+        <div id="mol-chips" class="flex flex-wrap gap-2"></div>
+
+        <!-- Live Breakdown Readout -->
+        <div id="mol-info" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ===== CHECKPOINT 1 ===== -->
+    <section id="cp-1" data-toc="Checkpoint 1" data-cp="cp-1"></section>
+
+    <!-- ===== SECTION 04 ===== -->
+    <section id="sec-4" data-toc="04 · Cycloalkanes & Bicyclics" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <h2 class="sec-title">Cycloalkanes, Bicyclic Rings &amp; Ring <em>cis</em>/<em>trans</em> Isomerism</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">Ring vs. Chain Parent · Lowest-Locant Ring Numbering · Wedge/Dash Stereoisomers</p>
+        </div>
+      </div>
+
+      <p class="text-on-surface-variant leading-relaxed">
+        Joining the ends of a carbon chain into a closed ring eliminates two hydrogens (general formula <strong>C<sub><em>n</em></sub>H<sub>2<em>n</em></sub></strong>, IHD = 1) and adds the prefix <strong><code>cyclo-</code></strong> directly before the alkane stem: <em>cyclopropane</em> (C<sub>3</sub>H<sub>6</sub>), <em>cyclobutane</em> (C<sub>4</sub>H<sub>8</sub>), <em>cyclopentane</em> (C<sub>5</sub>H<sub>10</sub>), <em>cyclohexane</em> (C<sub>6</sub>H<sub>12</sub>), and <em>cycloheptane</em> (C<sub>7</sub>H<sub>14</sub>).
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-3.5 mt-4">
+        <div class="bento-tile space-y-1.5">
+          <p class="font-fredoka font-bold text-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-primary text-xl">balance</span>Ring vs. Open Chain: Who Is the Parent?
+          </p>
+          <p class="text-sm text-on-surface-variant">
+            <strong>1. Principal functional group wins first:</strong> If an &mdash;OH, C=O, or C=C sits on a 2-carbon side chain attached to cyclohexane, the 2-carbon chain is the parent (<code>2-cyclohexylethan-1-ol</code>).<br>
+            <strong>2. Pure hydrocarbon rule:</strong> In classic introductory texts, the unit with <strong>more carbons</strong> is the parent: <code>propylcyclohexane</code> (6 ring C &gt; 3 chain C), whereas a 5-carbon chain carrying a 3-carbon ring is <code>1-cyclopropylpentane</code> (note: 2013 IUPAC PIN elevates rings over chains even when shorter, e.g., <code>pentylcyclopropane</code>—check whether your exam uses classic carbon-count or 2013 PIN!).
+          </p>
+        </div>
+        <div class="bento-tile space-y-1.5">
+          <p class="font-fredoka font-bold text-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-secondary text-xl">rotate_right</span>Numbering Substituted Cycloalkanes
+          </p>
+          <ul class="text-sm text-on-surface-variant space-y-1">
+            <li><strong>Monosubstituted:</strong> Omit "1-" because all ring vertices are equivalent: <code>methylcyclohexane</code>, <code>chlorocyclopentane</code>.</li>
+            <li><strong>Disubstituted:</strong> Number <code>C1</code> and the shorter path around the ring (<code>1,2-</code>, <code>1,3-</code>, or <code>1,4-</code>, never <code>1,5-</code> or <code>1,6-</code>). Give <strong>C1</strong> to the group <strong>first alphabetically</strong>: <code>1-bromo-3-methylcyclohexane</code>.</li>
+            <li><strong>3+ Substituents:</strong> Start at the substituted vertex and travel clockwise or counterclockwise to achieve the <strong>lowest locant tuple at first point of difference</strong> (<code>2-bromo-1,1-dimethylcyclohexane</code> &rarr; <code>1,1,2</code> beats <code>1,2,2</code>!).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Ring Stereoisomerism (<em>cis</em> vs. <em>trans</em>) &amp; Bicycloalkanes</h3>
+      <p class="text-sm text-on-surface-variant leading-relaxed">
+        Because a carbon ring prevents full 360&deg; C&ndash;C bond rotation without breaking a covalent bond, disubstituted cycloalkanes on two different ring carbons exist as diastereomers: <strong><em>cis</em></strong> (both groups on the <em>same</em> face: wedge/wedge or dash/dash) and <strong><em>trans</em></strong> (opposite faces: one wedge, one dash):
+      </p>
+
+      <!-- Crisp Theme-Aware Inline SVG: cis vs trans + bicyclo[2.2.1]heptane -->
+      <div class="chem-stage p-4 mt-3">
+        <svg viewBox="0 0 760 190" class="w-full h-auto" role="img" aria-label="Comparison of cis-1,2-dimethylcyclopentane, trans-1,2-dimethylcyclopentane, and bicyclo[2.2.1]heptane numbering">
+          <!-- Panel 1: cis -->
+          <rect x="12" y="12" width="232" height="166" rx="16" fill="var(--chem-pill-bg)" stroke="var(--chem-pill-border)" stroke-width="1.5"/>
+          <text x="128" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="var(--chem-ink)">cis-1,2-dimethylcyclopentane</text>
+          <polygon points="128,54 172,86 155,136 101,136 84,86" fill="none" stroke="var(--chem-bond)" stroke-width="2.6"/>
+          <!-- two solid wedges pointing up-out -->
+          <polygon points="172,86 206,66 211,76" fill="var(--chem-fg)" stroke="var(--chem-fg)" stroke-width="1"/>
+          <polygon points="155,136 193,144 189,154" fill="var(--chem-fg)" stroke="var(--chem-fg)" stroke-width="1"/>
+          <text x="214" y="73" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="var(--chem-fg)">CH₃</text>
+          <text x="197" y="153" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="var(--chem-fg)">CH₃</text>
+          <text x="128" y="166" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="11" font-weight="600" fill="var(--chem-muted)">Same face (wedge + wedge)</text>
+
+          <!-- Panel 2: trans -->
+          <rect x="264" y="12" width="232" height="166" rx="16" fill="var(--chem-pill-bg)" stroke="var(--chem-pill-border)" stroke-width="1.5"/>
+          <text x="380" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="var(--chem-ink)">trans-1,2-dimethylcyclopentane</text>
+          <polygon points="380,54 424,86 407,136 353,136 336,86" fill="none" stroke="var(--chem-bond)" stroke-width="2.6"/>
+          <!-- C1 solid wedge -->
+          <polygon points="424,86 458,66 463,76" fill="var(--chem-parent)" stroke="var(--chem-parent)" stroke-width="1"/>
+          <text x="466" y="73" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="var(--chem-parent)">CH₃</text>
+          <!-- C2 hashed dash -->
+          <line x1="412" y1="138" x2="410" y2="142" stroke="var(--chem-sub)" stroke-width="2.2"/>
+          <line x1="420" y1="140" x2="417" y2="146" stroke="var(--chem-sub)" stroke-width="2.2"/>
+          <line x1="428" y1="142" x2="424" y2="150" stroke="var(--chem-sub)" stroke-width="2.2"/>
+          <line x1="436" y1="144" x2="431" y2="154" stroke="var(--chem-sub)" stroke-width="2.2"/>
+          <text x="442" y="154" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="var(--chem-sub)">CH₃</text>
+          <text x="380" y="166" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="11" font-weight="600" fill="var(--chem-muted)">Opposite faces (wedge + dash)</text>
+
+          <!-- Panel 3: Bicyclo[2.2.1]heptane -->
+          <rect x="516" y="12" width="232" height="166" rx="16" fill="var(--chem-pill-bg)" stroke="var(--chem-pill-border)" stroke-width="1.5"/>
+          <text x="632" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="var(--chem-ink)">bicyclo[2.2.1]heptane</text>
+          <!-- Norbornane skeleton -->
+          <polyline points="590,100 622,82 674,82 652,100" fill="none" stroke="var(--chem-bond)" stroke-width="2.4"/>
+          <polyline points="590,100 572,136 628,136 652,100" fill="none" stroke="var(--chem-bond)" stroke-width="2.4"/>
+          <polyline points="590,100 622,52 652,100" fill="none" stroke="var(--chem-stereo)" stroke-width="2.6"/>
+          <circle cx="590" cy="100" r="5" fill="var(--chem-parent)" stroke="var(--chem-ink)" stroke-width="1"/>
+          <circle cx="652" cy="100" r="5" fill="var(--chem-parent)" stroke="var(--chem-ink)" stroke-width="1"/>
+          <text x="577" y="96" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="var(--chem-parent)">C1</text>
+          <text x="660" y="96" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="var(--chem-parent)">C4</text>
+          <text x="622" y="47" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="var(--chem-stereo)">C7 (1-C bridge)</text>
+          <text x="632" y="166" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="11" font-weight="600" fill="var(--chem-muted)">Bridgehead &rarr; largest &rarr; medium &rarr; smallest</text>
+        </svg>
+      </div>
+      <p class="text-xs text-on-surface-variant mt-2">
+        <strong>Bicyclic bonus rule (<code>bicyclo[x.y.z]alkane</code>):</strong> Count <em>all</em> carbons in both fused rings for the alkane stem (7 carbons = <em>heptane</em>). Bracket numbers <code>[x.y.z]</code> list the carbon counts of the three paths between the two <strong>bridgehead carbons</strong> in <strong>descending order</strong> (2, 2, 1). Numbering MUST begin at one bridgehead (C1), traverse the <strong>longest bridge</strong> to the second bridgehead, continue along the <strong>second-longest bridge</strong>, and finish on the <strong>shortest bridge</strong> (C7).
+      </p>
+
+      <div id="match-rings" class="widget match-lab mt-6 space-y-3" data-match="rings"></div>
+    </section>
+
+    <!-- ===== SECTION 05 ===== -->
+    <section id="sec-5" data-toc="05 · Alkenes, Alkynes & E/Z" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <div>
+          <h2 class="sec-title">Alkenes, Alkynes, Enynes &amp; Double-Bond Stereochemistry (<em>E</em>/<em>Z</em>)</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">Multiple-Bond Locants · Cycloalkene Rule · Enyne Tie-Breakers · CIP (E)/(Z) Priority</p>
+        </div>
+      </div>
+
+      <p class="text-on-surface-variant leading-relaxed">
+        Replacing <em>-ane</em> with <strong><code>-ene</code></strong> (C=C) or <strong><code>-yne</code></strong> (C&equiv;C) elevates multiple bonds above alkyl and halogen substituents when choosing and numbering the parent chain. Common industrial names persist for the smallest members: <strong>ethene</strong> (<em>ethylene</em>, plant ripening hormone &amp; polyethylene monomer), <strong>propene</strong> (<em>propylene</em>), and <strong>ethyne</strong> (<em>acetylene</em>, oxyacetylene welding torch fuel).
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-3.5 mt-4">
+        <div class="bento-tile space-y-1.5">
+          <p class="font-fredoka font-bold text-on-surface">Parent Chain &amp; Locant Rules</p>
+          <ul class="text-sm text-on-surface-variant space-y-1">
+            <li><strong>Parent must contain the multiple bond(s)</strong> (under 1979 &amp; standard course rules; 2013 PIN chooses longest chain first, though almost all textbook problems align both).</li>
+            <li><strong>Lowest locant to C=C or C&equiv;C:</strong> Number so the <em>first</em> carbon of the multiple bond gets the lowest locant, overriding alkyl/halo branches: CH<sub>3</sub>CH(CH<sub>3</sub>)CH=CH<sub>2</sub> is <strong>3-methylbut-1-ene</strong> (<em>3-methyl-1-butene</em>), never 2-methylbut-3-ene!</li>
+            <li><strong>Polyenes &amp; Polyynes:</strong> Retain the connecting <strong>"a"</strong> on the root: <strong>buta-1,3-diene</strong> (<em>1,3-butadiene</em>), <strong>hexa-1,3,5-triene</strong>.</li>
+          </ul>
+        </div>
+        <div class="bento-tile space-y-1.5">
+          <p class="font-fredoka font-bold text-on-surface">Cycloalkenes &amp; Enynes (C=C + C&equiv;C Together)</p>
+          <ul class="text-sm text-on-surface-variant space-y-1">
+            <li><strong>Cycloalkene wrap-through rule:</strong> The double-bond carbons are C1 and C2, and numbering <em>must step directly from C1 through C2</em> around the ring! Thus a methyl adjacent to C=C is <strong>3-methylcyclopentene</strong> (never 2- or 5-methyl!), and one methyl on C=C plus one adjacent on the other side is <strong>1,6-dimethylcyclohexene</strong> (never 2,3-!).</li>
+            <li><strong>Enynes (<code>-en-yne</code>):</strong> Always cite <code>-en-</code> before <code>-yne</code> (dropping "e"). Number to give the <strong>lowest locant to whichever multiple bond appears first</strong> (<code>HC&equiv;C&ndash;CH=CH&ndash;CH<sub>3</sub></code> &rarr; <strong>pent-3-en-1-yne</strong>). <strong>Equidistant tie-breaker:</strong> If C=C and C&equiv;C sit equal distances from opposite ends, <strong>alkene wins C1</strong>: <code>CH<sub>2</sub>=CH&ndash;CH<sub>2</sub>&ndash;C&equiv;CH</code> &rarr; <strong>pent-1-en-4-yne</strong>!</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Alkene Stereoisomers: <em>cis</em>/<em>trans</em> vs. Cahn&ndash;Ingold&ndash;Prelog (<em>E</em>)/(<em>Z</em>)</h3>
+      <p class="text-sm text-on-surface-variant leading-relaxed">
+        Because rotating a C=C double bond by 90&deg; breaks lateral 2<em>p</em>&ndash;2<em>p</em> &pi;-orbital overlap (~264 kJ/mol barrier), alkenes with two non-identical groups on <em>each</em> <em>sp</em><sup>2</sup> carbon exist as configurational stereoisomers. Simple disubstituted alkenes like CH<sub>3</sub>CH=CHCH<sub>3</sub> use <strong><em>cis</em>-but-2-ene</strong> (both CH<sub>3</sub> on same side, polar, bp 3.7 &deg;C) and <strong><em>trans</em>-but-2-ene</strong> (opposite sides, nonpolar, bp 0.9 &deg;C). Whenever <strong>3 or 4 different groups</strong> attach to C=C (such as <code>1-bromo-1-chloroprop-1-ene</code>), <em>cis</em>/<em>trans</em> becomes ambiguous—so IUPAC mandates the universal <strong>Cahn&ndash;Ingold&ndash;Prelog (<em>E</em>)/(<em>Z</em>) system</strong>:
+      </p>
+
+      <!-- Crisp Theme-Aware SVG: (Z) vs (E) CIP Rule -->
+      <div class="chem-stage p-4 mt-3">
+        <svg viewBox="0 0 740 190" class="w-full h-auto" role="img" aria-label="E vs Z Cahn-Ingold-Prelog alkene stereochemistry comparison">
+          <!-- Z panel -->
+          <rect x="14" y="12" width="346" height="166" rx="16" fill="var(--chem-pill-bg)" stroke="var(--chem-pill-border)" stroke-width="1.5"/>
+          <text x="187" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="var(--chem-fg)">(Z)-1-bromo-1-chloroprop-1-ene (Zusammen = "Zame Zide")</text>
+          <!-- Double bond -->
+          <line x1="145" y1="98" x2="225" y2="98" stroke="var(--chem-bond)" stroke-width="3"/>
+          <line x1="145" y1="108" x2="225" y2="108" stroke="var(--chem-bond)" stroke-width="3"/>
+          <!-- Vertical divider dashed -->
+          <line x1="185" y1="48" x2="185" y2="152" stroke="var(--chem-muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <!-- Left C1 substituents: Br top (#1), Cl bottom (#2) -->
+          <line x1="145" y1="100" x2="105" y2="66" stroke="var(--chem-fg)" stroke-width="2.6"/>
+          <line x1="145" y1="106" x2="105" y2="140" stroke="var(--chem-bond)" stroke-width="2.2"/>
+          <text x="98" y="64" text-anchor="end" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="var(--chem-fg)">Br (Z=35) ★1</text>
+          <text x="98" y="146" text-anchor="end" font-family="Quicksand, sans-serif" font-size="12" font-weight="600" fill="var(--chem-muted)">Cl (Z=17) #2</text>
+          <!-- Right C2 substituents: CH3 top (#1), H bottom (#2) -->
+          <line x1="225" y1="100" x2="265" y2="66" stroke="var(--chem-fg)" stroke-width="2.6"/>
+          <line x1="225" y1="106" x2="265" y2="140" stroke="var(--chem-bond)" stroke-width="2.2"/>
+          <text x="272" y="64" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="var(--chem-fg)">★1 CH₃ (Z=6)</text>
+          <text x="272" y="146" font-family="Quicksand, sans-serif" font-size="12" font-weight="600" fill="var(--chem-muted)">#2 H (Z=1)</text>
+          <text x="187" y="168" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="11" font-weight="700" fill="var(--chem-fg)">Both ★1 high-priority groups on TOP face &rarr; (Z)</text>
+
+          <!-- E panel -->
+          <rect x="380" y="12" width="346" height="166" rx="16" fill="var(--chem-pill-bg)" stroke="var(--chem-pill-border)" stroke-width="1.5"/>
+          <text x="553" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="var(--chem-parent)">(E)-1-bromo-1-chloroprop-1-ene (Entgegen = Opposite)</text>
+          <line x1="511" y1="98" x2="591" y2="98" stroke="var(--chem-bond)" stroke-width="3"/>
+          <line x1="511" y1="108" x2="591" y2="108" stroke="var(--chem-bond)" stroke-width="3"/>
+          <line x1="551" y1="48" x2="551" y2="152" stroke="var(--chem-muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <!-- Left C1: Br top (#1), Cl bottom (#2) -->
+          <line x1="511" y1="100" x2="471" y2="66" stroke="var(--chem-parent)" stroke-width="2.6"/>
+          <line x1="511" y1="106" x2="471" y2="140" stroke="var(--chem-bond)" stroke-width="2.2"/>
+          <text x="464" y="64" text-anchor="end" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="var(--chem-parent)">Br (Z=35) ★1</text>
+          <text x="464" y="146" text-anchor="end" font-family="Quicksand, sans-serif" font-size="12" font-weight="600" fill="var(--chem-muted)">Cl (Z=17) #2</text>
+          <!-- Right C2: H top (#2), CH3 bottom (#1) -->
+          <line x1="591" y1="100" x2="631" y2="66" stroke="var(--chem-bond)" stroke-width="2.2"/>
+          <line x1="591" y1="106" x2="631" y2="140" stroke="var(--chem-parent)" stroke-width="2.6"/>
+          <text x="638" y="64" font-family="Quicksand, sans-serif" font-size="12" font-weight="600" fill="var(--chem-muted)">#2 H (Z=1)</text>
+          <text x="638" y="146" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="var(--chem-parent)">★1 CH₃ (Z=6)</text>
+          <text x="553" y="168" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="11" font-weight="700" fill="var(--chem-parent)">★1 groups across double bond (Top vs. Bottom) &rarr; (E)</text>
+        </svg>
+      </div>
+
+      <div class="callout callout-memo">
+        <span class="material-symbols-outlined text-secondary text-2xl shrink-0">psychology</span>
+        <div class="text-sm text-on-surface-variant">
+          <p class="font-fredoka font-bold text-on-surface">3-Rule Cahn&ndash;Ingold&ndash;Prelog (CIP) Atomic-Number Priority Cheat Code</p>
+          <p>
+            <strong>1. Rank by atomic number (<em>Z</em>), NOT molar mass of the whole group!</strong> <code>&mdash;OCH<sub>3</sub></code> (attached atom O, <em>Z</em> = 8) outranks <code>&mdash;C(CH<sub>3</sub>)<sub>3</sub></code> (attached atom C, <em>Z</em> = 6): <code>I (53) &gt; Br (35) &gt; Cl (17) &gt; S (16) &gt; P (15) &gt; F (9) &gt; O (8) &gt; N (7) &gt; C (6) &gt; <sup>2</sup>H/D (1, mass 2) &gt; <sup>1</sup>H (1)</code>.<br>
+            <strong>2. Step outward on ties:</strong> Compare lists of bonded atoms in decreasing <em>Z</em>: ethyl <code>C(C,H,H)</code> beats methyl <code>C(H,H,H)</code>.<br>
+            <strong>3. Multiple bonds count as duplicate single bonds:</strong> <code>&mdash;CH=O</code> expands to <code>C(O,O,H)</code>, which outranks <code>&mdash;CH<sub>2</sub>OH</code> <code>C(O,H,H)</code>! Mnemonic: <strong><em>Z</em> = "Zame Zide"</strong>; <strong><em>E</em> = "Epposite / Enemies"</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 06 ===== -->
+    <section id="sec-6" data-toc="06 · Aromatics & Benzene" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <div>
+          <h2 class="sec-title">Aromatic Hydrocarbons (Arenes) &amp; Benzene Derivatives</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">Retained Parent Names · ortho / meta / para · Polysubstituted Ring Priority · PAHs</p>
+        </div>
+      </div>
+
+      <p class="text-on-surface-variant leading-relaxed">
+        <strong>Benzene (C<sub>6</sub>H<sub>6</sub>)</strong> is a planar hexagon of six <em>sp</em><sup>2</sup> carbons sharing six delocalized &pi; electrons equally (all six C&ndash;C bond lengths = 139 pm, halfway between C&ndash;C single 154 pm and C=C double 134 pm). Simple monosubstituted benzenes either attach a prefix directly to <code>-benzene</code> (<em>chlorobenzene</em>, <em>nitrobenzene</em>, <em>ethylbenzene</em>) or use <strong>eight retained/traditional parent names</strong> deeply entrenched across IUPAC, biochemistry, and pharmacology:
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+        <div class="bento-tile p-3">
+          <p class="font-fredoka font-bold text-primary text-sm">Toluene</p>
+          <p class="text-xs font-mono text-on-surface-variant">C<sub>6</sub>H<sub>5</sub>&ndash;CH<sub>3</sub></p>
+          <p class="text-xs text-on-surface-variant mt-1">PIN: <code>methylbenzene</code></p>
+        </div>
+        <div class="bento-tile p-3">
+          <p class="font-fredoka font-bold text-secondary text-sm">Phenol</p>
+          <p class="text-xs font-mono text-on-surface-variant">C<sub>6</sub>H<sub>5</sub>&ndash;OH</p>
+          <p class="text-xs text-on-surface-variant mt-1">PIN: <code>phenol</code> (retained!)</p>
+        </div>
+        <div class="bento-tile p-3">
+          <p class="font-fredoka font-bold text-primary text-sm">Aniline</p>
+          <p class="text-xs font-mono text-on-surface-variant">C<sub>6</sub>H<sub>5</sub>&ndash;NH<sub>2</sub></p>
+          <p class="text-xs text-on-surface-variant mt-1">PIN: <code>aniline</code> / <code>benzenamine</code></p>
+        </div>
+        <div class="bento-tile p-3">
+          <p class="font-fredoka font-bold text-secondary text-sm">Benzoic acid</p>
+          <p class="text-xs font-mono text-on-surface-variant">C<sub>6</sub>H<sub>5</sub>&ndash;COOH</p>
+          <p class="text-xs text-on-surface-variant mt-1">PIN: <code>benzoic acid</code></p>
+        </div>
+        <div class="bento-tile p-3">
+          <p class="font-fredoka font-bold text-tertiary text-sm">Benzaldehyde</p>
+          <p class="text-xs font-mono text-on-surface-variant">C<sub>6</sub>H<sub>5</sub>&ndash;CHO</p>
+          <p class="text-xs text-on-surface-variant mt-1">PIN: <code>benzaldehyde</code></p>
+        </div>
+        <div class="bento-tile p-3">
+          <p class="font-fredoka font-bold text-tertiary text-sm">Anisole</p>
+          <p class="text-xs font-mono text-on-surface-variant">C<sub>6</sub>H<sub>5</sub>&ndash;OCH<sub>3</sub></p>
+          <p class="text-xs text-on-surface-variant mt-1">PIN: <code>anisole</code> / <code>methoxybenzene</code></p>
+        </div>
+        <div class="bento-tile p-3">
+          <p class="font-fredoka font-bold text-primary text-sm">Styrene</p>
+          <p class="text-xs font-mono text-on-surface-variant">C<sub>6</sub>H<sub>5</sub>&ndash;CH=CH<sub>2</sub></p>
+          <p class="text-xs text-on-surface-variant mt-1">PIN: <code>styrene</code> / <code>ethenylbenzene</code></p>
+        </div>
+        <div class="bento-tile p-3">
+          <p class="font-fredoka font-bold text-secondary text-sm">Xylene (<em>o/m/p</em>)</p>
+          <p class="text-xs font-mono text-on-surface-variant">C<sub>6</sub>H<sub>4</sub>(CH<sub>3</sub>)<sub>2</sub></p>
+          <p class="text-xs text-on-surface-variant mt-1"><code>1,2- / 1,3- / 1,4-dimethylbenzene</code></p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Disubstituted (<em>ortho</em>, <em>meta</em>, <em>para</em>) vs. Polysubstituted Benzenes</h3>
+      <div class="grid md:grid-cols-2 gap-3.5 mt-3">
+        <div class="chem-stage p-3.5">
+          <svg viewBox="0 0 360 145" class="w-full h-auto" role="img" aria-label="Ortho 1,2, Meta 1,3, and Para 1,4 benzene substitution positions">
+            <!-- Benzene hexagon -->
+            <polygon points="95,25 135,48 135,94 95,117 55,94 55,48" fill="none" stroke="var(--chem-bond)" stroke-width="2.5"/>
+            <circle cx="95" cy="71" r="24" fill="none" stroke="var(--chem-parent)" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="95" y1="25" x2="95" y2="9" stroke="var(--chem-fg)" stroke-width="2.5"/>
+            <text x="95" y="8" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="var(--chem-fg)">C1 (X)</text>
+            <!-- ortho -->
+            <circle cx="135" cy="48" r="5" fill="var(--chem-parent)" stroke="var(--chem-ink)" stroke-width="1"/>
+            <text x="146" y="51" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="var(--chem-parent)">2 · ortho (o-)</text>
+            <!-- meta -->
+            <circle cx="135" cy="94" r="5" fill="var(--chem-sub)" stroke="var(--chem-ink)" stroke-width="1"/>
+            <text x="146" y="98" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="var(--chem-sub)">3 · meta (m-)</text>
+            <!-- para -->
+            <circle cx="95" cy="117" r="5" fill="var(--chem-stereo)" stroke="var(--chem-ink)" stroke-width="1"/>
+            <text x="95" y="136" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="var(--chem-stereo)">4 · para (p-)</text>
+            <!-- Legend notes on right -->
+            <text x="235" y="38" font-family="Quicksand, sans-serif" font-size="11" font-weight="700" fill="var(--chem-ink)">Disubstituted ONLY:</text>
+            <text x="235" y="58" font-family="Quicksand, sans-serif" font-size="11" fill="var(--chem-muted)">o-dichlorobenzene = 1,2-</text>
+            <text x="235" y="76" font-family="Quicksand, sans-serif" font-size="11" fill="var(--chem-muted)">m-xylene = 1,3-dimethyl-</text>
+            <text x="235" y="94" font-family="Quicksand, sans-serif" font-size="11" fill="var(--chem-muted)">p-nitrophenol = 4-nitrophenol</text>
+            <text x="235" y="118" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="var(--chem-halo)">Never use o/m/p for 3+ groups!</text>
+          </svg>
+        </div>
+        <div class="bento-tile space-y-2 text-sm text-on-surface-variant">
+          <p><strong class="text-on-surface">1. Retained parent group claims C1:</strong> If one substituent creates a special parent name (<code>-COOH</code> &gt; <code>-CHO</code> &gt; <code>-OH</code> &gt; <code>-NH<sub>2</sub></code> &gt; <code>-CH<sub>3</sub></code>), that carbon is locked as <strong>C1</strong>, and the ring is numbered in the direction giving remaining substituents the lowest locant tuple: <strong>2,4,6-trinitrotoluene (TNT)</strong>, <strong>4-bromo-2-chlorophenol</strong>.</p>
+          <p><strong class="text-on-surface">2. Equal-rank substituents only:</strong> Number for the lowest locant set at the first point of difference; break ties alphabetically: <strong>2-bromo-1-chloro-4-nitrobenzene</strong> (locants <code>1,2,4</code>; C1 goes to <code>chloro</code> over <code>nitro</code> because <em>c</em> precedes <em>n</em>; placing C1 at Br gives <code>1,2,5</code> which loses to <code>1,2,4</code>!).</p>
+          <p><strong class="text-on-surface">3. Benzene as a substituent:</strong> When attached to a longer alkane chain (often &gt;6 C) or a chain bearing a functional group, call <code>&mdash;C<sub>6</sub>H<sub>5</sub></code> <strong>phenyl</strong> and <code>&mdash;CH<sub>2</sub>C<sub>6</sub>H<sub>5</sub></code> <strong>benzyl</strong> (e.g., <code>3-phenylprop-2-enal</code> = cinnamaldehyde).</p>
+        </div>
+      </div>
+
+      <!-- Collapsible Clinical / Toxicology Correlation Drawer -->
+      <details class="mt-4 bg-tertiary-container text-on-tertiary-container rounded-2xl border border-outline-variant p-4">
+        <summary class="font-fredoka font-bold text-sm md:text-base cursor-pointer flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">medical_services</span>Clinical &amp; Toxicology Correlation · Polycyclic Aromatic Hydrocarbons (PAHs)
+        </summary>
+        <p class="text-sm mt-2.5 leading-relaxed">
+          Fused benzene rings form <strong>polycyclic aromatic hydrocarbons (PAHs)</strong>: <strong>naphthalene</strong> (two fused rings, C<sub>10</sub>H<sub>8</sub>, traditional mothballs), <strong>anthracene</strong> (three linear rings, C<sub>14</sub>H<sub>10</sub>), <strong>phenanthrene</strong> (three angled rings, steroid core ancestor), and <strong>benzo[<em>a</em>]pyrene</strong> (five fused rings found in tobacco smoke, coal tar, and charred meats). Notice the italicized bracket letter in <em>benzo[a]pyrene</em>: IUPAC fuses ring systems by lettering peripheral bonds (<em>a, b, c...</em>) of the base component to specify the exact fusion edge! In human hepatocytes, cytochrome P450 oxidizes benzo[<em>a</em>]pyrene into a diol-epoxide that covalently alkylates guanine bases in DNA, making it one of the first chemically identified human procarcinogens.
+        </p>
+      </details>
+    </section>
+
+    <!-- ===== CHECKPOINT 2 ===== -->
+    <section id="cp-2" data-toc="Checkpoint 2" data-cp="cp-2"></section>
+
+    <!-- ===== SECTION 07 ===== -->
+    <section id="sec-7" data-toc="07 · Alcohols, Ethers, Thiols & Amines" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num">07</span>
+        <div>
+          <h2 class="sec-title">Alcohols, Phenols, Ethers, Thiols &amp; Amines</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">Single-Bonded Heteroatom Functional Groups · N-Locants · Alkoxy Prefixes</p>
+        </div>
+      </div>
+
+      <p class="text-on-surface-variant leading-relaxed">
+        Introducing electronegative oxygen, sulfur, or nitrogen transforms nonpolar hydrocarbons into hydrogen-bonding, nucleophilic, or basic molecules. Notice the crucial dividing line: <strong>alcohols (<code>-ol</code>), thiols (<code>-thiol</code>), and amines (<code>-amine</code>) carry principal suffixes</strong> and outrank alkenes/alkynes, whereas <strong>ethers (<code>alkoxy-</code>) and sulfides (<code>alkylsulfanyl-</code>) have NO IUPAC suffix</strong> and are always named as prefixes!
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-3.5 mt-4">
+        <!-- Alcohols -->
+        <div class="bento-tile space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-fredoka font-bold text-base text-on-surface">1. Alcohols (<code>R&ndash;OH</code>)</span>
+            <span class="text-xs font-fredoka font-bold bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full">Suffix: <code>-ol</code> · Prefix: <code>hydroxy-</code></span>
+          </div>
+          <ul class="text-sm text-on-surface-variant space-y-1">
+            <li>Drop final <em>-e</em> of parent alkane + <strong><code>-ol</code></strong>; give the &mdash;OH carbon the <strong>lowest possible locant</strong>, beating C=C, C&equiv;C, alkyls, and halogens: <code>CH<sub>2</sub>=CH&ndash;CH<sub>2</sub>&ndash;CH<sub>2</sub>OH</code> is <strong>but-3-en-1-ol</strong> (never 1-buten-4-ol!).</li>
+            <li><strong>Polyols keep the "e":</strong> <code>ethane-1,2-diol</code> (<em>ethylene glycol</em>, antifreeze), <code>propane-1,2,3-triol</code> (<em>glycerol</em>, triglyceride backbone).</li>
+            <li><strong>Classification (1&deg;, 2&deg;, 3&deg;):</strong> Count carbons attached to the <em>carbinol</em> (C&ndash;OH) carbon: <code>propan-1-ol</code> (1&deg;), <code>propan-2-ol</code> (2&deg;, <em>isopropyl alcohol</em>), <code>2-methylpropan-2-ol</code> (3&deg;, <em>tert-butyl alcohol</em>).</li>
+          </ul>
+        </div>
+
+        <!-- Ethers & Epoxides -->
+        <div class="bento-tile space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-fredoka font-bold text-base text-on-surface">2. Ethers (<code>R&ndash;O&ndash;R'</code>) &amp; Epoxides</span>
+            <span class="text-xs font-fredoka font-bold bg-surface-container-highest text-on-surface px-2.5 py-0.5 rounded-full">Prefix ONLY: <code>alkoxy-</code></span>
+          </div>
+          <ul class="text-sm text-on-surface-variant space-y-1">
+            <li><strong>Substitutive IUPAC:</strong> Longer/higher-priority group = parent; smaller <code>RO&ndash;</code> group becomes <strong><code>alkoxy-</code></strong> (<code>methoxy-</code>, <code>ethoxy-</code>, <code>propoxy-</code>, <code>phenoxy-</code>): <code>CH<sub>3</sub>OCH<sub>2</sub>CH<sub>3</sub></code> = <strong>methoxyethane</strong>; <code>CH<sub>3</sub>CH(OCH<sub>2</sub>CH<sub>3</sub>)CH<sub>3</sub></code> = <strong>2-ethoxypropane</strong>.</li>
+            <li><strong>Common radical-functional name:</strong> List both alkyl groups alphabetically + space + <em>ether</em>: <em>ethyl methyl ether</em>, <em>diethyl ether</em>, <em>tert-butyl methyl ether (MTBE)</em>.</li>
+            <li><strong>Epoxides (3-membered cyclic ethers):</strong> Named as substituted <strong>oxirane</strong> (<code>2-methyloxirane</code>) or with prefix <code>1,2-epoxy-</code> (<code>1,2-epoxypropane</code>).</li>
+          </ul>
+        </div>
+
+        <!-- Thiols & Sulfides -->
+        <div class="bento-tile space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-fredoka font-bold text-base text-on-surface">3. Thiols (<code>R&ndash;SH</code>) &amp; Sulfides</span>
+            <span class="text-xs font-fredoka font-bold bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full">Suffix: <code>-thiol</code> · Prefix: <code>sulfanyl-</code></span>
+          </div>
+          <ul class="text-sm text-on-surface-variant space-y-1">
+            <li><strong>Keep the final "e"</strong> before the consonant "t": <code>CH<sub>3</sub>CH<sub>2</sub>SH</code> = <strong>ethanethiol</strong> (added to odorless natural gas as a leak warning!), <code>butane-1-thiol</code>.</li>
+            <li><strong>When subordinate (e.g., to &mdash;OH or &mdash;COOH):</strong> 2013 IUPAC PIN uses <strong><code>sulfanyl-</code></strong> (traditional biochemical literature also uses <strong><code>mercapto-</code></strong>): <code>HOCH<sub>2</sub>CH<sub>2</sub>SH</code> = <strong>2-sulfanylethan-1-ol</strong> (<em>2-mercaptoethanol</em>).</li>
+            <li><strong>Thioethers / Sulfides (<code>R&ndash;S&ndash;R'</code>):</strong> Prefix <code>(alkylsulfanyl)-</code> or <code>alkylthio-</code>: <code>CH<sub>3</sub>SCH<sub>2</sub>CH<sub>3</sub></code> = <strong>(methylsulfanyl)ethane</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Amines -->
+        <div class="bento-tile space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-fredoka font-bold text-base text-on-surface">4. Amines (<code>RNH<sub>2</sub>, R<sub>2</sub>NH, R<sub>3</sub>N</code>)</span>
+            <span class="text-xs font-fredoka font-bold bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full">Suffix: <code>-amine</code> · Prefix: <code>amino-</code></span>
+          </div>
+          <ul class="text-sm text-on-surface-variant space-y-1">
+            <li><strong>1&deg; Primary Amines:</strong> Drop <em>-e</em> + <strong><code>-amine</code></strong>: <code>CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub></code> = <strong>ethanamine</strong>; <code>H<sub>2</sub>N(CH<sub>2</sub>)<sub>6</sub>NH<sub>2</sub></code> = <strong>hexane-1,6-diamine</strong> (nylon-6,6 monomer).</li>
+            <li><strong>2&deg; &amp; 3&deg; Amines (Italicized <em>N</em>-Locants!):</strong> Unlike alcohols (classified by carbons on C&ndash;OH), amines are classified by how many carbons bond <em>directly to nitrogen</em>! Longest chain = parent; shorter alkyls on N take locant <strong><em>N</em>-</strong> and alphabetize alongside carbon locants: <code>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>N(CH<sub>3</sub>)(CH<sub>2</sub>CH<sub>3</sub>)</code> = <strong><em>N</em>-ethyl-<em>N</em>-methylpropan-1-amine</strong>; <code>(CH<sub>3</sub>)<sub>2</sub>NCH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub></code> = <strong><em>N,N</em>,2-trimethylpropan-1-amine</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="match-hetero" class="widget match-lab mt-6 space-y-3" data-match="hetero"></div>
+    </section>
+
+    <!-- ===== SECTION 08 ===== -->
+    <section id="sec-8" data-toc="08 · Carbonyls, Acids & Derivatives" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num">08</span>
+        <div>
+          <h2 class="sec-title">Carbonyls, Carboxylic Acids, Acid Derivatives &amp; Nitriles</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">Aldehydes · Ketones · Carboxylic Acids · Anhydrides · Esters · Acyl Halides · Amides · Nitriles</p>
+        </div>
+      </div>
+
+      <p class="text-on-surface-variant leading-relaxed">
+        Compounds built around the polar <strong>carbonyl group (C=O)</strong> or <strong>cyano group (C&equiv;N)</strong> sit at the top of neutral organic nomenclature. Pay close attention to whether the functional carbon is <strong>terminal</strong> (aldehydes, carboxylic acids, acyl halides, amides, esters, nitriles—where that carbon automatically becomes <strong>C1</strong> without writing <code>1-</code> in open chains!) or <strong>internal</strong> (ketones—which require a numerical locant from C<sub>5</sub> upward, and in PIN even <code>butan-2-one</code> / <code>propan-2-one</code>).
+      </p>
+
+      <div class="overflow-x-auto mt-4 rounded-2xl border border-outline-variant">
+        <table class="qm-table">
+          <thead>
+            <tr>
+              <th>Family &amp; Structure</th>
+              <th>Principal Suffix (Ring Suffix)</th>
+              <th>Subordinate Prefix</th>
+              <th>Worked IUPAC PIN (<em>Common Name</em>)</th>
+            </tr>
+          </thead>
+          <tbody class="text-on-surface-variant">
+            <tr>
+              <td><strong class="text-on-surface">Carboxylic Acid</strong><br><code>R&ndash;COOH</code></td>
+              <td><strong><code>-oic acid</code></strong><br>(<code>-carboxylic acid</code>)</td>
+              <td><code>carboxy-</code></td>
+              <td><code>HCOOH</code> = <strong>methanoic acid</strong> (<em>formic acid</em>)<br><code>CH<sub>3</sub>COOH</code> = <strong>ethanoic acid</strong> (<em>acetic acid</em>)<br><code>HOOC(CH<sub>2</sub>)<sub>2</sub>COOH</code> = <strong>butanedioic acid</strong> (<em>succinic acid</em>)<br><code>C<sub>6</sub>H<sub>11</sub>&ndash;COOH</code> = <strong>cyclohexanecarboxylic acid</strong></td>
+            </tr>
+            <tr>
+              <td><strong class="text-on-surface">Acid Anhydride</strong><br><code>R&ndash;CO&ndash;O&ndash;CO&ndash;R'</code></td>
+              <td><strong><code>-oic anhydride</code></strong></td>
+              <td>—</td>
+              <td><code>(CH<sub>3</sub>CO)<sub>2</sub>O</code> = <strong>ethanoic anhydride</strong> (<em>acetic anhydride</em>)<br><code>CH<sub>3</sub>CO&ndash;O&ndash;COCH<sub>2</sub>CH<sub>3</sub></code> = <strong>ethanoic propanoic anhydride</strong> (alphabetical!)</td>
+            </tr>
+            <tr>
+              <td><strong class="text-on-surface">Ester (2 words!)</strong><br><code>R&ndash;CO&ndash;O&ndash;R'</code></td>
+              <td><strong><code>alkyl ...-oate</code></strong><br>(<code>alkyl ...-carboxylate</code>)</td>
+              <td><code>alkoxycarbonyl-</code></td>
+              <td><code>CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub></code> = <strong>ethyl ethanoate</strong> (<em>ethyl acetate</em>)<br><code>CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub></code> = <strong>methyl propanoate</strong><br><em>Rule: Group on single-bonded O comes FIRST as separate word!</em></td>
+            </tr>
+            <tr>
+              <td><strong class="text-on-surface">Acyl (Acid) Halide</strong><br><code>R&ndash;CO&ndash;X</code></td>
+              <td><strong><code>-oyl halide</code></strong><br>(<code>-carbonyl halide</code>)</td>
+              <td><code>halocarbonyl-</code></td>
+              <td><code>CH<sub>3</sub>COCl</code> = <strong>ethanoyl chloride</strong> (<em>acetyl chloride</em>)<br><code>C<sub>6</sub>H<sub>5</sub>COBr</code> = <strong>benzoyl bromide</strong></td>
+            </tr>
+            <tr>
+              <td><strong class="text-on-surface">Amide</strong><br><code>R&ndash;CO&ndash;NR'<sub>2</sub></code></td>
+              <td><strong><code>-amide</code></strong><br>(<code>-carboxamide</code>)</td>
+              <td><code>carbamoyl-</code></td>
+              <td><code>CH<sub>3</sub>CONH<sub>2</sub></code> = <strong>ethanamide</strong> (<em>acetamide</em>)<br><code>HCON(CH<sub>3</sub>)<sub>2</sub></code> = <strong><em>N,N</em>-dimethylmethanamide</strong> (<em>DMF</em>)<br><code>CH<sub>3</sub>CH<sub>2</sub>CONHCH<sub>3</sub></code> = <strong><em>N</em>-methylpropanamide</strong></td>
+            </tr>
+            <tr>
+              <td><strong class="text-on-surface">Nitrile</strong><br><code>R&ndash;C&equiv;N</code></td>
+              <td><strong><code>-nitrile</code></strong> (keep "e"!)<br>(<code>-carbonitrile</code>)</td>
+              <td><code>cyano-</code></td>
+              <td><code>CH<sub>3</sub>C&equiv;N</code> = <strong>ethanenitrile</strong> (<em>acetonitrile</em> — 2 C total, including C&equiv;N!)<br><code>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CN</code> = <strong>butanenitrile</strong> (4 C total!)</td>
+            </tr>
+            <tr>
+              <td><strong class="text-on-surface">Aldehyde</strong><br><code>R&ndash;CH=O</code></td>
+              <td><strong><code>-al</code></strong><br>(<code>-carbaldehyde</code>)</td>
+              <td><code>oxo-</code> (in chain)<br><code>formyl-</code> (off chain/ring)</td>
+              <td><code>HCHO</code> = <strong>methanal</strong> (<em>formaldehyde</em>)<br><code>CH<sub>3</sub>CHO</code> = <strong>ethanal</strong> (<em>acetaldehyde</em>)<br><code>C<sub>5</sub>H<sub>9</sub>&ndash;CHO</code> = <strong>cyclopentanecarbaldehyde</strong></td>
+            </tr>
+            <tr>
+              <td><strong class="text-on-surface">Ketone</strong><br><code>R&ndash;CO&ndash;R'</code></td>
+              <td><strong><code>-one</code></strong></td>
+              <td><code>oxo-</code></td>
+              <td><code>CH<sub>3</sub>COCH<sub>3</sub></code> = <strong>propan-2-one</strong> (<em>acetone</em>)<br><code>CH<sub>3</sub>COCH<sub>2</sub>COCH<sub>3</sub></code> = <strong>pentane-2,4-dione</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-3 mt-4">
+        <div class="callout callout-pitfall mt-0">
+          <span class="material-symbols-outlined text-error text-xl shrink-0">warning</span>
+          <div class="text-xs md:text-sm text-on-surface-variant">
+            <p class="font-fredoka font-bold text-on-surface">Top 3 Carbonyl &amp; Nitrile Exam Traps</p>
+            <p class="mt-1">
+              <strong>1. Reversing Ester Ends:</strong> In <code>CH<sub>3</sub>CH<sub>2</sub>&ndash;C(=O)&ndash;O&ndash;CH<sub>3</sub></code>, the 1-carbon methyl sits on oxygen (word 1 = <code>methyl</code>) and the 3-carbon carbonyl chain is the acyl parent (word 2 = <code>propanoate</code>) &rarr; <strong>methyl propanoate</strong>, NOT ethyl ethanoate or propyl methanoate!<br>
+              <strong>2. Forgetting the Nitrile Carbon:</strong> In <code>CH<sub>3</sub>CH<sub>2</sub>CN</code>, count the <code>C&equiv;N</code> carbon in the parent chain &rarr; <strong>propanenitrile</strong> (3 carbons), NOT ethanenitrile!<br>
+              <strong>3. Ring-Attached Suffixes Do NOT Count the Exocyclic Carbon Twice:</strong> <code>cyclohexanecarboxylic acid</code> has 6 ring carbons + 1 acid carbon = 7 carbons total (writing <em>cyclohexanoic acid</em> is impossible!).
+            </p>
+          </div>
+        </div>
+        <div class="callout callout-memo mt-0">
+          <span class="material-symbols-outlined text-secondary text-xl shrink-0">auto_awesome</span>
+          <div class="text-xs md:text-sm text-on-surface-variant">
+            <p class="font-fredoka font-bold text-on-surface">Biochemical Common Acid Stems You Must Recognize</p>
+            <p class="mt-1">
+              <strong>Monocarboxylic (C<sub>1</sub>&ndash;C<sub>5</sub>):</strong> <em>formic</em> (C<sub>1</sub>), <em>acetic</em> (C<sub>2</sub>), <em>propionic</em> (C<sub>3</sub>), <em>butyric</em> (C<sub>4</sub>), <em>valeric</em> (C<sub>5</sub>).<br>
+              <strong>Dicarboxylic (C<sub>2</sub>&ndash;C<sub>7</sub>) Mnemonic — "Oh My, Such Good Apple Pie":</strong><br>
+              <strong>O</strong>xalic (C<sub>2</sub>, ethanedioic) · <strong>M</strong>alonic (C<sub>3</sub>, propanedioic) · <strong>S</strong>uccinic (C<sub>4</sub>, butanedioic) · <strong>G</strong>lutaric (C<sub>5</sub>, pentanedioic) · <strong>A</strong>dipic (C<sub>6</sub>, hexanedioic) · <strong>P</strong>imelic (C<sub>7</sub>, heptanedioic).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="match-carbonyl" class="widget match-lab mt-6 space-y-3" data-match="carbonyl"></div>
+    </section>
+
+    <!-- ===== CHECKPOINT 3 ===== -->
+    <section id="cp-3" data-toc="Checkpoint 3" data-cp="cp-3"></section>
+
+    <!-- ===== SECTION 09 ===== -->
+    <section id="sec-9" data-toc="09 · Polyfunctional Priority" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num">09</span>
+        <div>
+          <h2 class="sec-title">Master Functional Group Precedence &amp; Polyfunctional Molecules</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">Complete IUPAC Seniority Ladder · Suffix vs. Prefix Demotion · Live Priority Duel</p>
+        </div>
+      </div>
+
+      <p class="text-on-surface-variant leading-relaxed">
+        Real drugs, metabolic intermediates, and natural products almost always carry <em>two or more</em> functional groups. IUPAC enforces a strict rule: <strong>at most ONE principal functional group receives the final suffix</strong> (Slots 5). Every lower-ranking functional group on the molecule is <strong>demoted to a substituent prefix</strong> (Slot 2) and alphabetized alongside ordinary alkyl and halogen branches—while <strong>C=C (<code>-en-</code>) and C&equiv;C (<code>-yn-</code>) remain unsaturation infixes</strong> (Slot 4) right in front of the principal suffix!
+      </p>
+
+      <div class="overflow-x-auto mt-4 rounded-2xl border border-outline-variant">
+        <table class="qm-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Functional Class</th>
+              <th>Formula</th>
+              <th>Principal Suffix (Highest Group)</th>
+              <th>Substituent Prefix (When Subordinate)</th>
+            </tr>
+          </thead>
+          <tbody class="text-on-surface-variant">
+            <tr><td class="font-bold text-primary">1 (Top)</td><td class="font-semibold text-on-surface">Cations (Ammonium / Oxonium)</td><td><code>&mdash;NR<sub>3</sub><sup>+</sup></code></td><td><code>-ammonium</code> / <code>-onium</code> / <code>-ium</code></td><td><code>ammonio-</code></td></tr>
+            <tr><td class="font-bold text-primary">2</td><td class="font-semibold text-on-surface">Carboxylic Acids</td><td><code>&mdash;COOH</code></td><td><code>-oic acid</code> (<code>-carboxylic acid</code>)</td><td><code>carboxy-</code></td></tr>
+            <tr><td class="font-bold text-primary">3</td><td class="font-semibold text-on-surface">Sulfonic Acids</td><td><code>&mdash;SO<sub>3</sub>H</code></td><td><code>-sulfonic acid</code></td><td><code>sulfo-</code></td></tr>
+            <tr><td class="font-bold text-primary">4</td><td class="font-semibold text-on-surface">Acid Anhydrides</td><td><code>&mdash;CO&ndash;O&ndash;CO&mdash;</code></td><td><code>-oic anhydride</code></td><td>—</td></tr>
+            <tr><td class="font-bold text-primary">5</td><td class="font-semibold text-on-surface">Esters</td><td><code>&mdash;COOR</code></td><td><code>alkyl ...-oate</code></td><td><code>alkoxycarbonyl-</code></td></tr>
+            <tr><td class="font-bold text-primary">6</td><td class="font-semibold text-on-surface">Acyl Halides</td><td><code>&mdash;COX</code></td><td><code>-oyl halide</code></td><td><code>halocarbonyl-</code></td></tr>
+            <tr><td class="font-bold text-primary">7</td><td class="font-semibold text-on-surface">Amides</td><td><code>&mdash;CONH<sub>2</sub></code></td><td><code>-amide</code> (<code>-carboxamide</code>)</td><td><code>carbamoyl-</code></td></tr>
+            <tr><td class="font-bold text-secondary">8</td><td class="font-semibold text-on-surface">Nitriles</td><td><code>&mdash;C&equiv;N</code></td><td><code>-nitrile</code> (<code>-carbonitrile</code>)</td><td><code>cyano-</code></td></tr>
+            <tr><td class="font-bold text-secondary">9</td><td class="font-semibold text-on-surface">Aldehydes</td><td><code>&mdash;CHO</code></td><td><code>-al</code> (<code>-carbaldehyde</code>)</td><td><code>oxo-</code> (or <code>formyl-</code>)</td></tr>
+            <tr><td class="font-bold text-secondary">10</td><td class="font-semibold text-on-surface">Ketones</td><td><code>&mdash;CO&mdash;</code></td><td><code>-one</code></td><td><code>oxo-</code></td></tr>
+            <tr><td class="font-bold text-secondary">11</td><td class="font-semibold text-on-surface">Alcohols &amp; Phenols</td><td><code>&mdash;OH</code></td><td><code>-ol</code></td><td><code>hydroxy-</code></td></tr>
+            <tr><td class="font-bold text-secondary">12</td><td class="font-semibold text-on-surface">Thiols</td><td><code>&mdash;SH</code></td><td><code>-thiol</code></td><td><code>sulfanyl-</code> (<em>mercapto-</em>)</td></tr>
+            <tr><td class="font-bold text-secondary">13</td><td class="font-semibold text-on-surface">Amines</td><td><code>&mdash;NH<sub>2</sub></code></td><td><code>-amine</code></td><td><code>amino-</code></td></tr>
+            <tr><td class="font-bold text-tertiary">14 (Infix)</td><td class="font-semibold text-on-surface">Alkenes &gt; Alkynes &gt; Alkanes</td><td><code>C=C</code>, <code>C&equiv;C</code></td><td><code>-ene</code>, <code>-yne</code>, <code>-ane</code> (infix <code>-en-</code>, <code>-yn-</code>)</td><td><code>alkenyl-</code>, <code>alkynyl-</code>, <code>alkyl-</code></td></tr>
+            <tr><td class="font-bold text-on-surface-variant">— (Prefix Only)</td><td class="font-semibold text-on-surface">Ethers, Epoxides, Halides, Nitro, Azide</td><td><code>&mdash;OR</code>, <code>&mdash;X</code>, <code>&mdash;NO<sub>2</sub></code>, <code>&mdash;N<sub>3</sub></code></td><td><em>Never a suffix!</em></td><td><code>alkoxy-</code>, <code>epoxy-</code>, <code>halo-</code>, <code>nitro-</code>, <code>azido-</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-memo">
+        <span class="material-symbols-outlined text-secondary text-2xl shrink-0">lightbulb</span>
+        <div class="text-sm text-on-surface-variant">
+          <p class="font-fredoka font-bold text-on-surface">Oxidation-State Intuition + Precedence Order</p>
+          <p>
+            Notice <em>why</em> the hierarchy makes chemical sense: higher carbon oxidation state generally ranks higher! Carbon bonded to three heteroatom bonds (carboxylic acids &rarr; anhydrides &rarr; esters &rarr; acyl halides &rarr; amides &rarr; nitriles) outranks carbon with two C&ndash;O bonds (aldehydes &gt; ketones), which outranks carbon with one heteroatom bond (alcohols &gt; thiols &gt; amines, sorted by periodic electronegativity O &gt; S/N), which outranks carbon&ndash;carbon multiple bonds!
+          </p>
+          <p class="mt-1">
+            <strong>Numbering priority hierarchy on the chosen parent chain:</strong> (1) Principal suffix group gets lowest locant &rarr; (2) Multiple bonds (<code>-en-</code>/<code>-yn-</code>) as a set &rarr; (3) Double bond over triple bond on tie &rarr; (4) All prefix substituents as a set at first point of difference &rarr; (5) First cited alphabetically.
+          </p>
+        </div>
+      </div>
+
+      <!-- ===== INTERACTIVE WIDGET 2: Polyfunctional Priority Duel & Suffix/Prefix Resolver ===== -->
+      <div id="w-priority-duel" class="widget mt-6 space-y-3.5">
+        <div class="widget-title text-base md:text-lg">
+          <span class="material-symbols-outlined text-primary">emoji_events</span>Interactive Polyfunctional Priority Duel &amp; Suffix/Prefix Resolver
+        </div>
+        <p class="text-xs md:text-sm text-on-surface-variant">
+          Select any two functional groups sitting on the same carbon skeleton to resolve immediately which one claims the <strong>principal suffix &amp; C1 numbering priority</strong>, which one demotes to a <strong>substituent prefix (or infix)</strong>, and how a real molecule carrying both groups is named.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="duel-a" class="block font-fredoka text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Functional Group A</label>
+            <select id="duel-a" class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant px-3 py-2.5 font-fredoka text-sm text-on-surface focus:outline-none focus:border-primary"></select>
+          </div>
+          <div>
+            <label for="duel-b" class="block font-fredoka text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Functional Group B</label>
+            <select id="duel-b" class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant px-3 py-2.5 font-fredoka text-sm text-on-surface focus:outline-none focus:border-primary"></select>
+          </div>
+        </div>
+        <div id="duel-result" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 text-sm"></div>
+      </div>
+
+      <!-- ===== INTERACTIVE WIDGET 3: 5-Step Algorithmic IUPAC Naming Workbench ===== -->
+      <div id="w-stepper" class="widget mt-6 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="widget-title text-base md:text-lg">
+            <span class="material-symbols-outlined text-secondary">route</span>5-Step Algorithmic IUPAC Naming Walkthrough Lab
+          </div>
+          <button type="button" id="step-reveal-all" class="squish-btn px-3 py-1 rounded-xl font-fredoka text-xs font-semibold bg-surface-container-lowest border border-outline-variant text-on-surface">
+            Reveal All 5 Steps
+          </button>
+        </div>
+        <p class="text-xs md:text-sm text-on-surface-variant">
+          Pick one of 6 classic exam molecules—including polyfunctional, cyclic, ester, amine, and pharmaceutical structures—and step through the 5 IUPAC decisions one click at a time to test your own reasoning before revealing the assembled name.
+        </p>
+        <div id="step-mol-bar" class="flex flex-wrap gap-1.5"></div>
+        <div id="step-card" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 10 ===== -->
+    <section id="sec-10" data-toc="10 · Chirality (R/S) & 3D Lab" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num">10</span>
+        <div>
+          <h2 class="sec-title">Chiral Stereocenters (<em>R</em>/<em>S</em>), 3D Molecular Lab &amp; Drug Names</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">Tetrahedral CIP Handedness · Rotatable 3Dmol.js Conformers · Clinical Pharmacology</p>
+        </div>
+      </div>
+
+      <p class="text-on-surface-variant leading-relaxed">
+        Slot 1 of a complete IUPAC name specifies 3D spatial handedness. Any tetrahedral <em>sp</em><sup>3</sup> carbon bonded to <strong>four non-identical groups</strong> is a <strong>chiral stereocenter (asymmetric carbon)</strong> whose mirror-image enantiomers interact differently with chiral enzymes and receptors. IUPAC labels every chiral center <strong>(<em>R</em>)</strong> (Latin <em>rectus</em>, clockwise) or <strong>(<em>S</em>)</strong> (Latin <em>sinister</em>, counterclockwise) using the Cahn&ndash;Ingold&ndash;Prelog rules:
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-3.5 mt-4 items-center">
+        <div class="chem-stage p-3.5">
+          <svg viewBox="0 0 360 185" class="w-full h-auto" role="img" aria-label="R-butan-2-ol Cahn-Ingold-Prelog clockwise 1 to 2 to 3 assignment with H4 on dashed bond">
+            <text x="180" y="22" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13.5" font-weight="700" fill="var(--chem-ink)">(2R)-butan-2-ol · Priority 1 &rarr; 2 &rarr; 3 Clockwise</text>
+            <!-- Central C2 -->
+            <circle cx="178" cy="100" r="16" fill="var(--chem-parent-fill)" stroke="var(--chem-parent)" stroke-width="2.2"/>
+            <text x="178" y="105" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="var(--chem-parent)">C2*</text>
+            <!-- #1 OH top -->
+            <line x1="178" y1="84" x2="178" y2="48" stroke="var(--chem-fg)" stroke-width="2.8"/>
+            <text x="178" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" font-weight="700" fill="var(--chem-fg)">#1 —OH (O, Z=8)</text>
+            <!-- #2 Ethyl bottom-right -->
+            <line x1="192" y1="108" x2="238" y2="134" stroke="var(--chem-sub)" stroke-width="2.6"/>
+            <text x="244" y="142" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="var(--chem-sub)">#2 —CH₂CH₃</text>
+            <!-- #3 Methyl solid wedge bottom-left -->
+            <polygon points="164,108 118,130 124,141" fill="var(--chem-stereo)" stroke="var(--chem-stereo)" stroke-width="1"/>
+            <text x="112" y="144" text-anchor="end" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="var(--chem-stereo)">#3 —CH₃</text>
+            <!-- #4 H dashed away top-left -->
+            <line x1="162" y1="92" x2="159" y2="87" stroke="var(--chem-muted)" stroke-width="2"/>
+            <line x1="154" y1="87" x2="150" y2="81" stroke="var(--chem-muted)" stroke-width="2"/>
+            <line x1="146" y1="82" x2="141" y2="75" stroke="var(--chem-muted)" stroke-width="2"/>
+            <text x="135" y="74" text-anchor="end" font-family="Quicksand, sans-serif" font-size="11.5" font-weight="700" fill="var(--chem-muted)">#4 —H (dash away)</text>
+            <!-- Clockwise curved arrow -->
+            <path d="M 196 56 A 48 48 0 0 1 220 116" fill="none" stroke="var(--chem-fg)" stroke-width="2.2" stroke-dasharray="4 2"/>
+            <polygon points="220,116 223,107 214,111" fill="var(--chem-fg)" stroke="var(--chem-fg)" stroke-width="1"/>
+            <text x="180" y="172" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="11.5" font-weight="700" fill="var(--chem-ink)">#4 away + 1&rarr;2&rarr;3 clockwise = (R) · (If #4 is on a WEDGE, flip R &harr; S!)</text>
+          </svg>
+        </div>
+        <div class="space-y-2.5 text-sm text-on-surface-variant">
+          <div class="bento-tile p-3.5">
+            <p class="font-fredoka font-bold text-on-surface">4-Step (<em>R</em>)/(<em>S</em>) Assignment Protocol</p>
+            <ol class="list-decimal pl-5 mt-1.5 space-y-1">
+              <li>Rank all 4 attached groups <code>#1 &rarr; #4</code> by atomic number <em>Z</em> at the first point of difference (same CIP rule as <em>E/Z</em>).</li>
+              <li>Check group <strong>#4 (lowest priority, usually H)</strong>: if #4 is already on a <strong>dashed bond</strong> pointing away, read directly.</li>
+              <li>Trace the circle from <strong>#1 &rarr; #2 &rarr; #3</strong>: <strong>Clockwise = (<em>R</em>)</strong>; <strong>Counterclockwise = (<em>S</em>)</strong>.</li>
+              <li><strong>Fast Wedge Shortcut:</strong> If #4 sits on a <strong>solid wedge</strong> pointing toward you, trace #1 &rarr; #2 &rarr; #3 normally and <strong>invert the letter</strong> (clockwise &rarr; <em>S</em>; counterclockwise &rarr; <em>R</em>)! With multiple stereocenters, pair each with its locant: <code>(2R,3S)-2,3-dihydroxybutanoic acid</code>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== INTERACTIVE WIDGET 4: 3Dmol.js Live Organic Structure & Stereoisomer Viewer ===== -->
+      <div id="w-3d-lab" class="widget mt-6 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="widget-title text-base md:text-lg">
+            <span class="material-symbols-outlined text-primary">3d_rotation</span>Interactive 3D IUPAC Conformer &amp; Functional Group Lab
+          </div>
+          <div id="mol3d-style-bar" class="flex flex-wrap gap-1.5">
+            <button type="button" data-3d-style="ballstick" class="squish-btn px-2.5 py-1 rounded-xl font-fredoka text-xs font-semibold bg-primary text-on-primary">Ball &amp; Stick</button>
+            <button type="button" data-3d-style="stick" class="squish-btn px-2.5 py-1 rounded-xl font-fredoka text-xs font-semibold bg-surface-container-lowest border border-outline-variant text-on-surface">Stick</button>
+            <button type="button" data-3d-style="sphere" class="squish-btn px-2.5 py-1 rounded-xl font-fredoka text-xs font-semibold bg-surface-container-lowest border border-outline-variant text-on-surface">Spacefill</button>
+            <button type="button" id="mol3d-spin" class="squish-btn px-2.5 py-1 rounded-xl font-fredoka text-xs font-semibold bg-secondary-container text-on-secondary-container">Spin: On</button>
+          </div>
+        </div>
+        <p class="text-xs md:text-sm text-on-surface-variant">
+          Drag to rotate and scroll/pinch to zoom real 3D PubChem conformers across 6 landmark IUPAC classes (automatically falls back to an interactive 3D ball-and-stick canvas renderer if offline). Element CPK colors: <strong>Gray = C</strong>, <strong>White = H</strong>, <strong>Red = O</strong>, <strong>Blue = N</strong>.
+        </p>
+
+        <div id="mol3d-tabs" class="flex flex-wrap gap-1.5"></div>
+
+        <div class="relative rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-lowest" style="height: 320px;">
+          <div id="mol3d-viewport" class="w-full h-full relative"></div>
+          <canvas id="mol3d-fallback" class="hidden w-full h-full cursor-grab"></canvas>
+          <div id="mol3d-status" class="pointer-events-none absolute top-2.5 left-2.5 bg-surface-container px-3 py-1 rounded-full border border-outline-variant font-fredoka text-xs text-on-surface-variant">Loading 3D structure...</div>
+        </div>
+
+        <div id="mol3d-caption" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5 text-xs md:text-sm text-on-surface-variant"></div>
+      </div>
+
+      <details class="mt-4 bg-tertiary-container text-on-tertiary-container rounded-2xl border border-outline-variant p-4">
+        <summary class="font-fredoka font-bold text-sm md:text-base cursor-pointer flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">medication</span>Clinical &amp; Pharmaceutical Tie-In · Why One Syllable or Stereodescriptor Saves Lives
+        </summary>
+        <div class="text-sm mt-2.5 space-y-2 leading-relaxed">
+          <p>
+            <strong><code>Methanol</code> vs. <code>Ethanol</code>:</strong> Changing a single root stem from <code>eth-</code> (C<sub>2</sub>) to <code>meth-</code> (C<sub>1</sub>) converts beverage alcohol into a lethal neurotoxin. Hepatic alcohol dehydrogenase oxidizes <strong>methanol</strong> to <strong>methanal</strong> (<em>formaldehyde</em>) and <strong>methanoic acid</strong> (<em>formic acid</em>), inhibiting mitochondrial cytochrome <em>c</em> oxidase in the optic nerve and causing metabolic acidosis and blindness (treated clinically with fomepizole or competitive ethanol infusion).
+          </p>
+          <p>
+            <strong>Decoding Drug Labels with IUPAC:</strong> Generic drug monographs pair a short INN/USAN name with a full systematic IUPAC PIN:
+            <strong>Paracetamol (Acetaminophen)</strong> = <code><em>N</em>-(4-hydroxyphenyl)ethanamide</code> (amide outranks phenol &rarr; <code>ethanamide</code> parent, 4-hydroxyphenyl group attached to nitrogen!).
+            <strong>(<em>S</em>)-Ibuprofen</strong> = <code>(2<em>S</em>)-2-[4-(2-methylpropyl)phenyl]propanoic acid</code> (only the (<em>S</em>)-enantiomer inhibits cyclooxygenase COX-1/COX-2 directly; human isomerases slowly convert inactive (<em>R</em>)-ibuprofen into (<em>S</em>) <em>in vivo</em>).
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== CHECKPOINT 4 ===== -->
+    <section id="cp-4" data-toc="Checkpoint 4" data-cp="cp-4"></section>
+
+    <!-- ===== SUMMARY & QUICK REFERENCE ===== -->
+    <section id="sec-summary" data-toc="Summary Cheat-Sheet" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num"><span class="material-symbols-outlined text-xl align-middle">summarize</span></span>
+        <div>
+          <h2 class="sec-title">High-Yield IUPAC Nomenclature Quick Reference</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">Master Formula · Priority Ladder · Tie-Breaker Checklist</p>
+        </div>
+      </div>
+
+      <div class="eq-box text-center text-sm md:text-base mb-4">
+        <span class="text-primary font-bold">[ (<em>R/S</em>, <em>E/Z</em>, <em>cis/trans</em>) ]</span> &ndash;
+        <span class="text-secondary font-bold">[ Locants + Alphabetized Prefixes ]</span>
+        <span class="text-on-surface font-bold">[ (cyclo) + Root Stem ]</span>
+        <span class="text-tertiary font-bold">[ -an- / -en- / -yn- ]</span>
+        <span class="text-primary font-bold">[ Principal Suffix ]</span>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-3 text-xs md:text-sm">
+        <div class="bento-tile space-y-1.5">
+          <p class="font-fredoka font-bold text-primary text-sm">1. Seniority Ladder (Top &rarr; Bottom)</p>
+          <p class="text-on-surface-variant leading-relaxed">
+            <strong>Cation</strong> (<code>-ammonium</code>) &gt; <strong>Carboxylic acid</strong> (<code>-oic acid</code> / <code>carboxy-</code>) &gt; <strong>Anhydride</strong> &gt; <strong>Ester</strong> (<code>alkyl -oate</code>) &gt; <strong>Acyl halide</strong> (<code>-oyl halide</code>) &gt; <strong>Amide</strong> (<code>-amide</code>) &gt; <strong>Nitrile</strong> (<code>-nitrile</code> / <code>cyano-</code>) &gt; <strong>Aldehyde</strong> (<code>-al</code> / <code>oxo-</code>) &gt; <strong>Ketone</strong> (<code>-one</code> / <code>oxo-</code>) &gt; <strong>Alcohol</strong> (<code>-ol</code> / <code>hydroxy-</code>) &gt; <strong>Thiol</strong> (<code>-thiol</code> / <code>sulfanyl-</code>) &gt; <strong>Amine</strong> (<code>-amine</code> / <code>amino-</code>) &gt; <strong>C=C / C&equiv;C</strong> &gt; <strong>Alkane</strong>.
+          </p>
+        </div>
+        <div class="bento-tile space-y-1.5">
+          <p class="font-fredoka font-bold text-secondary text-sm">2. Chain &amp; Numbering Tie-Breakers</p>
+          <ul class="text-on-surface-variant space-y-1">
+            <li>Equal-length alkane chains &rarr; pick chain with <strong>more substituents</strong>.</li>
+            <li>Compare locant tuples at <strong>first point of difference</strong> (never sum!).</li>
+            <li>Identical locant tuples from both ends &rarr; <strong>alphabetically earlier group</strong> gets lower locant.</li>
+            <li>Equidistant C=C vs. C&equiv;C in an enyne &rarr; <strong>alkene (<code>-en-</code>) gets C1</strong>.</li>
+          </ul>
+        </div>
+        <div class="bento-tile space-y-1.5">
+          <p class="font-fredoka font-bold text-tertiary text-sm">3. Prefix &amp; Spelling Essentials</p>
+          <ul class="text-on-surface-variant space-y-1">
+            <li><strong>Prefix-only groups:</strong> <code>alkoxy-</code> (ethers), <code>epoxy-</code>, <code>fluoro-/chloro-/bromo-/iodo-</code>, <code>nitro-</code>.</li>
+            <li><strong>Ignore in A&rarr;Z:</strong> <code>di-, tri-, tetra-, <em>sec</em>-, <em>tert</em>-</code>.</li>
+            <li><strong>Count in A&rarr;Z:</strong> <code>iso, neo, cyclo</code> &amp; first letter inside <code>(...)</code>.</li>
+            <li><strong>Drop "e"</strong> before vowel suffix (<code>propan-2-ol</code>); <strong>keep "e"</strong> before consonant (<code>propane-1,2-diol</code>, <code>ethanethiol</code>, <code>butanenitrile</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-match" data-toc="Name ↔ Structure Lab" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num"><span class="material-symbols-outlined text-xl align-middle">join_inner</span></span>
+        <div>
+          <h2 class="sec-title">Mixed Name &harr; Structure Lab</h2>
+          <p class="text-xs font-fredoka uppercase tracking-wider text-on-surface-variant mt-0.5">Condensed Formula on the Left · IUPAC Name on the Right · Tap a Pair</p>
+        </div>
+      </div>
+      <p class="text-on-surface-variant leading-relaxed">
+        Use this as a last pass before the final review. Each formula has exactly one systematic name. A wrong tap shakes and stays open; a correct pair locks. The four earlier labs cover groups, rings, heteroatoms, and carbonyls separately.
+      </p>
+      <div id="match-mixed" class="widget match-lab mt-4 space-y-3" data-match="mixed"></div>
+    </section>
+
+    <!-- ===== FINAL REVIEW ("CHECK YOUR UNDERSTANDING") ===== -->
+    <section id="sec-review" data-toc="Final Review (10 Qs)" class="lesson-card border-t-8 border-t-primary-container space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            <span class="material-symbols-outlined text-base">quiz</span>Final Review
+          </span>
+          <h2 class="font-fredoka font-bold text-3xl mt-2 text-on-surface">Check Your Understanding</h2>
+        </div>
+        <span id="fr-score" class="font-fredoka font-bold bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5">Score: 0/10</span>
+      </div>
+
+      <!-- Yarn-Ball Progress Indicator -->
+      <div class="bg-surface-container rounded-2xl p-4 flex items-center gap-4 border border-outline-variant">
+        <span class="material-symbols-outlined text-primary text-3xl">cruelty_free</span>
+        <div class="flex-grow h-3 bg-surface-container-highest rounded-full relative">
+          <div id="yarn-fill" class="absolute top-0 left-0 h-full bg-secondary-container rounded-full transition-all duration-300" style="width:0%"></div>
+          <div id="yarn-thumb" class="absolute top-1/2 -translate-y-1/2 -ml-3 w-6 h-6 bg-primary rounded-full border-2 border-surface flex items-center justify-center shadow-sm transition-all duration-300" style="left:0%">
+            <span class="material-symbols-outlined filled text-on-primary" style="font-size:13px">pets</span>
+          </div>
+        </div>
+        <span id="yarn-count" class="font-fredoka font-bold text-sm text-on-surface-variant shrink-0">0 / 10</span>
+      </div>
+
+      <!-- Jump Pills -->
+      <div id="fr-dots" class="flex flex-wrap gap-1.5"></div>
+
+      <!-- Question Stage -->
+      <div id="fr-stage"></div>
+
+      <!-- Prev / Next Navigation -->
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" id="fr-prev" class="squish-btn inline-flex items-center gap-1 bg-surface-container border border-outline-variant rounded-xl px-4 py-2 font-fredoka text-sm font-semibold text-on-surface">
+          <span class="material-symbols-outlined text-base">chevron_left</span>Previous
+        </button>
+        <button type="button" id="reset-all" class="squish-btn inline-flex items-center gap-1 bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2 font-fredoka text-xs font-semibold text-on-surface-variant hover:text-error">
+          <span class="material-symbols-outlined text-sm">restart_alt</span>Reset Lesson Progress
+        </button>
+        <button type="button" id="fr-next" class="squish-btn inline-flex items-center gap-1 bg-primary text-on-primary rounded-xl px-4 py-2 font-fredoka text-sm font-semibold">
+          Next<span class="material-symbols-outlined text-base">chevron_right</span>
+        </button>
+      </div>
+
+      <!-- Completion Banner -->
+      <div id="fr-complete" class="hidden"></div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="text-center text-sm text-on-surface-variant py-10 space-y-3">
+      <p class="flex items-center justify-center gap-1.5 font-fredoka">
+        <span class="material-symbols-outlined filled text-primary">pets</span>
+        quizMeow · ORGCHEM Naming Organic Compounds
+      </p>
+      <p class="text-xs">Created for my students &lt;3 by <a href="https://github.com/butterglazed-paulomon" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">@tinkeringwithPaulomon</a></p>
+      <p class="text-xs">IUPAC systematic nomenclature rules based on <em>Nomenclature of Organic Chemistry: IUPAC Recommendations and Preferred Names 2013</em> (Blue Book) &amp; 1979 recommendations. Interactive schematics &amp; assessments built for self-paced study.</p>
+      <button type="button" id="footer-reset-all" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2 text-on-surface">
+        Reset All Progress
+      </button>
+    </footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const LESSON_KEY = 'paulomon_inlesson_orgchem-naming-organic_v1', THEME_KEY = 'paulomon_theme';
+  const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const put = (el, html) => { if (el) { const r = document.createRange(); el.replaceChildren(r.createContextualFragment(html)); } };
+  let state = {}; try { state = JSON.parse(localStorage.getItem(LESSON_KEY) || '{}'); } catch (_) {}
+  const persist = () => { try { localStorage.setItem(LESSON_KEY, JSON.stringify(state)); } catch (_) {} };
+
+  const QM_THEMES = [
+    ['light','Light','☀️'],['dark','Dark','🌙'],['matcha','Matcha','🍵'],['strawberry','Strawberry','🍓'],['pure-black','Pure Black','⬛'],['chocolate','Chocolate','🍫'],['vanilla-strawberry','Vanilla Strawberry','🌸'],['butterscotch-cream','Butterscotch','🧈'],['toffee','Toffee','🍬'],['matcha-strawberry','Matcha Strawberry','🍓🍵'],['orange-cream','Orange Cream','🍊']
+  ];
+  const themePop = $('#theme-pop'), themeBtn = $('#theme-btn');
+  function setTheme(id) {
+    if (!QM_THEMES.some(t => t[0] === id)) id = 'light';
+    document.documentElement.dataset.theme = id;
+    document.documentElement.classList.toggle('dark', ['dark','pure-black','chocolate'].includes(id));
+    try { localStorage.setItem(THEME_KEY, id); } catch (_) {}
+    $('#theme-emoji').textContent = QM_THEMES.find(t => t[0] === id)[2];
+    if (themePop) put(themePop, QM_THEMES.map(t => `<button type="button" data-theme="${t[0]}" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-fredoka font-semibold transition-colors ${t[0] === id ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container text-on-surface-variant hover:bg-surface-variant'}"><span>${t[2]}</span><span class="truncate">${t[1]}</span></button>`).join(''));
+  }
+  setTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (_) { return 'light'; } })());
+  themeBtn?.addEventListener('click', () => { const open = themePop.classList.toggle('hidden'); themeBtn.setAttribute('aria-expanded', String(!open)); });
+  themePop?.addEventListener('click', e => { const b = e.target.closest('[data-theme]'); if (b) { setTheme(b.dataset.theme); themePop.classList.add('hidden'); themeBtn.setAttribute('aria-expanded','false'); } });
+  document.addEventListener('click', e => { if (!e.target.closest('#theme-btn') && !e.target.closest('#theme-pop')) themePop?.classList.add('hidden'); });
+
+  const tocItems = $$('[data-toc]');
+  for (const el of tocItems) {
+    const id = el.id, label = el.dataset.toc;
+    const link = `<a href="#${safe(id)}" class="toc-item shrink-0">${safe(label)}</a>`;
+    $('#mobile-toc')?.insertAdjacentHTML('beforeend', link);
+    $('#side-toc')?.insertAdjacentHTML('beforeend', link);
+  }
+  const tocLinks = $$('.toc-item');
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+  }), { rootMargin: '-20% 0px -70% 0px' });
+  tocItems.forEach(el => observer.observe(el));
+  addEventListener('scroll', () => { const max = document.documentElement.scrollHeight - innerHeight; $('#read-progress').style.width = `${max > 0 ? scrollY / max * 100 : 0}%`; }, { passive: true });
+
+  const explorer = $('#w-mol-explorer'), stage = $('#mol-stage'), chips = $('#mol-chips'), info = $('#mol-info');
+  const molData = {
+    branched: { name:'3-ethyl-2,4-dimethylhexane', desc:'Longest chain has six carbons. Numbering gives substituents 2,3,4; alphabetize ethyl before methyl, ignoring di-.', parts:[['parent','Hexane parent chain'],['ethyl','Ethyl at C3'],['methyl','Methyl groups at C2 and C4'],['locant','Lowest locant set: 2,3,4']] },
+    polyeneol: { name:'(2E)-4-bromohex-2-en-1-ol', desc:'Alcohol suffix fixes numbering at C1. The C2=C3 bond has E geometry; bromo is a prefix at C4.', parts:[['parent','Six-carbon parent'],['fg','Principal alcohol suffix at C1'],['bond','C2=C3 double bond; (2E)'],['sub','Bromo prefix at C4']] },
+    oxoacid: { name:'4-oxopentanoic acid', desc:'Carboxylic acid outranks ketone. The acid carbon is C1; ketone carbonyl appears as the oxo prefix at C4.', parts:[['parent','Five-carbon acid parent'],['fg','Carboxylic acid suffix at C1'],['oxo','Oxo prefix at C4'],['locant','Acid carbon is included in parent numbering']] },
+    compare: { name:'First Point of Difference beats locant sum', desc:'Compare candidate locant sets term by term after sorting: (2,7) beats (3,4), even though 2+7 is greater than 3+4. Never minimize a sum.', parts:[['locant','(2,7) wins at first difference: 2 < 3'],['sub','Compare sorted locant lists, not their sums']] }
+  };
+  function renderExplorer(mode='branched') {
+    const d = molData[mode]; if (!d) return;
+    $$('#mol-tabs [data-mol-mode]').forEach(b => b.classList.toggle('bg-primary', b.dataset.molMode === mode));
+    put(stage, mode === 'compare' ? `<div class="grid sm:grid-cols-2 gap-3"><div class="bento-tile"><b>Candidate A</b><p class="mt-2">Locants (2,7), sum 9</p><strong>Wins</strong></div><div class="bento-tile"><b>Candidate B</b><p class="mt-2">Locants (3,4), sum 7</p><strong>Los es at first point</strong></div></div>` : `<div class="min-w-[320px]"><svg viewBox="0 0 620 130" role="img" aria-label="Interactive ${safe(d.name)} skeletal diagram" class="w-full h-auto"><path d="M45 90 L125 42 L205 90 L285 42 L365 90 L445 42 L525 90" fill="none" stroke="var(--chem-parent)" stroke-width="4"/><circle cx="125" cy="42" r="16" fill="var(--chem-parent-fill)" stroke="var(--chem-parent)"/><circle cx="285" cy="42" r="16" fill="var(--chem-parent-fill)" stroke="var(--chem-parent)"/><circle cx="445" cy="42" r="16" fill="var(--chem-parent-fill)" stroke="var(--chem-parent)"/><text x="45" y="120" fill="var(--chem-ink)">1</text><text x="125" y="20" fill="var(--chem-ink)">2</text><text x="205" y="120" fill="var(--chem-ink)">3</text><text x="285" y="20" fill="var(--chem-ink)">4</text><text x="365" y="120" fill="var(--chem-ink)">5</text><text x="445" y="20" fill="var(--chem-ink)">6</text><text x="525" y="120" fill="var(--chem-ink)">7</text><text x="275" y="115" fill="var(--chem-sub)">${safe(d.name)}</text></svg></div>`);
+    put(chips, d.parts.map(([k,v]) => `<button type="button" data-part="${safe(k)}" class="answer-chip-shadow rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1.5 text-xs font-fredoka">${safe(v)}</button>`).join(''));
+    put(info, `<strong>${safe(d.name)}</strong><p class="mt-1">${safe(d.desc)}</p>`);
+  }
+  explorer?.addEventListener('click', e => {
+    const mode = e.target.closest('[data-mol-mode]'); if (mode) renderExplorer(mode.dataset.molMode);
+    const part = e.target.closest('[data-part]'); if (part) { $$('#mol-chips [data-part]').forEach(b => b.classList.toggle('bg-primary-container', b === part)); }
+    if (e.target.closest('#mol-lbl-btn')) { const b = $('#mol-lbl-btn'); const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Hide Role Callouts' : 'Show Role Callouts'; stage.classList.toggle('labels-hidden', !on); }
+  });
+  renderExplorer();
+
+  const groups = [
+    ['carboxylic acid','-oic acid','carboxy-'],['anhydride','-oic anhydride','—'],['ester','alkyl alkanoate','alkoxycarbonyl-'],['acyl halide','-oyl halide','halocarbonyl-'],['amide','-amide','amido-'],['nitrile','-nitrile','cyano-'],['aldehyde','-al','formyl-'],['ketone','-one','oxo-'],['alcohol','-ol','hydroxy-'],['thiol','-thiol','sulfanyl-'],['amine','-amine','amino-'],['alkene','-ene','—']
+  ];
+  const precedence = ['carboxylic acid','anhydride','ester','acyl halide','amide','nitrile','aldehyde','ketone','alcohol','thiol','amine','alkene'];
+  const aSel=$('#duel-a'), bSel=$('#duel-b');
+  for (const [name] of groups) { aSel?.insertAdjacentHTML('beforeend',`<option>${name}</option>`); bSel?.insertAdjacentHTML('beforeend',`<option>${name}</option>`); }
+  function duel() {
+    const a=aSel?.value, b=bSel?.value, winner=precedence.indexOf(a) <= precedence.indexOf(b) ? a : b, loser=winner===a?b:a;
+    const w=groups.find(g=>g[0]===winner), l=groups.find(g=>g[0]===loser);
+    put($('#duel-result'),`<p><strong>${safe(winner)}</strong> wins principal suffix priority (${safe(w[1])}).</p><p class="mt-1"><strong>${safe(loser)}</strong> becomes prefix ${safe(l[2])}.</p><p class="mt-2 text-on-surface-variant">Example: 4-hydroxy-3-oxobutanoic acid. Highest-priority suffix determines principal naming; other groups use prefixes.</p>`);
+  }
+  aSel?.addEventListener('change',duel); bSel?.addEventListener('change',duel); duel();
+
+  const examples = [
+    ['2-methylpropane','Choose longest chain','Three-carbon parent: propane.','Add methyl substituent at C2.','Alphabetize prefixes.','2-methylpropane'],
+    ['but-2-ene','Choose longest chain containing C=C','Four-carbon parent: butane.','Number from end nearest double bond.','Double bond begins at C2.','but-2-ene'],
+    ['butan-2-ol','Choose longest chain containing OH','Four-carbon parent: butane.','OH is principal group at C2.','Replace terminal e with suffix -ol.','butan-2-ol'],
+    ['2-bromopropane','Choose longest chain','Three-carbon parent: propane.','Number for lowest substituent locant.','Bromo at C2.','2-bromopropane'],
+    ['methyl ethanoate','Identify ester parent and alkyl group','Acid-derived portion: ethanoate.','O-bound alkyl group: methyl.','Name alkyl first, then alkanoate.','methyl ethanoate'],
+    ['2-aminopropanoic acid','Highest-priority group is carboxylic acid','Three-carbon parent includes acid carbon.','Acid carbon is C1.','Amino prefix at C2.','2-aminopropanoic acid']
+  ];
+  let ex=0, step=0;
+  function renderStepper() {
+    const d=examples[ex]; put($('#step-mol-bar'),examples.map((x,i)=>`<button type="button" data-ex="${i}" class="squish-btn rounded-xl border border-outline-variant px-2.5 py-1 text-xs ${i===ex?'bg-primary text-on-primary':'bg-surface-container-lowest text-on-surface'}">${safe(x[0])}</button>`).join(''));
+    put($('#step-card'),`<h3 class="font-fredoka font-bold text-lg">${safe(d[0])}</h3><p>Step ${step+1} of 5</p><p class="text-on-surface-variant">${safe(d[step+1])}</p><div class="flex flex-wrap gap-2"><button type="button" id="step-prev" class="squish-btn rounded-xl border border-outline-variant px-3 py-1.5" ${step===0?'disabled':''}>Previous step</button><button type="button" id="step-next" class="squish-btn bg-primary text-on-primary rounded-xl px-3 py-1.5" ${step===4?'disabled':''}>Reveal next step</button></div>${step===4?`<p class="rounded-xl bg-secondary-container p-3 font-fredoka font-bold">${safe(d[5])}</p>`:''}`);
+  }
+  $('#w-stepper')?.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){ex=+b.dataset.ex;step=0;renderStepper();}if(e.target.closest('#step-next')){step=Math.min(4,step+1);renderStepper();}if(e.target.closest('#step-prev')){step=Math.max(0,step-1);renderStepper();}if(e.target.closest('#step-reveal-all')){step=4;renderStepper();}}); renderStepper();
+
+  // Multi-molecule stepper contains six worked examples.
+
+  // 3D viewer uses PubChem SDF when available; canvas fallback stays interactive offline.
+  const molecules = [
+    ['ethane','Ethane · alkane','CC','Two-carbon saturated hydrocarbon; parent name uses eth- + -ane.'],
+    ['ethene','Ethene · alkene','C=C','C=C takes suffix -ene and lowest possible locant.'],
+    ['ethanol','Ethanol · alcohol','CCO','Hydroxyl is principal group: ethan- + -ol.'],
+    ['propanone','Propanone · ketone','CC(=O)C','Ketone carbonyl takes suffix -one.'],
+    ['acetic-acid','Ethanoic acid','CC(=O)O','Carboxylic acid has higher suffix priority than ketone or alcohol.'],
+    ['glycine','Glycine · amino acid','NCC(=O)O','Amino acid contains amine and carboxylic acid groups.']
+  ];
+  const mTabs=$('#mol3d-tabs'), viewport=$('#mol3d-viewport'), canvas=$('#mol3d-fallback'), status=$('#mol3d-status');
+  let mIndex=0, viewer=null, spin=true, style='ballstick', drag=null;
+  put(mTabs,molecules.map((m,i)=>`<button type="button" data-molecule="${i}" class="squish-btn rounded-xl border border-outline-variant px-2.5 py-1 text-xs ${i===0?'bg-primary text-on-primary':'bg-surface-container-lowest text-on-surface'}">${safe(m[1])}</button>`).join(''));
+  function drawFallback() {
+    if (!canvas) return;
+    viewport?.classList.add('hidden'); canvas.classList.remove('hidden');
+    const rect=canvas.getBoundingClientRect(), dpr=devicePixelRatio||1; canvas.width=Math.max(1,rect.width*dpr); canvas.height=Math.max(1,rect.height*dpr);
+    const ctx=canvas.getContext('2d'); if(!ctx)return; ctx.scale(dpr,dpr); ctx.clearRect(0,0,rect.width,rect.height);
+    const count=molecules[mIndex][2].replace(/[^A-Z]/g,'').length || 3, atoms=[];
+    for(let i=0;i<count;i++){const a=i*2*Math.PI/count-Math.PI/2; atoms.push([rect.width/2+Math.cos(a)*Math.min(90,rect.width*.25),rect.height/2+Math.sin(a)*65]);}
+    ctx.lineWidth=5; ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--chem-bond').trim()||'#888';
+    atoms.forEach((p,i)=>{const q=atoms[(i+1)%atoms.length];ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.stroke();});
+    atoms.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0],p[1],15,0,2*Math.PI);ctx.fillStyle=i%3===0?'#d96b61':'#64748b';ctx.fill();ctx.strokeStyle='rgba(0,0,0,.25)';ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i%3===0?'O':'C',...p);});
+  }
+  function renderMol() {
+    const m=molecules[mIndex]; put($('#mol3d-caption'),`<strong>${safe(m[1])}</strong><p class="mt-1">${safe(m[3])}</p><p class="mt-1">PubChem CID lookup: <a class="underline text-primary" target="_blank" rel="noopener" href="https://pubchem.ncbi.nlm.nih.gov/#query=${encodeURIComponent(m[1].split(' ·')[0])}">PubChem record</a></p>`);
+    $$('#mol3d-tabs [data-molecule]').forEach(b=>{b.classList.toggle('bg-primary',+b.dataset.molecule===mIndex);b.classList.toggle('text-on-primary',+b.dataset.molecule===mIndex);});
+    if (viewer && window.$3Dmol) { try { viewer.clear(); viewer.addModel(m[2],'smi'); viewer.setStyle({}, style==='sphere'?{sphere:{}}:style==='stick'?{stick:{}}:{stick:{radius:0.18},sphere:{scale:0.24}}); viewer.zoomTo(); viewer.render(); viewer.spin(spin); status.textContent='3D model loaded'; viewport.classList.remove('hidden'); canvas.classList.add('hidden'); return; } catch(_) {} }
+    status.textContent='Offline canvas model'; drawFallback();
+  }
+  if(window.$3Dmol && viewport) { try { viewer=window.$3Dmol.createViewer(viewport,{backgroundColor:'white'}); } catch(_) { viewer=null; } }
+  mTabs?.addEventListener('click',e=>{const b=e.target.closest('[data-molecule]');if(b){mIndex=+b.dataset.molecule;renderMol();}});
+  $('#mol3d-style-bar')?.addEventListener('click',e=>{const b=e.target.closest('[data-3d-style]');if(b){style=b.dataset['3dStyle'];renderMol();}});
+  $('#mol3d-spin')?.addEventListener('click',e=>{spin=!spin;e.currentTarget.textContent=`Spin: ${spin?'On':'Off'}`;if(viewer)viewer.spin(spin);});
+  canvas?.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
+  canvas?.addEventListener('pointermove',e=>{if(drag){const delta=e.clientX-drag[0];drag=[e.clientX,e.clientY];canvas.style.transform=`rotate(${delta*.2}deg)`;}});
+  canvas?.addEventListener('pointerup',()=>{drag=null;});
+  addEventListener('resize',()=>{if(canvas&&!canvas.classList.contains('hidden'))drawFallback();}); renderMol();
+
+  const CHECKPOINTS = {
+    'cp-1': [
+      {id:'cp1-q1',type:'mcq',prompt:'What is parent chain for CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub>?',options:['Methane','Ethane','Propane','Butane'],answer:2,optionFeedback:['One carbon is not longest chain.','Two-carbon chain is shorter than the continuous three-carbon chain.','Correct: longest continuous chain has three carbons, with methyl substituent at C2.','No continuous four-carbon chain exists.']},
+      {id:'cp1-q2',type:'fitb',prompt:'What name describes saturated open-chain hydrocarbons?',placeholder:'Family name',acceptedAnswers:['alkanes','alkane'],hint:'They contain only carbon-carbon single bonds.'}
+    ],
+    'cp-2': [
+      {id:'cp2-q1',type:'tf',prompt:'In IUPAC numbering, compare locant lists at first point of difference; do not choose by adding locants.',answer:true,explanation:'Correct. Lowest locant set is compared term by term.'},
+      {id:'cp2-q2',type:'multi',prompt:'Select all groups named with suffixes when they are principal characteristic groups.',options:['Alcohol','Ketone','Chloro','Carboxylic acid'],answers:[0,1,3],explanation:'Alcohol, ketone, and carboxylic acid can be suffix groups; chloro is always prefix-only.'}
+    ],
+    'cp-3': [
+      {id:'cp3-q1',type:'mcq',prompt:'Which suffix identifies a ketone?',options:['-al','-one','-ol','-amine'],answer:1,optionFeedback:['-al is aldehyde.','Correct: ketone uses -one.','-ol identifies alcohol.','-amine identifies amine.']},
+      {id:'cp3-q2',type:'fitb',prompt:'What prefix names a ketone carbonyl when another group has suffix priority?',placeholder:'Prefix',acceptedAnswers:['oxo','oxo-'],hint:'Three letters; ends in -o.'}
+    ],
+    'cp-4': [
+      {id:'cp4-q1',type:'tf',prompt:'(R)/(S) configuration can be inferred directly from the sign of optical rotation.',answer:false,explanation:'False. R/S is assigned by CIP priority and geometry; optical rotation sign is independent.'},
+      {id:'cp4-q2',type:'multi',prompt:'Select valid stereochemical descriptors used in organic nomenclature.',options:['(R)','(S)','(E)','(Z)'],answers:[0,1,2,3],explanation:'All four are standard descriptors: R/S for stereocenters, E/Z for double bonds.'}
+    ]
+  };
+  const FINAL_REVIEW = [
+    {id:'fr-q1',type:'mcq',prompt:'How many carbons in hexane?',options:['4','5','6','7'],answer:2,optionFeedback:['Four = butane.','Five = pentane.','Correct: hex- means six.','Seven = heptane.']},
+    {id:'fr-q2',type:'tf',prompt:'A double bond has priority for lowest locant over a triple bond when otherwise tied.',answer:true,explanation:'Correct: in an enyne tie, the double bond gets the lower locant.'},
+    {id:'fr-q3',type:'fitb',prompt:'Name CH<sub>3</sub>CH<sub>2</sub>OH.',placeholder:'IUPAC name',acceptedAnswers:['ethanol','ethan-1-ol','ethan-1-ol']},
+    {id:'fr-q4',type:'multi',prompt:'Select prefix-only substituents.',options:['bromo-','hydroxy-','oxo-','-oic acid'],answers:[0,1,2],explanation:'Bromo, hydroxy, and oxo function as prefixes; -oic acid is a suffix.'},
+    {id:'fr-q5',type:'mcq',prompt:'Which functional group has highest suffix priority?',options:['Alcohol','Ketone','Carboxylic acid','Amine'],answer:2,optionFeedback:['Alcohol ranks below carbonyl groups.','Ketone ranks below carboxylic acid.','Correct: carboxylic acid outranks these groups.','Amine ranks below acid.']},
+    {id:'fr-q6',type:'tf',prompt:'The prefix di- is ignored when alphabetizing substituents.',answer:true,explanation:'Correct. Multiplicative prefixes do not affect alphabetization.'},
+    {id:'fr-q7',type:'fitb',prompt:'What descriptor distinguishes opposite sides of a double bond?',placeholder:'Descriptor',acceptedAnswers:['e/z','e or z','e and z','E/Z']},
+    {id:'fr-q8',type:'multi',prompt:'Select all common retained aromatic parent names.',options:['Toluene','Phenol','Aniline','Hexane'],answers:[0,1,2],explanation:'Toluene, phenol, and aniline are retained benzene-derived names; hexane is aliphatic.'},
+    {id:'fr-q9',type:'mcq',prompt:'What is suffix for nitrile?',options:['-amide','-nitrile','-amine','-al'],answer:1,optionFeedback:['-amide names carboxamides.','Correct: nitrile suffix is -nitrile.','-amine names amines.','-al names aldehydes.']},
+    {id:'fr-q10',type:'fitb',prompt:'Name C<sub>6</sub>H<sub>6</sub> as retained parent.',placeholder:'Name',acceptedAnswers:['benzene']}
+  ];
+  const normalize=s=>String(s).trim().toLowerCase().replace(/[.,;:!?]+$/,'').replace(/\s+/g,' ');
+  const gradeFitb=(v,a=[])=>a.some(x=>normalize(x)===normalize(v));
+  function optionStateClasses(done, isCorrectOpt, isSelected) {
+    if (!done) return 'border-outline-variant bg-surface-container-lowest hover:border-primary text-on-surface';
+    if (isCorrectOpt) return 'border-secondary bg-secondary-container text-on-secondary-container font-semibold';
+    if (isSelected) return 'border-error bg-error-container text-on-error-container';
+    return 'border-outline-variant bg-surface-container-low text-on-surface-variant opacity-70';
+  }
+  let frIndex=0;
+  function renderQuestion(q,scope) {
+    const key=q.id, rec=state[key]||{}, done=!!rec.done, correct=!!rec.correct;
+    let out=`<div class="checkpoint-card bg-surface-container-lowest rounded-2xl border border-outline-variant p-4 space-y-3"><p class="font-fredoka font-semibold">${q.prompt}</p>`;
+    if(q.type==='mcq') out+=`<div class="grid sm:grid-cols-2 gap-2">${q.options.map((o,i)=>`<button type="button" data-answer="${i}" ${done?'disabled':''} class="answer-chip-shadow w-full text-left rounded-xl border p-3 ${optionStateClasses(done, i===q.answer, i===rec.sel)}"><span class="font-bold">${'ABCD'[i]}.</span> ${o}</button>`).join('')}</div>`;
+    if(q.type==='tf') out+=`<div class="flex gap-2">${[true,false].map(v=>`<button type="button" data-tf="${v}" ${done?'disabled':''} class="squish-btn rounded-xl border px-4 py-2 ${optionStateClasses(done, v===q.answer, rec.sel===v)}">${v?'True':'False'}</button>`).join('')}</div>`;
+    if(q.type==='fitb') out+=`<div class="space-y-1.5"><div class="flex gap-2"><input class="fitb-in min-w-0 flex-1 rounded-xl border border-outline-variant bg-surface-container px-3 py-2" aria-label="Answer" value="${done?safe(rec.sel):''}" ${done?'disabled':''} placeholder="${safe(q.placeholder||'Answer')}"><button type="button" data-submit class="squish-btn rounded-xl bg-primary text-on-primary px-4">Check</button></div>${q.hint?`<p class="text-xs text-on-surface-variant italic">Hint: ${safe(q.hint)}</p>`:''}</div>`;
+    if(q.type==='multi') out+=`<div class="grid sm:grid-cols-2 gap-2">${q.options.map((o,i)=>`<label class="rounded-xl border border-outline-variant p-2"><input type="checkbox" data-multi="${i}" ${done?(rec.sel||[]).includes(i)?'checked':'':' '}${done?'disabled':''}> ${o}</label>`).join('')}</div><button type="button" data-submit class="squish-btn rounded-xl bg-primary text-on-primary px-4 py-2">Check selection</button>`;
+    if(done) out+=`<div class="feedback rounded-xl p-3 ${correct?'bg-secondary-container text-on-secondary-container':'bg-error-container text-on-error-container'}">${q.type==='mcq'?safe(q.optionFeedback?.[rec.sel]||''):q.type==='tf'?safe(q.explanation||''):q.type==='multi'?safe(q.explanation||''):correct?'Correct.':`Not quite. Accepted answer: ${safe((q.acceptedAnswers||[])[0]||'')}`}</div>`;
+    return out+'</div>';
+  }
+  function renderCheckpoint(id) {
+    const box=$(`[data-cp="${id}"]`), qs=CHECKPOINTS[id]; if(!box)return;
+    put(box,`<div class="checkpoint-card lesson-card space-y-4"><div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined filled text-primary">pets</span><span class="font-fredoka font-bold text-sm uppercase tracking-wider text-primary">Checkpoint ${id.replace('cp-','')} · Quick Paw-se</span></div>${qs.map(q=>`<div data-q="${q.id}">${renderQuestion(q,'cp')}</div>`).join('')}</div>`);
+  }
+  function renderFinal() {
+    const q=FINAL_REVIEW[frIndex];
+    const doneCount=FINAL_REVIEW.filter(x=>state[x.id]?.done).length, score=FINAL_REVIEW.filter(x=>state[x.id]?.done&&state[x.id]?.correct).length;
+    $('#fr-score').textContent=`Score: ${score}/${FINAL_REVIEW.length}`; $('#yarn-count').textContent=`${doneCount} / ${FINAL_REVIEW.length}`; $('#yarn-fill').style.width=`${doneCount/FINAL_REVIEW.length*100}%`; $('#yarn-thumb').style.left=`${doneCount/FINAL_REVIEW.length*100}%`;
+    put($('#fr-dots'),FINAL_REVIEW.map((x,i)=>`<button type="button" data-jump="${i}" class="rounded-full border px-3 py-1 text-xs ${i===frIndex?'bg-primary text-on-primary':'bg-surface-container'}">${i+1}${state[x.id]?.done?(state[x.id].correct?' ✓':' ×'):''}</button>`).join(''));
+    put($('#fr-stage'),renderQuestion(q,'fr'));
+    $('#fr-prev').disabled=frIndex===0; $('#fr-next').disabled=frIndex===FINAL_REVIEW.length-1;
+    $('#fr-complete').classList.toggle('hidden',doneCount<FINAL_REVIEW.length);
+    if(doneCount===FINAL_REVIEW.length) put($('#fr-complete'),`<div class="paw-pattern rounded-2xl p-5 text-center"><strong>Review complete</strong><p>Score: ${score}/${FINAL_REVIEW.length}</p></div>`);
+  }
+  function onQuizClick(e) {
+    const item=e.target.closest('[data-q]'); if(!item)return;
+    const qid=item.dataset.q, q=[...Object.values(CHECKPOINTS).flat(),...FINAL_REVIEW].find(x=>x.id===qid); if(!q||state[qid]?.done)return;
+    let sel, correct=false;
+    if(e.target.closest('[data-answer]')) { sel=+e.target.closest('[data-answer]').dataset.answer; correct=sel===q.answer; }
+    else if(e.target.closest('[data-tf]')) { sel=e.target.closest('[data-tf]').dataset.tf==='true'; correct=sel===q.answer; }
+    else if(e.target.closest('[data-submit]')) { if(q.type==='fitb'){sel=item.querySelector('.fitb-in').value;if(!sel.trim())return;correct=gradeFitb(sel,q.acceptedAnswers);}else{sel=item.querySelectorAll('[data-multi]:checked');sel=[...sel].map(x=>+x.dataset.multi);correct=q.answers.length===sel.length&&q.answers.every(x=>sel.includes(x));} }
+    else return;
+    state[qid]={done:true,sel,correct};persist();
+    if(qid.startsWith('fr-')) renderFinal(); else renderCheckpoint(qid.slice(0,4)==='cp1-'?'cp-1':qid.slice(0,4)==='cp2-'?'cp-2':qid.slice(0,4)==='cp3-'?'cp-3':'cp-4');
+  }
+  for(const [id,qs] of Object.entries(CHECKPOINTS)) renderCheckpoint(id);
+  document.addEventListener('click',onQuizClick);
+  $('#fr-dots')?.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b){frIndex=+b.dataset.jump;renderFinal();}});
+  $('#fr-prev')?.addEventListener('click',()=>{frIndex=Math.max(0,frIndex-1);renderFinal();}); $('#fr-next')?.addEventListener('click',()=>{frIndex=Math.min(FINAL_REVIEW.length-1,frIndex+1);renderFinal();});
+  $('#fr-stage')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.fitb-in'))$('#fr-stage [data-submit]')?.click();}); renderFinal();
+  document.addEventListener('click',e=>{if((e.target.closest('#reset-all')||e.target.closest('#footer-reset-all'))&&confirm('Erase all checkpoint, match-lab, and final review progress?')){try{localStorage.removeItem(LESSON_KEY);}catch(_){} location.reload();}});
+
+  const MATCH_LABS = {
+    groups: {
+      title: 'Match the group to its systematic name',
+      hint: 'Tap one fragment, then its name. sec- and tert- are ignored in alphabetizing, but the systematic name still tells you where the chain attaches.',
+      leftLabel: 'Fragment', rightLabel: 'Systematic name',
+      pairs: [
+        ['methyl', '&mdash;CH<sub>3</sub>'],
+        ['ethyl', '&mdash;CH<sub>2</sub>CH<sub>3</sub>'],
+        ['propyl', '&mdash;CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>'],
+        ['isopropyl', 'propan-2-yl'],
+        ['<em>sec</em>-butyl', 'butan-2-yl'],
+        ['<em>tert</em>-butyl', '(1,1-dimethylethyl)'],
+        ['vinyl', 'ethenyl (&mdash;CH=CH<sub>2</sub>)'],
+        ['phenyl', '&mdash;C<sub>6</sub>H<sub>5</sub> (ring attached directly)']
+      ]
+    },
+    rings: {
+      title: 'Match the ring description to its name',
+      hint: 'cyclo- sits in front of the stem. Bicyclo brackets list the three bridges longest to shortest.',
+      leftLabel: 'Description', rightLabel: 'Name',
+      pairs: [
+        ['C<sub>3</sub>H<sub>6</sub> ring', 'cyclopropane'],
+        ['C<sub>6</sub>H<sub>12</sub> ring', 'cyclohexane'],
+        ['CH<sub>3</sub> on a C<sub>6</sub> ring', 'methylcyclohexane'],
+        ['Two CH<sub>3</sub> <em>cis</em> on C<sub>6</sub>', '<em>cis</em>-1,2-dimethylcyclohexane'],
+        ['Bridge counts 2, 2, 1', 'bicyclo[2.2.1]heptane'],
+        ['Bridge counts 4, 4, 0', 'bicyclo[4.4.0]decane']
+      ]
+    },
+    hetero: {
+      title: 'Match the formula to the alcohol, ether, thiol, or amine name',
+      hint: 'Alcohols, thiols, and amines can be suffixes. Ethers stay prefixes (methoxy, ethoxy). Keep the final e before thiol.',
+      leftLabel: 'Formula', rightLabel: 'IUPAC name',
+      pairs: [
+        ['CH<sub>3</sub>CH<sub>2</sub>OH', 'ethanol'],
+        ['CH<sub>3</sub>CH(OH)CH<sub>3</sub>', 'propan-2-ol'],
+        ['CH<sub>3</sub>OCH<sub>3</sub>', 'methoxymethane'],
+        ['CH<sub>3</sub>CH<sub>2</sub>SH', 'ethanethiol'],
+        ['CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub>', 'ethanamine'],
+        ['C<sub>6</sub>H<sub>5</sub>OH', 'phenol']
+      ]
+    },
+    carbonyl: {
+      title: 'Match the carbonyl or acid formula to its name',
+      hint: 'Terminal —CHO, —COOH, and —CN include that carbon as C1. Ketones need a locant. Ester: alkyl of the OR first, then the acyl parent.',
+      leftLabel: 'Formula', rightLabel: 'IUPAC name',
+      pairs: [
+        ['CH<sub>3</sub>CHO', 'ethanal'],
+        ['CH<sub>3</sub>COCH<sub>3</sub>', 'propan-2-one'],
+        ['CH<sub>3</sub>COOH', 'ethanoic acid'],
+        ['HCOOH', 'methanoic acid'],
+        ['CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub>', 'methyl propanoate'],
+        ['CH<sub>3</sub>CH<sub>2</sub>CN', 'propanenitrile']
+      ]
+    },
+    mixed: {
+      title: 'Mixed drill: formula → name',
+      hint: 'Count every carbon in the parent, including carbonyl and nitrile carbons. A benzene ring attached by CH₂ is benzyl, not phenyl.',
+      leftLabel: 'Formula', rightLabel: 'Name',
+      pairs: [
+        ['CH<sub>3</sub>(CH<sub>2</sub>)<sub>4</sub>CH<sub>3</sub>', 'hexane'],
+        ['(CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>CH<sub>3</sub>', '2-methylbutane'],
+        ['CH<sub>2</sub>=CHCH<sub>3</sub>', 'propene'],
+        ['HC&equiv;CCH<sub>3</sub>', 'propyne'],
+        ['C<sub>6</sub>H<sub>5</sub>CH<sub>3</sub>', 'methylbenzene'],
+        ['C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>Cl', '(chloromethyl)benzene'],
+        ['CH<sub>3</sub>CH<sub>2</sub>CHO', 'propanal'],
+        ['CH<sub>3</sub>COCH<sub>2</sub>CH<sub>3</sub>', 'butan-2-one']
+      ]
+    }
+  };
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  const matchPick = {};
+  function renderMatch(id) {
+    const lab = MATCH_LABS[id], host = document.querySelector('[data-match="' + id + '"]');
+    if (!lab || !host) return;
+    const saved = state['match-' + id] || { done: [] };
+    if (!Array.isArray(saved.orderL)) {
+      saved.orderL = shuffle(lab.pairs.map((_, i) => i));
+      saved.orderR = shuffle(lab.pairs.map((_, i) => i));
+      saved.done = saved.done || [];
+      state['match-' + id] = saved;
+      persist();
+    }
+    const done = new Set(saved.done || []);
+    const n = lab.pairs.length;
+    const col = (side, order) => order.map(i => {
+      const text = side === 'L' ? lab.pairs[i][0] : lab.pairs[i][1];
+      const locked = done.has(i);
+      const picked = matchPick[id] && matchPick[id].side === side && matchPick[id].i === i;
+      return '<button type="button" class="match-btn' + (locked ? ' locked-ok' : '') + (picked ? ' picked' : '') + '" data-match-side="' + side + '" data-match-i="' + i + '"' + (locked ? ' disabled' : '') + '>' + text + '</button>';
+    }).join('');
+    put(host,
+      '<div class="widget-title text-base md:text-lg"><span class="material-symbols-outlined text-primary">join_inner</span>' + safe(lab.title) + '</div>' +
+      '<p class="text-sm text-on-surface-variant">' + safe(lab.hint) + '</p>' +
+      '<div class="flex items-center justify-between gap-2"><span class="font-fredoka text-sm text-on-surface">' + done.size + ' / ' + n + ' matched</span>' +
+      (done.size === n ? '<span class="font-fredoka text-sm text-secondary">Set complete</span>' : '<button type="button" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-1.5" data-match-reset="' + id + '">Shuffle again</button>') +
+      '</div>' +
+      '<div class="grid md:grid-cols-2 gap-3"><div><p class="font-fredoka text-xs uppercase tracking-wider text-on-surface-variant mb-1.5">' + safe(lab.leftLabel) + '</p><div class="match-col">' + col('L', saved.orderL) + '</div></div>' +
+      '<div><p class="font-fredoka text-xs uppercase tracking-wider text-on-surface-variant mb-1.5">' + safe(lab.rightLabel) + '</p><div class="match-col">' + col('R', saved.orderR) + '</div></div></div>' +
+      '<p class="match-status" data-match-status="' + id + '"></p>'
+    );
+  }
+
+  document.addEventListener('click', e => {
+    const reset = e.target.closest('[data-match-reset]');
+    if (reset) {
+      const id = reset.dataset.matchReset, lab = MATCH_LABS[id];
+      if (!lab) return;
+      state['match-' + id] = { done: [], orderL: shuffle(lab.pairs.map((_, i) => i)), orderR: shuffle(lab.pairs.map((_, i) => i)) };
+      delete matchPick[id];
+      persist();
+      renderMatch(id);
+      return;
+    }
+    const btn = e.target.closest('[data-match-side]');
+    if (!btn || btn.disabled) return;
+    const host = btn.closest('[data-match]');
+    if (!host) return;
+    const id = host.dataset.match, side = btn.dataset.matchSide, i = +btn.dataset.matchI;
+    const pick = matchPick[id];
+    const status = host.querySelector('[data-match-status]');
+    if (!pick || pick.side === side) {
+      matchPick[id] = { side, i };
+      host.querySelectorAll('.match-btn.picked').forEach(b => b.classList.remove('picked'));
+      btn.classList.add('picked');
+      if (status) status.textContent = 'Now tap the matching item in the other column.';
+      return;
+    }
+    if (pick.i === i) {
+      const saved = state['match-' + id];
+      if (!saved.done.includes(i)) saved.done.push(i);
+      delete matchPick[id];
+      persist();
+      renderMatch(id);
+      const st = document.querySelector('[data-match-status="' + id + '"]');
+      if (st) st.textContent = 'Matched. ' + saved.done.length + ' of ' + MATCH_LABS[id].pairs.length + ' locked.';
+      return;
+    }
+    btn.classList.add('shake');
+    if (status) status.textContent = 'Not a pair. Both stay open — try another match.';
+    setTimeout(() => btn.classList.remove('shake'), 360);
+  });
+
+  Object.keys(MATCH_LABS).forEach(renderMatch);
+})();
+</script>
+</body>
+</html>

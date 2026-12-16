@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naming Practice Lab · ORGCHEM · quizMeow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<link
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+  rel="stylesheet"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "var(--primary)",
+          "on-primary": "var(--on-primary)",
+          "primary-container": "var(--primary-container)",
+          "on-primary-container": "var(--on-primary-container)",
+          "primary-fixed": "var(--primary-fixed)",
+          "primary-fixed-dim": "var(--primary-fixed-dim)",
+          secondary: "var(--secondary)",
+          "on-secondary": "var(--on-secondary)",
+          "secondary-container": "var(--secondary-container)",
+          "on-secondary-container": "var(--on-secondary-container)",
+          "secondary-fixed": "var(--secondary-fixed)",
+          tertiary: "var(--tertiary)",
+          "on-tertiary": "var(--on-tertiary)",
+          "tertiary-container": "var(--tertiary-container)",
+          "on-tertiary-container": "var(--on-tertiary-container)",
+          "tertiary-fixed": "var(--tertiary-fixed)",
+          surface: "var(--surface)",
+          "surface-dim": "var(--surface-dim)",
+          "surface-bright": "var(--surface-bright)",
+          "surface-variant": "var(--surface-variant)",
+          "surface-container": "var(--surface-container)",
+          "surface-container-low": "var(--surface-container-low)",
+          "surface-container-lowest": "var(--surface-container-lowest)",
+          "surface-container-high": "var(--surface-container-high)",
+          "surface-container-highest": "var(--surface-container-highest)",
+          "on-surface": "var(--on-surface)",
+          "on-surface-variant": "var(--on-surface-variant)",
+          "on-background": "var(--on-background)",
+          outline: "var(--outline)",
+          "outline-variant": "var(--outline-variant)",
+          "inverse-surface": "var(--inverse-surface)",
+          "inverse-on-surface": "var(--inverse-on-surface)",
+          error: "var(--error)",
+          "on-error": "var(--on-error)",
+          "error-container": "var(--error-container)",
+          "on-error-container": "var(--on-error-container)",
+        },
+        fontFamily: {
+          quicksand: ["Quicksand", "sans-serif"],
+          fredoka: ["Fredoka", "sans-serif"],
+        },
+      }
+    }
+  };
+</script>
+<style>
+/* ==== Feline Academic Theme CSS (All 11 Palettes) ==== */
+:root,
+[data-theme="light"] {
+  --primary: #944a00; --on-primary: #ffffff;
+  --primary-container: #f48c36; --on-primary-container: #602e00;
+  --primary-fixed: #ffdcc5; --primary-fixed-dim: #ffb784;
+  --secondary: #196b50; --on-secondary: #ffffff;
+  --secondary-container: #a2efcd; --on-secondary-container: #1f6f54;
+  --secondary-fixed: #a5f2d0;
+  --tertiary: #755a2c; --on-tertiary: #ffffff;
+  --tertiary-container: #c3a16d; --on-tertiary-container: #4f380d;
+  --tertiary-fixed: #ffdead;
+  --surface: #fcf9f4; --surface-dim: #dcdad5; --surface-bright: #fcf9f4;
+  --surface-variant: #e5e2dd;
+  --surface-container-lowest: #ffffff; --surface-container-low: #f6f3ee;
+  --surface-container: #f0ede9; --surface-container-high: #ebe8e3;
+  --surface-container-highest: #e5e2dd;
+  --on-surface: #1c1c19; --on-surface-variant: #554337; --on-background: #1c1c19;
+  --outline: #887365; --outline-variant: #dbc1b2;
+  --inverse-surface: #31302d; --inverse-on-surface: #f3f0eb;
+  --error: #ba1a1a; --on-error: #ffffff;
+  --error-container: #ffdad6; --on-error-container: #410002;
+  --font-quicksand: 'Quicksand', sans-serif;
+  --font-fredoka: 'Fredoka', sans-serif;
+}
+.dark, [data-theme="dark"] {
+  --primary: #f48c36; --on-primary: #301400;
+  --primary-container: #713700; --on-primary-container: #ffdcc5;
+  --secondary: #a2efcd; --on-secondary: #003826;
+  --secondary-container: #196b50; --on-secondary-container: #a2efcd;
+  --tertiary: #e5c18a; --on-tertiary: #3b2705;
+  --tertiary-container: #5c4318; --on-tertiary-container: #ffdead;
+  --surface: #1a1a1a; --surface-dim: #141413; --surface-bright: #31302d;
+  --surface-variant: #31302d;
+  --surface-container-lowest: #242424; --surface-container-low: #1c1c19;
+  --surface-container: #21201e; --surface-container-high: #2b2a28;
+  --surface-container-highest: #3a3835;
+  --on-surface: #f3f0eb; --on-surface-variant: #dcdad5; --on-background: #f3f0eb;
+  --outline: #887365; --outline-variant: #554337;
+  --inverse-surface: #f3f0eb; --inverse-on-surface: #1c1c19;
+  --error: #ffb4ab; --on-error: #690005;
+  --error-container: #93000a; --on-error-container: #ffdad6;
+}
+[data-theme="matcha"] {
+  --primary: #2d6a4f; --on-primary: #ffffff; --primary-container: #95d5b2; --on-primary-container: #1b4332;
+  --secondary: #52796f; --on-secondary: #ffffff; --secondary-container: #cce3d9; --on-secondary-container: #2f4a44;
+  --tertiary: #7d9d76; --tertiary-container: #c1ddb8; --on-tertiary-container: #2c4428;
+  --surface: #f0f4ed; --surface-dim: #d4d8d2; --surface-bright: #f0f4ed; --surface-variant: #d8e0d5;
+  --surface-container-lowest: #ffffff; --surface-container-low: #eaf0e7; --surface-container: #e4ebe1;
+  --surface-container-high: #dee5db; --surface-container-highest: #d8e0d5;
+  --on-surface: #1a2b1e; --on-surface-variant: #3d5c45; --on-background: #1a2b1e;
+  --outline: #5a7a62; --outline-variant: #b8d4c0; --inverse-surface: #2f3e34; --inverse-on-surface: #e8f0eb;
+}
+[data-theme="strawberry"] {
+  --primary: #c9184a; --on-primary: #ffffff; --primary-container: #ff8fa3; --on-primary-container: #80002a;
+  --secondary: #b5464f; --on-secondary: #ffffff; --secondary-container: #ffdce0; --on-secondary-container: #7c2d35;
+  --tertiary: #d47d8a; --tertiary-container: #ffd8de; --on-tertiary-container: #8f3944;
+  --surface: #fff8f8; --surface-dim: #e8d8da; --surface-bright: #fff8f8; --surface-variant: #fbe0e3;
+  --surface-container-lowest: #ffffff; --surface-container-low: #fef2f3; --surface-container: #fdeced;
+  --surface-container-high: #fce6e8; --surface-container-highest: #fbe0e3;
+  --on-surface: #2b0a12; --on-surface-variant: #7a3a42; --on-background: #2b0a12;
+  --outline: #a06070; --outline-variant: #f0c8d0; --inverse-surface: #4a1a22; --inverse-on-surface: #fce8ec;
+}
+[data-theme="pure-black"] {
+  --primary: #f48c36; --on-primary: #301400; --primary-container: #4a2800; --on-primary-container: #ffdcc5;
+  --secondary: #86d5b2; --on-secondary: #003826; --secondary-container: #003d28; --on-secondary-container: #86d5b2;
+  --tertiary: #d4b580; --on-tertiary: #3b2705; --tertiary-container: #3a2a08; --on-tertiary-container: #d4b580;
+  --surface: #000000; --surface-dim: #000000; --surface-bright: #1a1a1a; --surface-variant: #1c1c1c;
+  --surface-container-lowest: #0a0a0a; --surface-container-low: #0e0e0e; --surface-container: #141414;
+  --surface-container-high: #1b1b1b; --surface-container-highest: #262626;
+  --on-surface: #eeeeee; --on-surface-variant: #b4b4b4; --on-background: #eeeeee;
+  --outline: #555555; --outline-variant: #333333; --inverse-surface: #eeeeee; --inverse-on-surface: #111111;
+  --error: #ffb4ab; --on-error: #690005; --error-container: #93000a; --on-error-container: #ffdad6;
+}
+[data-theme="chocolate"] {
+  --primary: #e8a87c; --on-primary: #2e1505; --primary-container: #6b3818; --on-primary-container: #ffddc5;
+  --secondary: #d4a882; --on-secondary: #2b1808; --secondary-container: #4a2c10; --on-secondary-container: #f0d0b0;
+  --tertiary: #c8b090; --on-tertiary: #2b1808; --tertiary-container: #3a2808; --on-tertiary-container: #e8d0a8;
+  --surface: #1c1008; --surface-dim: #120a04; --surface-bright: #2e1c10; --surface-variant: #342014;
+  --surface-container-lowest: #150c06; --surface-container-low: #1a1008; --surface-container: #20140a;
+  --surface-container-high: #2a1a0e; --surface-container-highest: #342014;
+  --on-surface: #f0dcc8; --on-surface-variant: #c8a882; --on-background: #f0dcc8;
+  --outline: #8a6848; --outline-variant: #5a3c24; --inverse-surface: #f0dcc8; --inverse-on-surface: #1c1008;
+  --error: #ffb4ab; --on-error: #690005; --error-container: #5a1c14; --on-error-container: #ffdad6;
+}
+[data-theme="vanilla-strawberry"] {
+  --primary: #e05478; --on-primary: #ffffff; --primary-container: #ffdce6; --on-primary-container: #8c1c40;
+  --secondary: #d4809c; --secondary-container: #fff0f4; --on-secondary-container: #7a2c48;
+  --tertiary: #e8b4c4; --tertiary-container: #fff0f4; --on-tertiary-container: #6a3048;
+  --surface: #fffaf0; --surface-dim: #e8dcd4; --surface-bright: #fffaf0; --surface-variant: #ffe8d4;
+  --surface-container-lowest: #ffffff; --surface-container-low: #fff8f0; --surface-container: #fff4e8;
+  --surface-container-high: #ffeede; --surface-container-highest: #ffe8d4;
+  --on-surface: #2c1018; --on-surface-variant: #7c3850; --on-background: #2c1018;
+  --outline: #b06080; --outline-variant: #f0ccd8; --inverse-surface: #4a2030; --inverse-on-surface: #ffe8f0;
+}
+[data-theme="butterscotch-cream"] {
+  --primary: #c07800; --on-primary: #ffffff; --primary-container: #ffd080; --on-primary-container: #5a3800;
+  --secondary: #8c6820; --secondary-container: #ffe8a0; --on-secondary-container: #4a3800;
+  --tertiary: #a0885c; --tertiary-container: #f8e0b8; --on-tertiary-container: #483008;
+  --surface: #fffdf0; --surface-dim: #e8e4d0; --surface-bright: #fffdf0; --surface-variant: #f4ecc8;
+  --surface-container-lowest: #ffffff; --surface-container-low: #fefaec; --surface-container: #fcf6e0;
+  --surface-container-high: #f8f0d4; --surface-container-highest: #f4ecc8;
+  --on-surface: #281c00; --on-surface-variant: #6a4c18; --on-background: #281c00;
+  --outline: #9a7a38; --outline-variant: #e8d0a0; --inverse-surface: #3c2c08; --inverse-on-surface: #fcf4d8;
+}
+[data-theme="matcha-strawberry"] {
+  --primary: #2d6a4f; --on-primary: #ffffff; --primary-container: #a8d5b5; --on-primary-container: #1b4332;
+  --secondary: #c9184a; --secondary-container: #ffd6e0; --on-secondary-container: #80002a;
+  --tertiary: #9b6e50; --tertiary-container: #f0d0b8; --on-tertiary-container: #4a2c10;
+  --surface: #f6fbf0; --surface-dim: #d4dcd0; --surface-bright: #f6fbf0; --surface-variant: #d6e0d0;
+  --surface-container-lowest: #ffffff; --surface-container-low: #eef7e8; --surface-container: #e6f0e0;
+  --surface-container-high: #dee8d8; --surface-container-highest: #d6e0d0;
+  --on-surface: #1a2b1e; --on-surface-variant: #4a6050; --on-background: #1a2b1e;
+  --outline: #6a9070; --outline-variant: #b8d8c0; --inverse-surface: #2c3e30; --inverse-on-surface: #e8f4ec;
+}
+[data-theme="toffee"] {
+  --primary: #8b5e3c; --on-primary: #ffffff; --primary-container: #e8c4a0; --on-primary-container: #4a2c10;
+  --secondary: #a07848; --secondary-container: #f0dcc0; --on-secondary-container: #5a3c18;
+  --tertiary: #b89060; --tertiary-container: #f8e8d0; --on-tertiary-container: #5c3c18;
+  --surface: #fdf6ee; --surface-dim: #e0d4c8; --surface-bright: #fdf6ee; --surface-variant: #e4d4bc;
+  --surface-container-lowest: #ffffff; --surface-container-low: #f8f0e4; --surface-container: #f2e8d8;
+  --surface-container-high: #ece0cc; --surface-container-highest: #e4d4bc;
+  --on-surface: #2a1808; --on-surface-variant: #7a5030; --on-background: #2a1808;
+  --outline: #a07850; --outline-variant: #e8d0b0; --inverse-surface: #3c2410; --inverse-on-surface: #fdf0e0;
+}
+[data-theme="orange-cream"] {
+  --primary: #d45a00; --on-primary: #ffffff; --primary-container: #ffb87a; --on-primary-container: #6a2c00;
+  --secondary: #c87040; --secondary-container: #ffeacc; --on-secondary-container: #5c3018;
+  --tertiary: #d49060; --tertiary-container: #ffe8d8; --on-tertiary-container: #5a2c10;
+  --surface: #fff8f4; --surface-dim: #e8dcd5; --surface-bright: #fff8f4; --surface-variant: #ffe4d4;
+  --surface-container-lowest: #ffffff; --surface-container-low: #fff4ec; --surface-container: #fff0e4;
+  --surface-container-high: #ffeadc; --surface-container-highest: #ffe4d4;
+  --on-surface: #2a1400; --on-surface-variant: #6e3820; --on-background: #2a1400;
+  --outline: #a06040; --outline-variant: #f0d0b8; --inverse-surface: #402008; --inverse-on-surface: #fff0e8;
+}
+
+/* ==== Feline Academic Motifs & Component Styles ==== */
+html { scroll-behavior: smooth; }
+body { background-color: var(--surface); color: var(--on-surface); min-height: 100vh; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.material-symbols-fill, .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+
+.paw-pattern {
+  background-color: #fdf1da;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.22'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.dark .paw-pattern, [data-theme="dark"] .paw-pattern, [data-theme="pure-black"] .paw-pattern, [data-theme="chocolate"] .paw-pattern {
+  background-color: #1f1a16;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.14'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.paw-pattern-subtle {
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23887365' fill-opacity='0.07'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.1)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.1)'/%3E%3C/svg%3E");
+}
+
+/* Orientation-responsive lesson navigation */
+.qm-top-nav { display: block; }
+.qm-side-nav { display: none; }
+.qm-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (orientation: landscape) and (min-width: 768px) {
+  .qm-top-nav { display: none !important; }
+  .qm-side-nav { display: block !important; max-height: calc(100vh - 6.5rem); overflow-y: auto; }
+  .qm-shell { grid-template-columns: clamp(210px, 22vw, 260px) minmax(0, 1fr); }
+}
+@media (orientation: portrait), (max-width: 767px) {
+  .qm-top-nav { display: block !important; }
+  .qm-side-nav { display: none !important; }
+  .qm-shell { grid-template-columns: minmax(0, 1fr); }
+}
+
+.squish-btn { transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.18s ease; cursor: pointer; }
+.squish-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.squish-btn:active:not(:disabled) { transform: scale(0.96); }
+.squish-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.answer-chip-shadow { box-shadow: 0 3px 0 0 var(--outline-variant); transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease; }
+.answer-chip-shadow:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--primary); }
+.answer-chip-shadow:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 0 var(--outline-variant); }
+
+.matte-glass {
+  background-color: color-mix(in srgb, var(--surface-container-lowest) 52%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+.toc-item { color: var(--on-surface-variant); transition: background-color 0.15s ease, color 0.15s ease; }
+#side-toc .toc-item { display: block; line-height: 1.35; }
+#mobile-toc .toc-item { white-space: nowrap; flex-shrink: 0; }
+.toc-item:hover { background: var(--surface-container); color: var(--on-surface); }
+.toc-item.toc-cp { font-size: 0.78rem; color: var(--primary); }
+.toc-item.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
+
+.lesson-card {
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--surface-variant);
+  border-radius: 1.75rem;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem 1.5rem 2rem;
+  scroll-margin-top: 8.5rem;
+}
+@media (min-width: 768px) { .lesson-card { padding: 2rem 2.25rem 2.25rem; } }
+.bento-tile { background-color: var(--surface-container); border: 1px solid var(--outline-variant); border-radius: 1.35rem; padding: 1.1rem 1.15rem; }
+.sec-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+.sec-num { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--on-primary-container); background: var(--primary-container); border-radius: 0.85rem; padding: 0.25rem 0.7rem; min-width: 3rem; text-align: center; flex-shrink: 0; }
+.sec-title { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.65rem; line-height: 1.2; color: var(--on-surface); }
+.meta-chip { display: inline-flex; align-items: center; gap: 0.375rem; background: var(--surface-container); border: 1px solid var(--outline-variant); border-radius: 9999px; padding: 0.35rem 0.85rem; font-size: 0.78rem; font-family: "Fredoka", sans-serif; font-weight: 500; color: var(--on-surface-variant); }
+.meta-chip .material-symbols-outlined { color: var(--primary); }
+.checkpoint-card { scroll-margin-top: 8.5rem; }
+.feedback { animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Spring Drag-to-Match Board & Drill Options */
+.match-board { touch-action: none; user-select: none; }
+.match-chip {
+  position: relative;
+  z-index: 1;
+  text-align: left;
+  width: 100%;
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-lowest);
+  box-shadow: 0 3px 0 0 var(--outline-variant);
+  color: var(--on-surface);
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: grab;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.match-chip:active { cursor: grabbing; }
+.match-chip.armed { border-color: var(--primary); box-shadow: 0 4px 16px rgba(244, 140, 54, 0.22); }
+.match-chip.locked { border-color: var(--secondary); background: var(--secondary-container); color: var(--on-secondary-container); cursor: default; box-shadow: none; }
+.match-wire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+
+.drill-opt {
+  text-align: left;
+  width: 100%;
+  border-radius: 1rem;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.92rem;
+  box-shadow: 0 3px 0 0 var(--outline-variant);
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+.drill-opt:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--primary); }
+.drill-opt:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 0 var(--outline-variant); }
+.drill-opt.good { border-color: var(--secondary); background: var(--secondary-container); color: var(--on-secondary-container); font-weight: 600; box-shadow: none; }
+.drill-opt.bad { border-color: var(--error); background: var(--error-container); color: var(--on-error-container); box-shadow: none; }
+.drill-opt:disabled:not(.good):not(.bad) { opacity: 0.65; cursor: default; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body class="paw-pattern-subtle text-on-surface font-quicksand antialiased">
+
+<header class="matte-glass sticky top-0 z-40 h-16 border-b border-surface-variant">
+  <div class="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="../index.html" class="squish-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-fredoka text-xs font-semibold shrink-0" title="Back to Lesson Library">
+        <span class="material-symbols-outlined text-base">arrow_back</span><span class="hidden sm:inline">Library</span>
+      </a>
+      <a href="#top" class="flex items-center gap-2 min-w-0">
+        <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
+        <span class="font-fredoka font-bold text-xl text-on-surface hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
+        <span class="hidden md:inline text-on-surface-variant">·</span>
+        <span class="font-fredoka font-semibold text-on-surface-variant truncate text-sm md:text-base">ORGCHEM · Naming Practice Lab</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <a href="1-naming-organic-compounds.html" class="squish-btn hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-surface-container border border-outline-variant font-fredoka text-xs font-semibold text-on-surface hover:text-primary">
+        <span class="material-symbols-outlined text-base">menu_book</span>Naming Lesson
+      </a>
+      <div class="relative">
+        <button type="button" id="theme-btn" class="squish-btn flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5 font-fredoka text-sm font-semibold text-on-surface" aria-haspopup="true" aria-expanded="false">
+          <span class="material-symbols-outlined text-lg text-primary">palette</span>
+          <span id="theme-emoji">☀️</span>
+        </button>
+        <div id="theme-pop" class="hidden absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-variant rounded-2xl shadow-[0px_8px_32px_rgba(0,0,0,0.14)] p-2 grid grid-cols-2 gap-1.5 z-50"></div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute left-0 bottom-0 h-1 w-full bg-surface-container-highest">
+    <div id="read-progress" class="h-full bg-primary-container transition-all duration-100" style="width:0%"></div>
+  </div>
+</header>
+
+<nav aria-label="Lesson sections (portrait)" class="qm-top-nav matte-glass sticky top-16 z-30 border-b border-surface-variant">
+  <div id="mobile-toc" class="max-w-7xl mx-auto flex gap-1.5 overflow-x-auto px-4 md:px-8 py-2.5 no-scrollbar"></div>
+</nav>
+
+<div id="top" class="qm-shell max-w-7xl mx-auto px-4 md:px-8 py-8">
+  <aside class="qm-side-nav sticky top-24 self-start no-scrollbar">
+    <div class="matte-glass rounded-3xl border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-4">
+      <p class="font-fredoka text-xs font-bold uppercase tracking-wider text-on-surface-variant px-2 mb-2">Lesson Map</p>
+      <nav id="side-toc" aria-label="Lesson sections (landscape)" class="flex flex-col gap-1 text-sm"></nav>
+    </div>
+  </aside>
+
+  <main class="max-w-4xl w-full mx-auto space-y-10">
+
+    <!-- ===== Hero Banner ===== -->
+    <section class="paw-pattern rounded-[2rem] p-3 md:p-5 shadow-sm">
+      <div class="bg-surface-container-lowest rounded-[1.75rem] border-t-8 border-primary-container shadow-[0px_8px_32px_rgba(0,0,0,0.10)] p-6 md:p-10 relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-primary-container blur-2xl opacity-15 pointer-events-none"></div>
+        <div class="absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-secondary-container blur-2xl opacity-20 pointer-events-none"></div>
+
+        <span class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+          <span class="material-symbols-outlined text-base">science</span>ORGCHEM · Lesson 2
+        </span>
+
+        <h1 class="font-fredoka font-bold text-4xl md:text-5xl leading-tight mt-4 text-on-surface" style="letter-spacing:-0.02em">
+          Naming Practice Lab
+        </h1>
+        <p class="font-fredoka text-xl text-primary mt-1">
+          Formula to Name, Name to Formula, Until IUPAC Rules Stick
+        </p>
+        <p class="text-base md:text-lg mt-4 text-on-surface-variant leading-relaxed max-w-3xl">
+          This page does not reteach the rules—it drills them. Work a set, read the one-line rationale, and lock in every pattern across alkanes, unsaturation, heteroatoms, and carbonyls. Need the full reference? Jump back to <a href="1-naming-organic-compounds.html" class="text-primary font-semibold hover:underline">Lesson 1: Naming Organic Compounds</a> anytime.
+        </p>
+
+        <div class="flex flex-wrap gap-2 mt-6">
+          <span class="meta-chip"><span class="material-symbols-outlined text-base">schedule</span>~25 min</span>
+          <span class="meta-chip"><span class="material-symbols-outlined text-base">menu_book</span>4 drill sets (24 items) + drag board</span>
+          <span class="meta-chip"><span class="material-symbols-outlined text-base">pets</span>4 checkpoints</span>
+          <span class="meta-chip"><span class="material-symbols-outlined text-base">quiz</span>8-item self-check</span>
+        </div>
+
+        <!-- Learning Objectives -->
+        <div class="mt-6 bg-surface-container rounded-2xl p-5 border border-outline-variant">
+          <p class="font-fredoka font-semibold text-on-surface mb-2 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">flag</span>By the end of this lesson, you should be able to:
+          </p>
+          <ul class="list-disc pl-6 space-y-1 text-sm md:text-base text-on-surface-variant">
+            <li>Convert condensed structural formulas into systematic IUPAC names with accurate locants and principal suffixes.</li>
+            <li>Select the exact structure or formula described by a systematic alkane, alkene, alkyne, aromatic, or carbonyl name.</li>
+            <li>Match common substituent fragments, rings, and functional groups by dragging spring wires between columns.</li>
+            <li>Avoid classic exam traps: miscounted carbonyl/nitrile carbons, reversed ester word order, phenyl vs. benzyl, and lowest-sum numbering.</li>
+          </ul>
+        </div>
+
+        <p class="mt-5 text-xs md:text-sm text-on-surface-variant italic flex items-center gap-2">
+          <span class="material-symbols-outlined text-base text-primary">pets</span>
+          Paulomon-sensei · Purr-fessor's tip: name the parent chain before you decorate it—if the suffix carbon is missing from your count, the stem is already wrong.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 01 · How a Round Works ===== -->
+    <section id="sec-how" data-toc="01 · How to Use" class="lesson-card">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <div>
+          <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Lab Orientation</p>
+          <h2 class="sec-title">How a Round Works</h2>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-3.5 text-sm text-on-surface-variant">
+        <div class="bento-tile">
+          <p class="font-fredoka font-bold text-primary">1. Read the Prompt</p>
+          <p class="text-xs mt-1 leading-relaxed">Formula, systematic name, or a pair of columns. Commit to a carbon count before tapping.</p>
+        </div>
+        <div class="bento-tile">
+          <p class="font-fredoka font-bold text-secondary">2. Commit &amp; Check</p>
+          <p class="text-xs mt-1 leading-relaxed">Tap a choice, or drag from a left chip to a right chip. Every choice reveals the one-line IUPAC rule immediately.</p>
+        </div>
+        <div class="bento-tile">
+          <p class="font-fredoka font-bold text-tertiary">3. Bank Your Mastery</p>
+          <p class="text-xs mt-1 leading-relaxed">Scores, checkpoints, and the 8-item self-check persist in your browser until you reset the lab.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Set A · Alkanes, Branches & Rings ===== -->
+    <section id="sec-alkanes" data-toc="Set A · Alkanes" class="lesson-card space-y-4">
+      <div class="sec-head">
+        <span class="sec-num">A</span>
+        <div>
+          <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Drill Set A · 6 Items</p>
+          <h2 class="sec-title">Alkanes, Branches &amp; Rings</h2>
+        </div>
+      </div>
+      <div class="drill" data-drill="alkanes"></div>
+    </section>
+
+    <div id="cp1" data-toc="Checkpoint 1" data-cp="cp-1"></div>
+
+    <!-- ===== Set B · Alkenes, Alkynes & Aromatics ===== -->
+    <section id="sec-unsat" data-toc="Set B · Unsaturation" class="lesson-card space-y-4">
+      <div class="sec-head">
+        <span class="sec-num">B</span>
+        <div>
+          <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Drill Set B · 6 Items</p>
+          <h2 class="sec-title">Alkenes, Alkynes &amp; Aromatics</h2>
+        </div>
+      </div>
+      <div class="drill" data-drill="unsat"></div>
+    </section>
+
+    <!-- ===== Interactive Spring Drag-to-Match Board ===== -->
+    <section id="sec-match" data-toc="Drag Match Board" class="lesson-card space-y-4">
+      <div class="sec-head">
+        <span class="sec-num"><span class="material-symbols-outlined text-xl align-middle">gesture</span></span>
+        <div>
+          <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Interactive Board</p>
+          <h2 class="sec-title">Drag to Match Fragments</h2>
+        </div>
+      </div>
+      <p class="text-sm text-on-surface-variant leading-relaxed">
+        Press a left chip, drag the spring wire across to its matching formula or name on the right, and release. Correct pairs snap and lock in green; mismatched releases spring right back.
+      </p>
+      <div id="drag-board" class="match-board relative bg-surface-container border border-outline-variant rounded-2xl p-4"></div>
+    </section>
+
+    <div id="cp2" data-toc="Checkpoint 2" data-cp="cp-2"></div>
+
+    <!-- ===== Set C · Alcohols, Ethers, Thiols & Amines ===== -->
+    <section id="sec-hetero" data-toc="Set C · Hetero Groups" class="lesson-card space-y-4">
+      <div class="sec-head">
+        <span class="sec-num">C</span>
+        <div>
+          <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Drill Set C · 6 Items</p>
+          <h2 class="sec-title">Alcohols, Ethers, Thiols &amp; Amines</h2>
+        </div>
+      </div>
+      <div class="drill" data-drill="hetero"></div>
+    </section>
+
+    <div id="cp3" data-toc="Checkpoint 3" data-cp="cp-3"></div>
+
+    <!-- ===== Set D · Carbonyls, Acids, Esters & Nitriles ===== -->
+    <section id="sec-carbonyl" data-toc="Set D · Carbonyls" class="lesson-card space-y-4">
+      <div class="sec-head">
+        <span class="sec-num">D</span>
+        <div>
+          <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Drill Set D · 6 Items</p>
+          <h2 class="sec-title">Carbonyls, Acids, Esters &amp; Nitriles</h2>
+        </div>
+      </div>
+      <div class="drill" data-drill="carbonyl"></div>
+    </section>
+
+    <div id="cp4" data-toc="Checkpoint 4" data-cp="cp-4"></div>
+
+    <!-- ===== Final Self-Check (8 Mixed Items) ===== -->
+    <section id="final" data-toc="Self-Check (8 Qs)" class="space-y-4" style="scroll-margin-top:8.5rem">
+      <div class="bg-surface-container-lowest rounded-3xl border border-surface-variant border-t-8 border-t-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-base">quiz</span>Final Self-Check
+            </span>
+            <h2 class="font-fredoka font-bold text-3xl mt-2 text-on-surface">Check Your Understanding</h2>
+          </div>
+          <span id="fr-score" class="font-fredoka font-bold bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5">Score: 0/8</span>
+        </div>
+        <div class="bg-surface-container rounded-2xl p-4 flex items-center gap-4 border border-outline-variant mt-5">
+          <span class="material-symbols-outlined text-primary text-3xl">cruelty_free</span>
+          <div class="flex-grow h-3 bg-surface-container-highest rounded-full relative">
+            <div id="yarn-fill" class="absolute top-0 left-0 h-full bg-secondary-container rounded-full transition-all duration-300" style="width:0%"></div>
+            <div id="yarn-thumb" class="absolute top-1/2 -translate-y-1/2 -ml-3 w-6 h-6 bg-primary rounded-full border-2 border-surface flex items-center justify-center shadow-sm transition-all duration-300" style="left:0%">
+              <span class="material-symbols-outlined filled text-[14px] text-on-primary">pets</span>
+            </div>
+          </div>
+          <span id="yarn-count" class="font-fredoka font-bold text-sm text-on-surface-variant shrink-0">0 / 8</span>
+        </div>
+        <div id="fr-dots" class="flex flex-wrap gap-1.5 mt-4"></div>
+      </div>
+      <div id="fr-stage"></div>
+      <div id="fr-complete" class="hidden"></div>
+    </section>
+
+    <footer class="text-center text-sm text-on-surface-variant py-10 space-y-3">
+      <p class="flex items-center justify-center gap-1.5 font-fredoka">
+        <span class="material-symbols-outlined filled text-primary">pets</span>
+        quizMeow · ORGCHEM Naming Practice Lab
+      </p>
+      <p class="text-xs">Created for my students &lt;3 by <a href="https://github.com/butterglazed-paulomon" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">@tinkeringwithPaulomon</a></p>
+      <p class="text-xs">Companion practice lab to <a href="1-naming-organic-compounds.html" class="text-primary hover:underline">Lesson 1: Naming Organic Compounds</a> · Aligned with IUPAC 2013 Preferred Names (Blue Book).</p>
+      <button type="button" id="reset-all" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2 text-on-surface">
+        Reset All Progress
+      </button>
+    </footer>
+  </main>
+</div>
+
+<script>
+const LESSON_KEY = "paulomon_inlesson_orgchem-naming-practice_v1";
+const THEME_KEY = "paulomon_theme";
+const QM_THEMES = [
+  { id: "light", label: "Light", emoji: "☀️" },
+  { id: "dark", label: "Dark", emoji: "🌙", isDark: true },
+  { id: "matcha", label: "Matcha", emoji: "🍵" },
+  { id: "strawberry", label: "Strawberry", emoji: "🍓" },
+  { id: "pure-black", label: "Pure Black", emoji: "⬛", isDark: true },
+  { id: "chocolate", label: "Chocolate", emoji: "🍫", isDark: true },
+  { id: "vanilla-strawberry", label: "Vanilla Strawberry", emoji: "🌸" },
+  { id: "butterscotch-cream", label: "Butterscotch", emoji: "🧈" },
+  { id: "toffee", label: "Toffee", emoji: "🍬" },
+  { id: "matcha-strawberry", label: "Matcha Strawberry", emoji: "🍓🍵" },
+  { id: "orange-cream", label: "Orange Cream", emoji: "🍊" }
+];
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+let state = {};
+try { state = JSON.parse(localStorage.getItem(LESSON_KEY) || "{}"); } catch (e) { state = {}; }
+function persist() { try { localStorage.setItem(LESSON_KEY, JSON.stringify(state)); } catch (e) {} }
+
+/* ---- 11-Theme Picker Popover ---- */
+(function initTheme() {
+  const btn = $("#theme-btn"), pop = $("#theme-pop"), emojiEl = $("#theme-emoji");
+  function apply(id) {
+    const meta = QM_THEMES.find(t => t.id === id) || QM_THEMES[0];
+    document.documentElement.setAttribute("data-theme", meta.id);
+    document.documentElement.classList.toggle("dark", Boolean(meta.isDark));
+    emojiEl.textContent = meta.emoji;
+    try { localStorage.setItem(THEME_KEY, meta.id); } catch (e) {}
+    pop.innerHTML = QM_THEMES.map(t => `<button type="button" data-theme-id="${t.id}" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-fredoka font-semibold transition-colors ${t.id === meta.id ? "bg-primary-container text-on-primary-container" : "bg-surface-container text-on-surface-variant hover:bg-surface-variant"}"><span>${t.emoji}</span><span class="truncate">${t.label}</span></button>`).join("");
+  }
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = !pop.classList.contains("hidden");
+    pop.classList.toggle("hidden", open);
+    btn.setAttribute("aria-expanded", String(!open));
+  });
+  pop.addEventListener("click", e => {
+    const b = e.target.closest("[data-theme-id]");
+    if (b) { apply(b.dataset.themeId); pop.classList.add("hidden"); btn.setAttribute("aria-expanded", "false"); }
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#theme-pop") && !e.target.closest("#theme-btn")) {
+      pop.classList.add("hidden");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+  apply(localStorage.getItem(THEME_KEY) || "light");
+})();
+
+/* ---- Orientation-Responsive TOC + Reading Progress ---- */
+(function initNav() {
+  const sections = $$("[data-toc]"), sideToc = $("#side-toc"), mobileToc = $("#mobile-toc"), prog = $("#read-progress");
+  const linksHtml = sections.map(s => `<a href="#${s.id}" data-target="${s.id}" class="toc-item ${s.dataset.cp ? "toc-cp" : ""} px-3 py-1.5 rounded-xl font-fredoka text-xs font-semibold">${s.dataset.toc}</a>`).join("");
+  sideToc.innerHTML = linksHtml;
+  mobileToc.innerHTML = linksHtml;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const id = en.target.id;
+        $$(".toc-item").forEach(a => a.classList.toggle("active", a.dataset.target === id));
+        const activeMob = mobileToc.querySelector(`[data-target="${id}"]`);
+        if (activeMob) activeMob.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+  }, { rootMargin: "-25% 0px -60% 0px" });
+  sections.forEach(s => io.observe(s));
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+  }, { passive: true });
+})();
+
+/* ---- 4 Drill Sets (24 Items) ---- */
+const DRILLS = {
+  alkanes: [
+    { prompt: "Name CH<sub>3</sub>(CH<sub>2</sub>)<sub>4</sub>CH<sub>3</sub>.", options: ["hexane", "pentane", "heptane", "hexene"], answer: 0, why: "Six carbons, all single bonds: hex + ane." },
+    { prompt: "Name (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>CH<sub>3</sub>.", options: ["pentane", "2-methylbutane", "3-methylbutane", "2-ethylpropane"], answer: 1, why: "Longest chain is four. Number from the end that puts the methyl on C2, not C3." },
+    { prompt: "Which numbering wins for substituents at carbons that could be listed 2,7,8 or 3,4,9?", options: ["3,4,9 because the sum is smaller", "2,7,8 because the first locant is smaller", "either, they are ties", "the alphabetical direction"], answer: 1, why: "First point of difference: 2 beats 3. Do not add the locants." },
+    { prompt: "The systematic name of the <em>tert</em>-butyl group is:", options: ["butan-2-yl", "2-methylpropyl", "(1,1-dimethylethyl)", "2,2-dimethylpropyl"], answer: 2, why: "tert-butyl is a carbon attached to three methyls. sec-butyl is butan-2-yl; neopentyl is 2,2-dimethylpropyl." },
+    { prompt: "A six-carbon ring of CH<sub>2</sub> groups is:", options: ["benzene", "cyclohexane", "hexene", "bicyclo[4.4.0]decane"], answer: 1, why: "Saturated ring: cyclo + hexane. Benzene is the aromatic C6 ring." },
+    { prompt: "bicyclo[2.2.1]heptane has how many carbons in the parent stem?", options: ["2", "5", "7", "10"], answer: 2, why: "Heptane means 7 carbons total: the bridge counts (2 + 2 + 1) plus the two bridgeheads." }
+  ],
+  unsat: [
+    { prompt: "Name CH<sub>2</sub>=CHCH<sub>3</sub>.", options: ["propene", "prop-1-ene is required and propene is wrong", "propane", "propyne"], answer: 0, why: "Three carbons, one double bond. The locant 1 is omitted in the retained name propene." },
+    { prompt: "Name HC&equiv;CCH<sub>3</sub>.", options: ["ethyne", "propene", "propyne", "prop-2-yne"], answer: 2, why: "Three carbons and a triple bond. Numbering starts at the triple-bond carbon, so it is not prop-2-yne." },
+    { prompt: "In CH<sub>2</sub>=CHCH<sub>2</sub>C&equiv;CH the unsaturation infixes are ordered as:", options: ["-yn- then -en-", "-en- then -yn-, ene cited before yne", "only -ene", "only -yne"], answer: 1, why: "When both are present, ene is cited before yne: pent-1-en-4-yne for this chain." },
+    { prompt: "C<sub>6</sub>H<sub>5</sub>CH<sub>3</sub> is:", options: ["(methyl)benzene is wrong; it is toluene only", "methylbenzene", "benzyl methane", "phenylmethane as the PIN"], answer: 1, why: "The ring is the parent when a simple alkyl is attached: methylbenzene (toluene is the common name)." },
+    { prompt: "C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>Cl is:", options: ["chlorobenzene", "(chloromethyl)benzene", "1-chloro-2-methylbenzene", "phenyl chloride"], answer: 1, why: "Chlorine is on the CH2 spacer, not on the ring. That spacer is the benzyl carbon." },
+    { prompt: "Two methyls on adjacent carbons of cyclohexane, same face:", options: ["trans-1,2-dimethylcyclohexane", "cis-1,3-dimethylcyclohexane", "cis-1,2-dimethylcyclohexane", "1,1-dimethylcyclohexane"], answer: 2, why: "Same face is cis. Adjacent carbons are 1,2. 1,1 would be both methyls on one carbon." }
+  ],
+  hetero: [
+    { prompt: "Name CH<sub>3</sub>CH(OH)CH<sub>3</sub>.", options: ["propan-1-ol", "propan-2-ol", "ethanol", "methoxyethane"], answer: 1, why: "Three carbons, OH on the middle carbon: propan-2-ol." },
+    { prompt: "Name CH<sub>3</sub>OCH<sub>2</sub>CH<sub>3</sub>.", options: ["methoxymethane", "methoxyethane", "ethyl methyl ether is the PIN", "propan-1-ol"], answer: 1, why: "Ethers are prefixes. The longer chain is the parent: methoxyethane." },
+    { prompt: "CH<sub>3</sub>CH<sub>2</sub>SH is:", options: ["ethanethiol", "ethanthiol", "ethyl thiol", "thioethane"], answer: 0, why: "Keep the final e of ethane before the consonant in thiol." },
+    { prompt: "When &mdash;OH outranks &mdash;SH, the &mdash;SH prefix (2013 PIN) is:", options: ["mercapto- only", "hydroxy-", "sulfanyl-", "thio-"], answer: 2, why: "sulfanyl- is the 2013 PIN prefix. mercapto- is the older biochemical name." },
+    { prompt: "CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub> is:", options: ["ethanamine", "aminoethane as the suffix name", "N-methylethanamine", "ethylamine, and ethanamine is wrong"], answer: 0, why: "Primary amine suffix is -amine on the alkane stem: ethanamine." },
+    { prompt: "C<sub>6</sub>H<sub>5</sub>OH as a parent is:", options: ["hydroxybenzene only", "phenol", "benzyl alcohol", "cyclohexanol"], answer: 1, why: "Phenol is the retained parent. Benzyl alcohol is C6H5CH2OH." }
+  ],
+  carbonyl: [
+    { prompt: "Name CH<sub>3</sub>CH<sub>2</sub>CHO.", options: ["propanal", "propanone", "ethanal", "propanoic acid"], answer: 0, why: "The CHO carbon counts. Three carbons, aldehyde suffix -al, locant 1 omitted: propanal." },
+    { prompt: "Name CH<sub>3</sub>COCH<sub>2</sub>CH<sub>3</sub>.", options: ["butanal", "butan-1-one", "butan-2-one", "pentan-2-one"], answer: 2, why: "Four carbons, carbonyl inside the chain. Lowest locant is 2, not 3." },
+    { prompt: "CH<sub>3</sub>CH<sub>2</sub>CN is:", options: ["ethanenitrile", "propanenitrile", "ethyl cyanide as the PIN", "propanal"], answer: 1, why: "The nitrile carbon is part of the chain. Three carbons, not two." },
+    { prompt: "CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub> is:", options: ["ethyl ethanoate", "methyl propanoate", "propyl methanoate", "methyl propanoic acid"], answer: 1, why: "The OR group is the first word (methyl). The acyl chain including the carbonyl has three carbons: propanoate." },
+    { prompt: "A &mdash;COOH on a cyclohexane ring (not inside the ring count) is named:", options: ["cyclohexanoic acid", "cyclohexanecarboxylic acid", "cyclohexanal", "benzoic acid"], answer: 1, why: "The acid carbon is exocyclic, so the suffix is -carboxylic acid, not -oic on a six-carbon ring stem." },
+    { prompt: "HCOOH is:", options: ["ethanoic acid", "methanoic acid", "methanal", "formic acid only; methanoic is wrong"], answer: 1, why: "One-carbon acid: methanoic acid. Methanal is the aldehyde HCHO." }
+  ]
+};
+
+function renderDrill(id) {
+  const host = document.querySelector(`[data-drill="${id}"]`);
+  const items = DRILLS[id];
+  const saved = state[`drill-${id}`] || {};
+  const keys = Object.keys(saved);
+  const ok = keys.filter(k => saved[k].ok).length;
+  host.innerHTML = items.map((q, n) => {
+    const rec = saved[n];
+    const opts = q.options.map((op, i) => {
+      let cls = "drill-opt";
+      if (rec) cls += i === q.answer ? " good" : (rec.sel === i ? " bad" : "");
+      return `<button type="button" class="${cls}" data-drill-id="${id}" data-n="${n}" data-i="${i}" ${rec ? "disabled" : ""}>${op}</button>`;
+    }).join("");
+    const note = rec ? `<div class="feedback rounded-xl p-3 mt-2 text-xs md:text-sm flex items-start gap-2 ${rec.ok ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container"}"><span class="material-symbols-outlined text-base mt-0.5 shrink-0">${rec.ok ? "check_circle" : "cancel"}</span><span><strong>${rec.ok ? "Correct." : "Not quite."}</strong> ${q.why}</span></div>` : "";
+    return `<article class="space-y-2 border-b border-outline-variant pb-4 last:border-b-0 last:pb-0" data-q="${id}-${n}"><p class="font-fredoka font-semibold text-on-surface">${n + 1}. ${q.prompt}</p><div class="grid sm:grid-cols-2 gap-2">${opts}</div>${note}</article>`;
+  }).join("") + `<div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-outline-variant"><span class="font-fredoka text-sm font-semibold text-primary">${keys.length ? `${ok} / ${items.length} correct (${keys.length} answered)` : `0 / ${items.length} answered`}</span>${keys.length ? `<button type="button" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5 text-on-surface" data-drill-reset="${id}">Reset Set</button>` : ""}</div>`;
+}
+
+document.addEventListener("click", e => {
+  const rst = e.target.closest("[data-drill-reset]");
+  if (rst) { delete state[`drill-${rst.dataset.drillReset}`]; persist(); renderDrill(rst.dataset.drillReset); return; }
+  const b = e.target.closest("[data-drill-id]");
+  if (!b || b.disabled) return;
+  const id = b.dataset.drillId, n = +b.dataset.n, i = +b.dataset.i;
+  const q = DRILLS[id][n];
+  state[`drill-${id}`] = state[`drill-${id}`] || {};
+  if (state[`drill-${id}`][n]) return;
+  state[`drill-${id}`][n] = { sel: i, ok: i === q.answer };
+  persist();
+  renderDrill(id);
+});
+Object.keys(DRILLS).forEach(renderDrill);
+
+/* ---- Spring Drag-to-Match Board ---- */
+(function initDragBoard() {
+  const PAIRS = [
+    ["methyl", "&mdash;CH<sub>3</sub>"],
+    ["isopropyl", "propan-2-yl"],
+    ["vinyl", "ethenyl"],
+    ["phenyl", "&mdash;C<sub>6</sub>H<sub>5</sub> direct"],
+    ["benzyl", "&mdash;CH<sub>2</sub>C<sub>6</sub>H<sub>5</sub>"],
+    ["ethoxy", "&mdash;OCH<sub>2</sub>CH<sub>3</sub>"]
+  ];
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  if (!state.dragOrder) {
+    state.dragOrder = { L: shuffle(PAIRS.map((_, i) => i)), R: shuffle(PAIRS.map((_, i) => i)), done: [] };
+    persist();
+  }
+  const board = $("#drag-board");
+  function renderBoard() {
+    const d = state.dragOrder, done = new Set(d.done);
+    const col = (side, order) => order.map(i => {
+      const text = side === "L" ? PAIRS[i][0] : PAIRS[i][1];
+      return `<button type="button" class="match-chip${done.has(i) ? " locked" : ""}" data-side="${side}" data-i="${i}"${done.has(i) ? " disabled" : ""}>${text}</button>`;
+    }).join("");
+    board.innerHTML =
+      `<svg class="match-wire" aria-hidden="true"></svg>` +
+      `<div class="grid md:grid-cols-2 gap-8 relative"><div class="flex flex-col gap-2" data-col="L">${col("L", d.L)}</div><div class="flex flex-col gap-2" data-col="R">${col("R", d.R)}</div></div>` +
+      `<div class="flex items-center justify-between gap-2 mt-3"><p class="font-fredoka text-sm font-semibold text-on-surface-variant">${d.done.length} / ${PAIRS.length} matched</p>${d.done.length ? `<button type="button" id="drag-reset" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-1.5 text-on-surface">Shuffle Again</button>` : ""}</div>`;
+    drawLocked();
+  }
+  function center(el) {
+    const br = board.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2 - br.left, y: r.top + r.height / 2 - br.top };
+  }
+  function drawLocked() {
+    const svg = board.querySelector(".match-wire"), br = board.getBoundingClientRect();
+    if (!svg) return;
+    svg.setAttribute("viewBox", `0 0 ${br.width} ${br.height}`);
+    svg.innerHTML = state.dragOrder.done.map(i => {
+      const a = board.querySelector(`[data-side="L"][data-i="${i}"]`), b = board.querySelector(`[data-side="R"][data-i="${i}"]`);
+      if (!a || !b) return "";
+      const p = center(a), q = center(b), mx = (p.x + q.x) / 2;
+      return `<path d="M${p.x} ${p.y} C ${mx} ${p.y}, ${mx} ${q.y}, ${q.x} ${q.y}" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round"/>`;
+    }).join("");
+  }
+  renderBoard();
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let drag = null;
+  function springPath(svg, p, q, pull) {
+    let path = svg.querySelector("[data-live]");
+    if (!path) {
+      path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.dataset.live = "1";
+      path.setAttribute("fill", "none"); path.setAttribute("stroke", "var(--primary)");
+      path.setAttribute("stroke-width", "3"); path.setAttribute("stroke-linecap", "round");
+      svg.appendChild(path);
+    }
+    const mx = (p.x + q.x) / 2, lift = pull * 18;
+    path.setAttribute("d", `M${p.x} ${p.y} C ${mx} ${p.y - lift}, ${mx} ${q.y + lift}, ${q.x} ${q.y}`);
+    return path;
+  }
+  board.addEventListener("click", e => {
+    if (e.target.closest("#drag-reset")) {
+      state.dragOrder = { L: shuffle(PAIRS.map((_, i) => i)), R: shuffle(PAIRS.map((_, i) => i)), done: [] };
+      persist(); renderBoard();
+    }
+  });
+  board.addEventListener("pointerdown", e => {
+    const chip = e.target.closest('[data-side="L"]:not([disabled])');
+    if (!chip) return;
+    chip.setPointerCapture(e.pointerId);
+    chip.classList.add("armed");
+    const svg = board.querySelector(".match-wire"), origin = center(chip);
+    drag = { chip, svg, origin, pointer: { ...origin }, vel: 0, lastY: e.clientY, path: null };
+    drag.path = springPath(svg, origin, origin, 0);
+  });
+  board.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const br = board.getBoundingClientRect(), dy = e.clientY - drag.lastY;
+    drag.lastY = e.clientY;
+    drag.vel = reduce ? 0 : drag.vel * 0.6 + dy * 0.4;
+    drag.pointer = { x: e.clientX - br.left, y: e.clientY - br.top + drag.vel * 0.35 };
+    springPath(drag.svg, drag.origin, drag.pointer, Math.min(1, Math.abs(drag.vel) / 24));
+  });
+  function endDrag(e) {
+    if (!drag) return;
+    const chip = drag.chip; chip.classList.remove("armed");
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    const target = hit && hit.closest('[data-side="R"]:not([disabled])');
+    const svg = drag.svg, live = drag.path;
+    if (target && target.dataset.i === chip.dataset.i) {
+      springPath(svg, drag.origin, center(target), 0);
+      if (!state.dragOrder.done.includes(+chip.dataset.i)) state.dragOrder.done.push(+chip.dataset.i);
+      persist(); renderBoard();
+    } else if (live) {
+      if (reduce) live.remove();
+      else { springPath(svg, drag.origin, drag.origin, 0); setTimeout(() => live.remove(), 220); }
+    }
+    drag = null;
+  }
+  board.addEventListener("pointerup", endDrag);
+  board.addEventListener("pointercancel", endDrag);
+  window.addEventListener("resize", drawLocked);
+})();
+
+/* ================= CHECKPOINTS & FINAL SELF-CHECK DATA ================= */
+const CHECKPOINTS = {
+  "cp-1": [
+    {
+      id: "cp1-q1", type: "fitb",
+      prompt: "Type the systematic IUPAC name for <strong>(CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>CH<sub>3</sub></strong>.",
+      placeholder: "e.g., 2-methylbutane",
+      hint: "4-carbon parent chain with a methyl substituent on C2.",
+      acceptedAnswers: ["2-methylbutane"],
+      explanation: "The longest continuous chain has 4 carbons (butane), and numbering from the closer end places the methyl group at C2: <strong>2-methylbutane</strong>."
+    }
+  ],
+  "cp-2": [
+    {
+      id: "cp2-q1", type: "mcq",
+      prompt: "What is the key structural difference between a <strong>phenyl</strong> group and a <strong>benzyl</strong> group?",
+      options: [
+        "Phenyl is C6H5— attached directly; benzyl is —CH2C6H5 with a CH2 spacer",
+        "Phenyl has a CH2 spacer; benzyl attaches directly to the ring",
+        "Phenyl is saturated cyclohexane; benzyl is aromatic",
+        "They are identical synonyms in IUPAC 2013 PIN"
+      ],
+      answer: 0,
+      optionFeedback: [
+        "Correct! Phenyl is —C6H5 attached directly, whereas benzyl (—CH2C6H5) includes an extra —CH2— carbon spacer.",
+        "Reversed: benzyl has the —CH2— spacer, while phenyl bonds directly to the benzene ring.",
+        "Both phenyl and benzyl contain aromatic benzene rings; saturated C6 is cyclohexyl.",
+        "They differ by one CH2 carbon and are never interchangeable."
+      ]
+    }
+  ],
+  "cp-3": [
+    {
+      id: "cp3-q1", type: "multi",
+      prompt: "Select ALL IUPAC names that follow the <strong>keep/drop final 'e'</strong> and <strong>heteroatom prefix/suffix</strong> rules correctly.",
+      options: [
+        "ethanethiol (keep 'e' before consonant 't')",
+        "propan-2-ol (drop 'e' before vowel 'o')",
+        "methoxyethane (ethers are prefix-only)",
+        "ethanthiol (drop 'e' before 'thiol')"
+      ],
+      answers: [0, 1, 2],
+      explanation: "ethanethiol, propan-2-ol, and methoxyethane are all correct. Always keep the final 'e' of the alkane stem before consonant-initial suffixes like -thiol or -nitrile."
+    }
+  ],
+  "cp-4": [
+    {
+      id: "cp4-q1", type: "tf",
+      prompt: "In <strong>CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub></strong>, the acyl chain has 3 carbons and the oxygen-bonded group is methyl, making its IUPAC name <strong>methyl propanoate</strong>.",
+      answer: true,
+      explanation: "True! Name the —OR group attached to oxygen first (methyl), then the acyl parent including the carbonyl carbon (3 carbons = propanoate)."
+    }
+  ]
+};
+
+const FINAL_REVIEW = [
+  {
+    id: "fr-1", type: "tf",
+    prompt: "Under the <strong>First Point of Difference</strong> rule, the locant set <strong>(2, 7, 8)</strong> beats <strong>(3, 4, 9)</strong>.",
+    answer: true,
+    explanation: "True! Compare the first locant where the sets differ: 2 is lower than 3. Never add locant sums."
+  },
+  {
+    id: "fr-2", type: "tf",
+    prompt: "The italicized prefixes <em>sec</em>- and <em>tert</em>- are alphabetized under <strong>s</strong> and <strong>t</strong>.",
+    answer: false,
+    explanation: "False! Hyphenated italic prefixes (<em>sec</em>-, <em>tert</em>-) are ignored in alphabetization—both file under <strong>b</strong> for butyl."
+  },
+  {
+    id: "fr-3", type: "mcq",
+    prompt: "In an ester such as <strong>CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub></strong>, which part is cited as the <strong>first word</strong>?",
+    options: [
+      "The alkyl group attached to the single-bonded oxygen (—OR)",
+      "The acyl chain containing the carbonyl carbon",
+      "Whichever carbon chain is longer",
+      "The word 'ester' followed by both chains"
+    ],
+    answer: 0,
+    optionFeedback: [
+      "Correct! Always cite the —OR alkyl group first (methyl), followed by the acyl parent (propanoate).",
+      "The acyl chain forms the second word ending in -oate.",
+      "Chain length does not override ester word order—the —OR group always comes first.",
+      "Esters are named as 'alkyl alkanoate', not prefixed with the word 'ester'."
+    ]
+  },
+  {
+    id: "fr-4", type: "fitb",
+    prompt: "What is the systematic IUPAC name for <strong>CH<sub>3</sub>CH<sub>2</sub>CN</strong>? (Remember to count the nitrile carbon!)",
+    placeholder: "Type one word...",
+    hint: "3 total carbons + keep 'e' + nitrile.",
+    acceptedAnswers: ["propanenitrile"],
+    explanation: "Count the —CN carbon! Three total carbons give <strong>propanenitrile</strong> (keeping the final 'e' before 'n')."
+  },
+  {
+    id: "fr-5", type: "tf",
+    prompt: "<strong>Phenyl</strong> is —C<sub>6</sub>H<sub>5</sub> attached directly to the parent, whereas <strong>benzyl</strong> includes a —CH<sub>2</sub>— spacer (—CH<sub>2</sub>C<sub>6</sub>H<sub>5</sub>).",
+    answer: true,
+    explanation: "True! That single —CH<sub>2</sub>— spacer is the exact difference between phenyl (Ph) and benzyl (Bn)."
+  },
+  {
+    id: "fr-6", type: "multi",
+    prompt: "Select ALL functional groups that are <strong>prefix-only</strong> (never used as a principal suffix) in substitutive IUPAC nomenclature.",
+    options: [
+      "Ethers (alkoxy-)",
+      "Halides (fluoro-, chloro-, bromo-, iodo-)",
+      "Ketones (-one)",
+      "Nitro groups (nitro-)"
+    ],
+    answers: [0, 1, 3],
+    explanation: "Ethers, halides, and nitro groups are always cited as prefixes. Ketones take the principal suffix -one when senior."
+  },
+  {
+    id: "fr-7", type: "mcq",
+    prompt: "Why are <strong>propan-1-ol</strong> and <strong>propan-2-ol</strong> different chemical compounds?",
+    options: [
+      "They are constitutional isomers with —OH attached at different carbons (C1 vs. C2)",
+      "They differ only in whether you number left-to-right or right-to-left",
+      "One is an ether and the other is an alcohol",
+      "They have different molecular formulas"
+    ],
+    answer: 0,
+    optionFeedback: [
+      "Correct! Moving the —OH from C1 to C2 changes the connectivity (constitutional isomers).",
+      "Re-numbering propan-1-ol from the other end gives propan-3-ol (invalid), never propan-2-ol.",
+      "Both carry an —OH hydroxyl group and are alcohols.",
+      "Both share the exact formula C3H8O."
+    ]
+  },
+  {
+    id: "fr-8", type: "fitb",
+    prompt: "What is the systematic IUPAC name for the 4-carbon ketone <strong>CH<sub>3</sub>COCH<sub>2</sub>CH<sub>3</sub></strong>?",
+    placeholder: "e.g., butan-2-one",
+    hint: "4 carbons + lowest carbonyl locant (2) + -one.",
+    acceptedAnswers: ["butan-2-one", "2-butanone"],
+    explanation: "Numbering from the end closest to the carbonyl places it at C2 (not C3): <strong>butan-2-one</strong>."
+  }
+];
+</script>
+
+<script>
+function norm(s) { return (s || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, ""); }
+function gradeFitb(ans, accepted) { return accepted.map(norm).includes(norm(ans)); }
+function optionStateClasses(done, isCorrectOpt, isSelected) {
+  if (!done) return "border-outline-variant bg-surface-container-lowest hover:border-primary text-on-surface";
+  if (isCorrectOpt) return "border-secondary bg-secondary-container text-on-secondary-container font-semibold";
+  if (isSelected) return "border-error bg-error-container text-on-error-container";
+  return "border-outline-variant bg-surface-container-low text-on-surface-variant opacity-70";
+}
+
+function renderCheckpoint(id) {
+  const qs = CHECKPOINTS[id], container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
+  if (!container || !qs) return;
+  container.className = "checkpoint-card bg-surface-container rounded-3xl p-6 border-2 border-outline-variant relative shadow-sm";
+  let out = `<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined filled text-primary">pets</span><span class="font-fredoka font-bold text-sm uppercase tracking-wider text-primary">Checkpoint · Quick Paw-se</span></div>`;
+  qs.forEach((q, qi) => {
+    const qid = `${id}-${q.id}`, done = state[qid]?.done, sel = state[qid]?.sel, correct = state[qid]?.correct;
+    out += `<div class="q-item ${qi < qs.length - 1 ? "mb-6 pb-6 border-b border-outline-variant" : ""}" data-qid="${qid}" data-qi="${qi}"><p class="q-prompt font-fredoka font-semibold text-on-surface mb-3">${q.prompt}</p>`;
+    if (q.type === "mcq") out += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
+    else if (q.type === "tf") out += `<div class="grid sm:grid-cols-2 gap-2" role="radiogroup">${[true, false].map(val => `<button type="button" class="tf-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm font-semibold ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
+    else if (q.type === "fitb") {
+      const safeVal = (sel || "").replace(/"/g, "&quot;");
+      out += `<div class="flex gap-2 flex-wrap"><input type="text" class="fitb-in flex-1 min-w-[200px] bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2.5 font-quicksand text-sm text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka text-sm font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-2.5 font-fredoka text-xs font-semibold">Show hint</button>` : ""}</div>`;
+      if (q.hint) out += `<p class="fitb-hint-text text-xs text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+    } else if (q.type === "multi") {
+      out += `<div class="space-y-2">${q.options.map((o, oi) => { const isTarget = q.answers.includes(oi), isChecked = sel?.includes(oi), lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface"; return `<label class="multi-opt flex items-center gap-3 cursor-pointer bg-surface-container-lowest border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm"><input type="checkbox" class="multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand ${lblCls}">${o}</span></label>`; }).join("")}</div>`;
+      if (!done) out += `<button type="button" class="multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka text-sm font-semibold">Check Selection</button>`;
+    }
+    if (done) {
+      const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+      const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+      out += `<div class="feedback ${fbClass} rounded-xl p-3.5 mt-3 flex items-start gap-2.5 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${correct ? "check_circle" : "cancel"}</span><div>${fbText}</div></div><button type="button" class="reset-cp squish-btn mt-3 text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-1.5 text-on-surface">Try Again</button>`;
+    }
+    out += `</div>`;
+  });
+  container.innerHTML = out;
+}
+
+function bindCheckpoint(id) {
+  const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
+  if (!container || container.dataset.bound) return;
+  container.dataset.bound = "1";
+  container.addEventListener("click", e => {
+    const item = e.target.closest(".q-item"); if (!item) return;
+    const qid = item.dataset.qid, qi = parseInt(item.dataset.qi, 10), q = CHECKPOINTS[id]?.[qi]; if (!q) return;
+    const mcqBtn = e.target.closest(".mcq-opt");
+    if (mcqBtn && !mcqBtn.disabled) { const oi = parseInt(mcqBtn.dataset.oi, 10); state[qid] = { done: true, sel: oi, correct: oi === q.answer }; persist(); renderCheckpoint(id); return; }
+    const tfBtn = e.target.closest(".tf-opt");
+    if (tfBtn && !tfBtn.disabled) { const val = tfBtn.dataset.val === "true"; state[qid] = { done: true, sel: val, correct: val === q.answer }; persist(); renderCheckpoint(id); return; }
+    if (e.target.closest(".fitb-submit")) { const val = item.querySelector(".fitb-in").value; if (!val.trim()) return; state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) }; persist(); renderCheckpoint(id); return; }
+    const hintBtn = e.target.closest(".fitb-hint");
+    if (hintBtn) { const h = item.querySelector(".fitb-hint-text"); h.classList.toggle("hidden"); hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint"; return; }
+    if (e.target.closest(".multi-submit")) { const checks = Array.from(item.querySelectorAll(".multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10)); const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c)); state[qid] = { done: true, sel: checks, correct }; persist(); renderCheckpoint(id); return; }
+    if (e.target.closest(".reset-cp")) { delete state[qid]; persist(); renderCheckpoint(id); }
+  });
+  container.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".fitb-in")) { e.preventDefault(); e.target.closest(".q-item")?.querySelector(".fitb-submit")?.click(); } });
+}
+Object.keys(CHECKPOINTS).forEach(id => { renderCheckpoint(id); bindCheckpoint(id); });
+
+const frStage = $("#fr-stage"), frScore = $("#fr-score"), yarnFill = $("#yarn-fill"), yarnThumb = $("#yarn-thumb"), yarnCount = $("#yarn-count"), frDots = $("#fr-dots"), frComplete = $("#fr-complete");
+let frIndex = 0;
+
+function renderFr() {
+  const q = FINAL_REVIEW[frIndex], qid = `fr-${q.id}`, done = state[qid]?.done, sel = state[qid]?.sel, correct = state[qid]?.correct;
+  const typeLabel = { mcq: "MCQ", tf: "True / False", fitb: "Fill in the Blank", multi: "Select All" }[q.type] || q.type;
+  let html = `<div class="fr-item bg-surface-container-lowest rounded-3xl border border-surface-variant border-t-8 border-t-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8" data-qid="${qid}">`;
+  html += `<div class="flex items-center justify-between mb-4"><span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">${typeLabel}</span><span class="text-sm font-fredoka text-on-surface-variant">Question ${frIndex + 1} of ${FINAL_REVIEW.length}</span></div>`;
+  html += `<p class="fr-prompt font-fredoka font-semibold text-lg md:text-xl text-on-surface mb-4">${q.prompt}</p>`;
+  if (q.type === "mcq") html += `<div class="space-y-2.5" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm md:text-base ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
+  else if (q.type === "tf") html += `<div class="grid sm:grid-cols-2 gap-2.5" role="radiogroup">${[true, false].map(val => `<button type="button" class="fr-tf-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand font-semibold ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
+  else if (q.type === "fitb") {
+    const safeVal = (sel || "").replace(/"/g, "&quot;");
+    html += `<div class="flex gap-2 flex-wrap"><input type="text" class="fr-fitb-in flex-1 min-w-[200px] bg-surface-container border border-outline-variant rounded-xl px-4 py-3 font-quicksand text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fr-fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fr-fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-fredoka text-sm font-semibold">Show hint</button>` : ""}</div>`;
+    if (q.hint) html += `<p class="fr-fitb-hint-text text-sm text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+  } else if (q.type === "multi") {
+    html += `<div class="space-y-2">${q.options.map((o, oi) => { const isTarget = q.answers.includes(oi), isChecked = sel?.includes(oi), lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface"; return `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer bg-surface-container border border-outline-variant rounded-xl px-4 py-3"><input type="checkbox" class="fr-multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand text-sm md:text-base ${lblCls}">${o}</span></label>`; }).join("")}</div>`;
+    if (!done) html += `<button type="button" class="fr-multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka font-semibold">Check Selection</button>`;
+  }
+  if (done) {
+    const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+    const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+    html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-4 flex items-start gap-3 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${correct ? "check_circle" : "cancel"}</span><div>${fbText}</div></div>`;
+  }
+  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant"><button type="button" class="fr-prev squish-btn text-sm font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-4 py-2 text-on-surface" ${frIndex === 0 ? "disabled" : ""}>&larr; Back</button><span class="text-xs font-fredoka text-on-surface-variant">${frIndex + 1} / ${FINAL_REVIEW.length}</span><button type="button" class="fr-next squish-btn text-sm font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-4 py-2" ${frIndex === FINAL_REVIEW.length - 1 ? "disabled" : ""}>Next &rarr;</button></div></div>`;
+  frStage.innerHTML = html;
+  updateFrBar();
+}
+
+function updateFrBar() {
+  let doneCount = 0, correctCount = 0; const missed = [];
+  FINAL_REVIEW.forEach((q, idx) => { const s = state[`fr-${q.id}`]; if (s?.done) { doneCount++; if (s.correct) correctCount++; else missed.push(idx); } });
+  const pct = FINAL_REVIEW.length ? (doneCount / FINAL_REVIEW.length) * 100 : 0;
+  yarnFill.style.width = pct + "%"; yarnThumb.style.left = pct + "%";
+  yarnCount.textContent = `${doneCount} / ${FINAL_REVIEW.length}`; frScore.textContent = `Score: ${correctCount}/${FINAL_REVIEW.length}`;
+  frDots.innerHTML = FINAL_REVIEW.map((q, i) => {
+    const s = state[`fr-${q.id}`], isCur = i === frIndex;
+    const cls = s?.done ? (s.correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : "bg-surface-container text-on-surface-variant border-outline-variant";
+    return `<button type="button" class="fr-jump squish-btn w-8 h-8 rounded-xl border font-fredoka text-xs font-bold ${cls} ${isCur ? "ring-2 ring-primary ring-offset-1" : ""}" data-fr="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`;
+  }).join("");
+  if (doneCount === FINAL_REVIEW.length) {
+    const scorePct = Math.round((correctCount / FINAL_REVIEW.length) * 100);
+    const tier = scorePct >= 90 ? "Purr-fect Mastery! Those IUPAC naming rules are locked in." : scorePct >= 70 ? "Paws-itively solid work! Review any missed items below." : "Good warm-up! Revisit the drill sets and retry missed items.";
+    frComplete.className = "paw-pattern rounded-3xl p-3";
+    frComplete.innerHTML = `<div class="bg-surface-container-lowest rounded-2xl p-6 text-center space-y-3 border border-outline-variant"><span class="material-symbols-outlined filled text-primary text-4xl">emoji_events</span><p class="font-fredoka font-bold text-2xl text-on-surface">Self-Check Complete · ${scorePct}% (${correctCount}/${FINAL_REVIEW.length})</p><p class="text-sm text-on-surface-variant">${tier}</p><div class="flex flex-wrap justify-center gap-2 pt-2">${missed.length ? `<button type="button" id="fr-retry-missed" class="squish-btn bg-primary text-on-primary font-fredoka font-semibold text-sm rounded-xl px-4 py-2">Retry Missed (${missed.length})</button>` : ""}<button type="button" id="fr-retry-all" class="squish-btn bg-surface-container border border-outline-variant font-fredoka font-semibold text-sm rounded-xl px-4 py-2 text-on-surface">Restart Self-Check</button></div></div>`;
+    const retryMissed = $("#fr-retry-missed");
+    if (retryMissed) retryMissed.addEventListener("click", () => { missed.forEach(i => delete state[`fr-${FINAL_REVIEW[i].id}`]); persist(); frIndex = missed[0]; renderFr(); });
+    $("#fr-retry-all").addEventListener("click", () => { FINAL_REVIEW.forEach(q => delete state[`fr-${q.id}`]); persist(); frIndex = 0; renderFr(); });
+  } else { frComplete.className = "hidden"; frComplete.innerHTML = ""; }
+}
+
+frDots.addEventListener("click", e => { const b = e.target.closest(".fr-jump"); if (b) { frIndex = parseInt(b.dataset.fr, 10); renderFr(); } });
+frStage.addEventListener("click", e => {
+  const item = frStage.querySelector(".fr-item"); if (!item) return;
+  const q = FINAL_REVIEW[frIndex], qid = `fr-${q.id}`;
+  const mcqBtn = e.target.closest(".fr-opt");
+  if (mcqBtn && !mcqBtn.disabled) { const oi = parseInt(mcqBtn.dataset.oi, 10); state[qid] = { done: true, sel: oi, correct: oi === q.answer }; persist(); renderFr(); return; }
+  const tfBtn = e.target.closest(".fr-tf-opt");
+  if (tfBtn && !tfBtn.disabled) { const val = tfBtn.dataset.val === "true"; state[qid] = { done: true, sel: val, correct: val === q.answer }; persist(); renderFr(); return; }
+  if (e.target.closest(".fr-fitb-submit")) { const val = item.querySelector(".fr-fitb-in").value; if (!val.trim()) return; state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) }; persist(); renderFr(); return; }
+  const hintBtn = e.target.closest(".fr-fitb-hint");
+  if (hintBtn) { const h = item.querySelector(".fr-fitb-hint-text"); h.classList.toggle("hidden"); hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint"; return; }
+  if (e.target.closest(".fr-multi-submit")) { const checks = Array.from(item.querySelectorAll(".fr-multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10)); const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c)); state[qid] = { done: true, sel: checks, correct }; persist(); renderFr(); return; }
+  if (e.target.closest(".fr-prev")) { frIndex = Math.max(0, frIndex - 1); renderFr(); return; }
+  if (e.target.closest(".fr-next")) { frIndex = Math.min(FINAL_REVIEW.length - 1, frIndex + 1); renderFr(); }
+});
+frStage.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".fr-fitb-in")) { e.preventDefault(); frStage.querySelector(".fr-fitb-submit")?.click(); } });
+renderFr();
+
+$("#reset-all").addEventListener("click", () => {
+  if (confirm("This will erase all your drill scores, checkpoints, and self-check progress for this lab. Continue?")) {
+    try { localStorage.removeItem(LESSON_KEY); } catch (e) {}
+    location.reload();
+  }
+});
+</script>
+</body>
+</html>
