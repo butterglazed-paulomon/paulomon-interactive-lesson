@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amino Acids (Part 2): Protein Structure &amp; Folding · CHM104A · quizMeow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<link
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+  rel="stylesheet"
+/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://3Dmol.org/build/3Dmol-min.js" defer></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "var(--primary)",
+          "on-primary": "var(--on-primary)",
+          "primary-container": "var(--primary-container)",
+          "on-primary-container": "var(--on-primary-container)",
+          "primary-fixed": "var(--primary-fixed)",
+          "primary-fixed-dim": "var(--primary-fixed-dim)",
+          secondary: "var(--secondary)",
+          "on-secondary": "var(--on-secondary)",
+          "secondary-container": "var(--secondary-container)",
+          "on-secondary-container": "var(--on-secondary-container)",
+          "secondary-fixed": "var(--secondary-fixed)",
+          tertiary: "var(--tertiary)",
+          "on-tertiary": "var(--on-tertiary)",
+          "tertiary-container": "var(--tertiary-container)",
+          "on-tertiary-container": "var(--on-tertiary-container)",
+          "tertiary-fixed": "var(--tertiary-fixed)",
+          surface: "var(--surface)",
+          "surface-dim": "var(--surface-dim)",
+          "surface-bright": "var(--surface-bright)",
+          "surface-variant": "var(--surface-variant)",
+          "surface-container": "var(--surface-container)",
+          "surface-container-low": "var(--surface-container-low)",
+          "surface-container-lowest": "var(--surface-container-lowest)",
+          "surface-container-high": "var(--surface-container-high)",
+          "surface-container-highest": "var(--surface-container-highest)",
+          "on-surface": "var(--on-surface)",
+          "on-surface-variant": "var(--on-surface-variant)",
+          "on-background": "var(--on-background)",
+          outline: "var(--outline)",
+          "outline-variant": "var(--outline-variant)",
+          "inverse-surface": "var(--inverse-surface)",
+          "inverse-on-surface": "var(--inverse-on-surface)",
+          error: "var(--error)",
+          "on-error": "var(--on-error)",
+          "error-container": "var(--error-container)",
+          "on-error-container": "var(--on-error-container)",
+        },
+        fontFamily: {
+          quicksand: ["Quicksand", "sans-serif"],
+          fredoka: ["Fredoka", "sans-serif"],
+        },
+      }
+    }
+  };
+</script>
+<style>
+/* ==== Feline Academic Theme CSS (All 11 Palettes) ==== */
+:root,
+[data-theme="light"] {
+  --primary: #944a00;
+  --on-primary: #ffffff;
+  --primary-container: #f48c36;
+  --on-primary-container: #602e00;
+  --primary-fixed: #ffdcc5;
+  --primary-fixed-dim: #ffb784;
+  --secondary: #196b50;
+  --on-secondary: #ffffff;
+  --secondary-container: #a2efcd;
+  --on-secondary-container: #1f6f54;
+  --secondary-fixed: #a5f2d0;
+  --tertiary: #755a2c;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #c3a16d;
+  --on-tertiary-container: #4f380d;
+  --tertiary-fixed: #ffdead;
+  --surface: #fcf9f4;
+  --surface-dim: #dcdad5;
+  --surface-bright: #fcf9f4;
+  --surface-variant: #e5e2dd;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3ee;
+  --surface-container: #f0ede9;
+  --surface-container-high: #ebe8e3;
+  --surface-container-highest: #e5e2dd;
+  --on-surface: #1c1c19;
+  --on-surface-variant: #554337;
+  --on-background: #1c1c19;
+  --outline: #887365;
+  --outline-variant: #dbc1b2;
+  --inverse-surface: #31302d;
+  --inverse-on-surface: #f3f0eb;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --font-quicksand: 'Quicksand', sans-serif;
+  --font-fredoka: 'Fredoka', sans-serif;
+}
+
+.dark,
+[data-theme="dark"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #713700;
+  --on-primary-container: #ffdcc5;
+  --secondary: #a2efcd;
+  --on-secondary: #003826;
+  --secondary-container: #196b50;
+  --on-secondary-container: #a2efcd;
+  --tertiary: #e5c18a;
+  --on-tertiary: #3b2705;
+  --tertiary-container: #5c4318;
+  --on-tertiary-container: #ffdead;
+  --surface: #1a1a1a;
+  --surface-dim: #141413;
+  --surface-bright: #31302d;
+  --surface-variant: #31302d;
+  --surface-container-lowest: #242424;
+  --surface-container-low: #1c1c19;
+  --surface-container: #21201e;
+  --surface-container-high: #2b2a28;
+  --surface-container-highest: #3a3835;
+  --on-surface: #f3f0eb;
+  --on-surface-variant: #dcdad5;
+  --on-background: #f3f0eb;
+  --outline: #887365;
+  --outline-variant: #554337;
+  --inverse-surface: #f3f0eb;
+  --inverse-on-surface: #1c1c19;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="matcha"] {
+  --primary: #2d6a4f;
+  --on-primary: #ffffff;
+  --primary-container: #95d5b2;
+  --on-primary-container: #1b4332;
+  --secondary: #52796f;
+  --on-secondary: #ffffff;
+  --secondary-container: #cce3d9;
+  --on-secondary-container: #2f4a44;
+  --tertiary: #7d9d76;
+  --tertiary-container: #c1ddb8;
+  --on-tertiary-container: #2c4428;
+  --surface: #f0f4ed;
+  --surface-dim: #d4d8d2;
+  --surface-bright: #f0f4ed;
+  --surface-variant: #d8e0d5;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eaf0e7;
+  --surface-container: #e4ebe1;
+  --surface-container-high: #dee5db;
+  --surface-container-highest: #d8e0d5;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #3d5c45;
+  --on-background: #1a2b1e;
+  --outline: #5a7a62;
+  --outline-variant: #b8d4c0;
+  --inverse-surface: #2f3e34;
+  --inverse-on-surface: #e8f0eb;
+}
+
+[data-theme="strawberry"] {
+  --primary: #c9184a;
+  --on-primary: #ffffff;
+  --primary-container: #ff8fa3;
+  --on-primary-container: #80002a;
+  --secondary: #b5464f;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffdce0;
+  --on-secondary-container: #7c2d35;
+  --tertiary: #d47d8a;
+  --tertiary-container: #ffd8de;
+  --on-tertiary-container: #8f3944;
+  --surface: #fff8f8;
+  --surface-dim: #e8d8da;
+  --surface-bright: #fff8f8;
+  --surface-variant: #fbe0e3;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fef2f3;
+  --surface-container: #fdeced;
+  --surface-container-high: #fce6e8;
+  --surface-container-highest: #fbe0e3;
+  --on-surface: #2b0a12;
+  --on-surface-variant: #7a3a42;
+  --on-background: #2b0a12;
+  --outline: #a06070;
+  --outline-variant: #f0c8d0;
+  --inverse-surface: #4a1a22;
+  --inverse-on-surface: #fce8ec;
+}
+
+[data-theme="pure-black"] {
+  --primary: #f48c36;
+  --on-primary: #301400;
+  --primary-container: #4a2800;
+  --on-primary-container: #ffdcc5;
+  --secondary: #86d5b2;
+  --on-secondary: #003826;
+  --secondary-container: #003d28;
+  --on-secondary-container: #86d5b2;
+  --tertiary: #d4b580;
+  --on-tertiary: #3b2705;
+  --tertiary-container: #3a2a08;
+  --on-tertiary-container: #d4b580;
+  --surface: #000000;
+  --surface-dim: #000000;
+  --surface-bright: #1a1a1a;
+  --surface-variant: #1c1c1c;
+  --surface-container-lowest: #0a0a0a;
+  --surface-container-low: #0e0e0e;
+  --surface-container: #141414;
+  --surface-container-high: #1b1b1b;
+  --surface-container-highest: #262626;
+  --on-surface: #eeeeee;
+  --on-surface-variant: #b4b4b4;
+  --on-background: #eeeeee;
+  --outline: #555555;
+  --outline-variant: #333333;
+  --inverse-surface: #eeeeee;
+  --inverse-on-surface: #111111;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="chocolate"] {
+  --primary: #e8a87c;
+  --on-primary: #2e1505;
+  --primary-container: #6b3818;
+  --on-primary-container: #ffddc5;
+  --secondary: #d4a882;
+  --on-secondary: #2b1808;
+  --secondary-container: #4a2c10;
+  --on-secondary-container: #f0d0b0;
+  --tertiary: #c8b090;
+  --on-tertiary: #2b1808;
+  --tertiary-container: #3a2808;
+  --on-tertiary-container: #e8d0a8;
+  --surface: #1c1008;
+  --surface-dim: #120a04;
+  --surface-bright: #2e1c10;
+  --surface-variant: #342014;
+  --surface-container-lowest: #150c06;
+  --surface-container-low: #1a1008;
+  --surface-container: #20140a;
+  --surface-container-high: #2a1a0e;
+  --surface-container-highest: #342014;
+  --on-surface: #f0dcc8;
+  --on-surface-variant: #c8a882;
+  --on-background: #f0dcc8;
+  --outline: #8a6848;
+  --outline-variant: #5a3c24;
+  --inverse-surface: #f0dcc8;
+  --inverse-on-surface: #1c1008;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #5a1c14;
+  --on-error-container: #ffdad6;
+}
+
+[data-theme="vanilla-strawberry"] {
+  --primary: #e05478;
+  --on-primary: #ffffff;
+  --primary-container: #ffdce6;
+  --on-primary-container: #8c1c40;
+  --secondary: #d4809c;
+  --on-secondary: #ffffff;
+  --secondary-container: #fff0f4;
+  --on-secondary-container: #7a2c48;
+  --tertiary: #e8b4c4;
+  --tertiary-container: #fff8fa;
+  --on-tertiary-container: #6a3048;
+  --surface: #fffaf0;
+  --surface-dim: #e8dcd4;
+  --surface-bright: #fffaf0;
+  --surface-variant: #ffe8d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff8f0;
+  --surface-container: #fff4e8;
+  --surface-container-high: #ffeede;
+  --surface-container-highest: #ffe8d4;
+  --on-surface: #2c1018;
+  --on-surface-variant: #7c3850;
+  --on-background: #2c1018;
+  --outline: #b06080;
+  --outline-variant: #f0ccd8;
+  --inverse-surface: #4a2030;
+  --inverse-on-surface: #ffe8f0;
+}
+
+[data-theme="butterscotch-cream"] {
+  --primary: #c07800;
+  --on-primary: #ffffff;
+  --primary-container: #ffd080;
+  --on-primary-container: #5a3800;
+  --secondary: #8c6820;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffe8a0;
+  --on-secondary-container: #4a3800;
+  --tertiary: #a0885c;
+  --tertiary-container: #f8e0b8;
+  --on-tertiary-container: #483008;
+  --surface: #fffdf0;
+  --surface-dim: #e8e4d0;
+  --surface-bright: #fffdf0;
+  --surface-variant: #f4ecc8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fefaec;
+  --surface-container: #fcf6e0;
+  --surface-container-high: #f8f0d4;
+  --surface-container-highest: #f4ecc8;
+  --on-surface: #281c00;
+  --on-surface-variant: #6a4c18;
+  --on-background: #281c00;
+  --outline: #9a7a38;
+  --outline-variant: #e8d0a0;
+  --inverse-surface: #3c2c08;
+  --inverse-on-surface: #fcf4d8;
+}
+
+[data-theme="matcha-strawberry"] {
+  --primary: #2d6a4f;
+  --on-primary: #ffffff;
+  --primary-container: #a8d5b5;
+  --on-primary-container: #1b4332;
+  --secondary: #c9184a;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffd6e0;
+  --on-secondary-container: #80002a;
+  --tertiary: #9b6e50;
+  --tertiary-container: #f0d0b8;
+  --on-tertiary-container: #4a2c10;
+  --surface: #f6fbf0;
+  --surface-dim: #d4dcd0;
+  --surface-bright: #f6fbf0;
+  --surface-variant: #d6e0d0;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eef7e8;
+  --surface-container: #e6f0e0;
+  --surface-container-high: #dee8d8;
+  --surface-container-highest: #d6e0d0;
+  --on-surface: #1a2b1e;
+  --on-surface-variant: #4a6050;
+  --on-background: #1a2b1e;
+  --outline: #6a9070;
+  --outline-variant: #b8d8c0;
+  --inverse-surface: #2c3e30;
+  --inverse-on-surface: #e8f4ec;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+[data-theme="toffee"] {
+  --primary: #8b5e3c;
+  --on-primary: #ffffff;
+  --primary-container: #e8c4a0;
+  --on-primary-container: #4a2c10;
+  --secondary: #a07848;
+  --on-secondary: #ffffff;
+  --secondary-container: #f0dcc0;
+  --on-secondary-container: #5a3c18;
+  --tertiary: #b89060;
+  --tertiary-container: #f8e8d0;
+  --on-tertiary-container: #5c3c18;
+  --surface: #fdf6ee;
+  --surface-dim: #e0d4c8;
+  --surface-bright: #fdf6ee;
+  --surface-variant: #e4d4bc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8f0e4;
+  --surface-container: #f2e8d8;
+  --surface-container-high: #ece0cc;
+  --surface-container-highest: #e4d4bc;
+  --on-surface: #2a1808;
+  --on-surface-variant: #7a5030;
+  --on-background: #2a1808;
+  --outline: #a07850;
+  --outline-variant: #e8d0b0;
+  --inverse-surface: #3c2410;
+  --inverse-on-surface: #fdf0e0;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+[data-theme="orange-cream"] {
+  --primary: #d45a00;
+  --on-primary: #ffffff;
+  --primary-container: #ffb87a;
+  --on-primary-container: #6a2c00;
+  --secondary: #c87040;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffeacc;
+  --on-secondary-container: #5c3018;
+  --tertiary: #d49060;
+  --tertiary-container: #ffe8d8;
+  --on-tertiary-container: #5a2c10;
+  --surface: #fff8f4;
+  --surface-dim: #e8dcd5;
+  --surface-bright: #fff8f4;
+  --surface-variant: #ffe4d4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff4ec;
+  --surface-container: #fff0e4;
+  --surface-container-high: #ffeadc;
+  --surface-container-highest: #ffe4d4;
+  --on-surface: #2a1400;
+  --on-surface-variant: #6e3820;
+  --on-background: #2a1400;
+  --outline: #a06040;
+  --outline-variant: #f0d0b8;
+  --inverse-surface: #402008;
+  --inverse-on-surface: #fff0e8;
+}
+
+/* ==== Base, Motifs & Orientation-Aware Shell ==== */
+html { scroll-behavior: smooth; }
+body { background-color: var(--surface); color: var(--on-surface); min-height: 100vh; }
+
+.paw-pattern {
+  background-color: #fdf1da;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.22'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.dark .paw-pattern,
+[data-theme="dark"] .paw-pattern,
+[data-theme="pure-black"] .paw-pattern,
+[data-theme="chocolate"] .paw-pattern {
+  background-color: #1f1a16;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23f48c36' fill-opacity='0.14'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.15)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.15)'/%3E%3C/svg%3E");
+}
+.paw-pattern-subtle {
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cg id='paw' fill='%23887365' fill-opacity='0.07'%3E%3Ccircle cx='4.5' cy='9.5' r='2.5'/%3E%3Ccircle cx='9' cy='5.5' r='2.5'/%3E%3Ccircle cx='15' cy='5.5' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.5' r='2.5'/%3E%3Cpath d='M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23paw' transform='translate(14 14) rotate(-16 12 12) scale(1.1)'/%3E%3Cuse href='%23paw' transform='translate(58 58) rotate(14 12 12) scale(1.1)'/%3E%3C/svg%3E");
+}
+
+.cat-ear-card { clip-path: polygon(0 14px, 14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+
+.squish-btn { border-bottom-width: 3px; transition: all 0.1s ease-in-out; }
+.squish-btn:active { transform: translateY(2px); border-bottom-width: 1px; margin-bottom: 2px; }
+.answer-chip-shadow { box-shadow: 0 4px 0 0 var(--outline-variant); transition: all 0.15s ease; }
+.answer-chip-shadow:active { transform: translateY(4px); box-shadow: 0 0 0 0 var(--outline-variant); }
+
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+
+.matte-glass {
+  background-color: color-mix(in srgb, var(--surface-container-lowest) 52%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+.toc-item { color: var(--on-surface-variant); transition: background-color 0.15s ease, color 0.15s ease; }
+#side-toc .toc-item { display: block; line-height: 1.35; }
+#mobile-toc .toc-item { white-space: nowrap; flex-shrink: 0; }
+.toc-item:hover { background: var(--surface-container); color: var(--on-surface); }
+.toc-item.toc-cp { font-size: 0.78rem; color: var(--primary); }
+.toc-item.active { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
+
+.qm-top-nav { display: block; }
+.qm-side-nav { display: none; }
+.qm-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (orientation: landscape) and (min-width: 768px) {
+  .qm-top-nav { display: none !important; }
+  .qm-side-nav { display: block !important; max-height: calc(100vh - 6.5rem); overflow-y: auto; }
+  .qm-shell { grid-template-columns: clamp(210px, 22vw, 260px) minmax(0, 1fr); }
+}
+@media (orientation: portrait), (max-width: 767px) {
+  .qm-top-nav { display: block !important; }
+  .qm-side-nav { display: none !important; }
+  .qm-shell { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ==== Preset B: Editorial Split & Visual Showcase ==== */
+.lesson-card {
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--surface-variant);
+  border-radius: 1.75rem;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 1.6rem 1.4rem;
+  scroll-margin-top: 8.5rem;
+}
+@media (min-width: 768px) { .lesson-card { padding: 2.25rem 2.4rem; } }
+
+.editorial-band {
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.5rem;
+  padding: 1.35rem 1.45rem;
+}
+.editorial-tile {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.35rem;
+  padding: 1.15rem 1.25rem;
+}
+
+.sec-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; padding-bottom: 0.9rem; border-bottom: 1.5px solid var(--surface-variant); }
+.sec-num {
+  width: 2.85rem; height: 2.85rem; border-radius: 1rem;
+  background: var(--primary-container); color: var(--on-primary-container);
+  font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.15rem;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  box-shadow: 0 3px 0 0 var(--primary);
+}
+.sec-title { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.55rem; line-height: 1.2; color: var(--on-surface); }
+.sub-title { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.12rem; color: var(--on-surface); margin-top: 1.35rem; margin-bottom: 0.55rem; }
+
+.bullets { list-style: disc; padding-left: 1.35rem; color: var(--on-surface-variant); line-height: 1.65; }
+.bullets li + li { margin-top: 0.35rem; }
+
+.callout {
+  display: flex; align-items: flex-start; gap: 0.85rem;
+  border-radius: 1.25rem; padding: 1rem 1.2rem; border-left: 5px solid var(--primary);
+  background: var(--surface-container); margin-top: 1rem;
+}
+.callout-key { border-left-color: var(--primary); }
+.callout-pitfall { border-left-color: var(--error); background: color-mix(in srgb, var(--error-container) 35%, var(--surface-container)); }
+.callout-memo { border-left-color: var(--secondary); background: color-mix(in srgb, var(--secondary-container) 32%, var(--surface-container)); }
+.callout .material-symbols-outlined { font-size: 1.45rem; flex-shrink: 0; margin-top: 0.1rem; }
+.callout-key .material-symbols-outlined { color: var(--primary); }
+.callout-pitfall .material-symbols-outlined { color: var(--error); }
+.callout-memo .material-symbols-outlined { color: var(--secondary); }
+.callout-title { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; color: var(--on-surface); }
+.callout p { color: var(--on-surface-variant); margin: 0; font-size: 0.92rem; line-height: 1.6; }
+
+.drawer { background: var(--surface-container); border: 1.5px solid var(--tertiary-container); border-radius: 1.25rem; overflow: hidden; }
+.drawer summary {
+  cursor: pointer; display: flex; align-items: center; gap: 0.5rem;
+  font-family: "Fredoka", sans-serif; font-weight: 600; padding: 0.9rem 1.15rem;
+  background: color-mix(in srgb, var(--tertiary-container) 45%, var(--surface-container));
+  color: var(--on-surface); list-style: none;
+}
+.drawer summary::-webkit-details-marker { display: none; }
+.drawer summary::after { content: "expand_more"; font-family: "Material Symbols Outlined"; margin-left: auto; transition: transform 0.2s; }
+.drawer[open] summary::after { transform: rotate(180deg); }
+.drawer-body { padding: 0.9rem 1.15rem 1.15rem; color: var(--on-surface-variant); font-size: 0.92rem; line-height: 1.65; }
+
+.meta-chip {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  background: var(--surface-container); border: 1px solid var(--outline-variant);
+  border-radius: 9999px; padding: 0.35rem 0.85rem; font-size: 0.78rem;
+  font-family: "Fredoka", sans-serif; font-weight: 500; color: var(--on-surface-variant);
+}
+.meta-chip .material-symbols-outlined { color: var(--primary); }
+
+.widget { background: var(--surface-container); border-radius: 1.35rem; padding: 1.25rem; border: 1px solid var(--outline-variant); }
+.widget-title { font-family: "Fredoka", sans-serif; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; color: var(--on-surface); }
+.seg-btn {
+  background: transparent; border: none; padding: 0.45rem 0.95rem; border-radius: 9999px;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.84rem;
+  color: var(--on-surface-variant); cursor: pointer; transition: all 0.18s;
+}
+.seg-btn.bg-primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16); }
+
+/* Slide figures — crisp white plate ensures textbook figures stay readable across all 11 themes */
+.slide-fig { background: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius: 1.25rem; padding: 0.75rem; overflow: hidden; }
+.slide-fig-plate { background: #ffffff; border-radius: 0.85rem; padding: 0.5rem; display: flex; align-items: center; justify-content: center; cursor: zoom-in; position: relative; overflow: hidden; }
+.slide-fig-plate img { max-width: 100%; height: auto; border-radius: 0.45rem; transition: transform 0.2s ease; }
+.slide-fig-plate:hover img { transform: scale(1.015); }
+.slide-fig figcaption { font-size: 0.78rem; color: var(--on-surface-variant); margin-top: 0.6rem; padding: 0 0.25rem; line-height: 1.45; }
+
+.qm-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.qm-table th, .qm-table td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid var(--outline-variant); }
+.qm-table th { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--on-surface); background: var(--surface-container); }
+.qm-table tbody tr:hover td { background: var(--surface-container-low); }
+
+.eq-box {
+  background: var(--surface-container-low); border: 1px solid var(--outline-variant);
+  border-radius: 1rem; padding: 0.85rem 1.1rem; font-family: "Quicksand", sans-serif;
+  font-weight: 600; color: var(--on-surface); overflow-x: auto;
+}
+
+/* ==== Protein Structure & O2 Curve SVG Theme Palettes ==== */
+:root {
+  --ps-p1: #2b7bba;
+  --ps-p1-fill: #d7ecfb;
+  --ps-p2: #c46818;
+  --ps-p2-fill: #ffe3c7;
+  --ps-p3: #196b50;
+  --ps-p3-fill: #ccf4e3;
+  --ps-p4: #8c3d7a;
+  --ps-p4-fill: #f5dcf0;
+  --ps-heme: #d94a4a;
+  --ps-bond: #6b5e54;
+  --ps-hbond: #d94a4a;
+  --ps-grid: #d4cbc0;
+  --ps-mb: #c9184a;
+  --ps-hb: #196b50;
+  --ps-hb-ref: #9e958d;
+  --ps-lbl-bg: rgba(255, 252, 247, 0.96);
+  --ps-lbl-stroke: rgba(136, 115, 101, 0.5);
+  --ps-lbl-text: #1c1c19;
+}
+.dark,
+[data-theme="dark"],
+[data-theme="pure-black"],
+[data-theme="chocolate"] {
+  --ps-p1: #62b6f5;
+  --ps-p1-fill: #1b364d;
+  --ps-p2: #f4a261;
+  --ps-p2-fill: #4d2c12;
+  --ps-p3: #6be0b8;
+  --ps-p3-fill: #133d2e;
+  --ps-p4: #e091cf;
+  --ps-p4-fill: #3d1d36;
+  --ps-heme: #ff7575;
+  --ps-bond: #b5a395;
+  --ps-hbond: #ff8585;
+  --ps-grid: #4a433c;
+  --ps-mb: #ff7597;
+  --ps-hb: #78e0b8;
+  --ps-hb-ref: #80766d;
+  --ps-lbl-bg: rgba(28, 28, 25, 0.94);
+  --ps-lbl-stroke: rgba(219, 193, 178, 0.45);
+  --ps-lbl-text: #f3f0eb;
+}
+
+.ps-svg { display: block; width: 100%; height: auto; user-select: none; }
+.ps-svg .part { cursor: pointer; transition: opacity 0.2s ease, filter 0.2s ease; }
+.ps-svg .part:hover { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--primary) 65%, transparent)); }
+.ps-svg.has-sel .part:not(.part-active) { opacity: 0.42; }
+.ps-svg .part.part-active { opacity: 1 !important; filter: drop-shadow(0 0 7px var(--primary)); }
+.ps-svg .ps-labels { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.ps-svg.show-labels .ps-labels { opacity: 1; }
+.ps-svg .lbl-line { stroke: var(--ps-lbl-stroke); stroke-width: 1.1; stroke-dasharray: 2.5 2; fill: none; }
+.ps-svg .lbl-pill { fill: var(--ps-lbl-bg); stroke: var(--ps-lbl-stroke); stroke-width: 0.9; }
+.ps-svg .lbl-txt { font-family: "Fredoka", sans-serif; font-size: 9px; font-weight: 600; fill: var(--ps-lbl-text); }
+
+.chip { cursor: pointer; transition: all 0.15s; }
+.chip.chip-active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
+.checkpoint-card { scroll-margin-top: 8.5rem; }
+.feedback { animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body class="paw-pattern-subtle text-on-surface font-quicksand antialiased">
+
+<!-- ===== Sticky Header ===== -->
+<header class="matte-glass sticky top-0 z-40 h-16 border-b border-surface-variant">
+  <div class="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="../index.html" class="squish-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary font-fredoka text-xs font-semibold shrink-0" title="Back to Lesson Library">
+        <span class="material-symbols-outlined text-base">arrow_back</span><span class="hidden sm:inline">Library</span>
+      </a>
+      <a href="#top" class="flex items-center gap-2 min-w-0">
+        <span class="material-symbols-outlined filled text-primary text-3xl">pets</span>
+        <span class="font-fredoka font-bold text-xl text-on-surface hidden sm:inline">quiz<span class="text-primary">Meow</span></span>
+        <span class="hidden md:inline text-on-surface-variant">·</span>
+        <span class="font-fredoka font-semibold text-on-surface-variant truncate text-sm md:text-base">CHM104A · Amino Acids (Part 2): Protein Structure</span>
+      </a>
+    </div>
+    <div class="relative">
+      <button type="button" id="theme-btn" class="squish-btn flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-xl px-3 py-1.5 font-fredoka text-sm font-semibold text-on-surface" aria-haspopup="true" aria-expanded="false">
+        <span class="material-symbols-outlined text-lg text-primary">palette</span>
+        <span id="theme-emoji">☀️</span>
+      </button>
+      <div id="theme-pop" class="hidden absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-variant rounded-2xl shadow-[0px_8px_32px_rgba(0,0,0,0.14)] p-2 grid grid-cols-2 gap-1.5 z-50"></div>
+    </div>
+  </div>
+  <div class="absolute left-0 bottom-0 h-1 w-full bg-surface-container-highest">
+    <div id="read-progress" class="h-full bg-primary-container transition-all duration-100" style="width:0%"></div>
+  </div>
+</header>
+
+<!-- Portrait sticky top jump strip -->
+<nav aria-label="Lesson sections (portrait)" class="qm-top-nav matte-glass sticky top-16 z-30 border-b border-surface-variant">
+  <div id="mobile-toc" class="max-w-7xl mx-auto flex gap-1.5 overflow-x-auto px-4 md:px-8 py-2.5 no-scrollbar"></div>
+</nav>
+
+<div id="top" class="qm-shell max-w-7xl mx-auto px-4 md:px-8 py-8">
+  <!-- ===== Landscape sticky sidebar TOC ===== -->
+  <aside class="qm-side-nav sticky top-24 self-start no-scrollbar">
+    <div class="matte-glass rounded-3xl border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-4">
+      <p class="font-fredoka text-xs font-bold uppercase tracking-wider text-on-surface-variant px-2 mb-2">Lesson Map</p>
+      <nav id="side-toc" aria-label="Lesson sections (landscape)" class="flex flex-col gap-1 text-sm"></nav>
+    </div>
+  </aside>
+
+  <main class="max-w-4xl w-full mx-auto space-y-10">
+
+  <!-- ===== Hero Banner ===== -->
+  <section class="paw-pattern rounded-[2rem] p-3 md:p-5 shadow-sm">
+    <div class="bg-surface-container-lowest rounded-[1.75rem] border-t-8 border-primary-container shadow-[0px_8px_32px_rgba(0,0,0,0.10)] p-6 md:p-10 relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-primary-container blur-2xl opacity-15 pointer-events-none"></div>
+      <div class="absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-secondary-container blur-2xl opacity-20 pointer-events-none"></div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+          <span class="material-symbols-outlined text-base">science</span>CHM104A · Lesson 4
+        </span>
+        <span class="inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+          <span class="material-symbols-outlined text-base">layers</span>Amino Acid Series · Part 2 of 2
+        </span>
+      </div>
+
+      <h1 class="font-fredoka font-bold text-4xl md:text-5xl leading-tight mt-4 text-on-surface" style="letter-spacing:-0.02em">
+        Protein Structure &amp; Folding <span class="text-primary text-2xl md:text-3xl font-semibold align-middle">(Part 2)</span>
+      </h1>
+      <p class="font-fredoka text-xl text-primary mt-1">
+        Part 2 of the Amino Acid Lecture Series · Primary to Quaternary Architecture, Hemoglobin Allostery, Thermodynamics &amp; Chaperones
+      </p>
+      <p class="text-base md:text-lg mt-4 text-on-surface-variant leading-relaxed max-w-3xl">
+        In <a href="3-amino-acids.html" class="text-primary font-semibold underline hover:opacity-80">Part 1 (Amino Acids &amp; Peptides)</a>, we learned the 20-letter amino acid alphabet and how planar peptide bonds string monomers together. Now, in <strong>Part 2</strong>, we watch those linear chains twist into &alpha;-helices and &beta;-sheets, fold into globular oxygen carriers and fibrous cables, respond allosterically to pH and BPG, and rely on entropy and chaperones to avoid toxic aggregation.
+      </p>
+
+      <blockquote class="mt-5 pl-4 border-l-4 border-primary-container italic text-sm md:text-base text-on-surface-variant">
+        &ldquo;Primary sequence writes the blueprint; hydrogen bonds, hydrophobic collapse, and molecular chaperones sculpt it into a living 3D machine.&rdquo;
+      </blockquote>
+
+      <div class="flex flex-wrap gap-2 mt-6">
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">schedule</span>~55 min read</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">menu_book</span>9 sections (4.1–4.9)</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">pets</span>4 checkpoints</span>
+        <span class="meta-chip"><span class="material-symbols-outlined text-base">quiz</span>10-item final review</span>
+      </div>
+
+      <div class="mt-6 bg-surface-container rounded-2xl p-5 border border-outline-variant">
+        <p class="font-fredoka font-semibold text-on-surface mb-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">flag</span>By the end of this lesson, you should be able to:
+        </p>
+        <ul class="list-disc pl-6 space-y-1 text-sm md:text-base text-on-surface-variant">
+          <li>Distinguish primary (1&deg;), secondary (2&deg;), tertiary (3&deg;), and quaternary (4&deg;) protein structures and trace how single-residue changes cause sickle-cell anemia and cystic fibrosis.</li>
+          <li>Compare the geometry, hydrogen-bonding patterns, disruptors, and motifs of &alpha;-helices, parallel/antiparallel &beta;-pleated sheets, reverse turns, &beta;-bulges, and the collagen triple helix.</li>
+          <li>Contrast fibrous and globular proteins, identify the five forces stabilizing tertiary structure, and explain X-ray crystallography, 2-D NMR, and Anfinsen&rsquo;s reversible denaturation of ribonuclease.</li>
+          <li>Analyze heme Fe(II) coordination in myoglobin versus cooperative O<sub>2</sub> transport in hemoglobin (&alpha;<sub>2</sub>&beta;<sub>2</sub>), including the Bohr effect (H<sup>+</sup>/CO<sub>2</sub>) and 2,3-bisphosphoglycerate (BPG).</li>
+          <li>Explain bioinformatics structure prediction, the entropic driving force of hydrophobic interactions (&Delta;<em>S</em><sub>univ</sub> &gt; 0), toxic protein aggregation, and folding chaperones (hsp70, AHSP).</li>
+        </ul>
+      </div>
+
+      <p class="mt-5 text-xs md:text-sm text-on-surface-variant italic flex items-center gap-2">
+        <span class="material-symbols-outlined text-base text-primary">pets</span>
+        Paulomon-sensei · Purr-fessor's tip: click any textbook figure to zoom in, rotate live 3D Myoglobin &amp; Hemoglobin in Section 06, and drag the pH slider on the Bohr Effect simulator!
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 01 · From Amino Acids to the Four Levels of Protein Structure ===== -->
+  <section id="s1" data-toc="01 · Four Levels (1°–4°)" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 4.1 · Series Bridge &amp; Architecture</p>
+        <h2 class="sec-title">From Amino Acids to the Four Levels of Protein Structure</h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-7 space-y-3">
+        <p class="text-on-surface-variant leading-relaxed">
+          Biologically active proteins are polymers of &alpha;-amino acids covalently joined by <strong>peptide bonds</strong> (formed by condensation between a carboxyl &mdash;COOH and an amino &mdash;NH<sub>2</sub> group, releasing H<sub>2</sub>O). Because single bonds flanking each &alpha;-carbon can rotate, a polypeptide chain can theoretically adopt countless conformations—yet functional proteins fold into a specific, biologically active 3D shape called the <strong>native conformation</strong>.
+        </p>
+        <p class="text-on-surface-variant leading-relaxed">
+          Many proteins also contain flexible segments of <strong>random structure (random coil)</strong> that lack an obvious regular repeating geometry yet play critical roles in connecting ordered elements and forming active sites. Biochemists organize protein architecture into <strong>four hierarchical levels</strong>:
+        </p>
+        <ul class="bullets text-sm">
+          <li><strong>Primary structure (1&deg;):</strong> Linear covalent sequence of amino acids read strictly from the <strong>N-terminal</strong> end to the <strong>C-terminal</strong> end.</li>
+          <li><strong>Secondary structure (2&deg;):</strong> Ordered, repeating 3D local arrangement of the <em>backbone atoms</em> in a polypeptide chain (&alpha;-helices and &beta;-pleated sheets).</li>
+          <li><strong>Tertiary structure (3&deg;):</strong> Complete 3D arrangement of <em>all atoms</em> in a single polypeptide, including every side chain (R group) and any non-protein <strong>prosthetic groups</strong>.</li>
+          <li><strong>Quaternary structure (4&deg;):</strong> Spatial arrangement of multiple polypeptide chains (<strong>subunits</strong>) packed together into one multisubunit complex.</li>
+        </ul>
+      </div>
+      <div class="md:col-span-5">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-1-protein-levels.png" data-caption="The four levels of protein structure: Primary (amino acid sequence), Secondary (local α-helix and β-pleated sheet folding), Tertiary (3D folding of a polypeptide via side-chain interactions), and Quaternary (assembly of multiple polypeptide chains).">
+            <img src="assets/fig-4-1-protein-levels.png" alt="Diagram comparing Primary, Secondary, Tertiary, and Quaternary levels of protein structure">
+          </div>
+          <figcaption><strong>Protein Hierarchy:</strong> 1&deg; sequence &rarr; 2&deg; local folds &rarr; 3&deg; global 3D fold &rarr; 4&deg; multisubunit assembly (click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Widget 1: Interactive 4-Level Protein Hierarchy & Backbone Swivel Explorer -->
+    <div class="widget mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">touch_app</span>Interactive 4-Level Protein Architecture &amp; &Phi;/&Psi; Swivel Explorer</p>
+        <button type="button" id="ps-label-btn" class="squish-btn inline-flex items-center gap-1 bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1 text-xs font-fredoka font-semibold text-on-surface-variant" aria-pressed="false">
+          <span class="material-symbols-outlined text-sm">label</span><span>Show labels</span>
+        </button>
+      </div>
+      <div id="ps-svg-stage" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3"></div>
+      <div id="ps-info" class="mt-3 bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 text-sm"></div>
+      <div id="ps-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+    </div>
+  </section>
+
+  <!-- ===== 02 · Primary Structure & Single-Residue Diseases ===== -->
+  <section id="s2" data-toc="02 · Primary Structure" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 4.2 · Sequence Dictates Function</p>
+        <h2 class="sec-title">Primary Structure (1&deg;) &amp; Molecular Consequences of Mutation</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      A protein&rsquo;s <strong>primary structure</strong>—its exact linear sequence of covalently linked amino acids—contains the chemical blueprint that specifies how the polypeptide will fold in 3D space, which in turn determines its biological properties. Determining amino acid sequences is a routine cornerstone of classical biochemistry, and even a <strong>single amino acid substitution or deletion</strong> can profoundly disrupt protein folding and human physiology.
+    </p>
+
+    <figure class="slide-fig mt-4">
+      <div class="slide-fig-plate" data-zoom="assets/fig-4-2-primary-heptapeptide.png" data-caption="Example heptapeptide primary structure: Asp–Lys–Gln–His–Cys–Arg–Phe (1-letter code: DKQHCRF), read from the free N-terminal α-amino group (+H3N—) on the left to the C-terminal α-carboxylate (—COO⁻) on the right, highlighting repeating red amide peptide bonds and α-carbons with Greek side-chain labels (β–ε).">
+        <img src="assets/fig-4-2-primary-heptapeptide.png" alt="Primary structure of heptapeptide Asp-Lys-Gln-His-Cys-Arg-Phe showing N-terminal, C-terminal, peptide bonds, and alpha-carbons">
+      </div>
+      <figcaption><strong>Reading 1&deg; Sequence:</strong> <code>Asp&ndash;Lys&ndash;Gln&ndash;His&ndash;Cys&ndash;Arg&ndash;Phe</code> (<code>DKQHCRF</code>) runs N-terminal to C-terminal across planar red peptide bonds (click to zoom).</figcaption>
+    </figure>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mt-6">
+      <div class="md:col-span-7 space-y-4">
+        <div class="editorial-tile border-l-4 border-l-error">
+          <p class="font-fredoka font-bold text-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-error text-lg">bloodtype</span>Clinical Case 1 · Sickle-Cell Anemia (Substitution)
+          </p>
+          <p class="text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+            Changing a <strong>single amino acid residue</strong> in the &beta;-globin primary sequence of hemoglobin (replacing a polar negatively charged glutamate with nonpolar valine at position 6) alters surface polarity, causing deoxyhemoglobin molecules to stick into rigid fibers that deform red blood cells into sickles.
+          </p>
+        </div>
+
+        <div class="editorial-tile border-l-4 border-l-primary">
+          <p class="font-fredoka font-bold text-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-primary text-lg">pulmonology</span>Clinical Case 2 · Cystic Fibrosis &amp; Membrane Proteins (Deletion)
+          </p>
+          <p class="text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+            Membrane-associated proteins fall into two classes: <strong>extrinsic (peripheral) proteins</strong> loosely bound to one side of the bilayer, and <strong>intrinsic (integral) proteins</strong> embedded inside the bilayer—often spanning it as <strong>transmembrane transport channels</strong>.
+          </p>
+          <p class="text-sm text-on-surface-variant mt-2 leading-relaxed">
+            <strong>Cystic fibrosis (CF)</strong> is a human genetic disorder affecting primarily the lungs (and also the pancreas, liver, kidneys, and intestine). Its most common cause is the <strong>loss of a single phenylalanine residue</strong> (<em>&Delta;F508</em>) from the primary structure of the <strong>CFTR</strong> (cystic fibrosis transmembrane conductance regulator) Cl<sup>&minus;</sup> channel. Missing that one residue misfolds the channel, impairing salt and water transport across epithelial membranes and causing thick mucus blockage.
+          </p>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-3-cystic-fibrosis-cftr.jpg" data-caption="Cystic fibrosis transmembrane protein (CFTR) chloride channel across a phospholipid bilayer: normal Cl⁻ transport on the right versus defective channel leading to thick extracellular mucus blockage on the left.">
+            <img src="assets/fig-4-3-cystic-fibrosis-cftr.jpg" alt="Diagram of CFTR transmembrane chloride channel showing normal ion transport versus mucus blockage in cystic fibrosis">
+          </div>
+          <figcaption><strong>CFTR Channel in Cystic Fibrosis:</strong> Losing a single phenylalanine alters primary structure and blocks Cl<sup>&minus;</sup>/water flow (click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 1 ===== -->
+  <div id="cp1" data-toc="Checkpoint 1" data-cp="cp-1"></div>
+
+  <!-- ===== 03 · Secondary Structure: α-Helix, β-Sheet, Bulges & Turns ===== -->
+  <section id="s3" data-toc="03 · Secondary Structure" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 4.3 · Backbone Hydrogen Bonding</p>
+        <h2 class="sec-title">Secondary Structure (2&deg;): &alpha;-Helices, &beta;-Pleated Sheets &amp; Turns</h2>
+      </div>
+    </div>
+
+    <div class="editorial-band">
+      <p class="font-fredoka font-bold text-on-surface flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary">360</span>Backbone Swivels: Ramachandran Angles &Phi; (phi) and &Psi; (psi)
+      </p>
+      <p class="text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+        Because every peptide bond (C&mdash;N) is rigid, planar, and <strong>s-trans</strong> (from amide resonance in Part 1), a polypeptide acts like rigid planar cards linked at opposite corners by rotating swivels at each &alpha;-carbon. Each residue has exactly <strong>two single bonds with free rotation</strong>:
+      </p>
+      <div class="grid sm:grid-cols-2 gap-3 mt-3">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3">
+          <p class="font-fredoka font-bold text-primary text-sm">&Phi; (Phi) Angle</p>
+          <p class="text-xs text-on-surface-variant mt-0.5">Rotation around the bond between the <strong>&alpha;-carbon and the amino nitrogen</strong> (C<sub>&alpha;</sub>&mdash;N).</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3">
+          <p class="font-fredoka font-bold text-secondary text-sm">&Psi; (Psi) Angle</p>
+          <p class="text-xs text-on-surface-variant mt-0.5">Rotation around the bond between the <strong>&alpha;-carbon and the carboxyl carbon</strong> (C<sub>&alpha;</sub>&mdash;C).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- α-Helix Editorial Split -->
+    <h3 class="sub-title">1. The &alpha;-Helix: Tight Right-Handed Spiral</h3>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-6 space-y-2.5">
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          An <strong>&alpha;-helix</strong> is stabilized by <strong>intrachain backbone hydrogen bonds</strong> running <em>parallel</em> to the helix axis. This linear C&boxH;O&middot;&middot;&middot;H&mdash;N alignment maximizes H-bond strength and stability:
+        </p>
+        <ul class="bullets text-sm">
+          <li><strong>Handedness:</strong> Right-handed (clockwise) coil.</li>
+          <li><strong>Geometry:</strong> <strong>3.6 amino acid residues per turn</strong>; linear rise per full turn (<strong>pitch</strong>) = <strong>5.4 &Aring;</strong>.</li>
+          <li><strong>H-bond pairing:</strong> The carbonyl <strong>C&boxH;O</strong> of residue <em>n</em> hydrogen-bonds to the amide <strong>N&mdash;H</strong> of the <strong>fourth residue ahead</strong> (<em>n</em> + 4).</li>
+          <li><strong>Peptide plane &amp; R groups:</strong> Every peptide bond is <strong>s-trans and planar</strong>, and <strong>all R groups point outward</strong> away from the dense helical core.</li>
+        </ul>
+      </div>
+      <div class="md:col-span-6">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-4-alpha-helix.jpg" data-caption="Figure 4.2: Four graphic representations of the α-helix. (A) From left to right: stick model with red dotted H-bonds parallel to the axis, space-filling model, and ribbon-stick hybrid showing the backbone path. (B) 3D representation of the α-helices in a hemoglobin subunit. (Irving Geis / HHMI; © 2018 Cengage Learning)">
+            <img src="assets/fig-4-4-alpha-helix.jpg" alt="Four graphic representations of the alpha-helix and hemoglobin alpha-helices">
+          </div>
+          <figcaption><strong>Figure 4.2:</strong> Four views of the &alpha;-helix (stick, space-filling, ribbon hybrid, and hemoglobin helices; click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Three Helix Disruptors -->
+    <div class="callout callout-pitfall">
+      <span class="material-symbols-outlined">warning</span>
+      <div>
+        <p class="callout-title">Exam High-Yield · Three Factors That Disrupt the &alpha;-Helix</p>
+        <p><strong>1. Proline (&ldquo;helix breaker&rdquo;):</strong> Its cyclic pyrrolidine ring locks &Phi; rotation, introduces a sharp bend/kink, and lacks a backbone amide <strong>N&mdash;H</strong> hydrogen needed to form the <em>n</em> to <em>n</em>+4 H-bond.<br>
+        <strong>2. Electrostatic repulsion:</strong> Adjacent clusters of like-charged side chains (positive <strong>Lys/Arg</strong> or negative <strong>Glu/Asp</strong>) repel each other and destabilize the helix.<br>
+        <strong>3. Steric crowding:</strong> Neighboring bulky C<sub>&beta;</sub>-branched side chains (<strong>Val, Ile, Thr</strong>) physically clash right beside the backbone.</p>
+      </div>
+    </div>
+
+    <!-- β-Pleated Sheet -->
+    <h3 class="sub-title">2. The &beta;-Pleated Sheet: Zigzag Extended Strands</h3>
+    <p class="text-sm text-on-surface-variant leading-relaxed">
+      In a <strong>&beta;-pleated sheet</strong>, extended polypeptide strands lie side-by-side in a <strong>zigzag</strong> conformation with <strong>s-trans planar</strong> peptide bonds. Backbone hydrogen bonds run <strong>perpendicular</strong> to the chain direction (either <em>interchain</em> between separate polypeptides or <em>intrachain</em> within one folded chain), while side-chain <strong>R groups alternate above and below</strong> the pleated plane.
+    </p>
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-5-beta-sheet-hbonds.jpg" data-caption="Figure 4.4: Hydrogen bonding in β-pleated sheets. (A) Parallel β-sheet: adjacent strands run in the same N→C direction, producing slightly angled H-bonds. (B) Antiparallel β-sheet: adjacent strands run in opposite directions (N→C beside C←N), producing straight, linear, stronger H-bonds. (© 2018 Cengage Learning)">
+          <img src="assets/fig-4-5-beta-sheet-hbonds.jpg" alt="Ball-and-stick diagrams comparing hydrogen bonding in parallel versus antiparallel beta-pleated sheets">
+        </div>
+        <figcaption><strong>Figure 4.4:</strong> Parallel (A, same N&rarr;C direction, angled H-bonds) vs. Antiparallel (B, opposite directions, straight linear H-bonds).</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-6-antiparallel-sheet-3d.jpg" data-caption="Figure 4.5: Three-dimensional form of the antiparallel β-pleated sheet. The antiparallel geometry aligns O, H, and N in a straight line for maximum hydrogen-bond stability, with yellow R groups alternating above and below the pleated planes. (Irving Geis / HHMI; © 2018 Cengage Learning)">
+          <img src="assets/fig-4-6-antiparallel-sheet-3d.jpg" alt="Three-dimensional pleated model of an antiparallel beta-sheet with alternating R groups">
+        </div>
+        <figcaption><strong>Figure 4.5:</strong> 3D antiparallel &beta;-pleated sheet showing straight H-bonds and alternating R groups (click to zoom).</figcaption>
+      </figure>
+    </div>
+
+    <!-- β-Bulges & Reverse Turns -->
+    <h3 class="sub-title">3. Irregularities (&beta;-Bulges) &amp; Reverse Turns</h3>
+    <p class="text-sm text-on-surface-variant leading-relaxed">
+      Regular secondary stretches are frequently interrupted by shorter irregular motifs that let compact globular proteins bend back on themselves:
+    </p>
+    <div class="grid md:grid-cols-2 gap-4 mt-3">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-7-beta-bulges.jpg" data-caption="Figure 4.6: Three types of β-bulges—Classic bulge, G-1 bulge, and Wide bulge. A β-bulge is a common nonrepetitive irregular motif in antiparallel β-sheets where two residues on one strand sit opposite a single residue on the adjacent strand between two normal H-bonds. (© 2018 Cengage Learning)">
+          <img src="assets/fig-4-7-beta-bulges.jpg" alt="Classic, G-1, and Wide beta-bulge irregularities in antiparallel beta-sheets">
+        </div>
+        <figcaption><strong>Figure 4.6 · &beta;-Bulges:</strong> Nonrepetitive irregularity in antiparallel &beta;-sheets (2 residues on one strand paired against 1 on the other).</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-8-reverse-turns.jpg" data-caption="Figure 4.7: Structures of reverse turns (β-turns) where the polypeptide folds back 180° on itself. (A) Type I turn. (B) Type II turn requiring tiny glycine at residue 3 to avoid steric clash inside the tight loop. (C) Type II turn with cyclic proline at residue 2 and glycine at residue 3. (© 2018 Cengage Learning)">
+          <img src="assets/fig-4-8-reverse-turns.jpg" alt="Type I and Type II reverse turns showing proline at position 2 and glycine at position 3">
+        </div>
+        <figcaption><strong>Figure 4.7 · Reverse Turns:</strong> Chain reverses 180&deg;; enriched in tiny <strong>Gly</strong> (steric fit) and cyclic <strong>Pro</strong> (pre-bent ring geometry).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== 04 · Supersecondary Motifs, Collagen & Fibrous vs. Globular Proteins ===== -->
+  <section id="s4" data-toc="04 · Motifs, Collagen & Shapes" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 4.4 · Folding Patterns &amp; Structural Classes</p>
+        <h2 class="sec-title">Supersecondary Motifs, Domains, Collagen &amp; Fibrous vs. Globular</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      Combinations of adjacent &alpha;-helices and &beta;-strands form recognizable recurring folds called <strong>supersecondary structures (motifs)</strong>. While motifs reveal how polypeptides fold, a motif alone <em>does not</em> predict exact biological function—whereas larger, independently folded <strong>domains</strong> with similar conformations and sequences are associated with specific functions.
+    </p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+      <div class="editorial-tile cat-ear-card">
+        <p class="font-fredoka font-bold text-primary text-sm">&beta;&alpha;&beta; Unit</p>
+        <p class="text-xs text-on-surface-variant mt-1">Two <strong>parallel</strong> &beta;-strands connected by an intervening &alpha;-helix.</p>
+      </div>
+      <div class="editorial-tile cat-ear-card">
+        <p class="font-fredoka font-bold text-primary text-sm">&alpha;&alpha; Unit</p>
+        <p class="text-xs text-on-surface-variant mt-1">Two <strong>antiparallel</strong> &alpha;-helices joined by a turn (<em>helix-turn-helix</em>).</p>
+      </div>
+      <div class="editorial-tile cat-ear-card">
+        <p class="font-fredoka font-bold text-secondary text-sm">&beta;-Meander</p>
+        <p class="text-xs text-on-surface-variant mt-1">Antiparallel &beta;-sheet linked by consecutive tight reverse turns.</p>
+      </div>
+      <div class="editorial-tile cat-ear-card">
+        <p class="font-fredoka font-bold text-secondary text-sm">Greek Key &amp; &beta;-Barrel</p>
+        <p class="text-xs text-on-surface-variant mt-1">Chain doubles back like Greek pottery; extensive &beta;-sheets wrap into a closed <strong>&beta;-barrel</strong>.</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-9-supersecondary-motifs.jpg" data-caption="Figure 4.8: Schematic diagrams of supersecondary structures—(A) βαβ unit, (B) αα unit (helix-turn-helix), (C) β-meander, (D) Greek key, and (E) the ancient Dipylon Amphora geometric pattern that inspired the Greek key name. (© 2018 Cengage Learning)">
+          <img src="assets/fig-4-9-supersecondary-motifs.jpg" alt="Supersecondary motifs: beta-alpha-beta, alpha-alpha, beta-meander, Greek key, and Greek amphora">
+        </div>
+        <figcaption><strong>Figure 4.8:</strong> Classic supersecondary motifs (&beta;&alpha;&beta;, &alpha;&alpha;, &beta;-meander, Greek key; click to zoom).</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-10-beta-barrels.jpg" data-caption="Figure 4.9: β-Barrel arrangements—(A) linked β-meanders in rubredoxin (Clostridium pasteurianum), (B) Greek key barrel in human prealbumin, (C) alternating βαβ TIM barrel in triose phosphate isomerase, and (D) top & side views showing α-helices outside the inner β-barrel. (© 2018 Cengage Learning)">
+          <img src="assets/fig-4-10-beta-barrels.jpg" alt="Beta-barrel arrangements in rubredoxin, human prealbumin, and triose phosphate isomerase">
+        </div>
+        <figcaption><strong>Figure 4.9:</strong> Closed &beta;-barrels (rubredoxin, prealbumin, and triose phosphate isomerase; click to zoom).</figcaption>
+      </figure>
+    </div>
+
+    <!-- Collagen Triple Helix Editorial Split -->
+    <h3 class="sub-title">The Collagen Triple Helix (Tropocollagen)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-8 space-y-2.5">
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          <strong>Collagen</strong>—the main structural protein of cartilage, bones, teeth, skin, and blood vessels—forms water-insoluble fibers of extraordinary tensile strength. Its fundamental unit is <strong>tropocollagen</strong> (MW &approx; <strong>300,000</strong>), built from <strong>three individual left-handed helical chains</strong> (distinct from an &alpha;-helix) wound around one another into a <strong>right-handed ropelike triple helix</strong>:
+        </p>
+        <ul class="bullets text-sm">
+          <li><strong>Repeating triplet:</strong> <strong>X&mdash;Pro&mdash;Gly</strong> or <strong>X&mdash;Hyp&mdash;Gly</strong>, where X can be any amino acid, <strong>Hyp</strong> is <strong>hydroxyproline</strong> (hydroxylated enzymatically <em>after</em> peptide synthesis—requiring vitamin C), and <strong>every third residue must be glycine</strong> so the three strands pack tightly at the central axis.</li>
+          <li><strong>Interstrand H-bonds:</strong> All three strands are locked together by hydrogen bonds involving <strong>hydroxyproline</strong> and <strong>hydroxylysine</strong>.</li>
+          <li><strong>Aging &amp; cross-linking:</strong> With age, adjacent collagen triple helices become covalently cross-linked via reactions of <strong>Lys</strong> and <strong>His</strong> residues, increasing tissue stiffness.</li>
+        </ul>
+      </div>
+      <div class="md:col-span-4">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-11-collagen-triple-helix.jpg" data-caption="Figure 4.11: Collagen triple helix model of repeating Poly(Gly–Pro–Pro), illustrating three left-handed helical polypeptide chains wrapped around each other in a right-handed coiled-coil superhelix stabilized by interchain hydrogen bonds (pink dots). (Adapted from Miller & Scheraga, 1976; © 2018 Cengage Learning)">
+            <img src="assets/fig-4-11-collagen-triple-helix.jpg" alt="Collagen triple helix showing three left-handed chains coiled into a right-handed triple helix" class="max-h-72 object-contain">
+          </div>
+          <figcaption><strong>Figure 4.11:</strong> Tropocollagen triple helix of Poly(Gly&ndash;Pro&ndash;Pro) (click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Fibrous vs Globular -->
+    <h3 class="sub-title">Fibrous Proteins vs. Globular Proteins</h3>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-6">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-12-fibrous-vs-globular.jpg" data-caption="Figure 4.12: Comparison of fibrous and globular protein shapes. (A) Elongated twisted fibrous filament versus compact spherical globular myoglobin. (B) Space-filling computer model of a globular protein with α-helices (blue), β-sheets (green), and random coil (gold). (Charles Grisham/Univ. of Virginia; © 2018 Cengage Learning)">
+            <img src="assets/fig-4-12-fibrous-vs-globular.jpg" alt="Comparison of elongated fibrous protein filament and compact globular myoglobin protein">
+          </div>
+          <figcaption><strong>Figure 4.12:</strong> Fibrous filament vs. compact globular myoglobin &amp; space-filling model (click to zoom).</figcaption>
+        </figure>
+      </div>
+      <div class="md:col-span-6">
+        <!-- Widget 2: Secondary & Structural Class Comparison Toggle -->
+        <div class="widget">
+          <p class="widget-title text-sm mb-3"><span class="material-symbols-outlined text-primary">compare_arrows</span>Interactive Architecture Comparator</p>
+          <div id="arch-tabs" class="inline-flex flex-wrap bg-surface-container-high rounded-full p-1 mb-3 gap-0.5" role="tablist" aria-label="Protein architecture comparisons">
+            <button type="button" class="seg-btn" data-arch="fibglob" role="tab">Fibrous vs. Globular</button>
+            <button type="button" class="seg-btn" data-arch="helixsheet" role="tab">&alpha;-Helix vs. &beta;-Sheet</button>
+            <button type="button" class="seg-btn" data-arch="collagen" role="tab">Collagen vs. &alpha;-Helix</button>
+          </div>
+          <div id="arch-panel" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5 text-xs md:text-sm space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 2 ===== -->
+  <div id="cp2" data-toc="Checkpoint 2" data-cp="cp-2"></div>
+
+  <!-- ===== 05 · Tertiary Structure, Stabilizing Forces & X-Ray / NMR ===== -->
+  <section id="s5" data-toc="05 · Tertiary & Methods" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 4.5 · Complete 3D Fold &amp; Experimental Mapping</p>
+        <h2 class="sec-title">Tertiary Structure (3&deg;), Stabilizing Forces &amp; Determination</h2>
+      </div>
+    </div>
+
+    <p class="text-on-surface-variant leading-relaxed">
+      <strong>Tertiary structure</strong> describes the complete 3D coordinates of <em>every atom</em> in a polypeptide molecule—including all side-chain conformations and any bound <strong>prosthetic groups</strong>. In fibrous proteins the backbone runs along an extended axis without folding back on itself, whereas in globular proteins tertiary interactions fold &alpha;-helical and &beta;-sheet segments back over one another into a compact, water-soluble sphere.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mt-4">
+      <div class="md:col-span-6 space-y-2.5">
+        <p class="font-fredoka font-bold text-on-surface text-sm">Five Forces Stabilizing Tertiary Structure</p>
+        <ul class="bullets text-sm">
+          <li><strong>1. Hydrogen bonding:</strong> Both backbone H-bonds (constraining secondary segments) and <strong>polar side-chain</strong> H-bonds (e.g., Ser, Thr, Tyr, Asn, Gln).</li>
+          <li><strong>2. Hydrophobic interactions:</strong> Clustering of <strong>nonpolar side chains</strong> (Leu, Val, Ile, Phe) into the water-excluded core.</li>
+          <li><strong>3. Electrostatic attractions (salt bridges):</strong> Ionic pairing between oppositely charged side chains (e.g., Lys &mdash;NH<sub>3</sub><sup>+</sup> with Asp/Glu &mdash;COO<sup>&minus;</sup>).</li>
+          <li><strong>4. Metal-ion coordination:</strong> Multiple side chains complexing a single metal ion (e.g., Zn<sup>2+</sup>, Fe<sup>2+</sup>, M<sup>2+</sup>).</li>
+          <li><strong>5. Covalent disulfide bonds (&mdash;S&mdash;S&mdash;):</strong> Oxidized cysteine pairs that lock folding patterns—<strong>absent</strong> in myoglobin and hemoglobin, but <strong>present</strong> in digestive proteases like <strong>chymotrypsin</strong> and <strong>trypsin</strong>.</li>
+        </ul>
+      </div>
+      <div class="md:col-span-6">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-13-tertiary-forces.jpg" data-caption="Figure 4.13: Forces that stabilize tertiary structure—backbone H-bonds (helix and sheet), metal ion coordination (M²⁺), hydrophobic interactions (Leu, Val, Ile), covalent cysteine disulfide bond (—CH2—S—S—CH2—), side-chain H-bonding, and electrostatic attraction (—NH3⁺ / —COO⁻). (© 2018 Cengage Learning)">
+            <img src="assets/fig-4-13-tertiary-forces.jpg" alt="Diagram of the five forces stabilizing tertiary structure of a polypeptide">
+          </div>
+          <figcaption><strong>Figure 4.13:</strong> Noncovalent interactions plus covalent Cys&ndash;Cys disulfide bridges stabilize 3&deg; folding (click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- X-Ray Crystallography vs 2D NMR -->
+    <h3 class="sub-title">How Do Biochemists Determine 3D Tertiary Structure?</h3>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-7 space-y-3">
+        <div class="editorial-tile">
+          <p class="font-fredoka font-bold text-primary flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-lg">blur_on</span>X-Ray Crystallography
+          </p>
+          <ul class="bullets text-sm mt-1.5">
+            <li>Requires growing a <strong>pure, ordered protein crystal</strong> in which every molecule shares the same 3D orientation.</li>
+            <li>When hit by an X-ray beam, atomic <strong>electrons scatter the X-rays</strong>, constructively reinforcing or canceling to create a unique diffraction pattern.</li>
+            <li>A mathematical transformation called a <strong>Fourier series</strong> reconstructs the 3D electron-density map.</li>
+          </ul>
+        </div>
+        <div class="editorial-tile">
+          <p class="font-fredoka font-bold text-secondary flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-lg">waves</span>2-D Nuclear Magnetic Resonance (NMR) Spectroscopy
+          </p>
+          <ul class="bullets text-sm mt-1.5">
+            <li>Analyzes milligram quantities of protein directly in <strong>aqueous solution</strong>—no crystal required, capturing natural flexibility!</li>
+            <li>Collects massive sets of interatomic distance constraints processed by computer using a <strong>Fourier series</strong>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-14-xray-nmr-lactalbumin.jpg" data-caption="Figure 4.14: Experimental determination of tertiary structure. (A) X-ray diffraction photograph of glutathione synthetase. (B) 2-D NMR chemical shift spectrum of α-lactalbumin. (C) Resulting 3D tertiary structure of α-lactalbumin showing helices A–D and a short β-sheet. (Alfred Pasieka/Science Source; C.M. Dobson, Oxford; © 2018 Cengage Learning)">
+            <img src="assets/fig-4-14-xray-nmr-lactalbumin.jpg" alt="X-ray diffraction pattern of glutathione synthetase, 2D NMR spectrum, and tertiary structure of alpha-lactalbumin">
+          </div>
+          <figcaption><strong>Figure 4.14 (A&ndash;C):</strong> X-ray diffraction, 2-D NMR spectrum, and solved &alpha;-lactalbumin structure (click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 · Myoglobin, Heme Coordination & Protein Denaturation ===== -->
+  <section id="s6" data-toc="06 · Myoglobin & Denaturation" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 4.6 · Globular Oxygen Storage &amp; Reversible Folding</p>
+        <h2 class="sec-title">Myoglobin, Heme Coordination &amp; Protein Denaturation</h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-7 space-y-3">
+        <p class="text-on-surface-variant leading-relaxed">
+          <strong>Myoglobin (Mb)</strong> was the first protein to have its 3D structure solved by X-ray crystallography. It is a single compact polypeptide chain of <strong>153 amino acid residues</strong> folded into <strong>eight &alpha;-helical segments (labeled A through H)</strong> with <strong>zero &beta;-pleated sheets</strong>. Polar side chains coat its water-facing exterior, while nonpolar residues line an interior hydrophobic pocket cradling a single iron-containing prosthetic group: <strong>heme</strong>.
+        </p>
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          The <strong>heme group</strong> consists of two parts:
+        </p>
+        <ul class="bullets text-sm">
+          <li><strong>Protoporphyrin IX (organic ring):</strong> Four five-membered <strong>pyrrole</strong> rings joined by methine (<strong>&mdash;CH&boxH;</strong>) bridges into a planar porphyrin ring.</li>
+          <li><strong>Central Fe(II) ion (6 coordination sites):</strong> Four sites bind the four pyrrole nitrogens in the porphyrin plane; the <strong>5th site</strong> binds the imidazole nitrogen of proximal <strong>Histidine F8</strong>; the <strong>6th site</strong> binds <strong>O<sub>2</sub></strong> reversibly!</li>
+        </ul>
+      </div>
+      <div class="md:col-span-5">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-15-myoglobin.jpg" data-caption="Figure 4.15: Tertiary structure of myoglobin. The single 153-residue chain forms eight α-helices (A–H) cradling the red iron-containing heme group inside a hydrophobic pocket, with N-terminal NH3⁺ and C-terminal COO⁻ exposed on the surface. (© 2018 Cengage Learning)">
+            <img src="assets/fig-4-15-myoglobin.jpg" alt="Tertiary structure of myoglobin showing eight alpha-helices A through H and the red heme prosthetic group">
+          </div>
+          <figcaption><strong>Figure 4.15:</strong> Myoglobin&rsquo;s 8 &alpha;-helices (A&ndash;H) and red heme pocket (click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-5">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-16-heme-group.jpg" data-caption="Figure 4.16: Structure of the heme group—building from pyrrole to protoporphyrin IX (four pyrrole rings bridged by methine groups) to heme (Fe(II)-protoporphyrin IX). (© 2018 Cengage Learning)">
+          <img src="assets/fig-4-16-heme-group.jpg" alt="Chemical structures of pyrrole, protoporphyrin IX, and heme Fe(II)-protoporphyrin IX">
+        </div>
+        <figcaption><strong>Figure 4.16:</strong> Pyrrole &rarr; Protoporphyrin IX &rarr; Heme Fe(II).</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-17-myoglobin-o2-site.jpg" data-caption="Figure 4.17: The oxygen-binding site of myoglobin. Four pyrrole N atoms and proximal His F8 occupy five Fe(II) coordination sites; O2 binds at the sixth site adjacent to distal His E7. (Leonard Lessin/Waldo Feng/Mt. Sinai CORE; © 2018 Cengage Learning)">
+          <img src="assets/fig-4-17-myoglobin-o2-site.jpg" alt="Oxygen-binding site of myoglobin showing Fe coordinated to porphyrin nitrogens, His F8 below, and His E7 near the O2 site">
+        </div>
+        <figcaption><strong>Figure 4.17:</strong> His F8 anchors Fe(II) at site 5; His E7 guards site 6.</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-18-o2-co-binding.jpg" data-caption="Figure 4.18: Oxygen versus carbon monoxide binding to heme. (A) On free heme, CO binds perpendicularly at 90° with 25,000× higher affinity than O2. (B–C) Inside myoglobin, distal His E7 sterically forces a bent 120° angle—fitting O2 naturally while weakening CO binding. (© 2018 Cengage Learning)">
+          <img src="assets/fig-4-18-o2-co-binding.jpg" alt="Comparison of CO binding at 90 degrees to free heme versus bent 120 degree O2 and CO binding caused by His E7 in myoglobin">
+        </div>
+        <figcaption><strong>Figure 4.18:</strong> Distal His E7 forces a <strong>120&deg;</strong> bent angle, curbing CO&rsquo;s <strong>25,000&times;</strong> free-heme advantage.</figcaption>
+      </figure>
+    </div>
+
+    <details class="drawer mt-5">
+      <summary><span class="material-symbols-outlined text-primary">local_hospital</span>Clinical Correlation · Why Carbon Monoxide (CO) Is Still Dangerous Despite His E7</summary>
+      <div class="drawer-body">
+        Free heme binds carbon monoxide (CO) linearly (90&deg; perpendicular to the porphyrin plane) with an affinity <strong>25,000 times greater</strong> than O<sub>2</sub>. Inside myoglobin and hemoglobin, steric hindrance from distal <strong>His E7</strong> forces bound ligands into a <strong>120&deg;</strong> angle—which O<sub>2</sub> naturally prefers—dramatically lowering CO&rsquo;s relative advantage down to ~200-fold. That 100-fold protection keeps low endogenous CO from suffocating us, yet inhaled CO from exhaust or fires still outcompetes O<sub>2</sub> and requires high-concentration O<sub>2</sub> therapy.
+      </div>
+    </details>
+
+    <!-- Widget 3: Rotatable 3D Structure Viewer (3Dmol.js) -->
+    <div class="widget mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">3d_rotation</span>Interactive 3D Protein Viewer · Myoglobin (1MBN) vs. Hemoglobin (1A3N)</p>
+        <div id="mol-pdb-tabs" class="inline-flex bg-surface-container-high rounded-full p-1 gap-0.5" role="tablist" aria-label="3D Protein selector">
+          <button type="button" class="seg-btn" data-pdb="1MBN" role="tab">Myoglobin (3&deg; Monomer)</button>
+          <button type="button" class="seg-btn" data-pdb="1A3N" role="tab">Hemoglobin (4&deg; &alpha;<sub>2</sub>&beta;<sub>2</sub>)</button>
+        </div>
+      </div>
+      <div id="mol-stage" class="h-72 md:h-80 w-full rounded-2xl border border-outline-variant bg-surface-container-lowest relative overflow-hidden">
+        <div id="mol-status" class="absolute inset-0 flex items-center justify-center text-xs font-fredoka text-on-surface-variant p-4 text-center">
+          Loading interactive 3D coordinates from RCSB PDB&hellip;
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+        <div id="mol-style-btns" class="flex flex-wrap gap-1.5">
+          <button type="button" data-mstyle="cartoon" class="chip px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-fredoka font-semibold">Cartoon</button>
+          <button type="button" data-mstyle="stick" class="chip px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-fredoka font-semibold">Stick</button>
+          <button type="button" data-mstyle="surface" class="chip px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-fredoka font-semibold">Surface</button>
+          <button type="button" id="mol-spin" class="chip px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-fredoka font-semibold">Spin: On</button>
+          <button type="button" id="mol-reset" class="squish-btn px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-fredoka font-semibold text-on-surface-variant">Reset View</button>
+        </div>
+        <p id="mol-caption" class="text-xs text-on-surface-variant">Drag to rotate · scroll to zoom · red sticks = Heme (Fe-protoporphyrin IX).</p>
+      </div>
+    </div>
+
+    <!-- Denaturation & Ribonuclease Refolding -->
+    <h3 class="sub-title">Denaturation &amp; Anfinsen&rsquo;s Ribonuclease Refolding Experiment</h3>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-7 space-y-3">
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          <strong>Denaturation</strong> is the unraveling of a protein&rsquo;s native 3D conformation (2&deg;, 3&deg;, and 4&deg; structures) due to breakdown of noncovalent interactions—while leaving primary peptide bonds intact. Common denaturing agents include:
+        </p>
+        <ul class="bullets text-sm">
+          <li><strong>Heat:</strong> Increases thermal vibration, disrupting weak noncovalent bonds.</li>
+          <li><strong>Large pH changes:</strong> Alter protonation states and charges on side chains, breaking salt bridges and H-bonds.</li>
+          <li><strong>Detergents (e.g., SDS &mdash; sodium dodecyl sulfate):</strong> Disrupt the nonpolar <strong>hydrophobic core</strong>.</li>
+          <li><strong>Urea &amp; guanidine hydrochloride:</strong> Disrupt <strong>hydrogen bonding</strong> networks and expose buried chains.</li>
+          <li><strong>&beta;-Mercaptoethanol:</strong> A chemical reducing agent that cleaves covalent <strong>disulfide bridges (&mdash;S&mdash;S&mdash;)</strong> into two sulfhydryl (<strong>&mdash;SH</strong>) groups.</li>
+        </ul>
+        <div class="callout callout-key">
+          <span class="material-symbols-outlined">autorenew</span>
+          <div>
+            <p class="callout-title">Anfinsen&rsquo;s Ribonuclease Proof</p>
+            <p>Treating native <strong>ribonuclease</strong> with <strong>8 M urea</strong> (to unfold the backbone and expose hidden bonds) plus <strong>&beta;-mercaptoethanol</strong> (to reduce its four disulfide bridges to eight &mdash;SH groups) completely destroys enzymatic activity. When urea and &beta;-mercaptoethanol are removed and air re-oxidizes the &mdash;SH groups, ribonuclease spontaneously refolds into its <strong>exact native conformation</strong> and recovers full activity—proving that <strong>primary sequence alone encodes 3D structure</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="md:col-span-5 space-y-4">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-19-denaturation.jpg" data-caption="Figure 4.19: Denaturation of a protein—reversible unraveling of the compact native 3D conformation into an unfolded denatured coil when denaturing conditions are applied and removed. (© 2018 Cengage Learning)">
+            <img src="assets/fig-4-19-denaturation.jpg" alt="Diagram showing reversible unfolding of a native folded protein into a denatured random chain">
+          </div>
+          <figcaption><strong>Figure 4.19:</strong> Native 3D fold &rightleftharpoons; denatured unfolded chain.</figcaption>
+        </figure>
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-20-ribonuclease-refolding.jpg" data-caption="Figure 4.20: Denaturation and refolding in ribonuclease. 8 M urea unfolds the chain while β-mercaptoethanol reduces disulfide bonds to —SH groups. Removing both reagents followed by air oxidation restores the native disulfides and catalytic activity. (© 2018 Cengage Learning)">
+            <img src="assets/fig-4-20-ribonuclease-refolding.jpg" alt="Stepwise denaturation of ribonuclease with 8M urea and beta-mercaptoethanol followed by spontaneous refolding upon removal" class="max-h-72 object-contain">
+          </div>
+          <figcaption><strong>Figure 4.20:</strong> Reversible denaturation and refolding of ribonuclease (click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 3 ===== -->
+  <div id="cp3" data-toc="Checkpoint 3" data-cp="cp-3"></div>
+
+  <!-- ===== 07 · Quaternary Structure, Hemoglobin, Bohr Effect & BPG ===== -->
+  <section id="s7" data-toc="07 · Hemoglobin & Allostery" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 4.7 · Multisubunit Cooperativity &amp; Oxygen Transport</p>
+        <h2 class="sec-title">Quaternary Structure (4&deg;), Hemoglobin, the Bohr Effect &amp; BPG</h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-7 space-y-3">
+        <p class="text-on-surface-variant leading-relaxed">
+          Proteins assembled from more than one polypeptide chain (<strong>subunits</strong>) exhibit <strong>quaternary structure</strong> and are called <strong>oligomers</strong> (dimers, trimers, tetramers). Subunits hold together primarily via <strong>noncovalent forces</strong> (electrostatic attractions, hydrogen bonds, and hydrophobic contacts). Because subunits physically touch, multisubunit proteins can be <strong>allosteric</strong>: a conformational shift in one subunit induces a dramatic structural change in its neighbors.
+        </p>
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          <strong>Hemoglobin (Hb)</strong> is the textbook allosteric tetramer (<strong>&alpha;<sub>2</sub>&beta;<sub>2</sub></strong>), composed of <strong>two &alpha;-chains (141 residues each)</strong> and <strong>two &beta;-chains (146 residues each)</strong>—all four highly homologous to myoglobin. While myoglobin binds <strong>1 O<sub>2</sub></strong>, hemoglobin binds up to <strong>4 O<sub>2</sub></strong> with <strong>positive cooperativity</strong>: binding the first O<sub>2</sub> makes it progressively easier for the remaining three O<sub>2</sub> molecules to bind.
+        </p>
+      </div>
+      <div class="md:col-span-5">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-21-hemoglobin-tetramer.jpg" data-caption="Figure 4.21: Quaternary structure of hemoglobin (α2β2)—a tetramer of two α-subunits (blue, 141 residues each) and two β-subunits (green, 146 residues each), each cradling one red heme prosthetic group. (© 2018 Cengage Learning)">
+            <img src="assets/fig-4-21-hemoglobin-tetramer.jpg" alt="Quaternary structure of the hemoglobin alpha2-beta2 tetramer showing four subunits and four red heme groups">
+          </div>
+          <figcaption><strong>Figure 4.21:</strong> Hemoglobin &alpha;<sub>2</sub>&beta;<sub>2</sub> tetramer carrying four heme groups (click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Mb vs Hb Comparison Table + Figures 4.22 & 4.23 -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start mt-5">
+      <div class="md:col-span-5">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-22-mb-vs-hb-curve.jpg" data-caption="Figure 4.22: Oxygen-binding curves of myoglobin (hyperbolic, 50% saturated at 1 torr pO2) versus hemoglobin (sigmoidal, 50% saturated at 26 torr pO2). (© 2018 Cengage Learning)">
+            <img src="assets/fig-4-22-mb-vs-hb-curve.jpg" alt="Graph comparing hyperbolic myoglobin oxygen saturation curve with sigmoidal hemoglobin curve">
+          </div>
+          <figcaption><strong>Figure 4.22:</strong> Hyperbolic Mb (<em>P</em><sub>50</sub> = 1 torr) vs. sigmoidal Hb (<em>P</em><sub>50</sub> = 26 torr).</figcaption>
+        </figure>
+      </div>
+      <div class="md:col-span-7">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-23-deoxy-vs-oxy-hb.jpg" data-caption="Figure 4.23: Conformational shift between (A) Deoxyhemoglobin (wider central cavity between β-chains) and (B) Oxyhemoglobin (subunits rotate closer together, narrowing the central cavity). (Irving Geis / HHMI; © 2018 Cengage Learning)">
+            <img src="assets/fig-4-23-deoxy-vs-oxy-hb.jpg" alt="Side-by-side comparison of deoxyhemoglobin with a wide central cavity and oxyhemoglobin with a narrower central cavity">
+          </div>
+          <figcaption><strong>Figure 4.23:</strong> Deoxy-Hb (A, wider central cavity) vs. Oxy-Hb (B, narrower central cavity).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto mt-5">
+      <table class="qm-table">
+        <thead>
+          <tr><th>Property</th><th>Myoglobin (Mb)</th><th>Hemoglobin (Hb)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-semibold text-on-surface">Subunit composition</td><td>Monomer (1 chain, 153 aa; 3&deg; max)</td><td>Tetramer (&alpha;<sub>2</sub>&beta;<sub>2</sub>: 2&times;141 + 2&times;146 aa; 4&deg;)</td></tr>
+          <tr><td class="font-semibold text-on-surface">Physiological role</td><td><strong>O<sub>2</sub> storage</strong> in muscle</td><td><strong>O<sub>2</sub> transport</strong> from lungs to tissues</td></tr>
+          <tr><td class="font-semibold text-on-surface">Binding curve shape</td><td><strong>Hyperbolic</strong> (non-cooperative)</td><td><strong>Sigmoidal</strong> (positive cooperativity)</td></tr>
+          <tr><td class="font-semibold text-on-surface">O<sub>2</sub> affinity &amp; saturation</td><td>Binds tightly even at low <em>p</em>O<sub>2</sub> (<strong>50% at 1 torr</strong>)</td><td>Loads to <strong>100% at 100 torr</strong> (lungs), <strong>50% at 26 torr</strong>, unloads easily in tissues</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bohr Effect & BPG -->
+    <h3 class="sub-title">Allosteric Regulation: The Bohr Effect (H<sup>+</sup> &amp; CO<sub>2</sub>) and BPG</h3>
+    <p class="text-sm text-on-surface-variant leading-relaxed">
+      Hemoglobin does not act in isolation—metabolically active tissues generate <strong>H<sup>+</sup></strong> (lowering pH) and <strong>CO<sub>2</sub></strong>, both of which act as allosteric effectors reducing Hb&rsquo;s affinity for O<sub>2</sub> (the <strong>Bohr effect</strong>). Chemically, <strong>oxygenated Hb is a stronger acid (lower p<em>K</em><sub>a</sub>)</strong> than deoxygenated Hb, meaning <strong>deoxy-Hb has a higher affinity for H<sup>+</sup></strong>. In active muscle (low pH), H<sup>+</sup> protonates key amino acids on Hb, stabilizing the deoxy conformation so O<sub>2</sub> is released exactly where demand is highest; in the lungs (higher pH), binding O<sub>2</sub> drives off H<sup>+</sup> and CO<sub>2</sub>.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-24-bohr-equation.jpg" data-caption="Figure 4.24: The Bohr effect equilibrium—in actively metabolizing muscle, HbO2 releases O2 and binds H+ and CO2; in the alveoli of the lungs, the reverse occurs. (© 2018 Cengage Learning)">
+          <img src="assets/fig-4-24-bohr-equation.jpg" alt="Chemical equilibrium equation of the Bohr effect between lungs and actively metabolizing muscle">
+        </div>
+        <figcaption><strong>Figure 4.24:</strong> Bohr equilibrium between lungs and metabolizing muscle.</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-25-bohr-table.jpg" data-caption="Table 4.1: Summary of the Bohr effect—higher pH in lungs favors O2 binding and H+ release; lower pH in active muscle favors O2 release and H+ binding. (© 2018 Cengage Learning)">
+          <img src="assets/fig-4-25-bohr-table.jpg" alt="Summary table contrasting hemoglobin behavior in lungs versus actively metabolizing muscle">
+        </div>
+        <figcaption><strong>Table 4.1:</strong> Lungs (high pH, bind O<sub>2</sub>, release H<sup>+</sup>) vs. Muscle (low pH, release O<sub>2</sub>, bind H<sup>+</sup>).</figcaption>
+      </figure>
+    </div>
+
+    <figure class="slide-fig mt-4">
+      <div class="slide-fig-plate" data-zoom="assets/fig-4-26-bohr-ph-curves.jpg" data-caption="Figure 4.25: Oxygen saturation curves for myoglobin and for hemoglobin across five pH values (7.6, 7.4, 7.2, 7.0, 6.8), highlighting venous pO2 (40 mm Hg) and arterial pO2 (100 mm Hg). Lower pH shifts the Hb curve right (lower O2 affinity, greater tissue O2 release). (© 2018 Cengage Learning)">
+        <img src="assets/fig-4-26-bohr-ph-curves.jpg" alt="Oxygen saturation curves of myoglobin and hemoglobin at pH 7.6, 7.4, 7.2, 7.0, and 6.8 showing right shift as pH drops">
+      </div>
+      <figcaption><strong>Figure 4.25:</strong> Lowering pH from 7.6 to 6.8 shifts hemoglobin&rsquo;s curve right, dramatically increasing O<sub>2</sub> unloading at venous <em>p</em>O<sub>2</sub> (40 mm Hg).</figcaption>
+    </figure>
+
+    <!-- Widget 4: Live O2 Saturation, Bohr Effect & BPG Simulator -->
+    <div class="widget mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="widget-title text-sm"><span class="material-symbols-outlined text-primary">monitoring</span>Interactive O<sub>2</sub> Saturation, Bohr Effect &amp; BPG Simulator</p>
+        <div id="bpg-toggle" class="inline-flex bg-surface-container-high rounded-full p-1 gap-0.5" role="tablist" aria-label="BPG state">
+          <button type="button" class="seg-btn" data-bpg="on" role="tab">Adult Hb (+ BPG)</button>
+          <button type="button" class="seg-btn" data-bpg="off" role="tab">No BPG / Fetal-like</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-2xl p-3">
+          <svg id="o2-svg" viewBox="0 0 380 235" class="w-full h-auto" role="img" aria-label="Interactive oxygen saturation curve for myoglobin and hemoglobin"></svg>
+        </div>
+        <div class="md:col-span-5 space-y-3">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5">
+            <div class="flex items-center justify-between text-xs font-fredoka font-semibold mb-1.5">
+              <span class="text-on-surface">Blood / Tissue pH</span>
+              <span id="bohr-ph-val" class="text-primary text-base font-bold">7.4</span>
+            </div>
+            <input type="range" id="bohr-ph-slider" min="6.8" max="7.6" step="0.1" value="7.4" class="w-full accent-[var(--primary)] cursor-pointer">
+            <div class="flex justify-between text-[11px] text-on-surface-variant mt-1">
+              <span>6.8 (Hard exercise)</span><span>7.4 (Arterial)</span><span>7.6 (Alkaline)</span>
+            </div>
+          </div>
+          <div id="bohr-readout" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 text-xs space-y-1.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BPG Editorial Split -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mt-6">
+      <div class="md:col-span-6 space-y-3">
+        <p class="font-fredoka font-bold text-on-surface text-base flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-primary">bolt</span>2,3-Bisphosphoglycerate (BPG) &amp; Fetal O<sub>2</sub> Supply
+        </p>
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          Inside red blood cells, the strongly negatively charged molecule <strong>2,3-bisphosphoglycerate (BPG, net charge &minus;5)</strong> binds <strong>electrostatically</strong> to positively charged side chains (Val1 N<sup>+</sup>, His2, Lys82, His143) lining the central cavity of <strong>deoxyhemoglobin</strong>.
+        </p>
+        <ul class="bullets text-sm">
+          <li><strong>Stabilizes deoxy-Hb:</strong> BPG wedges into the wider deoxy cavity, <em>lowering</em> hemoglobin&rsquo;s O<sub>2</sub> affinity so O<sub>2</sub> is released efficiently to tissues. In the <em>absence</em> of BPG, Hb&rsquo;s O<sub>2</sub> affinity would be far too high to unload oxygen properly!</li>
+          <li><strong>Maternal-to-fetal O<sub>2</sub> transfer:</strong> Fetal hemoglobin (HbF, &alpha;<sub>2</sub>&gamma;<sub>2</sub>) binds BPG more weakly than adult maternal HbA (&alpha;<sub>2</sub>&beta;<sub>2</sub>), giving the fetus a <strong>higher O<sub>2</sub> affinity</strong> so oxygen flows naturally across the placenta from mother to growing fetus.</li>
+        </ul>
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-27-bpg-structure.jpg" data-caption="Figure 4.26: Chemical structure and 3D ball-and-stick model of 2,3-bisphosphoglycerate (BPG), an anionic allosteric effector carrying five negative charges at physiological pH. (© 2018 Cengage Learning)">
+            <img src="assets/fig-4-27-bpg-structure.jpg" alt="Structure of 2,3-bisphosphoglycerate showing its carboxylate and two negatively charged phosphate groups" class="max-h-56 object-contain">
+          </div>
+          <figcaption><strong>Figure 4.26:</strong> Structure of 2,3-bisphosphoglycerate (BPG).</figcaption>
+        </figure>
+      </div>
+      <div class="md:col-span-6">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-28-bpg-deoxyhb.jpg" data-caption="Figure 4.27: Electrostatic binding of negatively charged BPG (red) inside the central cavity of deoxyhemoglobin, interacting with positively charged residues (Val1 N+, His2, Lys82, His143) of the β-subunits. (Irving Geis / HHMI; © 2018 Cengage Learning)">
+            <img src="assets/fig-4-28-bpg-deoxyhb.jpg" alt="Irving Geis illustration of BPG bound electrostatically in the positively charged central cavity of deoxyhemoglobin">
+          </div>
+          <figcaption><strong>Figure 4.27:</strong> Anionic BPG (red) cross-links positive &beta;-chain residues inside deoxyhemoglobin&rsquo;s central cavity (click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 08 · Bioinformatics, Hydrophobic Thermodynamics & Molecular Chaperones ===== -->
+  <section id="s8" data-toc="08 · Folding & Chaperones" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 4.8 · Computation, Entropy &amp; Cellular Quality Control</p>
+        <h2 class="sec-title">Structure Prediction, Hydrophobic Thermodynamics &amp; Chaperones</h2>
+      </div>
+    </div>
+
+    <!-- Bioinformatics Structure Prediction -->
+    <h3 class="sub-title">1. Predicting Protein Structure (Bioinformatics)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-7 space-y-2.5">
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          Predicting a protein&rsquo;s 3D conformation directly from its amino acid sequence is a flagship application of <strong>bioinformatics</strong>. Pipelines begin by searching databases of solved structures for <strong>sequence homology</strong> (similarity of monomer sequences in polymers), then branch into three strategies:
+        </p>
+        <ul class="bullets text-sm">
+          <li><strong>Comparative (homology) modeling:</strong> Used when a homologous sequence of known 3D structure exists in databases.</li>
+          <li><strong>Fold recognition (threading):</strong> When direct homology isn&rsquo;t found, algorithms test whether the sequence fits any known structural fold.</li>
+          <li><strong><em>De novo</em> prediction &amp; modeling algorithms:</strong> Predicts 3D folding from physical/chemical principles when no homologous template or known fold matches.</li>
+        </ul>
+        <figure class="slide-fig mt-3">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-30-predicted-vs-actual.jpg" data-caption="Figure 4.33: Predicted (right) versus actual X-ray crystal structures (left) for DNA repair protein MutS and bacterial protein HI0817. (Courtesy of University of Washington, Seattle; © 2018 Cengage Learning)">
+            <img src="assets/fig-4-30-predicted-vs-actual.jpg" alt="Comparison of actual crystal structures on left versus computationally predicted structures on right for MutS and HI0817">
+          </div>
+          <figcaption><strong>Figure 4.33:</strong> Crystal (left) vs. predicted (right) folds for MutS &amp; HI0817.</figcaption>
+        </figure>
+      </div>
+      <div class="md:col-span-5">
+        <figure class="slide-fig">
+          <div class="slide-fig-plate" data-zoom="assets/fig-4-29-predicting-flowchart.jpg" data-caption="Figure 4.32: Bioinformatics flowchart for predicting 3D protein structure—searching databases for sequence homology, choosing comparative modeling, fold recognition, or de novo prediction. (Rob Russell, EMBL; © 2018 Cengage Learning)">
+            <img src="assets/fig-4-29-predicting-flowchart.jpg" alt="Flowchart showing bioinformatics workflow for comparative modeling, fold recognition, and de novo protein structure prediction" class="max-h-80 object-contain">
+          </div>
+          <figcaption><strong>Figure 4.32:</strong> Bioinformatics structure-prediction workflow (click to zoom).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Hydrophobic Interactions & Thermodynamics -->
+    <h3 class="sub-title">2. Hydrophobic Interactions: A Case Study in Thermodynamics</h3>
+    <p class="text-sm text-on-surface-variant leading-relaxed">
+      Why do globular proteins bury nonpolar side chains inside and expose polar side chains to water—just as amphipathic lipids spontaneously assemble into bilayer <strong>liposomes</strong>? The driving force is <strong>entropy</strong>:
+    </p>
+    <div class="eq-box my-3 text-center">
+      Spontaneous Hydrophobic Collapse &nbsp;&rArr;&nbsp; <span class="text-primary font-fredoka text-lg">&Delta;<em>S</em><sub>univ</sub> &gt; 0</span> &nbsp; (Net increase in entropy of the Universe)
+    </div>
+    <ul class="bullets text-sm">
+      <li><strong>Hexane + water example:</strong> Mixing nonpolar hexane (C<sub>6</sub>H<sub>14</sub>) with water forms two distinct layers spontaneously; forming a single mixed solution is <em>nonspontaneous</em>.</li>
+      <li><strong>Ordered water cages lower entropy:</strong> When nonpolar groups sit exposed to water, surrounding water molecules must form rigid, highly ordered hydrogen-bonded cages around them—preventing energy dispersion and creating an <strong>unfavorable (negative) entropy term</strong>.</li>
+      <li><strong>Hydrophobic exclusion frees water:</strong> Clustering nonpolar side chains together inside the protein core (as in cytochrome <em>c</em>) releases those trapped cage waters back into chaotic bulk water, sharply increasing overall entropy (&Delta;<em>S</em><sub>univ</sub> &gt; 0)!</li>
+    </ul>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-4">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-31-liposome.jpg" data-caption="Figure 4.34: Schematic diagram of a liposome—polar hydrophilic lipid heads contact both the outer aqueous phase and the inner aqueous compartment, while nonpolar hydrophobic tails sequester together away from water. (© 2018 Cengage Learning)">
+          <img src="assets/fig-4-31-liposome.jpg" alt="Cutaway schematic diagram of a spherical liposome showing hydrophilic surfaces and buried hydrophobic tails">
+        </div>
+        <figcaption><strong>Figure 4.34:</strong> Liposome bilayers sequester nonpolar tails away from water.</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-32-cytochrome-c.jpg" data-caption="Figure 4.35: 3D structure of cytochrome c—red porphyrin ring inside, yellow hydrophobic side chains clustered in the interior (left), and green hydrophilic side chains predominating on the water-facing exterior (right). (Irving Geis / HHMI; © 2018 Cengage Learning)">
+          <img src="assets/fig-4-32-cytochrome-c.jpg" alt="3D structure of cytochrome c highlighting yellow buried hydrophobic residues and green exterior hydrophilic residues">
+        </div>
+        <figcaption><strong>Figure 4.35 · Cytochrome <em>c</em>:</strong> Hydrophobic (yellow) inside; hydrophilic (green) outside.</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-33-water-clathrate.jpg" data-caption="Figure 4.36: Water molecules form an ordered hydrogen-bonded cage around a nonpolar solute molecule, reducing solvent entropy and making mixing thermodynamically unfavorable. (© 2018 Cengage Learning)">
+          <img src="assets/fig-4-33-water-clathrate.jpg" alt="Water molecules forming an ordered hydrogen-bonded cage around a nonpolar solute molecule">
+        </div>
+        <figcaption><strong>Figure 4.36:</strong> Ordered water cages around nonpolar solutes reduce entropy.</figcaption>
+      </figure>
+    </div>
+
+    <!-- Misfolding, Aggregation & Molecular Chaperones -->
+    <h3 class="sub-title">3. Misfolding, Toxic Aggregation &amp; Protein-Folding Chaperones</h3>
+    <p class="text-sm text-on-surface-variant leading-relaxed">
+      Inside the crowded, protein-dense cytoplasm of a living cell, newly synthesized polypeptides emerging from ribosomes can misfold or stick prematurely to neighboring chains—forming soluble or insoluble <strong>aggregates and fibrils</strong> that are toxic to cells. To prevent aggregation and ensure timely folding, organisms from prokaryotes to humans rely on <strong>protein-folding chaperones</strong>:
+    </p>
+    <ul class="bullets text-sm mt-2">
+      <li><strong>hsp70 (Heat-Shock Protein 70):</strong> The <strong>first chaperone protein discovered</strong>; conserved across prokaryotes and eukaryotes to shield nascent polypeptides during folding.</li>
+      <li><strong>AHSP (&alpha;-Hemoglobin Stabilizing Protein):</strong> Because &alpha;-globin (chromosome 16) and &beta;-globin (chromosome 11) reside on separate chromosomes, cells often produce excess &alpha;-chains. Left alone, excess &alpha;-chains precipitate into toxic <strong>&alpha;-inclusion bodies</strong> that damage red blood cells (as seen in <strong>thalassemia</strong>). <strong>AHSP</strong> binds free &alpha;-globin, blocks self-aggregation, and safely delivers it to &beta;-globin to assemble functional HbA (&alpha;<sub>2</sub>&beta;<sub>2</sub>)!</li>
+    </ul>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-34-protein-aggregation.jpg" data-caption="Figure 4.37: The problem of protein aggregation. (A) Partly folded chains normally fold reversibly into functional proteins. (B) Alternatively, exposed hydrophobic patches can cause chains to associate into dimeric, trimeric, and fibrillar toxic aggregates. (Ellis & Pinheiro, Nature 2002; © 2018 Cengage Learning)">
+          <img src="assets/fig-4-34-protein-aggregation.jpg" alt="Diagram showing correct protein folding versus aggregation into dimers, trimers, and toxic fibrils">
+        </div>
+        <figcaption><strong>Figure 4.37:</strong> Productive folding (A) vs. toxic dimeric, trimeric, and fibril aggregation (B).</figcaption>
+      </figure>
+      <figure class="slide-fig">
+        <div class="slide-fig-plate" data-zoom="assets/fig-4-35-ahsp-chaperone.jpg" data-caption="Figure 4.38: Balancing the components of hemoglobin. α-Globin (chromosome 16) and β-globin (chromosome 11) must pair in exact stoichiometry. Chaperone AHSP binds excess α-chains to prevent toxic α-inclusion bodies (thalassaemic RBC) and delivers α-globin to β-globin to assemble normal HbA. (Luzzatto & Notaro, Nature 2002; © 2018 Cengage Learning)">
+          <img src="assets/fig-4-35-ahsp-chaperone.jpg" alt="Diagram showing AHSP chaperone delivering alpha-globin to beta-globin to form normal HbA instead of thalassaemic inclusion bodies">
+        </div>
+        <figcaption><strong>Figure 4.38:</strong> AHSP chaperone prevents &alpha;-inclusion bodies in RBCs and delivers &alpha;-chains to &beta;-chains.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Checkpoint 4 ===== -->
+  <div id="cp4" data-toc="Checkpoint 4" data-cp="cp-4"></div>
+
+  <!-- ===== 09 · Summary & Quick Reference ===== -->
+  <section id="s9" data-toc="09 · Quick Reference" class="lesson-card">
+    <div class="sec-head">
+      <span class="sec-num">09</span>
+      <div>
+        <p class="font-fredoka text-xs font-semibold uppercase tracking-wider text-primary">Section 4.9 · Exam Cheat Sheet</p>
+        <h2 class="sec-title">Summary &amp; High-Yield Quick Reference</h2>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="qm-table">
+        <thead>
+          <tr><th>Level</th><th>Definition</th><th>Primary Stabilizing Bonds</th><th>Key Examples / Clinical Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-fredoka font-bold text-primary">1&deg; Primary</td><td>Linear N&rarr;C amino acid sequence</td><td>Covalent <strong>peptide bonds</strong></td><td>Sickle-cell anemia (1 substitution); CFTR cystic fibrosis (loss of 1 Phe)</td></tr>
+          <tr><td class="font-fredoka font-bold text-primary">2&deg; Secondary</td><td>Local backbone repeating folds (&Phi;, &Psi;)</td><td><strong>Backbone H-bonds</strong> (C&boxH;O&middot;&middot;&middot;H&mdash;N)</td><td>&alpha;-Helix (3.6 aa/turn, 5.4 &Aring;, disrupted by Pro/charge/Val-Ile-Thr); parallel &amp; antiparallel &beta;-sheets; reverse turns (Gly, Pro)</td></tr>
+          <tr><td class="font-fredoka font-bold text-secondary">3&deg; Tertiary</td><td>Full 3D fold of 1 chain + prosthetic group</td><td>Hydrophobic effect, side-chain H-bonds, salt bridges, metal ions, <strong>disulfide bonds</strong></td><td>Myoglobin (153 aa, 8 &alpha;-helices, heme, no &mdash;S&mdash;S&mdash;); Ribonuclease (Anfinsen refolding); Chymotrypsin/Trypsin (have &mdash;S&mdash;S&mdash;)</td></tr>
+          <tr><td class="font-fredoka font-bold text-secondary">4&deg; Quaternary</td><td>Arrangement of &ge;2 polypeptide subunits</td><td>Noncovalent subunit contacts (H-bonds, hydrophobic, electrostatic)</td><td>Hemoglobin (&alpha;<sub>2</sub>&beta;<sub>2</sub> tetramer, cooperative O<sub>2</sub> transport, Bohr effect, BPG); Tropocollagen (triple helix)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-5">
+      <div class="editorial-tile">
+        <p class="font-fredoka font-bold text-primary text-sm mb-2">Denaturants &amp; What They Disrupt</p>
+        <ul class="bullets text-xs">
+          <li><strong>Heat:</strong> Disrupts weak noncovalent bonds via thermal motion.</li>
+          <li><strong>Extreme pH:</strong> Changes R-group ionization &rarr; breaks salt bridges &amp; H-bonds.</li>
+          <li><strong>SDS (detergent):</strong> Disrupts <strong>hydrophobic interactions</strong>.</li>
+          <li><strong>Urea / Guanidine HCl:</strong> Disrupts <strong>hydrogen bonds</strong>.</li>
+          <li><strong>&beta;-Mercaptoethanol:</strong> Reduces covalent <strong>disulfide (&mdash;S&mdash;S&mdash;)</strong> bridges to 2 &mdash;SH.</li>
+        </ul>
+      </div>
+      <div class="editorial-tile">
+        <p class="font-fredoka font-bold text-secondary text-sm mb-2">Hemoglobin Allosteric Modulators</p>
+        <ul class="bullets text-xs">
+          <li><strong>O<sub>2</sub> (positive cooperativity):</strong> Sigmoidal curve; narrows central cavity (deoxy &rarr; oxy).</li>
+          <li><strong>H<sup>+</sup> &amp; CO<sub>2</sub> (Bohr effect):</strong> Lower pH shifts curve right &rarr; lowers O<sub>2</sub> affinity &rarr; enhances O<sub>2</sub> release in active muscle.</li>
+          <li><strong>BPG (&minus;5 charge):</strong> Binds positively charged deoxy-Hb cavity &rarr; lowers O<sub>2</sub> affinity; weaker binding in fetal Hb enables maternal &rarr; fetal O<sub>2</sub> transfer.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Final Review ===== -->
+  <section id="final-review" data-toc="Final Review" class="space-y-4 scroll-mt-32">
+    <div class="bg-surface-container-lowest rounded-3xl border border-surface-variant border-t-8 border-t-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            <span class="material-symbols-outlined text-base">quiz</span>Final Review
+          </span>
+          <h2 class="font-fredoka font-bold text-3xl mt-2 text-on-surface">Check Your Understanding</h2>
+        </div>
+        <span id="fr-score" class="font-fredoka font-bold bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5">Score: 0/10</span>
+      </div>
+
+      <!-- Yarn-Ball Progress Indicator -->
+      <div class="bg-surface-container rounded-2xl p-4 flex items-center gap-4 border border-outline-variant mt-5">
+        <span class="material-symbols-outlined text-primary text-3xl">cruelty_free</span>
+        <div class="flex-grow h-3 bg-surface-container-highest rounded-full relative">
+          <div id="yarn-fill" class="absolute top-0 left-0 h-full bg-secondary-container rounded-full transition-all duration-300" style="width:0%"></div>
+          <div id="yarn-thumb" class="absolute top-1/2 -translate-y-1/2 -ml-3 w-6 h-6 bg-primary rounded-full border-2 border-surface flex items-center justify-center shadow-sm transition-all duration-300" style="left:0%">
+            <span class="material-symbols-outlined filled text-[14px] text-on-primary">pets</span>
+          </div>
+        </div>
+        <span id="yarn-count" class="font-fredoka font-bold text-sm text-on-surface-variant shrink-0">0 / 10</span>
+      </div>
+
+      <div id="fr-dots" class="flex flex-wrap gap-1.5 mt-4"></div>
+    </div>
+
+    <div id="fr-stage"></div>
+    <div id="fr-complete" class="hidden"></div>
+  </section>
+
+  <!-- ===== Series Navigation Banner ===== -->
+  <section class="bg-surface-container rounded-3xl border border-outline-variant p-5 md:p-6 flex flex-wrap items-center justify-between gap-4">
+    <div class="space-y-1">
+      <p class="font-fredoka text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-base">layers</span>Amino Acid Lecture Series · Completed (Part 2 of 2)
+      </p>
+      <p class="font-fredoka font-bold text-lg text-on-surface">Need to brush up on amino acid side chains or pI?</p>
+      <p class="text-sm text-on-surface-variant">Revisit Part 1: 3D Stereochemistry, the 20 Side-Chain Families, Titration Curves, Isoelectric Points &amp; the Peptide Bond.</p>
+    </div>
+    <a href="3-amino-acids.html" class="squish-btn inline-flex items-center gap-2 bg-surface-container-lowest border border-outline-variant text-on-surface font-fredoka font-semibold text-sm rounded-2xl px-5 py-3 shrink-0">
+      <span class="material-symbols-outlined text-lg text-primary">arrow_back</span> Back to Part 1
+    </a>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="text-center text-sm text-on-surface-variant py-10 space-y-3">
+    <p class="flex items-center justify-center gap-1.5 font-fredoka">
+      <span class="material-symbols-outlined filled text-primary">pets</span>
+      quizMeow · CHM104A Protein Structure &amp; Folding (Part 2 of 2)
+    </p>
+    <p class="text-xs">Created for my students &lt;3 by <a href="https://github.com/butterglazed-paulomon" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">@tinkeringwithPaulomon</a></p>
+    <p class="text-xs">Lecture content &amp; figures adapted from Campbell &amp; Farrell, <em>Biochemistry</em> (&copy; 2018 Cengage Learning), with supplemental figures from OpenStax &amp; <em>Nature</em>. Interactive schematics &amp; assessments built for self-paced study.</p>
+    <button type="button" id="reset-all" class="squish-btn text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-2 text-on-surface">
+      Reset All Progress
+    </button>
+  </footer>
+</main>
+</div>
+
+<!-- ===== Click-to-Zoom Lightbox Modal ===== -->
+<div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Zoomed textbook figure">
+  <div class="bg-surface-container-lowest border border-outline-variant rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-3 border-b border-outline-variant bg-surface-container">
+      <span class="font-fredoka font-semibold text-sm text-on-surface">Figure Preview</span>
+      <button type="button" id="lb-close" class="squish-btn w-8 h-8 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface" aria-label="Close preview">
+        <span class="material-symbols-outlined text-lg">close</span>
+      </button>
+    </div>
+    <div class="p-4 bg-white overflow-auto flex-1 flex items-center justify-center">
+      <img id="lb-img" src="" alt="" class="max-w-full max-h-[70vh] object-contain rounded-lg">
+    </div>
+    <p id="lb-cap" class="px-5 py-3 text-xs text-on-surface-variant bg-surface-container border-t border-outline-variant"></p>
+  </div>
+</div>
+
+<script>
+/* ================= CONSTANTS & THEME ================= */
+const LESSON_KEY = "paulomon_inlesson_chm104a-amino-acids-2_v1";
+const THEME_KEY = "paulomon_theme";
+
+const QM_THEMES = [
+  { id: "light", label: "Light", emoji: "☀️" },
+  { id: "dark", label: "Dark", emoji: "🌙", isDark: true },
+  { id: "matcha", label: "Matcha", emoji: "🍵" },
+  { id: "strawberry", label: "Strawberry", emoji: "🍓" },
+  { id: "pure-black", label: "Pure Black", emoji: "⬛", isDark: true },
+  { id: "chocolate", label: "Chocolate", emoji: "🍫", isDark: true },
+  { id: "vanilla-strawberry", label: "Vanilla Strawberry", emoji: "🌸" },
+  { id: "butterscotch-cream", label: "Butterscotch", emoji: "🧈" },
+  { id: "toffee", label: "Toffee", emoji: "🍬" },
+  { id: "matcha-strawberry", label: "Matcha Strawberry", emoji: "🍓🍵" },
+  { id: "orange-cream", label: "Orange Cream", emoji: "🍊" }
+];
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+let state = {};
+try { state = JSON.parse(localStorage.getItem(LESSON_KEY) || "{}"); } catch (e) { state = {}; }
+
+function applyTheme(id) {
+  const pop = $("#theme-pop"), emojiEl = $("#theme-emoji");
+  const meta = QM_THEMES.find(t => t.id === id) || QM_THEMES[0];
+  document.documentElement.setAttribute("data-theme", meta.id);
+  document.documentElement.classList.toggle("dark", Boolean(meta.isDark));
+  if (emojiEl) emojiEl.textContent = meta.emoji;
+  localStorage.setItem(THEME_KEY, meta.id);
+  if (pop) {
+    pop.innerHTML = QM_THEMES.map(t => `
+      <button type="button" data-theme-id="${t.id}" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-fredoka font-semibold transition-colors ${t.id === meta.id ? "bg-primary-container text-on-primary-container" : "bg-surface-container text-on-surface-variant hover:bg-surface-variant"}">
+        <span>${t.emoji}</span><span class="truncate">${t.label}</span>
+      </button>`).join("");
+  }
+}
+
+(function initTheme() {
+  const btn = $("#theme-btn"), pop = $("#theme-pop");
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = !pop.classList.contains("hidden");
+    pop.classList.toggle("hidden", open);
+    btn.setAttribute("aria-expanded", String(!open));
+  });
+  pop.addEventListener("click", e => {
+    const b = e.target.closest("[data-theme-id]");
+    if (b) { applyTheme(b.dataset.themeId); pop.classList.add("hidden"); btn.setAttribute("aria-expanded", "false"); }
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#theme-pop") && !e.target.closest("#theme-btn")) {
+      pop.classList.add("hidden"); btn.setAttribute("aria-expanded", "false");
+    }
+  });
+  applyTheme(localStorage.getItem(THEME_KEY) || "light");
+})();
+
+/* ================= TOC & PROGRESS ================= */
+(function initNav() {
+  const sections = $$("[data-toc]");
+  const sideToc = $("#side-toc"), mobileToc = $("#mobile-toc"), prog = $("#read-progress");
+  const linksHtml = sections.map(s => {
+    const isCp = s.dataset.cp ? "toc-cp" : "";
+    return `<a href="#${s.id}" data-target="${s.id}" class="toc-item ${isCp} px-3 py-1.5 rounded-xl font-fredoka text-xs font-semibold">${s.dataset.toc}</a>`;
+  }).join("");
+  sideToc.innerHTML = linksHtml;
+  mobileToc.innerHTML = linksHtml;
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const id = en.target.id;
+        $$(".toc-item").forEach(a => a.classList.toggle("active", a.dataset.target === id));
+        const activeMob = mobileToc.querySelector(`[data-target="${id}"]`);
+        if (activeMob) activeMob.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+  }, { rootMargin: "-25% 0px -60% 0px" });
+  sections.forEach(s => io.observe(s));
+
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+  }, { passive: true });
+})();
+
+/* ================= LIGHTBOX ================= */
+(function initLightbox() {
+  const lb = $("#lightbox"), img = $("#lb-img"), cap = $("#lb-cap"), closeBtn = $("#lb-close");
+  function open(src, caption, alt) {
+    img.src = src; img.alt = alt || caption || ""; cap.textContent = caption || "";
+    lb.classList.remove("hidden"); lb.classList.add("flex");
+  }
+  function close() { lb.classList.add("hidden"); lb.classList.remove("flex"); img.src = ""; }
+  document.addEventListener("click", e => {
+    const plate = e.target.closest(".slide-fig-plate[data-zoom]");
+    if (plate) { open(plate.dataset.zoom, plate.dataset.caption, plate.querySelector("img")?.alt); }
+  });
+  closeBtn.addEventListener("click", close);
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.classList.contains("hidden")) close(); });
+})();
+
+/* ================= WIDGET 1: 4-LEVEL PROTEIN HIERARCHY & PHI/PSI EXPLORER ================= */
+(function initProteinLevelsExplorer() {
+  const stage = $("#ps-svg-stage"), info = $("#ps-info"), chips = $("#ps-chips"), lblBtn = $("#ps-label-btn");
+  let selPart = "p1", showLabels = false;
+
+  const PARTS = {
+    p1: {
+      name: "1&deg; Primary Structure (Sequence)",
+      swatch: "var(--ps-p1)",
+      desc: "Exact covalent order of amino acids linked by planar <strong>s-trans peptide bonds</strong>, always read from <strong>N-terminal</strong> (H<sub>3</sub>N<sup>+</sup>&mdash;) to <strong>C-terminal</strong> (&mdash;COO<sup>&minus;</sup>). Even one changed or deleted residue (sickle-cell Hb, CFTR &Delta;F508) can abolish biological function."
+    },
+    angles: {
+      name: "Ramachandran Swivels (&Phi; &amp; &Psi;)",
+      swatch: "var(--ps-hbond)",
+      desc: "While the peptide C&mdash;N bond is rigid and planar, two single bonds at every &alpha;-carbon rotate freely: <strong>&Phi; (phi)</strong> around C<sub>&alpha;</sub>&mdash;N and <strong>&Psi; (psi)</strong> around C<sub>&alpha;</sub>&mdash;C. Allowed (&Phi;, &Psi;) combinations generate &alpha;-helices and &beta;-sheets."
+    },
+    p2: {
+      name: "2&deg; Secondary Structure (&alpha;-Helix &amp; &beta;-Sheet)",
+      swatch: "var(--ps-p2)",
+      desc: "Regular local 3D folding of the <em>polypeptide backbone</em> stabilized strictly by <strong>backbone C&boxH;O&middot;&middot;&middot;H&mdash;N hydrogen bonds</strong>—parallel to the axis in right-handed &alpha;-helices (3.6 residues/turn, 5.4 &Aring; pitch) and perpendicular in &beta;-pleated sheets."
+    },
+    p3: {
+      name: "3&deg; Tertiary Structure (Complete 3D Fold)",
+      swatch: "var(--ps-p3)",
+      desc: "Complete 3D positioning of <em>all atoms</em> in a single polypeptide, including side chains and prosthetic groups (like red <strong>heme</strong> in myoglobin). Stabilized by hydrophobic collapse, side-chain H-bonds, electrostatic salt bridges, metal coordination, and Cys&ndash;Cys disulfide bonds."
+    },
+    p4: {
+      name: "4&deg; Quaternary Structure (Subunit Assembly)",
+      swatch: "var(--ps-p4)",
+      desc: "Spatial packing of multiple polypeptide chains (<strong>subunits</strong>) into an oligomer—such as the <strong>&alpha;<sub>2</sub>&beta;<sub>2</sub> tetramer of hemoglobin</strong>. Noncovalent contacts across subunit interfaces enable allosteric cooperativity."
+    }
+  };
+
+  function render() {
+    stage.innerHTML = `
+      <svg viewBox="0 0 620 205" class="ps-svg ${selPart ? "has-sel" : ""} ${showLabels ? "show-labels" : ""}" role="img" aria-label="Interactive diagram of the four levels of protein structure and Ramachandran swivel angles">
+        <defs>
+          <marker id="arr-ps" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--ps-bond)"/>
+          </marker>
+        </defs>
+
+        <!-- Connecting progression arrows -->
+        <line x1="138" y1="95" x2="162" y2="95" stroke="var(--ps-bond)" stroke-width="2" marker-end="url(#arr-ps)"/>
+        <line x1="305" y1="95" x2="329" y2="95" stroke="var(--ps-bond)" stroke-width="2" marker-end="url(#arr-ps)"/>
+        <line x1="458" y1="95" x2="482" y2="95" stroke="var(--ps-bond)" stroke-width="2" marker-end="url(#arr-ps)"/>
+
+        <!-- Part 1: Primary Sequence -->
+        <g class="part ${selPart === "p1" ? "part-active" : ""}" data-part="p1" tabindex="0">
+          <title>Primary Structure (1°)</title>
+          <rect x="8" y="22" width="126" height="145" rx="16" fill="var(--ps-p1-fill)" stroke="var(--ps-p1)" stroke-width="2"/>
+          <text x="71" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="var(--ps-p1)">1° Primary</text>
+          <path d="M 24 85 Q 48 64 70 86 T 118 84" fill="none" stroke="var(--ps-p1)" stroke-width="3"/>
+          <circle cx="26" cy="84" r="8" fill="var(--ps-p1)" stroke="var(--surface-container-lowest)" stroke-width="1.5"/>
+          <circle cx="48" cy="75" r="8" fill="var(--ps-p1)" stroke="var(--surface-container-lowest)" stroke-width="1.5"/>
+          <circle cx="71" cy="86" r="8" fill="var(--ps-p1)" stroke="var(--surface-container-lowest)" stroke-width="1.5"/>
+          <circle cx="94" cy="95" r="8" fill="var(--ps-p1)" stroke="var(--surface-container-lowest)" stroke-width="1.5"/>
+          <circle cx="116" cy="85" r="8" fill="var(--ps-p1)" stroke="var(--surface-container-lowest)" stroke-width="1.5"/>
+          <text x="26" y="87" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="7.5" font-weight="700" fill="#ffffff">N</text>
+          <text x="116" y="88" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="7.5" font-weight="700" fill="#ffffff">C</text>
+          <text x="71" y="128" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface-variant)">Peptide bonds</text>
+          <text x="71" y="142" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.5" fill="var(--on-surface-variant)">N-term &rarr; C-term</text>
+        </g>
+
+        <!-- Part 2: Ramachandran Phi/Psi Swivel Badge -->
+        <g class="part ${selPart === "angles" ? "part-active" : ""}" data-part="angles" tabindex="0">
+          <title>Ramachandran Angles (Φ and Ψ)</title>
+          <rect x="118" y="136" width="70" height="36" rx="10" fill="var(--surface-container-lowest)" stroke="var(--ps-hbond)" stroke-width="2"/>
+          <text x="153" y="152" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10" font-weight="700" fill="var(--ps-hbond)">&Phi; / &Psi;</text>
+          <text x="153" y="164" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="7.5" font-weight="700" fill="var(--on-surface-variant)">C&alpha; swivels</text>
+        </g>
+
+        <!-- Part 3: Secondary Structure -->
+        <g class="part ${selPart === "p2" ? "part-active" : ""}" data-part="p2" tabindex="0">
+          <title>Secondary Structure (2°)</title>
+          <rect x="166" y="22" width="135" height="145" rx="16" fill="var(--ps-p2-fill)" stroke="var(--ps-p2)" stroke-width="2"/>
+          <text x="233" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="var(--ps-p2)">2° Secondary</text>
+          <!-- Alpha helix coil -->
+          <path d="M 184 62 C 204 52, 224 52, 224 62 C 224 72, 184 72, 184 82 C 184 92, 224 92, 224 102 C 224 112, 184 112, 184 122" fill="none" stroke="var(--ps-p2)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="194" y1="67" x2="194" y2="87" stroke="var(--ps-hbond)" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+          <line x1="214" y1="77" x2="214" y2="97" stroke="var(--ps-hbond)" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+          <!-- Beta sheet arrows -->
+          <path d="M 244 65 L 284 65 L 284 59 L 293 68 L 284 77 L 284 71 L 244 71 Z" fill="var(--ps-p2)"/>
+          <path d="M 293 96 L 253 96 L 253 90 L 244 99 L 253 108 L 253 102 L 293 102 Z" fill="var(--ps-p2)"/>
+          <line x1="258" y1="73" x2="258" y2="94" stroke="var(--ps-hbond)" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+          <line x1="278" y1="73" x2="278" y2="94" stroke="var(--ps-hbond)" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+          <text x="204" y="142" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.5" font-weight="700" fill="var(--on-surface-variant)">&alpha;-Helix</text>
+          <text x="268" y="142" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.5" font-weight="700" fill="var(--on-surface-variant)">&beta;-Sheet</text>
+        </g>
+
+        <!-- Part 4: Tertiary Structure -->
+        <g class="part ${selPart === "p3" ? "part-active" : ""}" data-part="p3" tabindex="0">
+          <title>Tertiary Structure (3°)</title>
+          <rect x="333" y="22" width="122" height="145" rx="16" fill="var(--ps-p3-fill)" stroke="var(--ps-p3)" stroke-width="2"/>
+          <text x="394" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="var(--ps-p3)">3° Tertiary</text>
+          <path d="M 358 118 C 344 82, 366 56, 394 60 C 424 64, 442 84, 430 112 C 420 134, 376 138, 362 108 C 354 90, 384 74, 412 86" fill="none" stroke="var(--ps-p3)" stroke-width="5.5" stroke-linecap="round"/>
+          <polygon points="394,82 406,94 394,106 382,94" fill="var(--ps-heme)" stroke="var(--surface-container-lowest)" stroke-width="1.5"/>
+          <text x="394" y="97" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="7" font-weight="700" fill="#ffffff">Fe</text>
+          <text x="394" y="142" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.5" font-weight="700" fill="var(--on-surface-variant)">1 Chain + Heme</text>
+        </g>
+
+        <!-- Part 5: Quaternary Structure -->
+        <g class="part ${selPart === "p4" ? "part-active" : ""}" data-part="p4" tabindex="0">
+          <title>Quaternary Structure (4°)</title>
+          <rect x="486" y="22" width="126" height="145" rx="16" fill="var(--ps-p4-fill)" stroke="var(--ps-p4)" stroke-width="2"/>
+          <text x="549" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="var(--ps-p4)">4° Quaternary</text>
+          <circle cx="527" cy="79" r="22" fill="var(--ps-p1)" opacity="0.85" stroke="var(--surface-container-lowest)" stroke-width="2"/>
+          <circle cx="571" cy="79" r="22" fill="var(--ps-p1)" opacity="0.65" stroke="var(--surface-container-lowest)" stroke-width="2"/>
+          <circle cx="527" cy="115" r="22" fill="var(--ps-p3)" opacity="0.85" stroke="var(--surface-container-lowest)" stroke-width="2"/>
+          <circle cx="571" cy="115" r="22" fill="var(--ps-p3)" opacity="0.65" stroke="var(--surface-container-lowest)" stroke-width="2"/>
+          <text x="527" y="83" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#ffffff">&alpha;1</text>
+          <text x="571" y="83" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#ffffff">&alpha;2</text>
+          <text x="527" y="119" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#ffffff">&beta;1</text>
+          <text x="571" y="119" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#ffffff">&beta;2</text>
+          <text x="549" y="152" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8.5" font-weight="700" fill="var(--on-surface-variant)">Tetramer (&alpha;2&beta;2)</text>
+        </g>
+
+        <!-- Toggleable Study Labels -->
+        <g class="ps-labels">
+          <rect x="20" y="176" width="102" height="18" rx="9" class="lbl-pill"/>
+          <text x="71" y="188" text-anchor="middle" class="lbl-txt">Covalent Sequence</text>
+          <rect x="180" y="176" width="108" height="18" rx="9" class="lbl-pill"/>
+          <text x="234" y="188" text-anchor="middle" class="lbl-txt">Backbone H-Bonds</text>
+          <rect x="339" y="176" width="110" height="18" rx="9" class="lbl-pill"/>
+          <text x="394" y="188" text-anchor="middle" class="lbl-txt">Side Chains + S–S</text>
+          <rect x="494" y="176" width="110" height="18" rx="9" class="lbl-pill"/>
+          <text x="549" y="188" text-anchor="middle" class="lbl-txt">Allosteric Subunits</text>
+        </g>
+      </svg>`;
+
+    const p = PARTS[selPart] || PARTS.p1;
+    info.innerHTML = `<div class="flex items-start gap-2.5"><span class="w-3.5 h-3.5 rounded-full mt-1 shrink-0" style="background:${p.swatch}"></span><div><p class="font-fredoka font-bold text-on-surface">${p.name}</p><p class="text-on-surface-variant mt-0.5 leading-relaxed">${p.desc}</p></div></div>`;
+    chips.innerHTML = Object.keys(PARTS).map(k => `<button type="button" data-part="${k}" class="chip px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-fredoka font-semibold ${selPart === k ? "chip-active" : "text-on-surface-variant"}">${PARTS[k].name.split(" (")[0]}</button>`).join("");
+  }
+
+  stage.addEventListener("click", e => { const g = e.target.closest("[data-part]"); if (g) { selPart = g.dataset.part; render(); } });
+  stage.addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-part]")) {
+      e.preventDefault(); selPart = e.target.closest("[data-part]").dataset.part; render();
+    }
+  });
+  chips.addEventListener("click", e => { const b = e.target.closest("[data-part]"); if (b) { selPart = b.dataset.part; render(); } });
+  lblBtn.addEventListener("click", () => {
+    showLabels = !showLabels;
+    lblBtn.setAttribute("aria-pressed", String(showLabels));
+    lblBtn.querySelector("span:last-child").textContent = showLabels ? "Hide labels" : "Show labels";
+    lblBtn.classList.toggle("bg-primary", showLabels);
+    lblBtn.classList.toggle("text-on-primary", showLabels);
+    render();
+  });
+  render();
+})();
+
+/* ================= WIDGET 2: ARCHITECTURE COMPARATOR ================= */
+(function initArchComparator() {
+  const tabs = $("#arch-tabs"), panel = $("#arch-panel");
+  const VIEWS = {
+    fibglob: {
+      aTitle: "Fibrous Proteins",
+      aBullets: [
+        "Chains organized roughly <strong>parallel along a single axis</strong> (long fibers or sheets).",
+        "Mechanically strong; <strong>insoluble</strong> in water and dilute salt solutions.",
+        "Structural roles: <strong>keratin</strong> (hair, wool) and <strong>collagen</strong> (cartilage, bone, skin, vessels)."
+      ],
+      bTitle: "Globular Proteins",
+      bBullets: [
+        "Backbone folds back on itself into a <strong>compact, spherical</strong> shape.",
+        "<strong>Soluble</strong> in water/salts: polar R groups outside, nonpolar R groups buried inside.",
+        "Dynamic roles (enzymes, transport): contain substantial &alpha;-helix + &beta;-sheet (e.g., myoglobin, hemoglobin)."
+      ]
+    },
+    helixsheet: {
+      aTitle: "α-Helix",
+      aBullets: [
+        "Right-handed coil; <strong>3.6 residues/turn</strong>; <strong>5.4 &Aring;</strong> pitch.",
+        "Intrachain H-bonds (<em>n</em> to <em>n</em>+4) run <strong>parallel</strong> to helix axis.",
+        "All R groups point <strong>outward</strong>; broken by Pro, like charges, or bulky Val/Ile/Thr."
+      ],
+      bTitle: "β-Pleated Sheet",
+      bBullets: [
+        "Extended <strong>zigzag</strong> strands running <strong>parallel</strong> (same N&rarr;C) or <strong>antiparallel</strong> (opposite).",
+        "Interchain or intrachain H-bonds run <strong>perpendicular</strong> to chain direction.",
+        "R groups <strong>alternate above and below</strong> the pleated plane; antiparallel H-bonds are linear &amp; strongest."
+      ]
+    },
+    collagen: {
+      aTitle: "Collagen Triple Helix",
+      aBullets: [
+        "Three <strong>left-handed</strong> individual helices twisted into a <strong>right-handed</strong> superhelix (tropocollagen, MW 300,000).",
+        "Repeating <strong>X&ndash;Pro&ndash;Gly</strong> or <strong>X&ndash;Hyp&ndash;Gly</strong> triplet (Gly mandatory every 3rd residue).",
+        "Stabilized by interchain H-bonds (Hyp/Hyl) plus age-dependent covalent <strong>Lys/His cross-links</strong>."
+      ],
+      bTitle: "Standard α-Helix",
+      bBullets: [
+        "Single polypeptide coiled into a <strong>right-handed</strong> helix.",
+        "<strong>Proline disrupts</strong> standard &alpha;-helices because it lacks an amide N&mdash;H and bends the backbone.",
+        "Stabilized solely by intrachain backbone H-bonds parallel to its single axis."
+      ]
+    }
+  };
+  let cur = "fibglob";
+
+  function render() {
+    tabs.querySelectorAll("[data-arch]").forEach(b => {
+      const active = b.dataset.arch === cur;
+      b.classList.toggle("bg-primary", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    const v = VIEWS[cur];
+    panel.innerHTML = `
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div class="bg-surface-container rounded-xl p-3 border border-outline-variant">
+          <p class="font-fredoka font-bold text-primary mb-1.5">${v.aTitle}</p>
+          <ul class="bullets text-xs space-y-1">${v.aBullets.map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>
+        <div class="bg-surface-container rounded-xl p-3 border border-outline-variant">
+          <p class="font-fredoka font-bold text-secondary mb-1.5">${v.bTitle}</p>
+          <ul class="bullets text-xs space-y-1">${v.bBullets.map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>
+      </div>`;
+  }
+  tabs.addEventListener("click", e => {
+    const b = e.target.closest("[data-arch]");
+    if (b) { cur = b.dataset.arch; render(); }
+  });
+  render();
+})();
+
+/* ================= WIDGET 3: 3DMOL.JS ROTATABLE 3D VIEWER ================= */
+(function init3DMol() {
+  const stage = $("#mol-stage"), statusEl = $("#mol-status"), pdbTabs = $("#mol-pdb-tabs"), styleWrap = $("#mol-style-btns"), spinBtn = $("#mol-spin"), resetBtn = $("#mol-reset"), capEl = $("#mol-caption");
+  let viewer = null, curPdb = "1MBN", curStyle = "cartoon", spinning = true, loadedOnce = false;
+
+  const CAPTIONS = {
+    "1MBN": "Myoglobin (PDB 1MBN): Single 153-residue chain with 8 α-helices (A–H) cradling 1 red Heme prosthetic group.",
+    "1A3N": "Deoxyhemoglobin (PDB 1A3N): Tetramer (α2β2) of four globin chains—notice the central cavity where BPG binds!"
+  };
+
+  function syncButtons() {
+    pdbTabs.querySelectorAll("[data-pdb]").forEach(b => {
+      const act = b.dataset.pdb === curPdb;
+      b.classList.toggle("bg-primary", act);
+      b.setAttribute("aria-selected", String(act));
+    });
+    styleWrap.querySelectorAll("[data-mstyle]").forEach(b => b.classList.toggle("chip-active", b.dataset.mstyle === curStyle));
+    spinBtn.classList.toggle("chip-active", spinning);
+    spinBtn.textContent = spinning ? "Spin: On" : "Spin: Off";
+    capEl.textContent = CAPTIONS[curPdb];
+  }
+
+  function applyStyle() {
+    if (!viewer) return;
+    viewer.removeAllSurfaces();
+    viewer.setStyle({}, {});
+    if (curStyle === "cartoon") {
+      viewer.setStyle({ hetflag: false }, { cartoon: { color: "spectrum" } });
+    } else if (curStyle === "stick") {
+      viewer.setStyle({ hetflag: false }, { stick: { colorscheme: "Jmol", radius: 0.16 } });
+    } else if (curStyle === "surface") {
+      viewer.setStyle({ hetflag: false }, { cartoon: { color: "spectrum", opacity: 0.65 } });
+      viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.55, color: "#95d5b2" }, { hetflag: false });
+    }
+    viewer.setStyle({ resn: "HEM" }, { stick: { color: "#d94a4a", radius: 0.28 }, sphere: { elem: "FE", color: "#f48c36", radius: 0.65 } });
+    viewer.render();
+  }
+
+  function loadPdb(pdbId) {
+    curPdb = pdbId;
+    syncButtons();
+    if (typeof $3Dmol === "undefined") {
+      if (statusEl) statusEl.textContent = "Interactive 3D viewer requires an internet connection to load 3Dmol.js and RCSB PDB coordinates.";
+      return;
+    }
+    if (statusEl) { statusEl.classList.remove("hidden"); statusEl.textContent = `Fetching ${pdbId} from RCSB PDB…`; }
+    if (!viewer) {
+      viewer = $3Dmol.createViewer(stage, { backgroundColor: "white" });
+    } else {
+      viewer.clear();
+    }
+    $3Dmol.download(`pdb:${pdbId}`, viewer, {}, () => {
+      if (statusEl) statusEl.classList.add("hidden");
+      applyStyle();
+      viewer.zoomTo();
+      viewer.spin(spinning ? "y" : false);
+      viewer.render();
+      loadedOnce = true;
+    });
+  }
+
+  pdbTabs.addEventListener("click", e => { const b = e.target.closest("[data-pdb]"); if (b) loadPdb(b.dataset.pdb); });
+  styleWrap.addEventListener("click", e => {
+    const b = e.target.closest("[data-mstyle]");
+    if (b) { curStyle = b.dataset.mstyle; syncButtons(); applyStyle(); }
+  });
+  spinBtn.addEventListener("click", () => {
+    spinning = !spinning; syncButtons();
+    if (viewer) viewer.spin(spinning ? "y" : false);
+  });
+  resetBtn.addEventListener("click", () => { if (viewer) { viewer.zoomTo(); viewer.render(); } });
+
+  syncButtons();
+  window.addEventListener("load", () => { if (!loadedOnce) loadPdb("1MBN"); });
+})();
+
+/* ================= WIDGET 4: O2 SATURATION, BOHR EFFECT & BPG SIMULATOR ================= */
+(function initBohrSimulator() {
+  const svg = $("#o2-svg"), slider = $("#bohr-ph-slider"), phVal = $("#bohr-ph-val"), readout = $("#bohr-readout"), bpgWrap = $("#bpg-toggle");
+  let curPh = 7.4, hasBpg = true;
+
+  function hillSat(po2, p50, n) {
+    const num = Math.pow(po2, n);
+    return (num / (num + Math.pow(p50, n))) * 100;
+  }
+
+  function calcP50(ph, bpg) {
+    // Base adult Hb (+BPG) P50 = 26 torr at pH 7.4; Bohr shift log10(P50) changes ~ -0.48 per pH unit
+    const base = bpg ? 26.0 : 12.5;
+    return base * Math.pow(10, -0.48 * (ph - 7.4));
+  }
+
+  function render() {
+    bpgWrap.querySelectorAll("[data-bpg]").forEach(b => {
+      const act = (b.dataset.bpg === "on") === hasBpg;
+      b.classList.toggle("bg-primary", act);
+      b.setAttribute("aria-selected", String(act));
+    });
+
+    phVal.textContent = curPh.toFixed(1);
+    const p50 = calcP50(curPh, hasBpg);
+    const nHill = hasBpg ? 2.8 : 2.3;
+    const artSat = hillSat(100, p50, nHill);
+    const venSat = hillSat(40, p50, nHill);
+    const delivered = Math.max(0, artSat - venSat);
+
+    const padL = 42, padR = 14, padT = 16, padB = 34, w = 380 - padL - padR, h = 235 - padT - padB;
+    const xOf = p => padL + (p / 120) * w;
+    const yOf = s => padT + (1 - s / 100) * h;
+
+    let mbPath = "", refPath = "", hbPath = "";
+    for (let p = 0; p <= 120; p += 2) {
+      const x = xOf(p).toFixed(1);
+      const yMb = yOf(hillSat(p, 1.0, 1.0)).toFixed(1);
+      const yRef = yOf(hillSat(p, 26.0, 2.8)).toFixed(1);
+      const yHb = yOf(hillSat(p, p50, nHill)).toFixed(1);
+      const cmd = p === 0 ? "M" : "L";
+      mbPath += `${cmd} ${x} ${yMb} `;
+      refPath += `${cmd} ${x} ${yRef} `;
+      hbPath += `${cmd} ${x} ${yHb} `;
+    }
+
+    const xVen = xOf(40).toFixed(1), xArt = xOf(100).toFixed(1), xP50 = xOf(Math.min(120, p50)).toFixed(1), y50 = yOf(50).toFixed(1);
+    svg.innerHTML = `
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + h}" stroke="var(--outline)" stroke-width="1.5"/>
+      <line x1="${padL}" y1="${padT + h}" x2="${padL + w}" y2="${padT + h}" stroke="var(--outline)" stroke-width="1.5"/>
+      ${[0, 25, 50, 75, 100].map(s => `<line x1="${padL}" y1="${yOf(s).toFixed(1)}" x2="${padL + w}" y2="${yOf(s).toFixed(1)}" stroke="var(--ps-grid)" stroke-dasharray="3 3"/><text x="${padL - 6}" y="${(yOf(s) + 3.5).toFixed(1)}" text-anchor="end" font-family="Fredoka, sans-serif" font-size="9" fill="var(--on-surface-variant)">${s}%</text>`).join("")}
+      ${[0, 20, 40, 60, 80, 100, 120].map(p => `<text x="${xOf(p).toFixed(1)}" y="${padT + h + 14}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8.5" fill="var(--on-surface-variant)">${p}</text>`).join("")}
+
+      <!-- Venous & Arterial vertical reference lines -->
+      <line x1="${xVen}" y1="${padT}" x2="${xVen}" y2="${padT + h}" stroke="var(--primary)" stroke-dasharray="4 3" stroke-width="1.3"/>
+      <text x="${Number(xVen) + 3}" y="${padT + 11}" font-family="Fredoka, sans-serif" font-size="8.5" font-weight="600" fill="var(--primary)">Venous (40)</text>
+      <line x1="${xArt}" y1="${padT}" x2="${xArt}" y2="${padT + h}" stroke="var(--secondary)" stroke-dasharray="4 3" stroke-width="1.3"/>
+      <text x="${Number(xArt) - 4}" y="${padT + 11}" text-anchor="end" font-family="Fredoka, sans-serif" font-size="8.5" font-weight="600" fill="var(--secondary)">Arterial (100)</text>
+
+      <!-- Curves -->
+      <path d="${mbPath}" fill="none" stroke="var(--ps-mb)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="${refPath}" fill="none" stroke="var(--ps-hb-ref)" stroke-width="1.8" stroke-dasharray="4 4"/>
+      <path d="${hbPath}" fill="none" stroke="var(--ps-hb)" stroke-width="3.2" stroke-linecap="round"/>
+
+      <!-- P50 marker -->
+      <circle cx="${xP50}" cy="${y50}" r="4.5" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+      <text x="${Number(xP50) + 6}" y="${Number(y50) + 12}" font-family="Fredoka, sans-serif" font-size="9.5" font-weight="700" fill="var(--primary)">P₅₀=${p50.toFixed(1)}</text>
+
+      <!-- Legend -->
+      <text x="${padL + 10}" y="${padT + 26}" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="var(--ps-mb)">Myoglobin (P₅₀=1)</text>
+      <text x="${padL + w - 4}" y="${padT + h - 8}" text-anchor="end" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="var(--ps-hb)">Active Hb Curve</text>
+      <text x="${padL + w / 2}" y="229" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9.5" font-weight="600" fill="var(--on-surface-variant)">pO₂ (torr / mm Hg)</text>`;
+
+    const shiftNote = !hasBpg
+      ? "<strong>No BPG (or Fetal HbF):</strong> Left-shifted curve—much higher O<sub>2</sub> affinity, ideal for pulling O<sub>2</sub> across the placenta but harder to unload to adult resting tissues."
+      : curPh < 7.35
+        ? "<strong>Right Shift (Bohr Effect):</strong> High [H<sup>+</sup>] stabilizes deoxy-Hb, raising <em>P</em><sub>50</sub> and boosting O<sub>2</sub> release into working muscle!"
+        : curPh > 7.45
+          ? "<strong>Left Shift (Alkaline / Lungs):</strong> Lower [H<sup>+</sup>] raises O<sub>2</sub> affinity so hemoglobin loads oxygen tightly."
+          : "<strong>Baseline Adult Physiology (pH 7.4 + BPG):</strong> <em>P</em><sub>50</sub> = 26 torr balances near-100% lung loading with efficient tissue unloading.";
+
+    readout.innerHTML = `
+      <div class="flex justify-between"><span>Hb <em>P</em><sub>50</sub> (50% sat):</span><strong class="text-primary">${p50.toFixed(1)} torr</strong></div>
+      <div class="flex justify-between"><span>Arterial Sat (100 torr):</span><strong>${artSat.toFixed(1)}%</strong></div>
+      <div class="flex justify-between"><span>Venous Sat (40 torr):</span><strong>${venSat.toFixed(1)}%</strong></div>
+      <div class="flex justify-between pt-1 border-t border-outline-variant"><span>Net O<sub>2</sub> Delivered (100 &rarr; 40):</span><strong class="text-secondary">${delivered.toFixed(1)}%</strong></div>
+      <p class="text-[11px] text-on-surface-variant pt-1 leading-relaxed">${shiftNote}</p>`;
+  }
+
+  slider.addEventListener("input", e => { curPh = parseFloat(e.target.value); render(); });
+  bpgWrap.addEventListener("click", e => {
+    const b = e.target.closest("[data-bpg]");
+    if (b) { hasBpg = b.dataset.bpg === "on"; render(); }
+  });
+  render();
+})();
+
+/* ================= CHECKPOINTS & FINAL REVIEW DATA ================= */
+const CHECKPOINTS = {
+  "cp-1": [
+    {
+      id: "cp1-q1",
+      type: "mcq",
+      prompt: "Cystic fibrosis is most commonly caused by the deletion of which single amino acid residue in the CFTR transmembrane channel?",
+      options: [
+        "A. Glutamic acid (Glu)",
+        "B. Phenylalanine (Phe)",
+        "C. Proline (Pro)",
+        "D. Cysteine (Cys)"
+      ],
+      answer: 1,
+      optionFeedback: [
+        "Glu-to-Val substitution causes sickle-cell anemia in hemoglobin, not cystic fibrosis.",
+        "Correct! Loss of a single phenylalanine residue alters CFTR's primary structure, disrupting Cl⁻ and water transport and causing thick mucus blockage.",
+        "Proline kinks α-helices and aids reverse turns, but phenylalanine deletion is the classic CFTR mutation.",
+        "Cysteine forms disulfide bridges in tertiary structure, not the classic single-residue deletion in CFTR."
+      ]
+    },
+    {
+      id: "cp1-q2",
+      type: "tf",
+      prompt: "True or False: Secondary structure describes the 3D arrangement of all atoms in a protein, including its side chains and prosthetic groups.",
+      answer: false,
+      explanation: "False. Secondary structure (2°) refers only to the ordered local 3D arrangement of the polypeptide backbone atoms (α-helices and β-sheets). Tertiary structure (3°) describes all atoms, including side chains and prosthetic groups."
+    }
+  ],
+  "cp-2": [
+    {
+      id: "cp2-q1",
+      type: "multi",
+      prompt: "Select ALL factors that disrupt or destabilize a regular α-helix:",
+      options: [
+        "Proline (cyclic ring restricts rotation and lacks a backbone N—H)",
+        "Clusters of like-charged side chains (e.g., Lys/Arg or Glu/Asp)",
+        "Crowding of bulky Cβ-branched side chains (Val, Ile, Thr)",
+        "Hydrogen bonds between C=O of residue n and N—H of residue n+4"
+      ],
+      answers: [0, 1, 2],
+      explanation: "Proline breaks helices, adjacent like charges cause electrostatic repulsion, and clustered Val/Ile/Thr cause steric crowding. In contrast, n to n+4 backbone H-bonds stabilize the α-helix!"
+    },
+    {
+      id: "cp2-q2",
+      type: "fitb",
+      prompt: "In the collagen triple helix (X—Pro—Gly or X—Hyp—Gly), which amino acid MUST occupy every third position so the three chains can pack tightly?",
+      placeholder: "Type the amino acid name...",
+      hint: "The smallest, achiral amino acid (R = —H).",
+      acceptedAnswers: ["glycine", "gly", "g"],
+      explanation: "Glycine (Gly) has only a single —H side chain, making it the only residue small enough to fit inside the crowded core at every third position of tropocollagen."
+    }
+  ],
+  "cp-3": [
+    {
+      id: "cp3-q1",
+      type: "mcq",
+      prompt: "In myoglobin's heme pocket, how does distal Histidine E7 protect the iron center against carbon monoxide (CO)?",
+      options: [
+        "A. It forms a covalent disulfide bond with Fe(II) to block CO entry.",
+        "B. It occupies the 5th coordination site directly underneath the porphyrin ring.",
+        "C. It sterically forces bound O₂ or CO into a bent 120° angle, weakening CO's preferred linear 90° binding.",
+        "D. It oxidizes Fe(II) permanently to Fe(III) so neither O₂ nor CO can bind."
+      ],
+      answer: 2,
+      optionFeedback: [
+        "Myoglobin has zero disulfide bonds, and His E7 does not covalently bond to iron.",
+        "Proximal Histidine F8—not E7—occupies the 5th coordination site of Fe(II).",
+        "Correct! Distal His E7 creates steric hindrance that forces a 120° binding angle—ideal for O₂ while dramatically lowering CO's 25,000× free-heme advantage.",
+        "Fe(II) must remain reduced to bind O₂ reversibly; oxidizing Fe(II) to Fe(III) prevents oxygen transport."
+      ]
+    },
+    {
+      id: "cp3-q2",
+      type: "fitb",
+      prompt: "In Anfinsen's ribonuclease denaturation experiment, urea disrupts hydrogen bonds while which reagent reduces covalent disulfide bridges (—S—S—) to sulfhydryl (—SH) groups?",
+      placeholder: "Type reagent name...",
+      hint: "Starts with beta-mercapto... (often abbreviated β-ME).",
+      acceptedAnswers: ["beta-mercaptoethanol", "b-mercaptoethanol", "β-mercaptoethanol", "mercaptoethanol", "2-mercaptoethanol", "beta mercaptoethanol"],
+      explanation: "β-Mercaptoethanol reduces covalent cysteine disulfide bridges to free sulfhydryl (—SH) groups while 8 M urea unfolds the chain to expose them."
+    }
+  ],
+  "cp-4": [
+    {
+      id: "cp4-q1",
+      type: "mcq",
+      prompt: "According to the Bohr effect, what happens to hemoglobin inside actively metabolizing muscle where [H⁺] rises (pH drops)?",
+      options: [
+        "A. Hemoglobin's O₂ affinity increases and it releases H⁺.",
+        "B. Hemoglobin's O₂ affinity decreases, causing it to unload O₂ and bind H⁺.",
+        "C. Hemoglobin converts into a hyperbolic binder like myoglobin.",
+        "D. BPG is permanently expelled from the central cavity."
+      ],
+      answer: 1,
+      optionFeedback: [
+        "Higher O₂ affinity and H⁺ release happen in the lungs (higher pH), not in acidic active muscle.",
+        "Correct! Higher [H⁺] protonates deoxy-Hb (which has higher H⁺ affinity than oxy-Hb), shifting the curve right so O₂ is unloaded to working muscle.",
+        "Hemoglobin stays a cooperative sigmoidal tetramer; lower pH shifts the sigmoidal curve rightward rather than making it hyperbolic.",
+        "BPG binds best inside deoxyhemoglobin's wider central cavity—not expelled in active tissue."
+      ]
+    },
+    {
+      id: "cp4-q2",
+      type: "multi",
+      prompt: "Select ALL true statements about hydrophobic folding thermodynamics and molecular chaperones:",
+      options: [
+        "Hydrophobic collapse is spontaneous because releasing ordered cage waters increases the entropy of the Universe (ΔS_univ > 0).",
+        "In cytochrome c, hydrophobic residues cluster inside while hydrophilic residues predominate on the exterior.",
+        "hsp70 was the first protein-folding chaperone discovered and exists from prokaryotes to humans.",
+        "AHSP prevents excess α-globin chains from forming toxic α-inclusion bodies and delivers them to β-globin."
+      ],
+      answers: [0, 1, 2, 3],
+      explanation: "All four statements are true! Entropic release of ordered water cages drives hydrophobic core formation (cytochrome c, liposomes), while chaperones like hsp70 and AHSP prevent toxic aggregation in the crowded cell."
+    }
+  ]
+};
+
+const FINAL_REVIEW = [
+  {
+    id: "1",
+    type: "mcq",
+    prompt: "Which two covalent single bonds per amino acid residue have free rotation designated by the Ramachandran angles Φ (phi) and Ψ (psi)?",
+    options: [
+      "A. The peptide C—N bond and the carbonyl C=O bond",
+      "B. The Cα—N bond (Φ) and the Cα—C bond (Ψ)",
+      "C. The side-chain Cα—Cβ bond and the disulfide S—S bond",
+      "D. The N—H bond and the Cα—H bond"
+    ],
+    answer: 1,
+    optionFeedback: [
+      "The peptide C—N bond has partial double-bond character from resonance, keeping it rigid, planar, and s-trans.",
+      "Correct! Φ rotates around Cα—N and Ψ rotates around Cα—C, acting as swivels linking rigid planar peptide units.",
+      "Side-chain dihedral angles are chi (χ) angles, not backbone Ramachandran Φ and Ψ angles.",
+      "N—H and Cα—H are terminal bonds to hydrogen and do not rotate the polypeptide backbone."
+    ]
+  },
+  {
+    id: "2",
+    type: "mcq",
+    prompt: "Which set of features accurately describes a standard α-helix?",
+    options: [
+      "A. Left-handed coil; 3.6 residues/turn; R groups pointing inward",
+      "B. Right-handed coil; 3.6 residues/turn; 5.4 Å pitch; C=O(n) H-bonded to N—H(n+4) parallel to axis",
+      "C. Zigzag conformation; H-bonds perpendicular to chain; alternating R groups above/below",
+      "D. Three left-handed chains coiled into a right-handed superhelix with Gly every third residue"
+    ],
+    answer: 1,
+    optionFeedback: [
+      "The α-helix is right-handed (clockwise), and all R groups project outward—not inward.",
+      "Correct! A right-handed α-helix has 3.6 residues per turn, a 5.4 Å pitch, linear n to n+4 H-bonds parallel to the axis, and outward-pointing R groups.",
+      "That describes a β-pleated sheet, not an α-helix.",
+      "That describes the collagen triple helix (tropocollagen), which differs from a standard α-helix."
+    ]
+  },
+  {
+    id: "3",
+    type: "tf",
+    prompt: "True or False: Antiparallel β-pleated sheets allow oxygen, hydrogen, and nitrogen atoms in interstrand hydrogen bonds to align in a straight line for maximum bond strength.",
+    answer: true,
+    explanation: "True! In antiparallel β-sheets (adjacent strands running N→C beside C←N), the C=O···H—N hydrogen bonds are linear and straight, whereas parallel β-sheet H-bonds are slightly angled."
+  },
+  {
+    id: "4",
+    type: "fitb",
+    prompt: "Name the two amino acids most frequently found in tight reverse turns (β-turns) because of small size (steric fit) and pre-bent cyclic ring geometry (separate with 'and').",
+    placeholder: "e.g., X and Y",
+    hint: "One has R = —H (residue 3 in Type II turns); the other has a 5-membered pyrrolidine ring (residue 2).",
+    acceptedAnswers: ["glycine and proline", "proline and glycine", "gly and pro", "pro and gly", "glycine, proline", "proline, glycine"],
+    explanation: "Glycine (tiny —H side chain avoids steric clash inside the tight turn) and Proline (cyclic ring pre-bends the backbone) are the hallmark residues of reverse turns."
+  },
+  {
+    id: "5",
+    type: "mcq",
+    prompt: "Which experimental method determines protein tertiary structure in AQUEOUS SOLUTION (without needing a crystal) using computer Fourier analysis?",
+    options: [
+      "A. X-ray crystallography",
+      "B. 2-D Nuclear Magnetic Resonance (NMR) spectroscopy",
+      "C. SDS-PAGE detergent denaturation",
+      "D. Titration curve analysis"
+    ],
+    answer: 1,
+    optionFeedback: [
+      "X-ray crystallography requires growing a pure, ordered protein crystal before measuring electron-scattered X-rays.",
+      "Correct! 2-D NMR spectroscopy analyzes milligram quantities of protein directly in aqueous solution and processes data via Fourier series.",
+      "SDS denatures proteins by disrupting hydrophobic interactions; it does not yield atomic 3D coordinates.",
+      "Titration curves measure acid–base pKa and pI values rather than 3D atomic structure."
+    ]
+  },
+  {
+    id: "6",
+    type: "multi",
+    prompt: "Select ALL statements that are true about Myoglobin (Mb) and its Heme group:",
+    options: [
+      "Contains a single 153-residue chain with 8 α-helices (A–H) and zero β-pleated sheets",
+      "Fe(II) has 6 coordination sites: 4 pyrrole N atoms, 5th site His F8, and 6th site O₂",
+      "Exhibits a hyperbolic O₂-binding curve reaching 50% saturation at 1 torr pO₂",
+      "Stabilized by four covalent Cys–Cys disulfide bonds"
+    ],
+    answers: [0, 1, 2],
+    explanation: "Myoglobin has 153 residues, 8 α-helices, no β-sheets, a 6-coordinate Fe(II) heme anchored by His F8, and a hyperbolic curve (P₅₀ = 1 torr). Both myoglobin and hemoglobin lack disulfide bonds (unlike chymotrypsin, trypsin, and ribonuclease)."
+  },
+  {
+    id: "7",
+    type: "mcq",
+    prompt: "Why does adult hemoglobin (HbA) require 2,3-bisphosphoglycerate (BPG) in red blood cells?",
+    options: [
+      "A. BPG binds covalently to Fe(II) to oxidize heme for oxygen transport.",
+      "B. BPG binds electrostatically in deoxy-Hb's central cavity, lowering O₂ affinity so oxygen is unloaded efficiently to tissues (and enabling fetal O₂ transfer).",
+      "C. BPG eliminates cooperative binding so hemoglobin becomes identical to myoglobin.",
+      "D. BPG raises blood pH inside exercising muscle."
+    ],
+    answer: 1,
+    optionFeedback: [
+      "BPG binds noncovalently via electrostatic attraction to positively charged β-chain residues—not covalently to Fe(II).",
+      "Correct! Anionic BPG stabilizes deoxyhemoglobin, lowering O₂ affinity to physiological levels; because fetal Hb binds BPG less tightly, O₂ transfers from mother to fetus.",
+      "Hemoglobin retains its sigmoidal cooperative curve in the presence of BPG.",
+      "Exercising muscle lowers pH via H⁺ and CO₂ (the Bohr effect); BPG does not raise blood pH."
+    ]
+  },
+  {
+    id: "8",
+    type: "tf",
+    prompt: "True or False: Oxygenated hemoglobin is a stronger acid (has a lower pKa) than deoxygenated hemoglobin, meaning deoxy-Hb binds H⁺ more tightly.",
+    answer: true,
+    explanation: "True! Because oxy-Hb has a lower pKa, binding O₂ in the lungs promotes H⁺ release, while higher [H⁺] in active tissues protonates deoxy-Hb and promotes O₂ unloading."
+  },
+  {
+    id: "9",
+    type: "fitb",
+    prompt: "What is the name of the first protein-folding chaperone ever discovered (conserved from prokaryotes to humans)?",
+    placeholder: "Type chaperone name (e.g., hsp...)...",
+    hint: "Heat-shock protein of 70 kDa molecular weight.",
+    acceptedAnswers: ["hsp70", "hsp 70", "hsp-70", "heat shock protein 70"],
+    explanation: "hsp70 was the first chaperone protein discovered and helps nascent polypeptides fold properly across prokaryotes and eukaryotes."
+  },
+  {
+    id: "10",
+    type: "mcq",
+    prompt: "In β-thalassemia or unbalanced globin synthesis, what specific role does the chaperone AHSP play?",
+    options: [
+      "A. It hydroxylates proline into hydroxyproline inside tropocollagen.",
+      "B. It binds free α-globin chains to prevent toxic α-inclusion body aggregation and delivers them to β-globin to form HbA.",
+      "C. It cleaves peptide bonds in denatured ribonuclease.",
+      "D. It converts parallel β-sheets into β-barrels."
+    ],
+    answer: 1,
+    optionFeedback: [
+      "Prolyl hydroxylase (requiring vitamin C) hydroxylates proline in collagen, not AHSP.",
+      "Correct! α-Hemoglobin stabilizing protein (AHSP) chaperones excess α-chains (from chromosome 16), preventing toxic α-inclusion bodies and delivering them to β-chains (from chromosome 11) to form HbA.",
+      "AHSP is a folding/stoichiometry chaperone, not a protease.",
+      "AHSP specifically stabilizes α-globin monomers, not β-barrel folding."
+    ]
+  }
+];
+
+/* ================= ASSESSMENT ENGINE ================= */
+function normAns(s) {
+  return String(s || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/[.,!?;:]+$/g, "");
+}
+function gradeFitb(val, accepted) {
+  const v = normAns(val);
+  return accepted.some(a => normAns(a) === v);
+}
+function optionStateClasses(done, isCorrectOpt, isSelected) {
+  if (!done) return "bg-surface-container-lowest border-outline-variant text-on-surface hover:border-primary";
+  if (isCorrectOpt) return "bg-secondary-container text-on-secondary-container border-secondary font-semibold";
+  if (isSelected) return "bg-error-container text-on-error-container border-error";
+  return "bg-surface-container-lowest border-outline-variant text-on-surface-variant opacity-60";
+}
+
+function renderCheckpoint(id) {
+  const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
+  const qs = CHECKPOINTS[id];
+  if (!container || !qs) return;
+  container.className = "checkpoint-card bg-surface-container rounded-3xl p-5 md:p-7 border-2 border-outline-variant relative space-y-5";
+
+  let out = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+        <span class="material-symbols-outlined filled text-base">pets</span>Checkpoint · Quick Paw-se
+      </span>
+      <span class="text-xs font-fredoka text-on-surface-variant">${qs.length} quick checks before moving on</span>
+    </div>`;
+
+  qs.forEach((q, qi) => {
+    const qid = q.id, s = state[qid], done = s?.done, sel = s?.sel, correct = s?.correct;
+    const typeLabel = { mcq: "MCQ", tf: "True / False", fitb: "Fill in the Blank", multi: "Select All" }[q.type] || q.type;
+    out += `<div class="q-item bg-surface-container-lowest rounded-2xl border border-outline-variant p-4 md:p-5" data-qid="${qid}" data-qi="${qi}">`;
+    out += `<div class="flex items-center justify-between mb-2"><span class="text-[11px] font-fredoka font-bold uppercase tracking-wider text-primary">${typeLabel}</span><span class="text-xs font-fredoka text-on-surface-variant">Q${qi + 1}/${qs.length}</span></div>`;
+    out += `<p class="font-fredoka font-semibold text-base text-on-surface mb-3">${q.prompt}</p>`;
+
+    if (q.type === "mcq") {
+      out += `<div class="space-y-2" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="mcq-opt answer-chip-shadow w-full text-left px-4 py-2.5 rounded-2xl border-2 font-quicksand text-sm ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
+    } else if (q.type === "tf") {
+      out += `<div class="grid sm:grid-cols-2 gap-2" role="radiogroup">${[true, false].map(val => `<button type="button" class="tf-opt answer-chip-shadow w-full text-left px-4 py-2.5 rounded-2xl border-2 font-quicksand text-sm font-semibold ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
+    } else if (q.type === "fitb") {
+      const safeVal = (sel || "").replace(/"/g, "&quot;");
+      out += `<div class="flex gap-2 flex-wrap"><input type="text" class="fitb-in flex-1 min-w-[190px] bg-surface-container border border-outline-variant rounded-xl px-3.5 py-2.5 font-quicksand text-sm text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-4 py-2.5 font-fredoka text-sm font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-3.5 py-2.5 font-fredoka text-xs font-semibold">Show hint</button>` : ""}</div>`;
+      if (q.hint) out += `<p class="fitb-hint-text text-xs text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+    } else if (q.type === "multi") {
+      out += `<div class="space-y-2">${q.options.map((o, oi) => {
+        const isTarget = q.answers.includes(oi), isChecked = sel?.includes(oi);
+        const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
+        return `<label class="multi-opt flex items-center gap-2.5 cursor-pointer bg-surface-container border border-outline-variant rounded-xl px-3.5 py-2.5"><input type="checkbox" class="multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand text-sm ${lblCls}">${o}</span></label>`;
+      }).join("")}</div>`;
+      if (!done) out += `<button type="button" class="multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka text-sm font-semibold">Check Selection</button>`;
+    }
+    if (done) {
+      const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+      const fbIcon = correct ? "check_circle" : "cancel";
+      const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+      out += `<div class="feedback ${fbClass} rounded-xl p-3.5 mt-3 flex items-start gap-2.5 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
+      out += `<button type="button" class="reset-cp squish-btn mt-3 text-xs font-fredoka font-semibold bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-1.5 text-on-surface">Try Again</button>`;
+    }
+    out += `</div>`;
+  });
+  container.innerHTML = out;
+}
+
+function bindCheckpoint(id) {
+  const container = document.querySelector(`[data-cp="${id}"]`) || document.getElementById(id);
+  if (!container || container.dataset.bound) return;
+  container.dataset.bound = "1";
+  container.addEventListener("click", e => {
+    const item = e.target.closest(".q-item");
+    if (!item) return;
+    const qid = item.dataset.qid, qi = parseInt(item.dataset.qi, 10), q = CHECKPOINTS[id]?.[qi];
+    if (!q) return;
+
+    const mcqBtn = e.target.closest(".mcq-opt");
+    if (mcqBtn && !mcqBtn.disabled) {
+      const oi = parseInt(mcqBtn.dataset.oi, 10);
+      state[qid] = { done: true, sel: oi, correct: oi === q.answer };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    const tfBtn = e.target.closest(".tf-opt");
+    if (tfBtn && !tfBtn.disabled) {
+      const val = tfBtn.dataset.val === "true";
+      state[qid] = { done: true, sel: val, correct: val === q.answer };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    if (e.target.closest(".fitb-submit")) {
+      const val = item.querySelector(".fitb-in").value; if (!val.trim()) return;
+      state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    const hintBtn = e.target.closest(".fitb-hint");
+    if (hintBtn) {
+      const h = item.querySelector(".fitb-hint-text"); h.classList.toggle("hidden");
+      hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint"; return;
+    }
+    if (e.target.closest(".multi-submit")) {
+      const checks = Array.from(item.querySelectorAll(".multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
+      const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
+      state[qid] = { done: true, sel: checks, correct };
+      localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id); return;
+    }
+    if (e.target.closest(".reset-cp")) {
+      delete state[qid]; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderCheckpoint(id);
+    }
+  });
+  container.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches(".fitb-in")) { e.preventDefault(); e.target.closest(".q-item")?.querySelector(".fitb-submit")?.click(); }
+  });
+}
+Object.keys(CHECKPOINTS).forEach(id => { renderCheckpoint(id); bindCheckpoint(id); });
+
+/* ---- Final Review Stepper ---- */
+const frStage = $("#fr-stage"), frScore = $("#fr-score"), yarnFill = $("#yarn-fill"), yarnThumb = $("#yarn-thumb"), yarnCount = $("#yarn-count"), frDots = $("#fr-dots"), frComplete = $("#fr-complete");
+let frIndex = 0;
+
+function renderFr() {
+  const q = FINAL_REVIEW[frIndex], qid = `fr-${q.id}`, done = state[qid]?.done, sel = state[qid]?.sel, correct = state[qid]?.correct;
+  const typeLabel = { mcq: "MCQ", tf: "True / False", fitb: "Fill in the Blank", multi: "Select All" }[q.type] || q.type;
+  let html = `<div class="fr-item bg-surface-container-lowest rounded-3xl border border-surface-variant border-t-8 border-t-primary-container shadow-[0px_4px_20px_rgba(0,0,0,0.05)] p-6 md:p-8" data-qid="${qid}">`;
+  html += `<div class="flex items-center justify-between mb-4"><span class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-fredoka text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">${typeLabel}</span><span class="text-sm font-fredoka text-on-surface-variant">Question ${frIndex + 1} of ${FINAL_REVIEW.length}</span></div>`;
+  html += `<p class="fr-prompt font-fredoka font-semibold text-lg md:text-xl text-on-surface mb-4">${q.prompt}</p>`;
+
+  if (q.type === "mcq") {
+    html += `<div class="space-y-2.5" role="radiogroup">${q.options.map((o, oi) => `<button type="button" class="fr-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand text-sm md:text-base ${optionStateClasses(done, oi === q.answer, oi === sel)}" data-oi="${oi}" ${done ? "disabled" : ""}>${o}</button>`).join("")}</div>`;
+  } else if (q.type === "tf") {
+    html += `<div class="grid sm:grid-cols-2 gap-2.5" role="radiogroup">${[true, false].map(val => `<button type="button" class="fr-tf-opt answer-chip-shadow w-full text-left px-4 py-3 rounded-2xl border-2 font-quicksand font-semibold ${optionStateClasses(done, val === q.answer, sel === val)}" data-val="${val}" ${done ? "disabled" : ""}>${val ? "True" : "False"}</button>`).join("")}</div>`;
+  } else if (q.type === "fitb") {
+    const safeVal = (sel || "").replace(/"/g, "&quot;");
+    html += `<div class="flex gap-2 flex-wrap"><input type="text" class="fr-fitb-in flex-1 min-w-[200px] bg-surface-container border border-outline-variant rounded-xl px-4 py-3 font-quicksand text-on-surface ${done ? (correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : ""}" placeholder="${q.placeholder}" value="${safeVal}" ${done ? "disabled" : ""}><button type="button" class="fr-fitb-submit squish-btn bg-primary text-on-primary rounded-xl px-5 py-3 font-fredoka font-semibold" ${done ? "disabled" : ""}>Check</button>${q.hint && !done ? `<button type="button" class="fr-fitb-hint squish-btn bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-fredoka text-sm font-semibold">Show hint</button>` : ""}</div>`;
+    if (q.hint) html += `<p class="fr-fitb-hint-text text-sm text-on-surface-variant mt-2 hidden">${q.hint}</p>`;
+  } else if (q.type === "multi") {
+    html += `<div class="space-y-2">${q.options.map((o, oi) => {
+      const isTarget = q.answers.includes(oi), isChecked = sel?.includes(oi);
+      const lblCls = done ? (isTarget ? "text-secondary font-semibold" : isChecked ? "text-error line-through" : "text-on-surface-variant") : "text-on-surface";
+      return `<label class="fr-multi-opt flex items-center gap-3 cursor-pointer bg-surface-container border border-outline-variant rounded-xl px-4 py-3"><input type="checkbox" class="fr-multi-chk w-4 h-4 accent-[var(--primary)]" data-oi="${oi}" ${isChecked ? "checked" : ""} ${done ? "disabled" : ""}><span class="font-quicksand text-sm md:text-base ${lblCls}">${o}</span></label>`;
+    }).join("")}</div>`;
+    if (!done) html += `<button type="button" class="fr-multi-submit squish-btn mt-3 bg-primary text-on-primary rounded-xl px-5 py-2.5 font-fredoka font-semibold">Check Selection</button>`;
+  }
+  if (done) {
+    const fbClass = correct ? "bg-secondary-container text-on-secondary-container" : "bg-error-container text-on-error-container";
+    const fbIcon = correct ? "check_circle" : "cancel";
+    const fbText = (q.optionFeedback && typeof sel === "number" && q.optionFeedback[sel]) ? q.optionFeedback[sel] : q.explanation;
+    html += `<div class="feedback ${fbClass} rounded-xl p-4 mt-4 flex items-start gap-3 text-sm"><span class="material-symbols-outlined text-lg mt-0.5 shrink-0">${fbIcon}</span><div>${fbText}</div></div>`;
+  }
+  html += `<div class="fr-nav flex items-center justify-between mt-6 pt-4 border-t border-outline-variant">
+    <button type="button" class="fr-prev squish-btn text-sm font-fredoka font-semibold bg-surface-container border border-outline-variant rounded-xl px-4 py-2 text-on-surface" ${frIndex === 0 ? "disabled" : ""}>&larr; Back</button>
+    <span class="text-xs font-fredoka text-on-surface-variant">${frIndex + 1} / ${FINAL_REVIEW.length}</span>
+    <button type="button" class="fr-next squish-btn text-sm font-fredoka font-semibold bg-primary text-on-primary rounded-xl px-4 py-2" ${frIndex === FINAL_REVIEW.length - 1 ? "disabled" : ""}>Next &rarr;</button>
+  </div></div>`;
+  frStage.innerHTML = html;
+  updateFrBar();
+}
+
+function updateFrBar() {
+  let doneCount = 0, correctCount = 0; const missed = [];
+  FINAL_REVIEW.forEach((q, idx) => { const s = state[`fr-${q.id}`]; if (s?.done) { doneCount++; if (s.correct) correctCount++; else missed.push(idx); } });
+  const pct = FINAL_REVIEW.length ? (doneCount / FINAL_REVIEW.length) * 100 : 0;
+  yarnFill.style.width = pct + "%"; yarnThumb.style.left = pct + "%";
+  yarnCount.textContent = `${doneCount} / ${FINAL_REVIEW.length}`;
+  frScore.textContent = `Score: ${correctCount}/${FINAL_REVIEW.length}`;
+
+  frDots.innerHTML = FINAL_REVIEW.map((q, i) => {
+    const s = state[`fr-${q.id}`], isCur = i === frIndex;
+    const cls = s?.done ? (s.correct ? "bg-secondary-container text-on-secondary-container border-secondary" : "bg-error-container text-on-error-container border-error") : "bg-surface-container text-on-surface-variant border-outline-variant";
+    return `<button type="button" class="fr-jump squish-btn w-8 h-8 rounded-xl border font-fredoka text-xs font-bold ${cls} ${isCur ? "ring-2 ring-primary ring-offset-1" : ""}" data-fr="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`;
+  }).join("");
+
+  if (doneCount === FINAL_REVIEW.length) {
+    const scorePct = Math.round((correctCount / FINAL_REVIEW.length) * 100);
+    const tier = scorePct >= 90 ? "Purr-fect Mastery! You have conquered both parts of the CHM104A Amino Acid & Protein series."
+      : scorePct >= 70 ? "Paws-itively solid work! Review any missed items below to lock in your folding mastery."
+      : "Great warm-up! Revisit the Section 09 Quick Reference and retry the missed items.";
+    frComplete.className = "paw-pattern rounded-3xl p-3";
+    frComplete.innerHTML = `
+      <div class="bg-surface-container-lowest rounded-2xl p-6 text-center space-y-3 border border-outline-variant">
+        <span class="material-symbols-outlined filled text-primary text-4xl">emoji_events</span>
+        <p class="font-fredoka font-bold text-2xl text-on-surface">Final Review Complete · ${scorePct}% (${correctCount}/${FINAL_REVIEW.length})</p>
+        <p class="text-sm text-on-surface-variant">${tier}</p>
+        <div class="flex flex-wrap justify-center gap-2 pt-2">
+          ${missed.length ? `<button type="button" id="fr-retry-missed" class="squish-btn bg-primary text-on-primary font-fredoka font-semibold text-sm rounded-xl px-4 py-2">Retry Missed (${missed.length})</button>` : ""}
+          <button type="button" id="fr-retry-all" class="squish-btn bg-surface-container border border-outline-variant font-fredoka font-semibold text-sm rounded-xl px-4 py-2 text-on-surface">Restart Final Review</button>
+        </div>
+      </div>`;
+    const retryMissed = $("#fr-retry-missed");
+    if (retryMissed) { retryMissed.addEventListener("click", () => { missed.forEach(i => delete state[`fr-${FINAL_REVIEW[i].id}`]); localStorage.setItem(LESSON_KEY, JSON.stringify(state)); frIndex = missed[0]; renderFr(); }); }
+    $("#fr-retry-all").addEventListener("click", () => { FINAL_REVIEW.forEach(q => delete state[`fr-${q.id}`]); localStorage.setItem(LESSON_KEY, JSON.stringify(state)); frIndex = 0; renderFr(); });
+  } else { frComplete.className = "hidden"; frComplete.innerHTML = ""; }
+}
+
+frDots.addEventListener("click", e => { const b = e.target.closest(".fr-jump"); if (b) { frIndex = parseInt(b.dataset.fr, 10); renderFr(); } });
+frStage.addEventListener("click", e => {
+  const item = frStage.querySelector(".fr-item"); if (!item) return;
+  const q = FINAL_REVIEW[frIndex], qid = `fr-${q.id}`;
+  const mcqBtn = e.target.closest(".fr-opt");
+  if (mcqBtn && !mcqBtn.disabled) { const oi = parseInt(mcqBtn.dataset.oi, 10); state[qid] = { done: true, sel: oi, correct: oi === q.answer }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return; }
+  const tfBtn = e.target.closest(".fr-tf-opt");
+  if (tfBtn && !tfBtn.disabled) { const val = tfBtn.dataset.val === "true"; state[qid] = { done: true, sel: val, correct: val === q.answer }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return; }
+  if (e.target.closest(".fr-fitb-submit")) { const val = item.querySelector(".fr-fitb-in").value; if (!val.trim()) return; state[qid] = { done: true, sel: val, correct: gradeFitb(val, q.acceptedAnswers) }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return; }
+  const hintBtn = e.target.closest(".fr-fitb-hint");
+  if (hintBtn) { const h = item.querySelector(".fr-fitb-hint-text"); h.classList.toggle("hidden"); hintBtn.textContent = h.classList.contains("hidden") ? "Show hint" : "Hide hint"; return; }
+  if (e.target.closest(".fr-multi-submit")) {
+    const checks = Array.from(item.querySelectorAll(".fr-multi-chk:checked")).map(c => parseInt(c.dataset.oi, 10));
+    const correct = q.answers.every(a => checks.includes(a)) && checks.every(c => q.answers.includes(c));
+    state[qid] = { done: true, sel: checks, correct }; localStorage.setItem(LESSON_KEY, JSON.stringify(state)); renderFr(); return;
+  }
+  if (e.target.closest(".fr-prev")) { frIndex = Math.max(0, frIndex - 1); renderFr(); return; }
+  if (e.target.closest(".fr-next")) { frIndex = Math.min(FINAL_REVIEW.length - 1, frIndex + 1); renderFr(); }
+});
+frStage.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".fr-fitb-in")) { e.preventDefault(); frStage.querySelector(".fr-fitb-submit")?.click(); } });
+renderFr();
+
+$("#reset-all").addEventListener("click", () => {
+  if (confirm("This will erase all your checkpoint answers and final review progress for this lesson. Continue?")) {
+    localStorage.removeItem(LESSON_KEY); location.reload();
+  }
+});
+</script>
+</body>
+</html>
